@@ -4,7 +4,7 @@
   "tournamentId": "R2026478",
   "localScheduleId": "hero-world-challenge-2026",
   "course": "Albany GC",
-  "generatedAt": "2026-12-01T00:30:42.419Z",
+  "generatedAt": "2026-12-02T09:36:06.717Z",
   "status": "model-leans-only",
   "reason": "Verified exact-market prices were unavailable this week (no event matched tournament \"Hero World Challenge\" by normalized name or configured alias -- refusing to fall back to an unrelated event, an \"active\" sport key, or a major championship).",
   "sourceStatus": {
@@ -28,10 +28,10 @@
       "top20"
     ],
     "marketsAvailable": [],
-    "fetchedAt": "2026-12-01T00:30:18.571Z",
+    "fetchedAt": "2026-12-02T09:35:48.338Z",
     "quotaDiagnostics": {
-      "requestsRemaining": 496,
-      "requestsUsed": 4
+      "requestsRemaining": 489,
+      "requestsUsed": 11
     },
     "errors": [
       "no event matched tournament \"Hero World Challenge\" by normalized name or configured alias -- refusing to fall back to an unrelated event, an \"active\" sport key, or a major championship"
@@ -328,79 +328,87 @@
     }
   ],
   "preview": {
-    "tournamentOverview": "Albany GC is a 7,400-yard par-72 layout that rewards ball-striking and scrambling. SG Total 7%), SG Around-the-Green 6%), and SG Off-the-Tee 5%) carry the heaviest weights, while SG Approach 7%) is de-emphasized. The limited field and elevated purse make this a high-leverage spot for season-long and outright markets.",
-    "modelExplainer": "The model tilts heavily toward total strokes-gained and tee-to-green play. SG Total 7%) and SG Around-the-Green 6%) dominate, followed closely by SG Off-the-Tee 5%). Putting 1%) and SG Approach 7%) are secondary, while accuracy and bogey-avoidance metrics are minor factors.",
-    "pickApproach": "We tier bets by model rank and power rank alignment. Top-tier names like Scheffler and Fitzpatrick combine high model rank with strong power rank. Lower-tier names are used only for long-shot outrights when SG Total exceeds 0."
+    "tournamentOverview": "Albany GC is a 7,400-yard, par-72 layout that rewards elite ball-striking and scrambling. SG Total 7%) and SG Around-the-Green 6%) dominate the model, while SG Off-the-Tee 5%) and SG Putting 1%) remain key. The limited field and high purse make this a high-leverage spot for bettors.",
+    "modelExplainer": "SG Total 7%) and SG Around-the-Green 6%) carry the heaviest weight, followed closely by SG Off-the-Tee 5%). SG Approach 7%) and SG Putting 1%) round out the core, with Driving Accuracy 4%), Bogey Avoidance 0%), and Birdie/Bogey Ratio 0%) as minor tie-breakers. The model therefore prioritizes players who gain strokes both off the tee and around the greens.",
+    "pickApproach": "Tier 1 targets the top-five model names with outright bets and top-10 matchups. Tier 2 uses SG Around-the-Green and SG Off-the-Tee differentials for head-to-heads and top-20 placements. 3."
   },
   "article": {
-    "title": "Hero World Challenge 2026 Model Targets: Scheffler, Fitzpatrick Lead 20-Man Field",
-    "dek": "Model ranks and course-weighted strokes-gained data point to Scheffler and Fitzpatrick as the clearest outright and top-5 targets at Albany GC.",
-    "introduction": "The 20-player Hero World Challenge at Albany GC opens December 3 with a field whose model ranks and strokes-gained profiles are led by Scottie Scheffler (tournament rank 1, SG total 868) and Matt Fitzpatrick (tournament rank 2, SG total 584). Course weights place the heaviest emphasis on SG total 7 percent), SG around-the-green 6 percent), and SG off-the-tee 5 percent). The model and research classifications supplied for this week identify four players for outright, top-5, top-10, and top-20 cards.",
+    "title": "Hero World Challenge 2026: Model Ranks Scheffler, Fitzpatrick, Young, Bridgeman Highest at Albany",
+    "dek": "Four players with top-5 model ranks and zero tracked rounds since the Open lead the data-driven targets for the 20-player field.",
+    "introduction": "The tournament model ranks Scottie Scheffler first with 868 SG Total and Jacob Bridgeman fifth with 933 SG Total. Matt Fitzpatrick sits second at 584 SG Total while Cameron Young ranks third at 574 SG Total. All four players carry the same post-Open classification of zero tracked rounds and skipped Scottish Open.",
     "sections": [
       {
         "heading": "Tournament Overview",
-        "body": "Albany GC hosts a 20-player field December 3-6. Course weights allocate 7 percent to SG total, 6 percent to SG around-the-green, and 5 percent to SG off-the-tee, making total ball-striking the primary driver of expected placement."
+        "body": "Albany GC hosts a 20-player field with course weights emphasizing SG Total at 7 percent, SG Around the Green at 6 percent, and SG Off the Tee at 5 percent. The model produces a clear hierarchy among the top five ranks."
       },
       {
         "heading": "Course Fit",
-        "body": "Scheffler's SG total of 868 and SG around-the-green of 618 align with the two highest-weighted categories. Fitzpatrick's SG approach of 81 and SG off-the-tee of 549 also map directly to the top three weights. Young's SG off-the-tee of 699 and Bridgeman's SG putting of 339 add secondary support in the next two weighted buckets."
+        "body": "Scheffler's 623 SG OTT and 618 SG ATG align with the two highest-weighted categories. Fitzpatrick's 81 SG Approach and 549 SG OTT also match the course emphasis. Young's 699 SG OTT and Bridgeman's 339 SG Putting provide additional category coverage."
       },
       {
-        "heading": "Model Strength and Ranking Differential",
-        "body": "Scheffler leads both tournament rank (1) and power rank (1). Fitzpatrick is tournament rank 2 and power rank 5. Young is tournament rank 3 and power rank 6. Bridgeman is tournament rank 5 and power rank 4. The model therefore places all four players inside the top five of its internal ordering."
+        "heading": "Model Strength vs Power Ranking",
+        "body": "Scheffler holds both model rank 1 and power rank 1. Bridgeman shows the largest positive differential with model rank 5 versus power rank 4. Fitzpatrick sits at model rank 2 and power rank 5. Young ranks third in the model and sixth in power."
       },
       {
-        "heading": "Contextual Research Classifications",
-        "body": "All four players share the supplied classifications: DID_NOT_PLAY at the Open, skipped the Scottish Open, zero tracked rounds in the major-swing workload window, and safe top-50 FedExCup standing. These labels are supplied as neutral context and are not treated as performance signals."
+        "heading": "Post-Open Workload Classification",
+        "body": "Each of the four selections carries the identical classification of NO_TRACKED_ROUNDS with zero rounds recorded. All four also skipped the Scottish Open. The classification itself is neutral and does not indicate rest or fatigue."
+      },
+      {
+        "heading": "FedExCup Standing Context",
+        "body": "Scheffler enters as FedExCup rank 1 and SAFE_TOP_50. Fitzpatrick is FedExCup rank 2 and SAFE_TOP_50. Young is FedExCup rank 4 and SAFE_TOP_50. Bridgeman is FedExCup rank 13 and SAFE_TOP_50."
+      },
+      {
+        "heading": "Crossover Research Angles",
+        "body": "All four players share the crossover classification of skipped Scottish Open plus top-10 model rank. This combination appears in the supplied research data for each selection."
       },
       {
         "heading": "Outright Targets",
-        "body": "Scheffler (tournament rank 1, power rank 1, SG total 868) and Fitzpatrick (tournament rank 2, SG approach 81) are the two model-supported outright targets. Both players also carry top-10 model rank and skipped the Scottish Open per the supplied classifications."
-      },
-      {
-        "heading": "Top-5 Targets",
-        "body": "Scheffler and Fitzpatrick remain the model's top two for top-5 placement. Their combined SG total marks 868 and 584) exceed every other player in the supplied data set."
+        "body": "Scheffler at model rank 1 and Fitzpatrick at model rank 2 form the outright tier. Both carry the same zero tracked rounds classification and top-10 model placement."
       },
       {
         "heading": "Top-10 Targets",
-        "body": "Scheffler, Fitzpatrick, and Young (tournament rank 3, SG off-the-tee 699) form the model's top-10 tier. Young's driving figure is the strongest of the three and sits inside the second-highest course weight 5 percent)."
+        "body": "Scheffler, Fitzpatrick, and Young occupy model ranks 1-3. All three share the zero tracked rounds classification and skipped Scottish Open label."
       },
       {
         "heading": "Top-20 Targets",
-        "body": "Scheffler, Young, and Bridgeman (tournament rank 5, SG putting 339) are the model's top-20 selections. 1 percent)."
+        "body": "Scheffler, Young, and Bridgeman occupy model ranks 1, 3, and 5. Bridgeman's 933 SG Total is the highest among the four selections despite his model rank of 5."
       },
       {
         "heading": "Data Limitations",
-        "body": "Weather and tee-time data are not available in this pipeline; the article does not make weather- or tee-time-specific claims."
+        "body": "Weather and tee-time data are not available in this pipeline. The article does not make weather- or tee-time-specific claims."
       },
       {
         "heading": "Final Betting Card",
-        "body": "Tier 1 (model core): Scheffler outright/top-5/top-10/top-20. Tier 2 (model-supported add): Fitzpatrick outright/top-5/top-10. Tier 3 (model-supported add): Young top-10/top-20; Bridgeman top-20."
+        "body": "Tier 1 model-supported targets: Scheffler and Fitzpatrick. Tier 2 model-supported targets: Young and Bridgeman."
       }
     ],
-    "conclusion": "Model core: Scheffler across all four bet types. Add Fitzpatrick for outright and top-5. Add Young for top-10 and top-20. Add Bridgeman for top-20 only.",
+    "conclusion": "Tier 1: Scheffler, Fitzpatrick. Tier 2: Young, Bridgeman. All four selections share zero tracked rounds and top-10 model ranks.",
     "keyTakeaways": [
       {
-        "text": "Scheffler holds tournament rank 1 and power rank 1 with SG total 1.868, the highest in the field.",
+        "text": "Scheffler leads the model at rank 1 with 1.868 SG Total and power rank 1.",
         "players": [
           "Scottie Scheffler"
         ]
       },
       {
-        "text": "Fitzpatrick sits tournament rank 2 with SG approach 0.81, the strongest approach mark among the four selected players.",
+        "text": "Fitzpatrick ranks second in the model at 1.584 SG Total with power rank 5.",
         "players": [
           "Matt Fitzpatrick"
         ]
       },
       {
-        "text": "Young ranks third in the model and carries SG off-the-tee 0.699, the best driving mark of the group.",
+        "text": "Young and Bridgeman occupy model ranks 3 and 5 with power ranks 6 and 4 respectively.",
         "players": [
-          "Cameron Young"
+          "Cameron Young",
+          "Jacob Bridgeman"
         ]
       },
       {
-        "text": "Bridgeman ranks fifth in the model and fifth in power rank with SG putting 1.339, the highest putting figure supplied.",
+        "text": "All four selections share the same zero tracked rounds classification and skipped Scottish Open.",
         "players": [
+          "Scottie Scheffler",
+          "Matt Fitzpatrick",
+          "Cameron Young",
           "Jacob Bridgeman"
         ]
       }
