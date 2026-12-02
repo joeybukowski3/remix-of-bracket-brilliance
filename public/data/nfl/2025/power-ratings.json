@@ -1,7 +1,7 @@
 {
   "_meta": {
     "schemaVersion": "nfl-v0.1",
-    "generatedAt": "2026-11-24T22:46:05.428Z",
+    "generatedAt": "2026-12-02T11:18:09.938Z",
     "source": "derived from public/data/nfl/<season>/results.json (nflverse pipeline) + nflverse stats_team weekly release, regular season only",
     "season": 2025,
     "week": null,
@@ -49,9 +49,9 @@
       "abbr": "sea",
       "name": "Seattle Seahawks",
       "season": 2025,
-      "rating": 87.47,
+      "rating": 86.65,
       "rank": 1,
-      "offenseRating": 68.79,
+      "offenseRating": 64.7,
       "defenseRating": 100,
       "scheduleAdjustment": 58.09,
       "components": {
@@ -62,11 +62,11 @@
         },
         "offensiveEpaPerPlay": {
           "raw": 0.031,
-          "normalized": 68.79,
+          "normalized": 64.7,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.112,
+          "raw": -0.081,
           "normalized": 100,
           "weight": 0.2
         },
@@ -95,10 +95,10 @@
       "abbr": "lar",
       "name": "LA Rams",
       "season": 2025,
-      "rating": 86.06,
+      "rating": 85.77,
       "rank": 2,
-      "offenseRating": 97.74,
-      "defenseRating": 71.74,
+      "offenseRating": 100,
+      "defenseRating": 68.03,
       "scheduleAdjustment": 71.16,
       "components": {
         "pointDifferentialPerGame": {
@@ -107,13 +107,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.135,
-          "normalized": 97.74,
+          "raw": 0.13,
+          "normalized": 100,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.034,
-          "normalized": 71.74,
+          "raw": -0.009,
+          "normalized": 68.03,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -141,10 +141,10 @@
       "abbr": "jax",
       "name": "Jacksonville Jaguars",
       "season": 2025,
-      "rating": 79.46,
+      "rating": 79.45,
       "rank": 3,
-      "offenseRating": 68.84,
-      "defenseRating": 94.5,
+      "offenseRating": 67.65,
+      "defenseRating": 95.64,
       "scheduleAdjustment": 49.4,
       "components": {
         "pointDifferentialPerGame": {
@@ -153,13 +153,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.031,
-          "normalized": 68.84,
+          "raw": 0.039,
+          "normalized": 67.65,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.097,
-          "normalized": 94.5,
+          "raw": -0.071,
+          "normalized": 95.64,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -182,61 +182,15 @@
       "notes": "Experimental v0.2-epa rating; not validated."
     },
     {
-      "teamId": "nfl-hou",
-      "slug": "houston-texans",
-      "abbr": "hou",
-      "name": "Houston Texans",
-      "season": 2025,
-      "rating": 78.53,
-      "rank": 4,
-      "offenseRating": 56.54,
-      "defenseRating": 100,
-      "scheduleAdjustment": 75.49,
-      "components": {
-        "pointDifferentialPerGame": {
-          "raw": 6.412,
-          "normalized": 79.19,
-          "weight": 0.35
-        },
-        "offensiveEpaPerPlay": {
-          "raw": -0.013,
-          "normalized": 56.54,
-          "weight": 0.2
-        },
-        "defensiveEpaPerPlay": {
-          "raw": -0.112,
-          "normalized": 100,
-          "weight": 0.2
-        },
-        "scheduleAdjustment": {
-          "raw": 75.49,
-          "normalized": 75.49,
-          "weight": 0.15
-        },
-        "winPercentage": {
-          "raw": 0.706,
-          "normalized": 81.79,
-          "weight": 0.1
-        },
-        "pointsAllowedPerGame": {
-          "raw": 17.353,
-          "normalizedInverted": 98.63,
-          "weight": 0
-        }
-      },
-      "modelVersion": "nfl-power-v0.2",
-      "notes": "Experimental v0.2-epa rating; not validated."
-    },
-    {
       "teamId": "nfl-ne",
       "slug": "new-england-patriots",
       "abbr": "ne",
       "name": "New England Patriots",
       "season": 2025,
-      "rating": 77.71,
-      "rank": 5,
-      "offenseRating": 100,
-      "defenseRating": 72.89,
+      "rating": 77.55,
+      "rank": 4,
+      "offenseRating": 97.44,
+      "defenseRating": 74.66,
       "scheduleAdjustment": 0,
       "components": {
         "pointDifferentialPerGame": {
@@ -245,13 +199,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.143,
-          "normalized": 100,
+          "raw": 0.123,
+          "normalized": 97.44,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.037,
-          "normalized": 72.89,
+          "raw": -0.024,
+          "normalized": 74.66,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -274,15 +228,61 @@
       "notes": "Experimental v0.2-epa rating; not validated."
     },
     {
+      "teamId": "nfl-hou",
+      "slug": "houston-texans",
+      "abbr": "hou",
+      "name": "Houston Texans",
+      "season": 2025,
+      "rating": 77.29,
+      "rank": 5,
+      "offenseRating": 51.99,
+      "defenseRating": 98.35,
+      "scheduleAdjustment": 75.49,
+      "components": {
+        "pointDifferentialPerGame": {
+          "raw": 6.412,
+          "normalized": 79.19,
+          "weight": 0.35
+        },
+        "offensiveEpaPerPlay": {
+          "raw": -0.005,
+          "normalized": 51.99,
+          "weight": 0.2
+        },
+        "defensiveEpaPerPlay": {
+          "raw": -0.077,
+          "normalized": 98.35,
+          "weight": 0.2
+        },
+        "scheduleAdjustment": {
+          "raw": 75.49,
+          "normalized": 75.49,
+          "weight": 0.15
+        },
+        "winPercentage": {
+          "raw": 0.706,
+          "normalized": 81.79,
+          "weight": 0.1
+        },
+        "pointsAllowedPerGame": {
+          "raw": 17.353,
+          "normalizedInverted": 98.63,
+          "weight": 0
+        }
+      },
+      "modelVersion": "nfl-power-v0.2",
+      "notes": "Experimental v0.2-epa rating; not validated."
+    },
+    {
       "teamId": "nfl-buf",
       "slug": "buffalo-bills",
       "abbr": "buf",
       "name": "Buffalo Bills",
       "season": 2025,
-      "rating": 74.05,
+      "rating": 73.42,
       "rank": 6,
-      "offenseRating": 95.82,
-      "defenseRating": 63.68,
+      "offenseRating": 94.77,
+      "defenseRating": 61.58,
       "scheduleAdjustment": 37.6,
       "components": {
         "pointDifferentialPerGame": {
@@ -291,13 +291,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.128,
-          "normalized": 95.82,
+          "raw": 0.115,
+          "normalized": 94.77,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.011,
-          "normalized": 63.68,
+          "raw": 0.005,
+          "normalized": 61.58,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -325,10 +325,10 @@
       "abbr": "den",
       "name": "Denver Broncos",
       "season": 2025,
-      "rating": 73.41,
+      "rating": 72.95,
       "rank": 7,
-      "offenseRating": 72.8,
-      "defenseRating": 91.55,
+      "offenseRating": 69.89,
+      "defenseRating": 92.17,
       "scheduleAdjustment": 30.05,
       "components": {
         "pointDifferentialPerGame": {
@@ -338,12 +338,12 @@
         },
         "offensiveEpaPerPlay": {
           "raw": 0.045,
-          "normalized": 72.8,
+          "normalized": 69.89,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.089,
-          "normalized": 91.55,
+          "raw": -0.063,
+          "normalized": 92.17,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -371,10 +371,10 @@
       "abbr": "phi",
       "name": "Philadelphia Eagles",
       "season": 2025,
-      "rating": 69.57,
+      "rating": 69.01,
       "rank": 8,
-      "offenseRating": 65.97,
-      "defenseRating": 89.68,
+      "offenseRating": 63.45,
+      "defenseRating": 89.42,
       "scheduleAdjustment": 55.58,
       "components": {
         "pointDifferentialPerGame": {
@@ -383,13 +383,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.021,
-          "normalized": 65.97,
+          "raw": 0.027,
+          "normalized": 63.45,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.083,
-          "normalized": 89.68,
+          "raw": -0.057,
+          "normalized": 89.42,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -417,10 +417,10 @@
       "abbr": "det",
       "name": "Detroit Lions",
       "season": 2025,
-      "rating": 66.86,
+      "rating": 66.26,
       "rank": 9,
-      "offenseRating": 81.09,
-      "defenseRating": 61.56,
+      "offenseRating": 82.49,
+      "defenseRating": 57.18,
       "scheduleAdjustment": 58.7,
       "components": {
         "pointDifferentialPerGame": {
@@ -429,13 +429,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.075,
-          "normalized": 81.09,
+          "raw": 0.081,
+          "normalized": 82.49,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.005,
-          "normalized": 61.56,
+          "raw": 0.015,
+          "normalized": 57.18,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -458,61 +458,15 @@
       "notes": "Experimental v0.2-epa rating; not validated."
     },
     {
-      "teamId": "nfl-ind",
-      "slug": "indianapolis-colts",
-      "abbr": "ind",
-      "name": "Indianapolis Colts",
-      "season": 2025,
-      "rating": 65.75,
-      "rank": 10,
-      "offenseRating": 82.51,
-      "defenseRating": 57.07,
-      "scheduleAdjustment": 69.65,
-      "components": {
-        "pointDifferentialPerGame": {
-          "raw": 3.176,
-          "normalized": 65.23,
-          "weight": 0.35
-        },
-        "offensiveEpaPerPlay": {
-          "raw": 0.08,
-          "normalized": 82.51,
-          "weight": 0.2
-        },
-        "defensiveEpaPerPlay": {
-          "raw": 0.007,
-          "normalized": 57.07,
-          "weight": 0.2
-        },
-        "scheduleAdjustment": {
-          "raw": 69.65,
-          "normalized": 69.65,
-          "weight": 0.15
-        },
-        "winPercentage": {
-          "raw": 0.471,
-          "normalized": 45.52,
-          "weight": 0.1
-        },
-        "pointsAllowedPerGame": {
-          "raw": 24.235,
-          "normalizedInverted": 45.21,
-          "weight": 0
-        }
-      },
-      "modelVersion": "nfl-power-v0.2",
-      "notes": "Experimental v0.2-epa rating; not validated."
-    },
-    {
       "teamId": "nfl-sf",
       "slug": "san-francisco-49ers",
       "abbr": "sf",
       "name": "San Francisco 49ers",
       "season": 2025,
-      "rating": 65.64,
-      "rank": 11,
-      "offenseRating": 82.96,
-      "defenseRating": 34.05,
+      "rating": 65.85,
+      "rank": 10,
+      "offenseRating": 80.36,
+      "defenseRating": 37.71,
       "scheduleAdjustment": 67.75,
       "components": {
         "pointDifferentialPerGame": {
@@ -521,13 +475,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.082,
-          "normalized": 82.96,
+          "raw": 0.075,
+          "normalized": 80.36,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.071,
-          "normalized": 34.05,
+          "raw": 0.059,
+          "normalized": 37.71,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -550,15 +504,61 @@
       "notes": "Experimental v0.2-epa rating; not validated."
     },
     {
+      "teamId": "nfl-ind",
+      "slug": "indianapolis-colts",
+      "abbr": "ind",
+      "name": "Indianapolis Colts",
+      "season": 2025,
+      "rating": 64.62,
+      "rank": 11,
+      "offenseRating": 78.75,
+      "defenseRating": 55.22,
+      "scheduleAdjustment": 69.65,
+      "components": {
+        "pointDifferentialPerGame": {
+          "raw": 3.176,
+          "normalized": 65.23,
+          "weight": 0.35
+        },
+        "offensiveEpaPerPlay": {
+          "raw": 0.07,
+          "normalized": 78.75,
+          "weight": 0.2
+        },
+        "defensiveEpaPerPlay": {
+          "raw": 0.02,
+          "normalized": 55.22,
+          "weight": 0.2
+        },
+        "scheduleAdjustment": {
+          "raw": 69.65,
+          "normalized": 69.65,
+          "weight": 0.15
+        },
+        "winPercentage": {
+          "raw": 0.471,
+          "normalized": 45.52,
+          "weight": 0.1
+        },
+        "pointsAllowedPerGame": {
+          "raw": 24.235,
+          "normalizedInverted": 45.21,
+          "weight": 0
+        }
+      },
+      "modelVersion": "nfl-power-v0.2",
+      "notes": "Experimental v0.2-epa rating; not validated."
+    },
+    {
       "teamId": "nfl-lac",
       "slug": "la-chargers",
       "abbr": "lac",
       "name": "LA Chargers",
       "season": 2025,
-      "rating": 63.33,
+      "rating": 62.32,
       "rank": 12,
-      "offenseRating": 52.58,
-      "defenseRating": 90.61,
+      "offenseRating": 52.28,
+      "defenseRating": 85.86,
       "scheduleAdjustment": 46.04,
       "components": {
         "pointDifferentialPerGame": {
@@ -567,13 +567,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.027,
-          "normalized": 52.58,
+          "raw": -0.004,
+          "normalized": 52.28,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.086,
-          "normalized": 90.61,
+          "raw": -0.049,
+          "normalized": 85.86,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -601,10 +601,10 @@
       "abbr": "gb",
       "name": "Green Bay Packers",
       "season": 2025,
-      "rating": 61.06,
+      "rating": 60.54,
       "rank": 13,
-      "offenseRating": 88.73,
-      "defenseRating": 47.07,
+      "offenseRating": 86.87,
+      "defenseRating": 46.33,
       "scheduleAdjustment": 48,
       "components": {
         "pointDifferentialPerGame": {
@@ -613,13 +613,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.102,
-          "normalized": 88.73,
+          "raw": 0.093,
+          "normalized": 86.87,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.035,
-          "normalized": 47.07,
+          "raw": 0.04,
+          "normalized": 46.33,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -647,10 +647,10 @@
       "abbr": "chi",
       "name": "Chicago Bears",
       "season": 2025,
-      "rating": 60.99,
+      "rating": 60.3,
       "rank": 14,
-      "offenseRating": 80.59,
-      "defenseRating": 53.33,
+      "offenseRating": 78.54,
+      "defenseRating": 51.93,
       "scheduleAdjustment": 43.97,
       "components": {
         "pointDifferentialPerGame": {
@@ -659,13 +659,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.073,
-          "normalized": 80.59,
+          "raw": 0.07,
+          "normalized": 78.54,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.018,
-          "normalized": 53.33,
+          "raw": 0.027,
+          "normalized": 51.93,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -688,61 +688,15 @@
       "notes": "Experimental v0.2-epa rating; not validated."
     },
     {
-      "teamId": "nfl-kc",
-      "slug": "kansas-city-chiefs",
-      "abbr": "kc",
-      "name": "Kansas City Chiefs",
-      "season": 2025,
-      "rating": 60.26,
-      "rank": 15,
-      "offenseRating": 68.9,
-      "defenseRating": 69.4,
-      "scheduleAdjustment": 58.8,
-      "components": {
-        "pointDifferentialPerGame": {
-          "raw": 2,
-          "normalized": 60.15,
-          "weight": 0.35
-        },
-        "offensiveEpaPerPlay": {
-          "raw": 0.031,
-          "normalized": 68.9,
-          "weight": 0.2
-        },
-        "defensiveEpaPerPlay": {
-          "raw": -0.027,
-          "normalized": 69.4,
-          "weight": 0.2
-        },
-        "scheduleAdjustment": {
-          "raw": 58.8,
-          "normalized": 58.8,
-          "weight": 0.15
-        },
-        "winPercentage": {
-          "raw": 0.353,
-          "normalized": 27.31,
-          "weight": 0.1
-        },
-        "pointsAllowedPerGame": {
-          "raw": 19.294,
-          "normalizedInverted": 83.56,
-          "weight": 0
-        }
-      },
-      "modelVersion": "nfl-power-v0.2",
-      "notes": "Experimental v0.2-epa rating; not validated."
-    },
-    {
       "teamId": "nfl-bal",
       "slug": "baltimore-ravens",
       "abbr": "bal",
       "name": "Baltimore Ravens",
       "season": 2025,
-      "rating": 59.74,
-      "rank": 16,
-      "offenseRating": 73.53,
-      "defenseRating": 53.25,
+      "rating": 60.01,
+      "rank": 15,
+      "offenseRating": 70.39,
+      "defenseRating": 57.76,
       "scheduleAdjustment": 63.27,
       "components": {
         "pointDifferentialPerGame": {
@@ -751,13 +705,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.048,
-          "normalized": 73.53,
+          "raw": 0.047,
+          "normalized": 70.39,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.018,
-          "normalized": 53.25,
+          "raw": 0.014,
+          "normalized": 57.76,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -780,15 +734,61 @@
       "notes": "Experimental v0.2-epa rating; not validated."
     },
     {
+      "teamId": "nfl-kc",
+      "slug": "kansas-city-chiefs",
+      "abbr": "kc",
+      "name": "Kansas City Chiefs",
+      "season": 2025,
+      "rating": 59.52,
+      "rank": 16,
+      "offenseRating": 65.2,
+      "defenseRating": 69.36,
+      "scheduleAdjustment": 58.8,
+      "components": {
+        "pointDifferentialPerGame": {
+          "raw": 2,
+          "normalized": 60.15,
+          "weight": 0.35
+        },
+        "offensiveEpaPerPlay": {
+          "raw": 0.032,
+          "normalized": 65.2,
+          "weight": 0.2
+        },
+        "defensiveEpaPerPlay": {
+          "raw": -0.012,
+          "normalized": 69.36,
+          "weight": 0.2
+        },
+        "scheduleAdjustment": {
+          "raw": 58.8,
+          "normalized": 58.8,
+          "weight": 0.15
+        },
+        "winPercentage": {
+          "raw": 0.353,
+          "normalized": 27.31,
+          "weight": 0.1
+        },
+        "pointsAllowedPerGame": {
+          "raw": 19.294,
+          "normalizedInverted": 83.56,
+          "weight": 0
+        }
+      },
+      "modelVersion": "nfl-power-v0.2",
+      "notes": "Experimental v0.2-epa rating; not validated."
+    },
+    {
       "teamId": "nfl-pit",
       "slug": "pittsburgh-steelers",
       "abbr": "pit",
       "name": "Pittsburgh Steelers",
       "season": 2025,
-      "rating": 59.21,
+      "rating": 58.71,
       "rank": 17,
-      "offenseRating": 69.87,
-      "defenseRating": 52.71,
+      "offenseRating": 67.65,
+      "defenseRating": 52.42,
       "scheduleAdjustment": 62.77,
       "components": {
         "pointDifferentialPerGame": {
@@ -797,13 +797,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.035,
-          "normalized": 69.87,
+          "raw": 0.039,
+          "normalized": 67.65,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.019,
-          "normalized": 52.71,
+          "raw": 0.026,
+          "normalized": 52.42,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -831,10 +831,10 @@
       "abbr": "min",
       "name": "Minnesota Vikings",
       "season": 2025,
-      "rating": 57.65,
+      "rating": 57.18,
       "rank": 18,
-      "offenseRating": 26.78,
-      "defenseRating": 91.01,
+      "offenseRating": 26.23,
+      "defenseRating": 89.24,
       "scheduleAdjustment": 64.22,
       "components": {
         "pointDifferentialPerGame": {
@@ -843,13 +843,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.12,
-          "normalized": 26.78,
+          "raw": -0.077,
+          "normalized": 26.23,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.087,
-          "normalized": 91.01,
+          "raw": -0.057,
+          "normalized": 89.24,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -877,10 +877,10 @@
       "abbr": "tb",
       "name": "Tampa Bay Buccaneers",
       "season": 2025,
-      "rating": 51.54,
+      "rating": 50.62,
       "rank": 19,
-      "offenseRating": 57.27,
-      "defenseRating": 52.93,
+      "offenseRating": 53.2,
+      "defenseRating": 52.38,
       "scheduleAdjustment": 64.48,
       "components": {
         "pointDifferentialPerGame": {
@@ -889,13 +889,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.01,
-          "normalized": 57.27,
+          "raw": -0.002,
+          "normalized": 53.2,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.019,
-          "normalized": 52.93,
+          "raw": 0.026,
+          "normalized": 52.38,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -923,10 +923,10 @@
       "abbr": "atl",
       "name": "Atlanta Falcons",
       "season": 2025,
-      "rating": 49.61,
+      "rating": 48.77,
       "rank": 20,
-      "offenseRating": 56.15,
-      "defenseRating": 60.48,
+      "offenseRating": 52.92,
+      "defenseRating": 59.54,
       "scheduleAdjustment": 53.06,
       "components": {
         "pointDifferentialPerGame": {
@@ -935,13 +935,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.014,
-          "normalized": 56.15,
+          "raw": -0.002,
+          "normalized": 52.92,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.002,
-          "normalized": 60.48,
+          "raw": 0.01,
+          "normalized": 59.54,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -969,10 +969,10 @@
       "abbr": "no",
       "name": "New Orleans Saints",
       "season": 2025,
-      "rating": 45.72,
+      "rating": 44.93,
       "rank": 21,
-      "offenseRating": 40.86,
-      "defenseRating": 83.5,
+      "offenseRating": 38.51,
+      "defenseRating": 81.9,
       "scheduleAdjustment": 46.14,
       "components": {
         "pointDifferentialPerGame": {
@@ -981,13 +981,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.069,
-          "normalized": 40.86,
+          "raw": -0.043,
+          "normalized": 38.51,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.066,
-          "normalized": 83.5,
+          "raw": -0.04,
+          "normalized": 81.9,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -1015,10 +1015,10 @@
       "abbr": "car",
       "name": "Carolina Panthers",
       "season": 2025,
-      "rating": 43.37,
+      "rating": 43.29,
       "rank": 22,
-      "offenseRating": 47.17,
-      "defenseRating": 40.02,
+      "offenseRating": 43.06,
+      "defenseRating": 43.71,
       "scheduleAdjustment": 63.17,
       "components": {
         "pointDifferentialPerGame": {
@@ -1027,13 +1027,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.046,
-          "normalized": 47.17,
+          "raw": -0.03,
+          "normalized": 43.06,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.055,
-          "normalized": 40.02,
+          "raw": 0.046,
+          "normalized": 43.71,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -1061,10 +1061,10 @@
       "abbr": "nyg",
       "name": "NY Giants",
       "season": 2025,
-      "rating": 42.56,
+      "rating": 41.76,
       "rank": 23,
-      "offenseRating": 65.61,
-      "defenseRating": 31.79,
+      "offenseRating": 61.21,
+      "defenseRating": 32.19,
       "scheduleAdjustment": 61.91,
       "components": {
         "pointDifferentialPerGame": {
@@ -1073,13 +1073,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.02,
-          "normalized": 65.61,
+          "raw": 0.021,
+          "normalized": 61.21,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.078,
-          "normalized": 31.79,
+          "raw": 0.071,
+          "normalized": 32.19,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -1107,9 +1107,9 @@
       "abbr": "dal",
       "name": "Dallas Cowboys",
       "season": 2025,
-      "rating": 40.62,
+      "rating": 39.97,
       "rank": 24,
-      "offenseRating": 86.44,
+      "offenseRating": 83.2,
       "defenseRating": 0,
       "scheduleAdjustment": 31.76,
       "components": {
@@ -1119,12 +1119,12 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.094,
-          "normalized": 86.44,
+          "raw": 0.083,
+          "normalized": 83.2,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.166,
+          "raw": 0.144,
           "normalized": 0,
           "weight": 0.2
         },
@@ -1153,10 +1153,10 @@
       "abbr": "mia",
       "name": "Miami Dolphins",
       "season": 2025,
-      "rating": 39.2,
+      "rating": 38.3,
       "rank": 25,
-      "offenseRating": 57.94,
-      "defenseRating": 29.05,
+      "offenseRating": 54.91,
+      "defenseRating": 27.61,
       "scheduleAdjustment": 46.44,
       "components": {
         "pointDifferentialPerGame": {
@@ -1165,13 +1165,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.008,
-          "normalized": 57.94,
+          "raw": 0.003,
+          "normalized": 54.91,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.085,
-          "normalized": 29.05,
+          "raw": 0.082,
+          "normalized": 27.61,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -1199,10 +1199,10 @@
       "abbr": "cin",
       "name": "Cincinnati Bengals",
       "season": 2025,
-      "rating": 38.63,
+      "rating": 38.07,
       "rank": 26,
-      "offenseRating": 65.52,
-      "defenseRating": 11.43,
+      "offenseRating": 62.1,
+      "defenseRating": 12.09,
       "scheduleAdjustment": 62.66,
       "components": {
         "pointDifferentialPerGame": {
@@ -1211,13 +1211,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": 0.019,
-          "normalized": 65.52,
+          "raw": 0.023,
+          "normalized": 62.1,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.134,
-          "normalized": 11.43,
+          "raw": 0.117,
+          "normalized": 12.09,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -1245,10 +1245,10 @@
       "abbr": "cle",
       "name": "Cleveland Browns",
       "season": 2025,
-      "rating": 38.14,
+      "rating": 37.2,
       "rank": 27,
-      "offenseRating": 9.68,
-      "defenseRating": 93.13,
+      "offenseRating": 5.41,
+      "defenseRating": 92.71,
       "scheduleAdjustment": 44.07,
       "components": {
         "pointDifferentialPerGame": {
@@ -1257,13 +1257,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.181,
-          "normalized": 9.68,
+          "raw": -0.136,
+          "normalized": 5.41,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": -0.093,
-          "normalized": 93.13,
+          "raw": -0.065,
+          "normalized": 92.71,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -1291,10 +1291,10 @@
       "abbr": "ari",
       "name": "Arizona Cardinals",
       "season": 2025,
-      "rating": 36.95,
+      "rating": 36.37,
       "rank": 28,
-      "offenseRating": 55.79,
-      "defenseRating": 30.35,
+      "offenseRating": 52.6,
+      "defenseRating": 30.64,
       "scheduleAdjustment": 90.01,
       "components": {
         "pointDifferentialPerGame": {
@@ -1303,13 +1303,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.016,
-          "normalized": 55.79,
+          "raw": -0.003,
+          "normalized": 52.6,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.082,
-          "normalized": 30.35,
+          "raw": 0.075,
+          "normalized": 30.64,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -1337,10 +1337,10 @@
       "abbr": "wsh",
       "name": "Washington Commanders",
       "season": 2025,
-      "rating": 34.63,
+      "rating": 34.7,
       "rank": 29,
-      "offenseRating": 59.97,
-      "defenseRating": 10.39,
+      "offenseRating": 59,
+      "defenseRating": 11.69,
       "scheduleAdjustment": 60.96,
       "components": {
         "pointDifferentialPerGame": {
@@ -1349,13 +1349,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.001,
-          "normalized": 59.97,
+          "raw": 0.015,
+          "normalized": 59,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.137,
-          "normalized": 10.39,
+          "raw": 0.118,
+          "normalized": 11.69,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -1383,10 +1383,10 @@
       "abbr": "ten",
       "name": "Tennessee Titans",
       "season": 2025,
-      "rating": 24.23,
+      "rating": 23.38,
       "rank": 30,
-      "offenseRating": 16.18,
-      "defenseRating": 25.96,
+      "offenseRating": 11.21,
+      "defenseRating": 26.72,
       "scheduleAdjustment": 100,
       "components": {
         "pointDifferentialPerGame": {
@@ -1395,13 +1395,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.158,
-          "normalized": 16.18,
+          "raw": -0.12,
+          "normalized": 11.21,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.094,
-          "normalized": 25.96,
+          "raw": 0.084,
+          "normalized": 26.72,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -1429,10 +1429,10 @@
       "abbr": "lv",
       "name": "Las Vegas Raiders",
       "season": 2025,
-      "rating": 23.66,
+      "rating": 23.05,
       "rank": 31,
       "offenseRating": 0,
-      "defenseRating": 56.2,
+      "defenseRating": 53.13,
       "scheduleAdjustment": 75.68,
       "components": {
         "pointDifferentialPerGame": {
@@ -1441,13 +1441,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.216,
+          "raw": -0.151,
           "normalized": 0,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.01,
-          "normalized": 56.2,
+          "raw": 0.024,
+          "normalized": 53.13,
           "weight": 0.2
         },
         "scheduleAdjustment": {
@@ -1475,10 +1475,10 @@
       "abbr": "nyj",
       "name": "NY Jets",
       "season": 2025,
-      "rating": 17.39,
+      "rating": 16.31,
       "rank": 32,
-      "offenseRating": 23.74,
-      "defenseRating": 11.29,
+      "offenseRating": 17.4,
+      "defenseRating": 12.27,
       "scheduleAdjustment": 69.2,
       "components": {
         "pointDifferentialPerGame": {
@@ -1487,13 +1487,13 @@
           "weight": 0.35
         },
         "offensiveEpaPerPlay": {
-          "raw": -0.131,
-          "normalized": 23.74,
+          "raw": -0.102,
+          "normalized": 17.4,
           "weight": 0.2
         },
         "defensiveEpaPerPlay": {
-          "raw": 0.135,
-          "normalized": 11.29,
+          "raw": 0.116,
+          "normalized": 12.27,
           "weight": 0.2
         },
         "scheduleAdjustment": {
