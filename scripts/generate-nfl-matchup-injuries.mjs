@@ -56,6 +56,8 @@ const CURRENT_SEASON = 2026;
 
 /** Minimum share of injury rows that must resolve to a pfr_id. */
 const MIN_JOIN_COVERAGE = 0.95;
+/** Largest share of offense/defense team-game units allowed to stay unresolved. */
+const MAX_UNRESOLVED_DENOMINATOR_SHARE = 0.01;
 
 const SOURCE_LABEL = "nflverse (injuries, weekly_rosters, snap_counts releases)";
 const ATTRIBUTION = "nflverse; snap counts originate with Pro-Football-Reference";
@@ -173,15 +175,28 @@ function buildSeason(season, week, teamAbbrMap) {
   const { crosswalk, conflicts } = buildCrosswalk(rosters.rows, players.rows);
   const { denominators, failures, resolvedCount, teamGameCount } = resolveAllDenominators(snaps.rows);
 
-  // A denominator that cannot be pinned to a unique integer is a validation
-  // failure, never an estimate. The known-good artifact is preserved instead.
+  // A denominator that cannot be pinned to a unique integer is never estimated.
+  // Its team-game unit is left out of both the numerator and the denominator of
+  // every season snap share (aggregateSeasonSnaps skips a null unit), and it is
+  // listed in provenance.denominators.failures. Isolated upstream defects (e.g.
+  // 2026_08_BAL_BUF BAL offense) no longer block the whole season; a systemic
+  // failure above MAX_UNRESOLVED_DENOMINATOR_SHARE still preserves the
+  // known-good artifact.
   if (failures.length > 0) {
     const sample = failures
       .slice(0, 5)
       .map((f) => `${f.gameId} ${f.team} ${f.unit}: ${f.status} (candidates ${f.candidates.join("/") || "none"})`)
       .join("\n  - ");
-    throw new Error(
-      `season ${season}: ${failures.length} team-game denominators did not resolve uniquely:\n  - ${sample}`
+    const share = failures.length / (resolvedCount + failures.length);
+    if (share > MAX_UNRESOLVED_DENOMINATOR_SHARE) {
+      throw new Error(
+        `season ${season}: ${failures.length} team-game denominators did not resolve uniquely ` +
+          `(${(share * 100).toFixed(2)}% > ${(MAX_UNRESOLVED_DENOMINATOR_SHARE * 100).toFixed(0)}% limit):\n  - ${sample}`
+      );
+    }
+    console.warn(
+      `[nfl:injuries] season ${season}: excluding ${failures.length} unresolved team-game denominator(s) ` +
+        `from snap shares:\n  - ${sample}`
     );
   }
 
@@ -230,6 +245,16 @@ function buildSeason(season, week, teamAbbrMap) {
         provenance: entry.provenance,
       })),
     };
+  }
+
+  // Early in a week nflverse lists the week before any game designations exist;
+  // publishing then would read as "no injuries". Keep the prior artifact.
+  if (Object.keys(teams).length === 0) {
+    const err = new Error(
+      `season ${season} week ${targetWeek}: no team has a reportable injury entry yet; keeping the existing artifact`
+    );
+    err.code = "EMPTY_WEEK";
+    throw err;
   }
 
   return {
@@ -370,4 +395,13 @@ function main() {
   console.log(`[nfl:injuries] wrote ${OUT_FILE}`);
 }
 
-main();
+try {
+  main();
+} catch (err) {
+  // Not a failure: designations for the week have not been published yet.
+  if (err?.code === "EMPTY_WEEK") {
+    console.log(`[nfl:injuries] ${err.message}`);
+    process.exit(0);
+  }
+  throw err;
+}
