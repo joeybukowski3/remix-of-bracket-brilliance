@@ -1,5 +1,5 @@
 /**
- * Publish an NBA board snapshot to the table behind the PUBLIC /nba/props page. One manual run, one row replaced.
+ * Publish an NBA board snapshot to the private Blob object behind the PUBLIC /nba/props page. One run, one object replaced.
  *
  * WHAT YOU PUBLISH IS SHOWN TO EVERY VISITOR. The hosting gate limits it to what the license records allow for public display
  * (today: sportsbook lines only); the rest never leaves this computer.
@@ -8,14 +8,14 @@
  *   npm run nba:publish-snapshot -- --board=<file>                 # dry run of another file
  *   npx tsx --env-file=.env.nba-publish.local scripts/nba-snapshot-publish.ts --write   # uploads
  *
- * The credentials live in .env.nba-publish.local (ignored by Git through the *.local rule): SUPABASE_URL,
- * SUPABASE_SERVICE_ROLE_KEY and JKB_NBA_HOSTED_PUBLISH_APPROVED=1.
+ * The credentials live in .env.nba-publish.local (ignored by Git through the *.local rule) or the job's secrets:
+ * BLOB_READ_WRITE_TOKEN (the project's Blob store) and JKB_NBA_HOSTED_PUBLISH_APPROVED=1.
  *
  * The dry run (default) reads the local file only and prints the public-display decision: which sources are cleared, which tier
  * results, how many entries would be shown, and the same staleness warnings the page shows. --write additionally
- * needs the approval variable and the service-role credentials; it replaces the one snapshot row, reads it back and checks it,
+ * needs the approval variable and the Blob token; it replaces the one snapshot object, reads it back and checks it,
  * and never calls a sportsbook or stats provider. It prints counts and source ids, never board content or credentials.
- * No schedule runs it.
+ * The daily NBA workflow runs it with --write (standing owner approval, docs/DECISIONS.md).
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -63,15 +63,15 @@ async function main(): Promise<number> {
     return 3;
   }
   // Imported late so a dry run never loads the credential-reading module.
-  const { createSupabaseSnapshotStore } = await import("../api/_lib/nbaBoard/snapshotStore");
-  const store = createSupabaseSnapshotStore();
+  const { createBlobSnapshotStore } = await import("../api/_lib/nbaBoard/blobSnapshotStore");
+  const store = createBlobSnapshotStore();
   await store.write(plan.envelope);
   const stored = serveableEnvelope(await store.read());
   if (!stored.ok || stored.envelope.tier !== plan.envelope.tier || stored.envelope.publishedAtUtc !== plan.envelope.publishedAtUtc || stored.envelope.board.entries.length !== plan.counts.entriesOut) {
     console.error("Read-back check FAILED: the stored snapshot does not match what was uploaded.");
     return 4;
   }
-  console.log(`Uploaded and verified 1 snapshot row (${stored.envelope.tier}, ${stored.envelope.board.entries.length} entries, published ${stored.envelope.publishedAtUtc}).`);
+  console.log(`Uploaded and verified 1 snapshot object (${stored.envelope.tier}, ${stored.envelope.board.entries.length} entries, published ${stored.envelope.publishedAtUtc}).`);
   return 0;
 }
 

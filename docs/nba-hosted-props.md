@@ -57,6 +57,15 @@ Not run: Safari/WebKit (not installed here).
 
 ## 4. Remaining setup, and the first complete snapshot
 
+**Update 2026-12-09: storage moved to Vercel Blob.** The Supabase project behind `SUPABASE_URL` no longer resolves (production logs: `category=network code=ENOTFOUND`), so `/api/nba/props-board` and `scripts/nba-snapshot-publish.ts` now use one private Blob object, `nba/props-board/current.json` (`api/_lib/nbaBoard/blobSnapshotStore.ts`). Steps 1 to 3 below are replaced by:
+
+1. **Vercel → Storage → Create → Blob**, access **Private**, connected to this project for Production and Preview. Connecting adds `BLOB_READ_WRITE_TOKEN` to the project; the function reads it at runtime.
+2. To publish from a computer or a scheduled job, set `BLOB_READ_WRITE_TOKEN` (same value) in `.env.nba-publish.local` or as a GitHub Actions secret. Never commit it.
+3. Until a snapshot is published, `/nba/props` shows "No NBA props snapshot has been published yet." To take the page down, delete the object (`vercel blob delete nba/props-board/current.json`).
+
+The Supabase store (`createSupabaseSnapshotStore`) and its migration remain in the repository for reference and are no longer called. Steps 4 onward are unchanged except that `--write` uploads to Blob.
+
+
 Each step needs your approval and none has been done. Do not commit any value below.
 
 ### Supabase (the existing project behind `SUPABASE_URL`)
