@@ -28,12 +28,14 @@ export interface NbaEventsDiscoveryDeps {
   claim: ProbeClaim;
   fetchImpl?: typeof fetch;
   now?: () => Date;
+  /** The scope recorded with the claim. Defaults to the one-off discovery scope. */
+  scope?: string;
 }
 
 export async function discoverNbaEventsOnce(deps: NbaEventsDiscoveryDeps): Promise<{ events: NbaDiscoveredEvent[]; quarantined: number; issue: string | null }> {
   if (!deps.apiKey?.trim()) throw new Error("NBA discovery credential unavailable");
   if (deps.gate.accountId !== "the-odds-api:unverified-pool" || !deps.gate.enforcesNbaAllowance) throw new Error("NBA discovery quota gate mismatch");
-  if (!(await deps.claim.claim(deps.approvalId, "NBA events discovery one request", null))) throw new Error("NBA discovery approval already claimed");
+  if (!(await deps.claim.claim(deps.approvalId, deps.scope ?? "NBA events discovery one request", null))) throw new Error("NBA discovery approval already claimed");
   const reservation = await deps.gate.reserve(0, "/events");
   if (reservation.ok === false) throw new Error(`NBA discovery quota denied: ${reservation.code}`);
   const url = new URL(`https://api.the-odds-api.com${EVENTS_ENDPOINT_CONTRACT.path.replace("{sport}", "basketball_nba")}`);

@@ -1,0 +1,124 @@
+name: NBA Daily Props
+
+run-name: NBA Daily Props • ${{ github.event_name }}${{ github.event.inputs.dry_run == 'true' && ' • dry run' || '' }}
+
+# Daily NBA props board under the owner's standing approval (docs/DECISIONS.md KS-015; docs/nba-hosted-props.md).
+#
+# Each run: restore private state from Vercel Blob -> hoopR fetch -> Wikidata positions (only when the snapshot is
+# 12+ days old) -> import -> odds capture -> board build -> publish -> save state. Nothing is committed: data/nba is
+# gitignored, the job has read-only repository access and the containment check runs at the end.
+#
+# Odds (The Odds API, shared 500-credit Starter month with NFL): one free /events discovery per run, then
+# player_points only, us region, 1 credit per game, at most 6 games a day (earliest capturable tipoffs), each captured
+# 47-240 minutes before tipoff. The two runs (20:10 and 22:50 UTC = 3:10/5:50 PM EST, 4:10/6:50 PM EDT) together reach
+# 7:00-8:00 PM ET tipoffs in both EST and EDT; the script decides from the clock, so a late start only shifts which games
+# are still in window. Every quota check stays: NBA 15/day and 206/month, fresh provider evidence (the x-requests-*
+# headers), the peer reserve, the account ceiling and the breach lock. About 180 credits a month at most.
+#
+# Kill switch: set the repository variable NBA_DAILY_ENABLED to anything but "true" (scheduled runs then skip).
+on:
+  schedule:
+    - cron: "10 20 * 1-6,10-12 *"
+    - cron: "50 22 * 1-6,10-12 *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Free discovery and build only: buy no odds, publish nothing (state is still saved)"
+        type: boolean
+        required: false
+        default: true
+
+concurrency:
+  group: nba-daily-props-${{ github.repository }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  nba-daily-props:
+    if: github.event_name == 'workflow_dispatch' || vars.NBA_DAILY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'true' }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m pip install --disable-pip-version-check pyarrow
+
+      # Stops the job before any provider call if the state cannot be restored: the quota ledger and the one-attempt
+      # claims must be present for the caps and duplicate protection to hold.
+      - name: Restore private state from Blob
+        id: restore
+        run: npx tsx scripts/nba-blob-state.ts pull
+
+      - name: Fetch hoopR data
+        run: python -I scripts/nba-hoopr-fetch.py --confirm-owner-decision
+
+      # The probe is rate-limited and the import needs a snapshot under 14 days old, so it runs only at 12+ days (about
+      # twice a month). A failed probe is not retried; the job carries on with the existing snapshot while it is valid.
+      - name: Refresh Wikidata positions when 12+ days old
+        run: |
+          age_days=$(node -e 'try { const s = JSON.parse(require("fs").readFileSync("data/nba/wikidata-positions/snapshot.json", "utf8")); console.log(Math.floor((Date.now() - Date.parse(s.retrievedAtUtc)) / 86400000)); } catch { console.log(999); }')
+          echo "Wikidata snapshot age: ${age_days} day(s)"
+          if [ "$age_days" -ge 12 ]; then
+            npx tsx scripts/nba-wikidata-position-probe.ts || echo "::warning::Wikidata probe failed; keeping the existing snapshot"
+          fi
+          age_days=$(node -e 'try { const s = JSON.parse(require("fs").readFileSync("data/nba/wikidata-positions/snapshot.json", "utf8")); console.log(Math.floor((Date.now() - Date.parse(s.retrievedAtUtc)) / 86400000)); } catch { console.log(999); }')
+          if [ "$age_days" -ge 14 ]; then
+            echo "::error::Wikidata position snapshot is missing or ${age_days} days old (limit 14)"
+            exit 1
+          fi
+
+      - name: Import hoopR data
+        run: npx tsx scripts/nba-hoopr-import.ts
+
+      # THE_ODDS_API_KEY comes only from secrets (ODDS_API_KEY as fallback), as an env var; it is never echoed or stored.
+      - name: Capture odds (KS-015)
+        env:
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY || secrets.ODDS_API_KEY }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            npx tsx scripts/nba-daily-odds-capture.ts --dry-run
+          else
+            npx tsx scripts/nba-daily-odds-capture.ts --execute
+          fi
+
+      - name: Build the board
+        run: npx tsx scripts/nba-props-v1-build.ts --private-preview
+
+      - name: Publish the snapshot
+        env:
+          JKB_NBA_HOSTED_PUBLISH_APPROVED: ${{ env.DRY_RUN == 'true' && '0' || '1' }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            npx tsx scripts/nba-snapshot-publish.ts
+          else
+            npx tsx scripts/nba-snapshot-publish.ts --write
+          fi
+
+      - name: Save private state to Blob
+        if: always() && steps.restore.outcome == 'success'
+        run: npx tsx scripts/nba-blob-state.ts push
+
+      - name: NBA data containment check
+        if: always()
+        run: node scripts/check-nba-data-containment.mjs

@@ -1,5 +1,7 @@
 # First NBA odds capture: local execution handoff
 
+**Update 2026-12-09:** the daily job (`.github/workflows/nba-daily-props.yml`, `scripts/nba-daily-odds-capture.ts`) captures under the owner's standing approval (KS-015 in `docs/DECISIONS.md`) and needs neither approval file nor a dashboard reading: its usage evidence is the provider's `x-requests-*` headers from the free discovery. The manual steps below still apply to the one-off scripts.
+
 The registry recognizes the owner-confirmed 500-credit Starter month while leaving `liveApproval: null`. The October 20 balance is historical. Both local input files below are gitignored and excluded from Vercel uploads. Do not put a credential in either file.
 
 Before any request, obtain a fresh authenticated provider dashboard reading. Save `data/nba/quota-probe/current-usage.json` with exactly these fields, using the actual observed UTC instant, used and remaining amounts, and the next monthly reset instant:

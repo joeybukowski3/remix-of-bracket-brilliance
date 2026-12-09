@@ -35,7 +35,7 @@ visitor: GET /nba/props  (static app shell, no data)
 - **Storage stays closed.** The page is public; the table is not. `supabase/migrations/20261029_nba_board_snapshots.sql`: RLS on, no policy, `anon` and `authenticated` revoked. The browser's anon key can neither read nor write it. Visitors get the snapshot only through the function, which re-applies the tier on every read.
 - **Secrets and sources stay out.** The function reads `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from `process.env` and never returns them; error bodies are fixed and logs carry no request data. Raw captures, the player-game import and the local board file stay under the git-ignored `data/nba/`. No data, key or token is in `dist/` or `public/` (build, postbuild scan and a content search for real-board names and timestamps).
 - **Freshness.** The page shows published, statistics-retrieved and newest-sportsbook-line timestamps, computed when the page loads. **STALE ODDS** appears when the newest line is more than 3 hours old; **STALE DATA** when the snapshot was published more than 12 hours ago (`hostedClient.ts`). The existing per-line freshness chips are unchanged.
-- **Manual updates only.** Publishing is a local command. Nothing schedules it.
+- **Updates.** Publishing is a local command, and since 2026-12-09 also the daily job `.github/workflows/nba-daily-props.yml` (KS-015 in `docs/DECISIONS.md`, section 5 below).
 - **Single function.** `api/nba/props-board.ts` (GET). Helpers and tests live in `api/_lib/nbaBoard/` because Vercel deploys every other file under `api/`. The function imports only `hosted/redact.ts` from `src/lib/nba`; `isolation.test.ts` fails otherwise.
 - **Unchanged.** baseline-v0, the V1 builders, positions and DvP logic, the dashboard components and layout. The page keeps `noindex` as before.
 
@@ -87,7 +87,13 @@ Each step needs your approval and none has been done. Do not commit any value be
 
 A smoke test that needs no new data: publish the existing board first. It will carry the **STALE ODDS** banner (its lines are from 2026-10-28), which proves the whole path and the indicator before the first fresh publish. To take the page down, publish nothing further and delete the row (`delete from nba_board_snapshots;`), or narrow the records and republish.
 
-Refreshing later is steps 7 to 10. Automatic refresh is not built and needs its own authorization.
+Refreshing later is steps 7 to 10, or the daily job (section 5).
 
-## 5. Not covered
+## 5. Daily job (KS-015, 2026-12-09)
+
+`.github/workflows/nba-daily-props.yml` runs at 20:10 and 22:50 UTC, October to June, when the repository variable `NBA_DAILY_ENABLED` is `true`. Each run restores private state from Blob (`nba/private/state/`), fetches hoopR, refreshes Wikidata positions only when the snapshot is 12 or more days old (it must stay under 14), imports, captures odds (`scripts/nba-daily-odds-capture.ts`), builds the private preview board, publishes it and saves state. Secrets: `BLOB_READ_WRITE_TOKEN`, `THE_ODDS_API_KEY` (falls back to `ODDS_API_KEY`). Position overrides (`position-review-list.csv`) are not used by the job yet.
+
+Run it by hand with **Run workflow**. `dry_run` defaults to true: the free discovery, build and publish dry run, no odds bought and nothing published. The log prints the day's plan (selected games, minutes to tipoff, what this run would buy). The odds rules and quota checks are in KS-015 and `docs/nba-first-odds-capture.md`.
+
+## 6. Not covered
 Safari/WebKit (not installed here) and the unrelated, pre-existing `tsc -p tsconfig.app.json` failures in `src/lib/mlb/mlbPitcherRegression.ts` and `pipeline/contracts.ts`.
