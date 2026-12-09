@@ -739,12 +739,6 @@ export default function PgaHub() {
                   className="flex items-center gap-2 rounded-md px-2 py-1.5 text-[11px] font-bold transition hover:opacity-90"
                   style={{ backgroundColor: sb.bgColor, color: sb.textColor }}
                 >
-                  <img
-                    src={sb.logoUrl}
-                    alt={sb.name}
-                    className="h-4 w-4 rounded object-contain shrink-0"
-                    onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-                  />
                   {sb.name}
                 </a>
               ))}

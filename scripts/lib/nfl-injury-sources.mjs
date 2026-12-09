@@ -49,7 +49,10 @@ const PRACTICE_STATUS_MAP = new Map([
  * them, so they are deliberately collapsed to a single generic RESERVE. Do not
  * label them IR, PUP or NFI until that dictionary is confirmed.
  */
-const ROSTER_STATUS_CODES = new Set(["ACT", "INA", "DEV", "RES", "CUT", "RET", "EXE", "TRD", "TRC"]);
+// TRT first appeared in the 2026 nflverse weekly rosters (3 rows through week 14).
+// Every TRT row carries a practice-squad status_description_abbr (P01/P06/P07),
+// the same family as DEV, so it is recognized as a non-Reserve code.
+const ROSTER_STATUS_CODES = new Set(["ACT", "INA", "DEV", "RES", "CUT", "RET", "EXE", "TRD", "TRC", "TRT"]);
 
 /** Specialists whose participation is never a relevance signal. */
 export const EXCLUDED_POSITIONS = Object.freeze(["K", "P", "LS"]);

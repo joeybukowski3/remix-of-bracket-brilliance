@@ -6,7 +6,6 @@ export const SPORTSBOOKS = [
     bgColor: "#000000",
     textColor: "#53d337",
     accentColor: "#53d337",
-    logoUrl: "https://logo.clearbit.com/draftkings.com",
   },
   {
     name: "FanDuel",
@@ -15,7 +14,6 @@ export const SPORTSBOOKS = [
     bgColor: "#1493ff",
     textColor: "#ffffff",
     accentColor: "#ffffff",
-    logoUrl: "https://logo.clearbit.com/fanduel.com",
   },
   {
     name: "Fanatics",
@@ -24,7 +22,6 @@ export const SPORTSBOOKS = [
     bgColor: "#cc0000",
     textColor: "#ffffff",
     accentColor: "#ffffff",
-    logoUrl: "https://logo.clearbit.com/fanatics.com",
   },
   {
     name: "BetMGM",
@@ -33,7 +30,6 @@ export const SPORTSBOOKS = [
     bgColor: "#d4af37",
     textColor: "#000000",
     accentColor: "#000000",
-    logoUrl: "https://logo.clearbit.com/betmgm.com",
   },
   {
     name: "Caesars",
@@ -42,6 +38,5 @@ export const SPORTSBOOKS = [
     bgColor: "#1a3a1a",
     textColor: "#c8a84b",
     accentColor: "#c8a84b",
-    logoUrl: "https://logo.clearbit.com/caesars.com",
   },
 ] as const;

@@ -7,9 +7,19 @@ const read = (name) => yaml.load(readFileSync(new URL(`../.github/workflows/${na
 
 test("fantasy delayed Tuesday run still executes rollover and bootstraps clean-runner inputs", () => {
   const workflow = read("generate-fantasy-weekly-projections.yml");
-  assert.deepEqual(workflow.on.schedule, [{ cron: "0 4 * * 2", timezone: "America/New_York" }]);
+  assert.deepEqual(workflow.on.schedule, [
+    { cron: "0 4 * * 2", timezone: "America/New_York" },
+    { cron: "0 4 * * 3", timezone: "America/New_York" },
+    { cron: "0 4 * * 4", timezone: "America/New_York" },
+  ]);
   const steps = workflow.jobs["generate-weekly-projections"].steps;
-  assert.ok(!steps.some((step) => step.run?.includes("SKIP_ROLLOVER=true")));
+  // Only the Wed/Thu retry guard may skip, and never on the Tuesday rollover
+  // cron or a manual/push run.
+  const skippers = steps.filter((step) => step.run?.includes("SKIP_ROLLOVER=true"));
+  assert.equal(skippers.length, 1);
+  assert.equal(skippers[0].if, "github.event_name == 'schedule' && github.event.schedule != '0 4 * * 2'");
+  assert.match(skippers[0].run, /if \[ -f "\$WEEK_FILE" \]/);
+  assert.ok(steps.indexOf(skippers[0]) > steps.findIndex((step) => step.name === "Resolve season/week"));
   const generator = steps.find((step) => step.name?.startsWith("Generate production weekly"));
   assert.ok(generator.run.indexOf("generate-fantasy-player-week-history.ts") < generator.run.indexOf("generate-fantasy-weekly-projections.ts"));
   assert.match(generator.run, /npx tsx scripts\/generate-fantasy-player-week-projection-dataset.ts/);

@@ -1,0 +1,64 @@
+name: NFL Matchup Injuries
+
+on:
+  schedule:
+    # Twice daily in season: morning, and evening after official practice and
+    # game-status reports reach nflverse. A week with no reportable designations
+    # yet exits cleanly and keeps the existing artifact.
+    - cron: "20 7,19 * 1,2,9,10,11,12 *"
+      timezone: "America/New_York"
+  workflow_dispatch:
+
+concurrency:
+  group: main-data-writers-${{ github.repository }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-matchup-injuries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # Injuries, snap counts, weekly rosters and the players crosswalk for the
+      # current season; the generator reads only this local cache.
+      - name: Refresh nflverse injury source cache
+        run: node scripts/refresh-nfl-injury-source-cache.mjs --seasons=2026
+      - name: Generate and validate matchup injuries
+        run: npm run nfl:matchup-injuries
+      - name: Commit and push refreshed data
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain -- public/data/nfl/matchup-injuries.json)" ]; then
+            echo "No NFL matchup-injury changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- public/data/nfl/matchup-injuries.json
+          git commit -m "data(nfl): refresh matchup injuries"
+          # Drop the uncommitted cache refresh so the rebase below can run.
+          git checkout -- data/nfl/nflverse
+          git clean -fdq -- data/nfl/nflverse
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep $((attempt * 10))
+          done
+          echo "NFL matchup-injury push failed" >&2
+          exit 1

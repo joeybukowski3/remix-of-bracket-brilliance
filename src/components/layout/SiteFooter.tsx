@@ -125,12 +125,6 @@ export default function SiteFooter() {
                 className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-bold transition hover:opacity-90"
                 style={{ backgroundColor: sb.bgColor, color: sb.textColor }}
               >
-                <img
-                  src={sb.logoUrl}
-                  alt={sb.name}
-                  className="h-4 w-4 rounded object-contain"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
-                />
                 {sb.name}
               </a>
             ))}
