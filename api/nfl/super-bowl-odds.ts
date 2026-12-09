@@ -43,7 +43,7 @@ async function fetchEventById(eventId: string): Promise<PolymarketEvent> {
 }
 
 async function discoverEvent(): Promise<PolymarketEvent> {
-  const searchTerms = ["Super Bowl winner", "win the Super Bowl", "NFL champion"];
+  const searchTerms = ["Super Bowl winner", "win the Super Bowl", "NFL champion", "Pro Football Champion"];
   const results = await Promise.all(
     searchTerms.map((query) => fetchJson(`${GAMMA_API}/public-search?q=${encodeURIComponent(query)}`)),
   );

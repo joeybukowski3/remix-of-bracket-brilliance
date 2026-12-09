@@ -91,6 +91,19 @@ describe("Super Bowl prediction-market normalization", () => {
     expect(normalized.teams.find((team) => team.abbr === "ten")?.price).toBeNull();
   });
 
+  it("accepts Polymarket's \"Pro Football: 2027 Champion\" event title", () => {
+    expect(validateSuperBowlEvent({
+      ...validEvent,
+      title: "Pro Football: 2027 Champion",
+      slug: "pro-football-2027-champion",
+    })).toBeNull();
+    expect(validateSuperBowlEvent({
+      ...validEvent,
+      title: "Pro Football Hall of Fame Class of 2027",
+      slug: "pro-football-hall-of-fame-2027",
+    })).toContain("does not represent");
+  });
+
   it("prevents an unrelated event from passing Super Bowl validation", () => {
     expect(validateSuperBowlEvent({
       id: "gatorade",

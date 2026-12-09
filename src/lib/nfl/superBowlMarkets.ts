@@ -134,7 +134,8 @@ export function getRecognizedTeamMarketCount(event: PolymarketEvent): number {
 export function validateSuperBowlEvent(event: PolymarketEvent): string | null {
   const title = text(`${event.title ?? ""} ${event.slug ?? ""}`);
   if (!event.active || event.closed || event.resolved) return "event is not active and unresolved";
-  if (!/(super bowl|nfl champion)/.test(title) || !/(winner|champion|win)/.test(title)) {
+  // Polymarket titles the 2027 event "Pro Football: 2027 Champion" (no "Super Bowl"/"NFL").
+  if (!/(super bowl|nfl champion|pro football)/.test(title) || !/(winner|champion|win)/.test(title)) {
     return "event does not represent the Super Bowl winner";
   }
   if (getRecognizedTeamMarketCount(event) < 28) return "event does not contain enough recognizable NFL team markets";

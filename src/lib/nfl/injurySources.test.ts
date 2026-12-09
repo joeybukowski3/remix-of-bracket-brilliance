@@ -124,6 +124,8 @@ describe("reserve status normalization", () => {
     expect(normalizeReserveStatus("DEV")).toBeNull();
     expect(normalizeReserveStatus("CUT")).toBeNull();
     expect(normalizeReserveStatus("RET")).toBeNull();
+    // TRT rows in 2026 carry practice-squad description codes; never reserve.
+    expect(normalizeReserveStatus("TRT")).toBeNull();
   });
 
   it("rejects an unknown roster status code", () => {

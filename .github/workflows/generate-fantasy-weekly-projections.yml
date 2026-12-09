@@ -10,6 +10,14 @@ on:
     # pattern in generate-mlb-power-rankings.yml.
     - cron: "0 4 * * 2"
       timezone: "America/New_York" # Tuesday 4:00 AM ET weekly rollover
+    # Retries: nflverse sometimes publishes the week's roster rows after
+    # Tuesday, which fails the rollover's coverage check. Wednesday and
+    # Thursday 4:00 AM ET runs fill only a week that has no published
+    # projection file yet (see "Skip retry when week is already published").
+    - cron: "0 4 * * 3"
+      timezone: "America/New_York"
+    - cron: "0 4 * * 4"
+      timezone: "America/New_York"
   workflow_dispatch:
     inputs:
       season:
@@ -76,6 +84,20 @@ jobs:
           WEEK_OUT="$(node -e "console.log(JSON.parse(process.argv[1]).week)" "$OUTPUT")"
           echo "season=${SEASON_OUT}" >> "$GITHUB_OUTPUT"
           echo "week=${WEEK_OUT}" >> "$GITHUB_OUTPUT"
+
+      # A Wednesday/Thursday retry never regenerates a week the Tuesday
+      # rollover (or a manual run) already published.
+      - name: Skip retry when week is already published
+        if: github.event_name == 'schedule' && github.event.schedule != '0 4 * * 2'
+        shell: bash
+        run: |
+          WEEK_FILE="public/data/fantasy/projections/${{ steps.target.outputs.season }}/week-$(printf '%02d' '${{ steps.target.outputs.week }}').json"
+          if [ -f "$WEEK_FILE" ]; then
+            echo "$WEEK_FILE already published; skipping retry."
+            echo "SKIP_ROLLOVER=true" >> "$GITHUB_ENV"
+          else
+            echo "$WEEK_FILE not published yet; retrying rollover."
+          fi
 
       - name: Refresh current weekly roster identity source
         if: env.SKIP_ROLLOVER != 'true'
