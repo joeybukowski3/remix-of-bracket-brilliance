@@ -97,7 +97,9 @@ export const PROVIDER_ACCOUNTS: readonly ProviderAccountConfig[] = Object.freeze
     nonessentialMaxRatio: 0.5,
     alertThresholds: ALERTS,
     reservationTtlMs: RESERVATION_TTL_MS,
-    maxUsageChecksPerWindow: 0,
+    // KS-015: the free daily NBA /events discovery reads the provider counter from its x-requests-* headers. Two such zero-unit
+    // checks may run in a month before any provider reading exists (the first run, the 1st of the month).
+    maxUsageChecksPerWindow: 2,
     nonessentialBlockedReason: null,
     liveApproval: null,
     unmanagedConsumers: [

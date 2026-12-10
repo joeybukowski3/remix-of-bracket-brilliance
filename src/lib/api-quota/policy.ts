@@ -75,7 +75,22 @@ function capFor(account: ProviderAccountConfig, usage: WindowUsage, consumer: Co
     && account.liveApproval.maxUnits === 0
     && estimate.units === 0
     && !state.entries.some((entry) => entry.approvalId === account.liveApproval?.id);
-  return nbaProbe || nbaDiscovery ? reserveCap : Math.min(reserveCap, Math.floor(limit * account.nonessentialMaxRatio));
+  // KS-015 (docs/DECISIONS.md): the owner's standing approval for the daily capture. Like the probe, each derived approval funds
+  // one one-credit player_points request (or one zero-credit discovery) and may use the account reserve cap; the NBA request
+  // gate still enforces the daily and monthly NBA caps, fresh provider evidence and the peer reserve first.
+  const nbaDaily = account.accountId === "the-odds-api:unverified-pool"
+    && consumer.attribution.sport === "nba"
+    && !state.entries.some((entry) => entry.approvalId === account.liveApproval?.id)
+    && ((consumer.attribution.workflow === "daily-capture"
+      && account.liveApproval?.scope === "NBA KS-015 daily player_points capture"
+      && account.liveApproval.maxUnits === 1
+      && estimate.units === 1)
+    || (consumer.attribution.workflow === "daily-discovery"
+      && consumer.attribution.endpoint === "/events"
+      && account.liveApproval?.scope === "NBA KS-015 daily events discovery"
+      && account.liveApproval.maxUnits === 0
+      && estimate.units === 0));
+  return nbaProbe || nbaDiscovery || nbaDaily ? reserveCap : Math.min(reserveCap, Math.floor(limit * account.nonessentialMaxRatio));
 }
 
 function checkLimits(account: ProviderAccountConfig, consumer: Consumer, estimate: CostEstimate, usages: WindowUsage[], state: AccountUsageState, nowMs: number): Denial | null {

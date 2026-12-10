@@ -205,6 +205,10 @@ export function quotaRequestGate(manager: QuotaManager, accountId: string, workf
       if (approval?.scope === "NBA events discovery one request" && workflow !== "events-discovery") return { ok: false, code: "NBA_APPROVAL_SCOPE", message: "events discovery approval cannot fund another workflow" };
       if (approval?.scope === "NBA one-event player_points one-credit probe" && state.entries.some((entry) => entry.approvalId === approval.id)) return { ok: false, code: "NBA_APPROVAL_USED", message: "the one-credit probe approval has already funded an attempt" };
       if (approval?.scope === "NBA events discovery one request" && state.entries.some((entry) => entry.approvalId === approval.id)) return { ok: false, code: "NBA_APPROVAL_USED", message: "the events discovery approval has already funded an attempt" };
+      // KS-015 standing approval: each derived approval funds exactly one request of its own workflow.
+      if (approval?.scope === "NBA KS-015 daily player_points capture" && (workflow !== "daily-capture" || units !== 1)) return { ok: false, code: "NBA_APPROVAL_SCOPE", message: "a daily capture approval funds one one-credit daily capture only" };
+      if (approval?.scope === "NBA KS-015 daily events discovery" && (workflow !== "daily-discovery" || units !== 0)) return { ok: false, code: "NBA_APPROVAL_SCOPE", message: "a daily discovery approval funds one zero-credit discovery only" };
+      if (approval?.scope.startsWith("NBA KS-015 ") && state.entries.some((entry) => entry.approvalId === approval.id)) return { ok: false, code: "NBA_APPROVAL_USED", message: "this KS-015 approval has already funded an attempt" };
       if (state.entries.some((entry) => entry.attribution.sport === "nba" && entry.detail?.startsWith("NBA_BREACH:"))) return { ok: false, code: "NBA_ACCOUNTING_VIOLATION", message: "a previous NBA provider response needs reconciliation" };
       if (allowance) {
         const spent = nbaSpend(await manager.state(accountId), now());
@@ -220,7 +224,9 @@ export function quotaRequestGate(manager: QuotaManager, accountId: string, workf
         }
       }
       const consumer: Consumer = { priority: "nonessential", attribution: { sport: "nba", workflow, endpoint } };
-      const reservation = await manager.reserve(accountId, consumer, { units, basis: `NBA ${workflow}: ${units} credit(s)` });
+      // The free daily discovery is how the provider counter is read (x-requests-* headers), so it is a usage check.
+      const isUsageCheck = workflow === "daily-discovery" && units === 0;
+      const reservation = await manager.reserve(accountId, consumer, { units, basis: `NBA ${workflow}: ${units} credit(s)`, ...(isUsageCheck ? { isUsageCheck } : {}) });
       if (!reservation.allowed) return { ok: false, code: reservation.code, message: reservation.message };
       return {
         ok: true,
