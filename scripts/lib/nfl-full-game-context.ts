@@ -65,6 +65,20 @@ import {
 import { sanitizeGameContextPacketForBlindStageA, type AiBlindGameContextPacket } from "./nfl-ai-context-sanitizer";
 import type { TeamFormFacts } from "./nfl-team-form-facts";
 import { buildPriorSeasonBaseline, type PriorSeasonBaseline, type PriorSeasonResultRow } from "./nfl-prior-season-baseline";
+import {
+  PREVIEW_FORM_GAMES,
+  SPREAD_KEY_NUMBERS,
+  type PreviewAtsRecord,
+  type PreviewFormGame,
+  type PreviewLineMovement,
+  type PreviewRecord,
+  type PreviewRest,
+  type PreviewSplit,
+  type PreviewTeamForm,
+  type PreviewTeamSplits,
+  type PreviewVenue,
+} from "../../src/lib/nfl/previewContext";
+import { SPORTSBOOK_PRIORITY } from "../../src/lib/nfl/bettingLinesView";
 
 export type ProvenanceStatus = "available" | "unavailable" | "stale";
 
@@ -924,4 +938,256 @@ export function buildFullGameContext(input: BuildFullGameContextInput): BuildFul
   };
 
   return { status: "ok", packet };
+}
+
+/* ========================================================================== */
+/* NFL preview engine, Layer 1 -- deterministic preview sections              */
+/* ========================================================================== */
+/*
+ * These builders feed the write-once Tuesday preview packet
+ * (scripts/build-nfl-preview-packets.ts) and the public preview-context
+ * artifact. They are deliberately NOT part of NflGameContextPacket, so they
+ * never change `footballContextHash` and can never cause the AI Picks v2
+ * planner to re-run a paid provider call.
+ *
+ * Point-in-time: a game counts only when it is a same-season regular-season
+ * game with a final result whose scheduled kickoff is STRICTLY BEFORE the
+ * previewed game's kickoff. ATS uses the last observed pre-kickoff spread from
+ * the JKB line history (SPORTSBOOK_PRIORITY first, else the alphabetically
+ * first book); a game with no captured spread counts as `noLine`, never
+ * guessed.
+ */
+
+
+export type PreviewResultRow = {
+  gameId: string;
+  homeAbbr: string;
+  awayAbbr: string;
+  homeScore: number | null;
+  awayScore: number | null;
+  final: boolean;
+};
+
+export type PreviewHistorySeriesRow = {
+  sportsbook: string;
+  capturedAt: string;
+  spread: { homeLine: number | null } | null;
+};
+
+export type PreviewLineHistory = { kickoffUtc: string; series: PreviewHistorySeriesRow[] };
+
+export type ClosingSpread = { homeLine: number; sportsbook: string; capturedAt: string };
+
+/** The last observed pre-kickoff home spread for one completed game, from one consistently chosen book. */
+export function closingSpreadFromHistory(history: PreviewLineHistory | null | undefined): ClosingSpread | null {
+  if (!history || !Array.isArray(history.series)) return null;
+  const kickoffMs = Date.parse(history.kickoffUtc);
+  if (!Number.isFinite(kickoffMs)) return null;
+  const usable = history.series.filter(
+    (row) =>
+      typeof row.sportsbook === "string" &&
+      row.sportsbook.length > 0 &&
+      typeof row.spread?.homeLine === "number" &&
+      Number.isFinite(row.spread.homeLine) &&
+      Date.parse(row.capturedAt) <= kickoffMs,
+  );
+  if (usable.length === 0) return null;
+  const books = new Set(usable.map((row) => row.sportsbook));
+  const book =
+    (SPORTSBOOK_PRIORITY as readonly string[]).find((id) => books.has(id)) ?? [...books].sort((a, b) => a.localeCompare(b))[0];
+  const latest = usable
+    .filter((row) => row.sportsbook === book)
+    .reduce((best, row) => (Date.parse(row.capturedAt) > Date.parse(best.capturedAt) ? row : best));
+  return { homeLine: latest.spread!.homeLine as number, sportsbook: book, capturedAt: latest.capturedAt };
+}
+
+type TeamGame = {
+  game: GamesArtifactGame;
+  venue: PreviewVenue;
+  opponent: string;
+  pointsFor: number;
+  pointsAgainst: number;
+  /** Team-oriented spread, negative = this team favored. */
+  spread: number | null;
+};
+
+function eligibleTeamGames(input: {
+  team: string;
+  season: number;
+  beforeKickoffUtc: string;
+  games: GamesArtifactGame[];
+  results: PreviewResultRow[];
+  closingHomeLines: ReadonlyMap<string, number | null>;
+}): TeamGame[] {
+  const cutoff = Date.parse(input.beforeKickoffUtc);
+  const resultById = new Map(input.results.map((r) => [r.gameId, r]));
+  const out: TeamGame[] = [];
+  for (const game of input.games) {
+    if (game.season !== input.season || game.seasonType !== "REG") continue;
+    if (game.homeAbbr !== input.team && game.awayAbbr !== input.team) continue;
+    if (!(Date.parse(game.dateUtc) < cutoff)) continue;
+    const result = resultById.get(game.gameId);
+    if (!result || !result.final || result.homeScore == null || result.awayScore == null) continue;
+    const isHome = game.homeAbbr === input.team;
+    const homeLine = input.closingHomeLines.get(game.gameId) ?? null;
+    out.push({
+      game,
+      venue: game.neutralSite ? "neutral" : isHome ? "home" : "away",
+      opponent: isHome ? game.awayAbbr : game.homeAbbr,
+      pointsFor: isHome ? result.homeScore : result.awayScore,
+      pointsAgainst: isHome ? result.awayScore : result.homeScore,
+      spread: homeLine == null ? null : isHome ? homeLine : -homeLine,
+    });
+  }
+  return out.sort((a, b) => Date.parse(b.game.dateUtc) - Date.parse(a.game.dateUtc));
+}
+
+function suResult(g: TeamGame): "W" | "L" | "T" {
+  return g.pointsFor > g.pointsAgainst ? "W" : g.pointsFor < g.pointsAgainst ? "L" : "T";
+}
+
+function atsResult(g: TeamGame): "cover" | "loss" | "push" | null {
+  if (g.spread == null) return null;
+  const adjusted = g.pointsFor - g.pointsAgainst + g.spread;
+  return adjusted > 0 ? "cover" : adjusted < 0 ? "loss" : "push";
+}
+
+function round1(n: number): number {
+  return Math.round(n * 10) / 10;
+}
+
+function summarize(games: TeamGame[]): PreviewSplit {
+  const su: PreviewRecord = { w: 0, l: 0, t: 0 };
+  const ats: PreviewAtsRecord = { covers: 0, losses: 0, pushes: 0, noLine: 0 };
+  let pf = 0;
+  let pa = 0;
+  for (const g of games) {
+    const r = suResult(g);
+    if (r === "W") su.w += 1;
+    else if (r === "L") su.l += 1;
+    else su.t += 1;
+    const a = atsResult(g);
+    if (a === "cover") ats.covers += 1;
+    else if (a === "loss") ats.losses += 1;
+    else if (a === "push") ats.pushes += 1;
+    else ats.noLine += 1;
+    pf += g.pointsFor;
+    pa += g.pointsAgainst;
+  }
+  return {
+    games: games.length,
+    su,
+    ats,
+    pointsFor: games.length ? round1(pf / games.length) : null,
+    pointsAgainst: games.length ? round1(pa / games.length) : null,
+  };
+}
+
+export type PreviewTeamInput = {
+  team: string;
+  season: number;
+  beforeKickoffUtc: string;
+  games: GamesArtifactGame[];
+  results: PreviewResultRow[];
+  /** gameId -> last observed pre-kickoff HOME spread (null when none was captured). */
+  closingHomeLines: ReadonlyMap<string, number | null>;
+};
+
+export function buildPreviewTeamSplits(input: PreviewTeamInput): PreviewTeamSplits {
+  const games = eligibleTeamGames(input);
+  return {
+    team: input.team,
+    overall: summarize(games),
+    home: summarize(games.filter((g) => g.venue === "home")),
+    away: summarize(games.filter((g) => g.venue === "away")),
+    neutral: summarize(games.filter((g) => g.venue === "neutral")),
+  };
+}
+
+/** Straight-up record of `team` in its final regular-season games before the cutoff. */
+function recordBefore(input: Omit<PreviewTeamInput, "closingHomeLines"> & { team: string }): PreviewRecord {
+  return summarize(eligibleTeamGames({ ...input, closingHomeLines: new Map() })).su;
+}
+
+export function buildPreviewTeamForm(input: PreviewTeamInput): PreviewTeamForm {
+  const all = eligibleTeamGames(input);
+  const window = all.slice(0, PREVIEW_FORM_GAMES);
+  const windowSummary = summarize(window);
+  const seasonSummary = summarize(all);
+  let oppW = 0;
+  let oppG = 0;
+  const games: PreviewFormGame[] = window.map((g) => {
+    const opponentRecord = recordBefore({
+      team: g.opponent,
+      season: input.season,
+      beforeKickoffUtc: input.beforeKickoffUtc,
+      games: input.games,
+      results: input.results,
+    });
+    oppW += opponentRecord.w + 0.5 * opponentRecord.t;
+    oppG += opponentRecord.w + opponentRecord.l + opponentRecord.t;
+    return {
+      gameId: g.game.gameId,
+      week: g.game.week,
+      kickoffUtc: g.game.dateUtc,
+      opponent: g.opponent,
+      venue: g.venue,
+      pointsFor: g.pointsFor,
+      pointsAgainst: g.pointsAgainst,
+      result: suResult(g),
+      closingSpread: g.spread,
+      ats: atsResult(g),
+      opponentRecord,
+    };
+  });
+  return {
+    team: input.team,
+    games,
+    window: {
+      games: windowSummary.games,
+      pointsFor: windowSummary.pointsFor,
+      pointsAgainst: windowSummary.pointsAgainst,
+      su: windowSummary.su,
+      ats: windowSummary.ats,
+    },
+    season: { games: seasonSummary.games, pointsFor: seasonSummary.pointsFor, pointsAgainst: seasonSummary.pointsAgainst },
+    opponentsWinPct: oppG > 0 ? Math.round((oppW / oppG) * 1000) / 1000 : null,
+  };
+}
+
+export function buildPreviewRest(schedule: GameContextSchedule, situational: GameContextSituational): PreviewRest {
+  return {
+    home: { restDays: schedule.restDays.home, shortWeek: schedule.shortWeek.home, offBye: schedule.offBye.home },
+    away: { restDays: schedule.restDays.away, shortWeek: schedule.shortWeek.away, offBye: schedule.offBye.away },
+    restDifferential: situational.restDifferential,
+    divisionalGame: situational.divisionalGame,
+  };
+}
+
+export function buildPreviewLineMovement(market: GameContextMarket): PreviewLineMovement {
+  const first = market.firstObserved.spread;
+  const current = market.spread.homeLine;
+  const base: PreviewLineMovement = {
+    status: market.provenance_status === "available" ? "available" : "unavailable",
+    sportsbook: market.sportsbook,
+    firstObserved: { homeSpread: first, total: market.firstObserved.total, observedAt: market.firstObserved.observedAt },
+    current: { homeSpread: current, total: market.total.line },
+    spreadMove: market.lineMovement.spread,
+    totalMove: market.lineMovement.total,
+    keyNumbersCrossed: [],
+    currentKeyNumber: null,
+    favoriteFlipped: false,
+  };
+  if (first == null || current == null) return base;
+  const keys = SPREAD_KEY_NUMBERS as readonly number[];
+  // A move from one favorite to the other passes through 0, so measure on a signed line.
+  const lo = Math.min(first, current);
+  const hi = Math.max(first, current);
+  const crossed = keys.filter((k) => (lo < k && k < hi) || (lo < -k && -k < hi)).sort((a, b) => a - b);
+  return {
+    ...base,
+    keyNumbersCrossed: [...new Set(crossed)],
+    currentKeyNumber: keys.find((k) => Math.abs(current) === k) ?? null,
+    favoriteFlipped: first !== 0 && current !== 0 && Math.sign(first) !== Math.sign(current),
+  };
 }

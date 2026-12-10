@@ -1,0 +1,93 @@
+name: NFL Preview Packets
+
+run-name: NFL Preview Packets • ${{ github.event_name }} • ${{ github.ref_name }}
+
+# NFL preview engine, Layer 1 (docs/features/nfl-preview-engine.md).
+# Builds the WRITE-ONCE Tuesday preview packet for every upcoming game of the
+# current week and refreshes public/data/nfl/<season>/preview-context.json for
+# the matchup pages. Deterministic and free: no model calls and no paid API.
+# Only the National Weather Service (api.weather.gov, no key) is contacted.
+#
+# Runs Tuesday 8:00 AM ET, after "NFL Schedules and Results" (6:10 AM ET) and
+# "NFL Betting Lines Daily" (10:00 UTC) have landed. An already-frozen packet
+# is never overwritten, so a rerun (manual or retried) is idempotent.
+
+on:
+  schedule:
+    - cron: "0 8 * 1,2,9,10,11,12 2"
+      timezone: "America/New_York"
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "NFL week (blank = current week)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Build and validate only; write nothing"
+        type: boolean
+        required: false
+        default: true
+
+# Share one lock with the other automated workflows that commit generated data to main.
+concurrency:
+  group: main-data-writers-${{ github.repository }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-preview-packets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build preview packets
+        shell: bash
+        env:
+          INPUT_WEEK: ${{ github.event.inputs.week }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(--season=2026 --label=tuesday)
+          if [[ -n "${INPUT_WEEK:-}" ]]; then
+            if [[ ! "$INPUT_WEEK" =~ ^[0-9]{1,2}$ ]]; then echo "Invalid week input" >&2; exit 1; fi
+            args+=(--week="$INPUT_WEEK")
+          fi
+          if [[ "${INPUT_DRY_RUN:-false}" == "true" ]]; then args+=(--dry-run); fi
+          npx tsx scripts/build-nfl-preview-packets.ts "${args[@]}"
+
+      - name: Commit and push preview packets
+        if: github.event.inputs.dry_run != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain --untracked-files=all -- data/nfl/preview-packets 'public/data/nfl/*/preview-context.json')" ]; then
+            echo "No preview packet changes."
+            exit 0
+          fi
+          # Frozen packets are append-only: refuse any modification or deletion.
+          if git status --porcelain -- data/nfl/preview-packets | grep -v '^??' ; then
+            echo "Refusing to commit: an existing frozen preview packet changed." >&2
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/nfl/preview-packets public/data/nfl/*/preview-context.json
+          bash scripts/ci/commit-and-push.sh "data(nfl): freeze weekly preview packets" main

@@ -9,6 +9,7 @@ import { useNflCoachingRatings } from "@/hooks/useNflCoachingRatings";
 import { useNflMatchupInjuries } from "@/hooks/useNflMatchupInjuries";
 import { useNflMatchupMarket } from "@/hooks/useNflMatchupMarket";
 import { useNflSituationalTrends } from "@/hooks/useNflSituationalTrends";
+import { useNflPreviewContext } from "@/hooks/useNflPreviewContext";
 import { useNflMatchupProjections } from "@/hooks/useNflMatchupProjections";
 import { projectionFor } from "@/lib/nfl/projectionData";
 import { useNflMatchupTotals } from "@/hooks/useNflMatchupTotals";
@@ -87,6 +88,7 @@ import MatchupAiPicksPanel from "@/components/nfl/matchups/MatchupAiPicksPanel";
 import MatchupPeriodComparison from "@/components/nfl/matchups/MatchupPeriodComparison";
 import MatchupScheduleContext from "@/components/nfl/matchups/MatchupScheduleContext";
 import MatchupSituationalTrendsPanel from "@/components/nfl/matchups/MatchupSituationalTrendsPanel";
+import { MatchupPreviewSituation, MatchupPreviewSplitsAndForm } from "@/components/nfl/matchups/MatchupPreviewPanels";
 import MatchupThemeToggle from "@/components/nfl/matchups/MatchupThemeToggle";
 import { CONVENTIONAL_STATS_METHODOLOGY } from "@/components/nfl/matchups/MatchupPendingNote";
 import MatchupTabRow from "@/components/nfl/matchups/MatchupTabRow";
@@ -160,6 +162,7 @@ export default function NFLMatchupDetail() {
   // market rows unavailable.
   const { artifact: marketArtifact } = useNflMatchupMarket();
   const situationalTrends = useNflSituationalTrends();
+  const previewContext = useNflPreviewContext(CURRENT_SEASON);
   // Independent optional enrichment: a missing EPA artifact leaves only the six
   // EPA rows unavailable.
   const { artifact: epaArtifact } = useNflMatchupEpa();
@@ -415,6 +418,8 @@ export default function NFLMatchupDetail() {
   // Loaded but no matching game → safe redirect (invalid/unknown slug).
   if (!matchup) return <Navigate to={NFL_MATCHUPS_BASE_PATH} replace />;
 
+  const previewGame = previewContext.artifact?.games[matchup.gameId] ?? null;
+
   const panelProps = (tab: (typeof MATCHUP_TABS)[number]["id"]) => ({
     role: "tabpanel" as const,
     id: matchupPanelId(tab),
@@ -482,6 +487,7 @@ export default function NFLMatchupDetail() {
             ) : undefined
           }
         />
+        {previewGame && <MatchupPreviewSituation context={previewGame} away={matchup.away} home={matchup.home} />}
         {isLegacyObserved && <MatchupExplainer sampleLabel={sample?.label} sampleSettings={sampleSettings} />}
       </div>
 
@@ -577,7 +583,8 @@ export default function NFLMatchupDetail() {
         )}
       </div>
 
-      <div {...panelProps("trends")}>
+      <div {...panelProps("trends")} className="space-y-2">
+        {previewGame && <MatchupPreviewSplitsAndForm context={previewGame} away={matchup.away} home={matchup.home} />}
         <MatchupSituationalTrendsPanel
           matchup={matchup}
           artifact={situationalTrends.artifact}
