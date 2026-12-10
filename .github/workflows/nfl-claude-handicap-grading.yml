@@ -1,0 +1,84 @@
+name: NFL Claude Handicap Grading
+
+run-name: NFL Claude Handicap Grading • ${{ github.event_name }} • ${{ github.ref_name }}
+
+# NFL preview engine, Layer 2 (docs/features/nfl-preview-engine.md).
+# Grades the frozen Claude handicaps (data/nfl/claude-handicaps/) against the
+# final scores in public/data/nfl/<season>/results.json and rewrites
+# public/data/nfl/<season>/claude-handicap-results.json. Free: no model call,
+# no paid API, no network beyond checkout and npm.
+#
+# Runs daily at 6:40 AM ET in season, after "NFL Schedules and Results"
+# (6:10 AM ET) has landed the previous night's finals. The output carries no
+# wall-clock timestamp, so a day with no new finals commits nothing.
+
+on:
+  schedule:
+    - cron: "40 6 * 1,2,9,10,11,12 *"
+      timezone: "America/New_York"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Grade and print only; write nothing"
+        type: boolean
+        required: false
+        default: true
+
+# Share one lock with the other automated workflows that commit generated data to main.
+concurrency:
+  group: main-data-writers-${{ github.repository }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  grade-claude-handicaps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Grade Claude handicaps
+        shell: bash
+        env:
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(--season=2026)
+          if [[ "${INPUT_DRY_RUN:-false}" == "true" ]]; then args+=(--dry-run); fi
+          npx tsx scripts/grade-nfl-claude-handicaps.ts "${args[@]}"
+
+      - name: Commit and push grades
+        if: github.event.inputs.dry_run != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain --untracked-files=all -- 'public/data/nfl/*/claude-handicap-results.json')" ]; then
+            echo "No grade changes."
+            exit 0
+          fi
+          # Grading never touches a frozen record.
+          if [ -n "$(git status --porcelain -- data/nfl/claude-handicaps)" ]; then
+            echo "Refusing to commit: a frozen Claude handicap record changed." >&2
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- public/data/nfl/*/claude-handicap-results.json
+          bash scripts/ci/commit-and-push.sh "data(nfl): grade Claude handicaps" main

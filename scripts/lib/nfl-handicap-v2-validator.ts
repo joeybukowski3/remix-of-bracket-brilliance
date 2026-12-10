@@ -51,6 +51,7 @@ import {
   UNCERTAINTY_LEVELS,
   VERDICTS,
   type Confidence,
+  type HandicapV2Model,
   type KeyDriver,
   type StageAV2,
   type StageBV2,
@@ -112,7 +113,7 @@ function stringArray(value: unknown): string[] | null {
   return Array.isArray(value) && value.every((v) => typeof v === "string") ? (value as string[]) : null;
 }
 
-function checkEnvelope(raw: Record<string, unknown>, ctx: { model: EvidenceModel; gameId: string }): string[] {
+function checkEnvelope(raw: Record<string, unknown>, ctx: { model: HandicapV2Model; gameId: string }): string[] {
   const reasons: string[] = [];
   if (raw.schemaVersion !== HANDICAP_V2_SCHEMA_VERSION) reasons.push(`schemaVersion must be "${HANDICAP_V2_SCHEMA_VERSION}"`);
   if (raw.model !== ctx.model) reasons.push(`model must be "${ctx.model}"`);
@@ -124,14 +125,20 @@ function checkRefs(
   label: string,
   factRefs: readonly string[],
   evidenceRefs: readonly string[],
-  ctx: { model: EvidenceModel; contextPacket: NflGameContextPacket; allEvidenceRecords: readonly EvidenceRecord[] },
+  ctx: { model: HandicapV2Model; contextPacket: NflGameContextPacket; allEvidenceRecords: readonly EvidenceRecord[] },
   evidenceRules: { rejectMarketPricing: boolean }
 ): string[] {
   const reasons: string[] = [];
   const blind = sanitizeGameContextPacketForBlindStageA(ctx.contextPacket);
   reasons.push(...validateJkbContextRefs(factRefs, blind, label));
-  const byId = buildModelEvidenceIndex(ctx.allEvidenceRecords, ctx.model);
-  reasons.push(...validateEvidenceIdCitations(evidenceRefs, ctx.allEvidenceRecords, byId, ctx.model, `${label} evidenceRefs`));
+  // The Claude handicap (frozen preview packets, site data only) has no evidence namespace: any evidenceRef is invalid.
+  if (ctx.model === "claude") {
+    if (evidenceRefs.length > 0) reasons.push(`${label} evidenceRefs must be empty -- the Claude handicap has no citable external evidence`);
+    return reasons;
+  }
+  const evidenceModel: EvidenceModel = ctx.model;
+  const byId = buildModelEvidenceIndex(ctx.allEvidenceRecords, evidenceModel);
+  reasons.push(...validateEvidenceIdCitations(evidenceRefs, ctx.allEvidenceRecords, byId, evidenceModel, `${label} evidenceRefs`));
   for (const id of evidenceRefs) {
     const record = byId.get(id);
     if (!record) continue;
@@ -146,7 +153,7 @@ function checkRefs(
 /* -------------------------------------------------------------------------- */
 
 export interface StageAV2ValidationContext {
-  model: EvidenceModel;
+  model: HandicapV2Model;
   gameId: string;
   /** Trusted orchestration timestamp; never read from the provider. */
   generatedAt: string;
@@ -253,7 +260,7 @@ export function validateStageAV2(raw: unknown, ctx: StageAV2ValidationContext): 
 /* -------------------------------------------------------------------------- */
 
 export interface StageBV2ValidationContext {
-  model: EvidenceModel;
+  model: HandicapV2Model;
   gameId: string;
   generatedAt: string;
   contextHash: string;

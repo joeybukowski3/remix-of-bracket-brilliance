@@ -59,6 +59,8 @@ WU5 adds a matchup-detail view of the same current artifact, joined by canonical
 `gameId`. Its Money Gap and Sharp Side labels remain descriptive display
 heuristics and do not enter any JKB model, market comparison, or evaluation.
 
+The [NFL preview engine Layer 2 Claude handicap](../features/nfl-preview-engine.md) is an AI handicap in the AI Picks v2 record format, not a JKB model: it never reads JKB model output before its pick is frozen, and its ATS grading (`claude-handicap-results.json`) is separate from the WU1-WU3 prediction archive and evaluation. It changes no model, feature, archive or evaluation method.
+
 This document is the required entry point for work on JKB NFL spreads, totals, passing, rushing, receiving, prediction archives, market comparison, outcome resolution, features, evaluation, or model versions. Detailed contracts live in:
 
 - [Prediction Archive Schema](PREDICTION_ARCHIVE_SCHEMA.md)

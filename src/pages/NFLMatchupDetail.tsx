@@ -10,6 +10,7 @@ import { useNflMatchupInjuries } from "@/hooks/useNflMatchupInjuries";
 import { useNflMatchupMarket } from "@/hooks/useNflMatchupMarket";
 import { useNflSituationalTrends } from "@/hooks/useNflSituationalTrends";
 import { useNflPreviewContext } from "@/hooks/useNflPreviewContext";
+import { useClaudeHandicapResults } from "@/hooks/useClaudeHandicapResults";
 import { useNflMatchupProjections } from "@/hooks/useNflMatchupProjections";
 import { projectionFor } from "@/lib/nfl/projectionData";
 import { useNflMatchupTotals } from "@/hooks/useNflMatchupTotals";
@@ -163,6 +164,7 @@ export default function NFLMatchupDetail() {
   const { artifact: marketArtifact } = useNflMatchupMarket();
   const situationalTrends = useNflSituationalTrends();
   const previewContext = useNflPreviewContext(CURRENT_SEASON);
+  const claudeHandicapResults = useClaudeHandicapResults(CURRENT_SEASON);
   // Independent optional enrichment: a missing EPA artifact leaves only the six
   // EPA rows unavailable.
   const { artifact: epaArtifact } = useNflMatchupEpa();
@@ -617,6 +619,7 @@ export default function NFLMatchupDetail() {
           presentation={aiHandicapPresentation}
           loading={aiHandicapLoading}
           error={aiHandicapError}
+          claudeResults={claudeHandicapResults}
         />
       </div>
 

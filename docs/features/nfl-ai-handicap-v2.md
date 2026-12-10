@@ -46,6 +46,13 @@ provider-specific input is the `model` name in the JSON example.
   Stage B alone against the locked Stage A; no change -> zero calls. Provider evidence is ignored (also in the failed-attempt input key).
   Scheduled and chained workflow runs are site-only unless the repository variable `NFL_AI_V2_RESEARCH_MODE` is `live`.
 
+## Claude handicap (preview engine Layer 2)
+
+A third author, `"claude"`, writes v2 records through these same prompts and validators from the frozen Tuesday preview packets
+(site-only, no evidence). It is not a paid provider: `HandicapV2Model = EvidenceModel | "claude"` is used only by the v2 types,
+prompts and validators, and `EvidenceModel` is unchanged, so the slate planner never plans or bills it. Its records are committed
+under `data/nfl/claude-handicaps/` and published as `handicapV2.claude`. See `nfl-preview-engine.md`, "Layer 2".
+
 ## Who decides what
 
 The model decides the preferred side, both cover probabilities, the verdict (BET / LEAN / PASS), confidence, the counterargument

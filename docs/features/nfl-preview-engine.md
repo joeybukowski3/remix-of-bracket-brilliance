@@ -5,8 +5,8 @@ packet per upcoming game and adds the missing preview sections to the existing `
 in code from committed JKB artifacts plus the free National Weather Service API. It makes no model calls and no paid API calls,
 and it never publishes a pick.
 
-Layer 2 (a separate PR) is a Claude scheduled task that reads these frozen packets, writes the independent handicap in the
-AI Picks v2 record format, and opens a weekly PR. Mid-week refreshes and admin controls follow in PR 2.
+Layer 2 (below) is a Claude scheduled task that reads these frozen packets, writes the independent handicap in the AI Picks
+v2 record format, and opens a weekly PR. Mid-week refreshes and admin controls follow in PR 2.
 
 - Pure builders: `scripts/lib/nfl-full-game-context.ts`, section "NFL preview engine, Layer 1"
   (`closingSpreadFromHistory`, `buildPreviewTeamSplits`, `buildPreviewTeamForm`, `buildPreviewRest`, `buildPreviewLineMovement`)
@@ -80,3 +80,64 @@ Each game runs through the existing packet validators (`validateGameContextPacke
 - NWS covers US locations only. International games always show weather as unavailable.
 - Travel distance and time zones are not computed yet (the context builder leaves travel null).
 - Injuries, market sentiment and the advanced metrics already on the matchup page are unchanged by Layer 1.
+
+## Layer 2 -- the independent Claude handicap
+
+A weekly Claude scheduled task (Tuesday 1:40 PM America/New_York, after the 8:00 AM packet run) handicaps every game that has
+a frozen Tuesday packet. It is free: Claude is the session running the task, and the CLI makes no model call, no paid API call
+and no network request. Decision: KS-017.
+
+- Library: `scripts/lib/nfl-claude-handicap.ts`; CLI: `scripts/nfl-claude-handicap.ts`
+- Grading: `scripts/grade-nfl-claude-handicaps.ts`, `src/lib/nfl/claudeHandicapResults.ts`,
+  workflow `.github/workflows/nfl-claude-handicap-grading.yml`
+- UI: the "Claude" tab on AI Picks (`MatchupAiPicksPanel.tsx`), grades via `src/hooks/useClaudeHandicapResults.ts`
+- Tests: `scripts/lib/nfl-claude-handicap.test.ts`, `src/lib/nfl/claudeHandicapResults.test.ts`,
+  `src/components/nfl/matchups/MatchupAiPicksPanel.claude.test.tsx`
+
+### Flow (one game)
+
+    npx tsx scripts/nfl-claude-handicap.ts list    --week=15
+    npx tsx scripts/nfl-claude-handicap.ts stage-a --week=15 --game=<gameId>                  # market-blind prompt
+    npx tsx scripts/nfl-claude-handicap.ts lock-a  --week=15 --game=<gameId> --file=a.json    # validate + LOCK, prints Stage B
+    npx tsx scripts/nfl-claude-handicap.ts freeze  --week=15 --game=<gameId> --file=b.json    # validate + write once
+    npx tsx scripts/nfl-claude-handicap.ts summary --week=15                                  # PR body, JKB reveal last
+
+The prompts, validators and record builder are the AI Picks v2 ones (`nfl-ai-handicap-v2.md`), unchanged, in site-only mode with
+an empty evidence set; the record's `provider` is `"claude"` and `researchMode` is `"site-only"`. A rejected Stage A can be
+corrected and resubmitted (retries are free); once locked, Stage A cannot change. A rejected Stage B writes nothing.
+
+### Independence
+
+- **Market-blind Stage A.** The shared prompt builder removes `market`, and the prompt passes the existing market-pricing audit.
+- **Tuesday market for Stage B.** Stage B sees the market frozen in the packet (`asOf` = `frozenAt`), not a live line, and no
+  cross-book range. A packet with no usable spread is skipped.
+- **JKB model hidden until frozen.** `parseFrozenPacketForHandicap` drops `jkbModels` straight after parsing, the rehydrated
+  packet carries an empty JKB section, and no prompt contains a JKB value (tested). `reveal` and `summary` read the JKB numbers
+  only for games whose record is already frozen, and refuse otherwise. The scheduled task is told not to open packet files or JKB
+  artifacts directly; this is an instruction to the session, the code paths above are the mechanical guarantee.
+- **Rehydration.** The prompt builders take an `NflGameContextPacket`. `rehydrateFrozenPacket` rebuilds one from the frozen
+  blind context and market (mapping `*_coach_record` back to `*_coach_context`), and re-sanitizing it reproduces
+  `independentContext` exactly (tested).
+- Layer 1 preview sections (splits, last 5, rest, line movement, NWS weather) are not added to the prompt: the v2 prompt contract
+  is shared with Grok/ChatGPT and stays unchanged.
+
+### Storage and publication
+
+| Output | Committed | Mutability |
+|---|---|---|
+| `data/nfl/claude-handicaps/<season>/week-<NN>/<gameId>.json` (HandicapV2Record) | yes, via the weekly PR | write-once |
+| `public/data/nfl/<season>/ai-handicaps/<gameId>.json` `handicapV2.claude` | yes, via the weekly PR | set by `freeze` |
+| `public/data/nfl/<season>/claude-handicap-results.json` | yes, by the grading workflow | regenerated, deterministic |
+
+`freeze` merges only `handicapV2.claude` into the game's existing public artifact and carries everything else over unchanged,
+because the task's checkout has none of the uncommitted Grok/ChatGPT analysis data. The full exporter
+(`generate-nfl-ai-handicap-presentation.ts`) also reads the committed Claude record, so a Grok/ChatGPT re-export keeps it.
+`EvidenceModel` is not widened: the paid v2 slate planner, evidence store and research pipeline never see Claude.
+
+### Grading
+
+Daily 6:40 AM ET in season (after "NFL Schedules and Results"), free. Each record is graded against the spread at the line frozen
+in its Tuesday packet (`preferredLine`), not a closing line: margin of the preferred side plus that line, above 0 a win, 0 a push.
+BET and LEAN count as plays; PASS picks are graded on the side Claude would take if forced, and reported separately. A game
+without a final score stays pending. The artifact carries the results file's `generatedAt`, not a wall-clock time, so a day with
+no new finals commits nothing. Manual dispatch defaults to a dry run.

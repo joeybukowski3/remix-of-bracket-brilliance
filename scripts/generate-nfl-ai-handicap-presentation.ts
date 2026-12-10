@@ -36,6 +36,7 @@ import { isWu46CompatibleAnalysisState } from "./lib/nfl-snapshot-analysis-lifec
 import { computeSideEdgePoints, computeTotalEdgePoints } from "./lib/nfl-market-edge";
 import { buildLegacyEditorialArticle } from "./lib/nfl-legacy-editorial-adapter";
 import { buildHandicapV2PublicCard, readLatestPublishableHandicapV2Record } from "./lib/nfl-handicap-v2-presentation";
+import { CLAUDE_HANDICAP_DISPLAY_NAME, claudePublicCard, readClaudeHandicapRecord } from "./lib/nfl-claude-handicap";
 import type { AnalysisSnapshot } from "./lib/nfl-snapshot-types";
 import {
   nflAiHandicapArtifactPath,
@@ -50,6 +51,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DISPLAY_NAMES: Record<AiHandicapProvider, string> = {
   grok: "Grokowski",
   chatgpt: "Chatty Ice",
+  claude: CLAUDE_HANDICAP_DISPLAY_NAME,
 };
 
 /** Matches the presentation card's own side/total pick text -- kept in sync manually since the legacy adapter needs the same public-safe summary the UI renders, computed once here rather than duplicating formatting logic in two places. */
@@ -190,6 +192,9 @@ export function generatePresentationForGame(root: string, gameId: string, season
   };
   const grokV2 = v2Card("grok");
   const chattyV2 = v2Card("chatgpt");
+  // Layer 2: the committed, write-once Claude handicap (data/nfl/claude-handicaps/), so a Grok/ChatGPT re-export keeps it.
+  const claudeRecord = readClaudeHandicapRecord(root, season, week, gameId);
+  const claudeV2 = claudeRecord ? claudePublicCard(claudeRecord) : null;
 
   return {
     schemaVersion: "nfl-ai-handicap-presentation-v1",
@@ -204,7 +209,7 @@ export function generatePresentationForGame(root: string, gameId: string, season
       grokowski: buildHandicapCard(grokSnapshot, grokHasAnyAnalysis, "grok", identity),
       chattyIce: buildHandicapCard(chatgptSnapshot, chatgptHasAnyAnalysis, "chatgpt", identity),
     },
-    ...(grokV2 || chattyV2 ? { handicapV2: { grokowski: grokV2, chattyIce: chattyV2 } } : {}),
+    ...(grokV2 || chattyV2 || claudeV2 ? { handicapV2: { grokowski: grokV2, chattyIce: chattyV2, ...(claudeV2 ? { claude: claudeV2 } : {}) } } : {}),
   };
 }
 

@@ -156,6 +156,7 @@ export default defineConfig({
       // Dual-AI handicapping architecture WU1 -- Game Context Packet builder + validators.
       "scripts/lib/nfl-full-game-context.test.ts",
       "scripts/lib/nfl-preview-context.test.ts",
+      "scripts/lib/nfl-claude-handicap.test.ts",
       "scripts/lib/nfl-team-form-facts.test.ts",
       "scripts/lib/nfl-ai-stage-a-form-context.test.ts",
       "scripts/lib/nfl-handicap-v2-units.test.ts",
