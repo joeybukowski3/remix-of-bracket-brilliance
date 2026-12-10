@@ -18,14 +18,13 @@
  */
 import { buildBlindContextSummaryLines } from "./nfl-ai-blind-context-lines";
 import { sanitizeGameContextPacketForBlindStageA } from "./nfl-ai-context-sanitizer";
-import type { EvidenceModel } from "./nfl-evidence-types";
 import type { EvidenceAliasMap } from "./nfl-handicap-v2-evidence-aliases";
 import type { NflGameContextPacket } from "./nfl-full-game-context";
 import type { HandicapV2MarketContext } from "./nfl-handicap-v2-market";
 import { SITE_INJURY_RULE, siteAvailabilityLines, type SitePromptContext } from "./nfl-handicap-v2-site-context";
 import { formatSignedLine, renderHandicapV2MarketLines, teamNickname } from "./nfl-handicap-v2-market";
 import { WORD_TARGET_MAX, WORD_TARGET_MIN } from "./nfl-handicap-v2-text";
-import { CONFIDENCE_LEVELS, HANDICAP_V2_SCHEMA_VERSION, KEY_DRIVERS_MAX, KEY_DRIVERS_MIN, UNCERTAINTY_LEVELS, VERDICTS, type StageAV2 } from "./nfl-handicap-v2-types";
+import { CONFIDENCE_LEVELS, HANDICAP_V2_SCHEMA_VERSION, KEY_DRIVERS_MAX, KEY_DRIVERS_MIN, UNCERTAINTY_LEVELS, VERDICTS, type HandicapV2Model, type StageAV2 } from "./nfl-handicap-v2-types";
 
 export interface HandicapV2GameFacts {
   gameId: string;
@@ -121,7 +120,7 @@ const NO_INVENTION_RULES: readonly string[] = [
 /* -------------------------------------------------------------------------- */
 
 export interface StageAV2PromptInput {
-  provider: EvidenceModel;
+  provider: HandicapV2Model;
   game: HandicapV2GameFacts;
   packet: NflGameContextPacket;
   evidenceLines: readonly string[];
@@ -181,7 +180,7 @@ export function buildStageAV2Prompt(input: StageAV2PromptInput): string {
 /* -------------------------------------------------------------------------- */
 
 export interface StageBV2PromptInput {
-  provider: EvidenceModel;
+  provider: HandicapV2Model;
   game: HandicapV2GameFacts;
   packet: NflGameContextPacket;
   lockedStageA: StageAV2;

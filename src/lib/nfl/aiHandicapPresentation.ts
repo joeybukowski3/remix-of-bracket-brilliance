@@ -18,7 +18,8 @@
  * telemetry, and evidence IDs (kept internal -- the UI never needs them).
  */
 
-export type AiHandicapProvider = "grok" | "chatgpt";
+/** "claude" appears only on AI Picks v2 cards (handicapV2.claude); it has no v1 handicapper card. */
+export type AiHandicapProvider = "grok" | "chatgpt" | "claude";
 
 /** "pass"/"undecided" are first-class resting states, never treated as a missing opinion. */
 export type AiHandicapSideLean = "home" | "away" | "pass" | "undecided";
@@ -273,6 +274,12 @@ export interface NflAiHandicapPresentation {
   handicapV2?: {
     grokowski: AiHandicapV2Card | null;
     chattyIce: AiHandicapV2Card | null;
+    /**
+     * NFL preview engine Layer 2: the weekly Claude handicap from the frozen Tuesday packet
+     * (docs/features/nfl-preview-engine.md). Absent on artifacts written before it existed and on
+     * games Claude has not handicapped; there is no v1 fallback for it.
+     */
+    claude?: AiHandicapV2Card | null;
   };
 }
 

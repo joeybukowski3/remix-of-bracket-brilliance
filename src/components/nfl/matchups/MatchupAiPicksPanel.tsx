@@ -5,6 +5,7 @@ import AiHandicapV2SummaryCard from "@/components/nfl/matchups/AiHandicapV2Card"
 import type { AiHandicapCard, AiHandicapProvider, AiHandicapV2Card, NflAiHandicapPresentation } from "@/lib/nfl/aiHandicapPresentation";
 import { describeV2Agreement } from "@/lib/nfl/aiHandicapV2Format";
 import { getProviderTheme } from "@/lib/nfl/aiHandicapProviderTheme";
+import { formatRecordLine, type ClaudeHandicapResultsArtifact } from "@/lib/nfl/claudeHandicapResults";
 import {
   confidenceLabel,
   formatBaselineSpreadForTeam,
@@ -141,12 +142,32 @@ function HandicapSummaryCard({ card, homeTeam, awayTeam }: { card: AiHandicapCar
   );
 }
 
-const PROVIDER_TABS: { provider: AiHandicapProvider; key: "grokowski" | "chattyIce" }[] = [
+type ProviderKey = "grokowski" | "chattyIce" | "claude";
+
+const PROVIDER_TABS: { provider: AiHandicapProvider; key: ProviderKey }[] = [
   { provider: "grok", key: "grokowski" },
   { provider: "chatgpt", key: "chattyIce" },
+  { provider: "claude", key: "claude" },
 ];
 
-type ProviderKey = "grokowski" | "chattyIce";
+/** v1 handicapper card for a tab; Claude has none (it exists only as a v2 card). */
+function v1Card(presentation: NflAiHandicapPresentation, key: ProviderKey): AiHandicapCard | null {
+  return key === "claude" ? null : presentation.handicappers[key];
+}
+
+/** Claude's season record line, graded against the Tuesday line (claude-handicap-results.json). */
+function ClaudeRecordLine({ results, gameId }: { results: ClaudeHandicapResultsArtifact; gameId: string }) {
+  const { summary } = results;
+  const game = results.games.find((g) => g.gameId === gameId);
+  const gameResult = game && game.result !== "pending" ? { win: "Covered", loss: "Did not cover", push: "Push" }[game.result] : null;
+  return (
+    <p data-testid="claude-handicap-record" className="rounded border border-slate-200 bg-white px-3 py-2 text-[12px] font-semibold leading-5 text-slate-700">
+      Claude {results.season} record (BET + LEAN, against the Tuesday line): {formatRecordLine(summary.plays)}
+      <span className="font-medium text-slate-500"> · BET {formatRecordLine(summary.bet)} · LEAN {formatRecordLine(summary.lean)}</span>
+      {gameResult && <span className="block font-bold text-slate-900">This game: {gameResult}</span>}
+    </p>
+  );
+}
 
 /**
  * Per-provider resolution: a valid v2 handicap wins; otherwise the v1 card
@@ -177,10 +198,13 @@ export default function MatchupAiPicksPanel({
   presentation,
   loading,
   error,
+  claudeResults = null,
 }: {
   presentation: NflAiHandicapPresentation | null;
   loading: boolean;
   error: string | null;
+  /** Postgame grades of the Claude handicap; optional, shown only on the Claude tab. */
+  claudeResults?: ClaudeHandicapResultsArtifact | null;
 }) {
   const [activeProvider, setActiveProvider] = useState<AiHandicapProvider>("grok");
 
@@ -196,8 +220,10 @@ export default function MatchupAiPicksPanel({
     );
   }
 
-  const activeTab = PROVIDER_TABS.find((tab) => tab.provider === activeProvider) ?? PROVIDER_TABS[0];
-  const activeCard = presentation.handicappers[activeTab.key];
+  // Claude has no v1 card, so its tab and card appear only when its v2 handicap exists.
+  const tabs = PROVIDER_TABS.filter((tab) => tab.key !== "claude" || resolveV2(presentation, "claude"));
+  const activeTab = tabs.find((tab) => tab.provider === activeProvider) ?? tabs[0];
+  const activeCard = v1Card(presentation, activeTab.key);
   const activeV2 = resolveV2(presentation, activeTab.key);
   const grokV2 = resolveV2(presentation, "grokowski");
   const chattyV2 = resolveV2(presentation, "chattyIce");
@@ -211,15 +237,18 @@ export default function MatchupAiPicksPanel({
           effect at analysis time. That baseline is frozen to whichever run produced it -- it will not track today&apos;s
           live market. They never see each other&apos;s work, and nothing on this page averages them or declares a
           winner.
+          {tabs.length === 3 &&
+            " Claude is a third independent handicapper: it works from the data frozen each Tuesday and the line in effect then, and sees the JKB model only after its pick is frozen."}
         </p>
-        <div className="grid grid-cols-1 items-stretch gap-4 @container sm:grid-cols-2">
-          {PROVIDER_TABS.map((tab) => {
+        <div className={`grid grid-cols-1 items-stretch gap-4 @container sm:grid-cols-2 ${tabs.length === 3 ? "lg:grid-cols-3" : ""}`}>
+          {tabs.map((tab) => {
             const v2 = resolveV2(presentation, tab.key);
+            const card = v1Card(presentation, tab.key);
             return v2 ? (
               <AiHandicapV2SummaryCard key={tab.provider} card={v2} homeTeam={presentation.homeTeam} awayTeam={presentation.awayTeam} />
-            ) : (
-              <HandicapSummaryCard key={tab.provider} card={presentation.handicappers[tab.key]} homeTeam={presentation.homeTeam} awayTeam={presentation.awayTeam} />
-            );
+            ) : card ? (
+              <HandicapSummaryCard key={tab.provider} card={card} homeTeam={presentation.homeTeam} awayTeam={presentation.awayTeam} />
+            ) : null;
           })}
         </div>
         {grokV2 && chattyV2 && (
@@ -232,8 +261,7 @@ export default function MatchupAiPicksPanel({
       <div className="space-y-3">
         <h3 className="text-[11px] font-black uppercase tracking-[0.1em] text-slate-500">{grokV2 || chattyV2 ? "Analysis" : "Full Analysis"}</h3>
         <div role="tablist" aria-label="Full analysis provider" className="inline-flex rounded-md border border-slate-200 bg-slate-50 p-0.5">
-          {PROVIDER_TABS.map((tab) => {
-            const card = presentation.handicappers[tab.key];
+          {tabs.map((tab) => {
             const theme = getProviderTheme(tab.provider);
             const isActive = tab.provider === activeProvider;
             return (
@@ -248,15 +276,16 @@ export default function MatchupAiPicksPanel({
                   isActive ? `${theme.activeTabBg} ${theme.activeTabText} shadow-sm` : "text-slate-500 hover:text-slate-700"
                 }`}
               >
-                {card.displayName}
+                {v1Card(presentation, tab.key)?.displayName ?? theme.displayName}
               </button>
             );
           })}
         </div>
 
+        {activeTab.key === "claude" && claudeResults && <ClaudeRecordLine results={claudeResults} gameId={presentation.gameId} />}
         {activeV2 ? (
           <AiHandicapV2Analysis card={activeV2} />
-        ) : activeCard.status === "ok" ? (
+        ) : activeCard?.status === "ok" ? (
           <AiHandicapArticle card={activeCard} homeTeam={presentation.homeTeam} awayTeam={presentation.awayTeam} />
         ) : (
           <p className="rounded border border-dashed border-slate-200 bg-slate-50 px-3 py-4 text-center text-[12px] font-semibold text-slate-600">

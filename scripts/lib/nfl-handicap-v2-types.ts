@@ -23,6 +23,14 @@
  */
 import type { ResearchMode } from "./nfl-ai-v2-research-mode";
 import type { EvidenceModel } from "./nfl-evidence-types";
+
+/**
+ * Who wrote a v2 handicap. "grok" and "chatgpt" are the paid providers the slate planner runs (EvidenceModel);
+ * "claude" is the weekly Claude scheduled task (docs/features/nfl-preview-engine.md, Layer 2), which reads the
+ * frozen Tuesday preview packets and is never planned or billed. EvidenceModel itself is deliberately NOT widened,
+ * so the paid planner, evidence store and research pipeline cannot pick Claude up.
+ */
+export type HandicapV2Model = EvidenceModel | "claude";
 import type { HandicapV2MarketContext, KeyNumberContext } from "./nfl-handicap-v2-market";
 
 export const HANDICAP_V2_SCHEMA_VERSION = "nfl-handicap-v2" as const;
@@ -103,7 +111,7 @@ export interface FairScore {
 /** TRUSTED Stage A record. `generatedAt` and `fairScore` are assigned by the validator, never by the provider. */
 export interface StageAV2 extends Omit<StageAV2Proposal, "schemaVersion" | "model"> {
   schemaVersion: typeof HANDICAP_V2_SCHEMA_VERSION;
-  model: EvidenceModel;
+  model: HandicapV2Model;
   generatedAt: string;
   /** Derived deterministically from fairSpread + projectedTotal (see deriveFairScore). */
   fairScore: FairScore;
@@ -150,7 +158,7 @@ export interface HandicapV2Source {
 /** TRUSTED Stage B record. Mechanical fields are attached by the validator. */
 export interface StageBV2 extends Omit<StageBV2Proposal, "schemaVersion" | "model"> {
   schemaVersion: typeof HANDICAP_V2_SCHEMA_VERSION;
-  model: EvidenceModel;
+  model: HandicapV2Model;
   generatedAt: string;
   preferredSide: PreferredSide;
   /** The preferred side's line at the displayed book, e.g. -7. */
@@ -175,7 +183,7 @@ export interface StageBV2 extends Omit<StageBV2Proposal, "schemaVersion" | "mode
 export interface HandicapV2Record {
   schemaVersion: typeof HANDICAP_V2_SCHEMA_VERSION;
   gameId: string;
-  provider: EvidenceModel;
+  provider: HandicapV2Model;
   generatedAt: string;
   stageAGeneratedAt: string;
   contextHash: string;

@@ -11,12 +11,12 @@ import type { AiHandicapProvider } from "@/lib/nfl/aiHandicapPresentation";
  * Every value is a literal Tailwind utility class string (never built by
  * concatenation) so Tailwind's content scanner can find them in this file.
  * Built from the existing default Tailwind palette already used throughout
- * this component tree (slate/red/blue/cyan) -- no one-off hex values.
+ * this component tree (slate/red/blue/cyan; stone/orange for Claude) -- no one-off hex values.
  */
 export interface AiHandicapProviderTheme {
   displayName: string;
   tagline: string;
-  /** Single-letter analyst mark for a small typographic monogram -- no invented logo. */
+  /** One- or two-letter analyst mark for a small typographic monogram -- no invented logo. */
   monogram: string;
   /** Masthead background (near-black for Grokowski, deep navy for Chatty Ice). */
   headerBg: string;
@@ -70,6 +70,22 @@ export const AI_HANDICAP_PROVIDER_THEME: Record<AiHandicapProvider, AiHandicapPr
     activeTabBg: "bg-blue-950",
     activeTabText: "text-white",
     focusRing: "focus-visible:ring-cyan-500",
+  },
+  claude: {
+    displayName: "Claude",
+    tagline: "Independent Handicap",
+    monogram: "Cl",
+    headerBg: "bg-stone-900",
+    headerAccentBorder: "border-b-4 border-orange-500",
+    headerText: "text-white",
+    headerSubtext: "text-stone-300",
+    accentText: "text-orange-800",
+    accentBorder: "border-orange-300",
+    accentBg: "bg-orange-50",
+    pickText: "text-stone-950",
+    activeTabBg: "bg-stone-900",
+    activeTabText: "text-white",
+    focusRing: "focus-visible:ring-orange-500",
   },
 };
 
