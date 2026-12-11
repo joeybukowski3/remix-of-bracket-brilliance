@@ -49,6 +49,13 @@ const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 
 const isNum = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 const isText = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
 
+/** `"ats"`, `"total"`, or `true` (meaning the spread pick) mark the Pick of the Week; anything else is no mark. */
+export function pickOfTheWeekMarket(value: unknown): "ats" | "total" | null {
+  if (value === true || value === "ats") return "ats";
+  if (value === "total") return "total";
+  return null;
+}
+
 export function siteGameId(season: number, week: number, awayCode: string, homeCode: string): string {
   return `${season}_${String(week).padStart(2, "0")}_${awayCode.toUpperCase()}_${homeCode.toUpperCase()}`;
 }
@@ -101,6 +108,11 @@ function checkGame(game: Record<string, unknown>, label: string): string[] {
 
   if (!isObj(game.market) || !isObj((game.market as Record<string, unknown>).reference)) errors.push(`${label}: market.reference is missing`);
 
+  const potw = game.pick_of_the_week;
+  if (potw !== undefined && potw !== null && potw !== false && potw !== true && potw !== "ats" && potw !== "total") {
+    errors.push(`${label}: pick_of_the_week must be "ats", "total" or true (got ${JSON.stringify(potw)})`);
+  }
+
   if (!Array.isArray(game.sources)) errors.push(`${label}: sources must be a list`);
   else {
     for (const s of game.sources as Record<string, unknown>[]) {
@@ -117,8 +129,9 @@ function publishableGame(game: Record<string, unknown>): JkbBreakdownGame {
     return rest;
   };
   const quality = (game.quality ?? {}) as Record<string, unknown>;
+  const { pick_of_the_week: _potw, ...gameFields } = game;
   return {
-    ...game,
+    ...gameFields,
     away: strip(game.away as Record<string, unknown>),
     home: strip(game.home as Record<string, unknown>),
     quality: {
@@ -139,6 +152,12 @@ export function buildJkbBreakdownArtifacts(report: unknown, schedule: readonly S
   if (!Array.isArray(report.games) || report.games.length === 0) errors.push("The report has no games.");
   if (typeof report.game_count === "number" && Array.isArray(report.games) && report.game_count !== report.games.length) {
     errors.push(`game_count says ${report.game_count} but the report lists ${report.games.length} games.`);
+  }
+  if (errors.length) return { ok: false, errors, artifacts: [] };
+
+  if (Array.isArray(report.games)) {
+    const marked = (report.games as Record<string, unknown>[]).filter((g) => isObj(g) && pickOfTheWeekMarket(g.pick_of_the_week) !== null);
+    if (marked.length > 1) errors.push(`Only one game can be the Pick of the Week; ${marked.length} are marked (${marked.map((g) => String(g.game_id)).join(", ")}).`);
   }
   if (errors.length) return { ok: false, errors, artifacts: [] };
 
@@ -184,6 +203,7 @@ export function buildJkbBreakdownArtifacts(report: unknown, schedule: readonly S
       researchDate: report.generated_date as string,
       slateDate: String(report.slate_date ?? ""),
       jkbProjectionsUsed: report.jkb_projections_used === true,
+      pickOfTheWeek: pickOfTheWeekMarket(raw.pick_of_the_week),
       methodology: isObj(report.methodology) ? Object.fromEntries(Object.entries(report.methodology).map(([k, v]) => [k, String(v)])) : {},
       game: publishableGame(raw),
     });

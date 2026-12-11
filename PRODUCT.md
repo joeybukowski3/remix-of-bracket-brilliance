@@ -14,11 +14,13 @@ Users typically arrive while preparing for a slate, matchup, tournament, season,
 
 ## Product Purpose
 
-Joe Knows Ball is a free, independently built sports analytics platform. It helps people make more informed sports-research decisions through proprietary JKB models, current data, trend analysis, rankings, matchup research, and transparent comparisons.
+Joe Knows Ball is a free, independently built sports analytics platform. Tagline: **"Advanced analytics so the average Joe knows ball."** (`src/lib/brand.ts`). It brings advanced analytics to everyday fans so they can make educated betting decisions or dive deep into game research, through proprietary JKB models, current data, trend analysis, rankings, matchup research, and transparent comparisons explained in plain language.
 
 Success means users can find relevant analysis, understand the evidence and model context, and move from a broad slate or ranking to a specific team, player, matchup, prop, or draft decision without losing confidence in what the data represents.
 
 ## Positioning
+
+The audience is the average fan, not only the professional bettor: advanced analytics, explained clearly enough to use. Weekly hooks are the JKB game breakdowns, the JKB Pick of the Week and its email newsletter (`docs/features/nfl-jkb-breakdowns.md`).
 
 Joe Knows Ball combines independent analysis and proprietary JKB models with current and third-party source data while keeping those inputs clearly distinguished. It favors transparent, research-oriented comparisons and credible explanation over sportsbook, casino, or promotional framing.
 

@@ -77,7 +77,7 @@ describe("entry-server render (Node, no browser)", () => {
 
   it("renders the homepage with its WebSite schema", () => {
     const { html, seo } = render("/");
-    expect(h1Of(html)).toBe("Select a League");
+    expect(h1Of(html)).toBe("Advanced analytics so the average Joe knows ball.");
     expect(seo.pages[0].canonicalUrl).toBe("https://www.joeknowsball.com/");
     expect(seo.pages[0].structuredData.map((item) => item["@type"])).toEqual(["WebSite"]);
   });

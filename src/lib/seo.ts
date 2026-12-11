@@ -31,9 +31,9 @@ type SeoMeta = {
 
 const SEO_META: Record<SeoPage, SeoMeta> = {
   home: {
-    title: "MLB Props, PGA Golf Models & Analytics | Joe Knows Ball",
+    title: "Advanced Sports Analytics & Betting Research | Joe Knows Ball",
     description:
-      "Free MLB HR props, strikeout props, batter vs pitcher matchups, PGA Tour models, and game matchup analysis. Advanced sports betting analytics.",
+      "Advanced analytics so the average Joe knows ball: free NFL matchup breakdowns, MLB props, PGA models and power ratings to make educated betting decisions or dive deep into game research.",
     path: "/",
   },
   mlb: {

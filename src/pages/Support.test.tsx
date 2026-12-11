@@ -34,7 +34,7 @@ describe("Support page", () => {
     renderSupport();
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Independent sports analytics, built for the public." }),
+      screen.getByRole("heading", { level: 1, name: "Advanced analytics, built for the average Joe." }),
     ).toBeInTheDocument();
   });
 

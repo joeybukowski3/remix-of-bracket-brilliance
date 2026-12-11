@@ -102,6 +102,7 @@ export const STATIC_PAGE_PATHS = [
 /** NFL hub, league pages, guide and fantasy football pages. */
 export const STATIC_NFL_PATHS = [
   "/nfl",
+  "/nfl/pick-of-the-week",
   "/nfl/power-ratings",
   "/nfl/standings",
   "/nfl/schedule",

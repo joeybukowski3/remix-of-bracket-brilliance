@@ -32,6 +32,7 @@ export default defineConfig({
       "scripts/lib/pga-best-bets-selection.test.mjs",
       "scripts/lib/pga-best-bets-schema.test.mjs",
       "api/_lib/mlb-refresh-backup.test.ts",
+      "api/newsletter/subscribe.test.ts",
       "api/_lib/odds-current.test.ts",
       // Public hosted NBA board (docs/nba-hosted-props.md): containment, caching, no provider access.
       "api/_lib/nbaBoard/*.test.ts",

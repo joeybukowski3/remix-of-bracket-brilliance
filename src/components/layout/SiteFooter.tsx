@@ -35,6 +35,7 @@ const SECTIONS = [
     emoji: "🏈",
     links: [
       { label: "NFL Hub", to: "/nfl" },
+      { label: "Pick of the Week", to: "/nfl/pick-of-the-week" },
     ],
   },
   {
@@ -70,7 +71,7 @@ export default function SiteFooter() {
               <span className="text-[17px] font-bold text-white">Joe Knows Ball</span>
             </Link>
             <p className="text-[13px] leading-6 text-slate-500">
-              Free sports analytics — MLB matchup intelligence and PGA golf models, with NCAA Football in development. No account required.
+              Advanced analytics so the average Joe knows ball. Free NFL, MLB and PGA research and models. No account required.
             </p>
             <p className="text-[11px] italic text-slate-600">Built by someone who actually bets.</p>
           </div>

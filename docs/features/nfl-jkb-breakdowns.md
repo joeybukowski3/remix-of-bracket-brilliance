@@ -2,7 +2,7 @@
 
 The owner's weekly independent handicapping report, shown at the top of the **JKB Picks** tab on each matchup page
 (the tab formerly labelled "AI Picks"; its URL hash is still `#aiPicks` so existing links keep working). The AI
-handicappers (Grokowski, Chatty Ice, Claude) follow below it under "AI Handicappers". Decision: KS-018.
+handicappers (Grokowski, Chatty Ice, Claude) follow below it under "AI Handicappers". Decisions: KS-018 (breakdowns), KS-019 (Pick of the Week, newsletter, positioning).
 
 The report is the owner's own research. It states `jkb_projections_used: false`: it does not use the JKB model, and the
 page says so. Nothing on the page recomputes or edits its values.
@@ -50,3 +50,29 @@ and line sensitivity, matchup analysis, the case for each side and total, availa
 season efficiency, home/away and recent form, and a collapsed "Sources, limitations & method" section with every source
 linked. The research date is always shown with a caveat to verify the current line and final injury report, because the
 report is a dated snapshot. Games with no breakdown show the tab as before.
+
+## Pick of the Week
+
+Mark one game in the weekly report with `"pick_of_the_week": "ats"` (the spread pick) or `"total"` (`true` means `"ats"`).
+The import rejects a report that marks more than one game or uses another value, publishes `pickOfTheWeek` on that game's
+breakdown, and rebuilds `public/data/nfl/<season>/jkb-pick-of-the-week.json` (one pick per week, newest first, with the
+season record).
+
+- Builder: `src/lib/nfl/jkbPickOfTheWeek.ts` (pure); file IO: `scripts/lib/nfl-jkb-pick-of-the-week-build.ts`;
+  CLI: `npx tsx scripts/build-nfl-jkb-pick-of-the-week.ts [--dry-run]`.
+- Grading: at the line in the report, not the closing line. Spread: the picked team's margin plus the line above zero wins.
+  Total: the final total on the picked side of the line wins. Equal is a push; no final yet is pending. The daily
+  `.github/workflows/nfl-claude-handicap-grading.yml` run rebuilds the file and commits it only when it changed.
+- Matchup links are built from the site's own team slugs (`buildMatchupSlug`, `nflMatchupPath`), not the report's names.
+- Shown on: the homepage hero (compact card, only once a pick exists), `/nfl/pick-of-the-week` (current pick, every pick,
+  record, responsible-gambling line), a badge on the picked market in the game's breakdown, and a footer link.
+
+## Newsletter
+
+Signup form `src/components/NewsletterSignup.tsx` on the homepage and the Pick of the Week page, posting to
+`api/newsletter/subscribe.ts`, which adds the reader to the owner's Kit form through Kit's v4 API (create the subscriber,
+then add them to the form). The Kit API key never reaches the browser.
+
+Setup (owner): create a free Kit account and a form; in Vercel set `KIT_API_KEY` and `KIT_FORM_ID` (server), then
+`VITE_NEWSLETTER_ENABLED=true` and redeploy. Until then the form is hidden and the endpoint answers 503. A hidden honeypot
+field filters simple bots. The weekly email itself is written and sent from Kit.
