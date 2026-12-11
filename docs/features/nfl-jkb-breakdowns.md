@@ -70,9 +70,15 @@ season record).
 ## Newsletter
 
 Signup form `src/components/NewsletterSignup.tsx` on the homepage and the Pick of the Week page, posting to
-`api/newsletter/subscribe.ts`, which adds the reader to the owner's Kit form through Kit's v4 API (create the subscriber,
-then add them to the form). The Kit API key never reaches the browser.
+`/api/newsletter/subscribe`, which will add the reader to the owner's Kit form through Kit's v4 API (create the subscriber,
+then add them to the form) with the Kit API key kept on the server. Request parsing and the honeypot live in
+`src/lib/newsletter.ts`.
 
-Setup (owner): create a free Kit account and a form; in Vercel set `KIT_API_KEY` and `KIT_FORM_ID` (server), then
-`VITE_NEWSLETTER_ENABLED=true` and redeploy. Until then the form is hidden and the endpoint answers 503. A hidden honeypot
-field filters simple bots. The weekly email itself is written and sent from Kit.
+**Status: the endpoint is not deployed yet.** The Vercel Hobby plan allows at most 12 serverless functions per deployment,
+every file under `api/` counts (test files included), and the site already has 12. The first attempt (PR #467) was rejected
+by Vercel for that reason. The endpoint ships once a slot is freed. Until then the form is hidden
+(`VITE_NEWSLETTER_ENABLED` unset).
+
+Setup (owner), once the endpoint ships: create a free Kit account and a form; in Vercel set `KIT_API_KEY` and
+`KIT_FORM_ID` (server), then `VITE_NEWSLETTER_ENABLED=true` and redeploy. The weekly email itself is written and sent from
+Kit.

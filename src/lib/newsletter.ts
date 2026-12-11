@@ -1,7 +1,9 @@
 /**
- * Newsletter signup contract, shared by the signup form and api/newsletter/subscribe.ts.
- * The form shows only when VITE_NEWSLETTER_ENABLED is "true" (set it once KIT_API_KEY
- * and KIT_FORM_ID are set on the server).
+ * Newsletter signup contract for the signup form and its server endpoint
+ * (/api/newsletter/subscribe). The endpoint is not deployed yet: the site is at the
+ * Vercel Hobby plan's 12-function limit, so it ships once a function slot is freed
+ * (docs/features/nfl-jkb-breakdowns.md, "Newsletter"). The form stays hidden until
+ * VITE_NEWSLETTER_ENABLED is "true", so readers never see a form that cannot deliver.
  */
 
 export const NEWSLETTER_ENDPOINT = "/api/newsletter/subscribe";
