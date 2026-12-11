@@ -1,0 +1,586 @@
+{
+  "schemaVersion": "nfl-jkb-breakdown-v1",
+  "gameId": "2026_14_TB_BAL",
+  "season": 2026,
+  "week": 14,
+  "edition": "Thursday preliminary / Sunday early window",
+  "researchDate": "2026-12-10",
+  "slateDate": "2026-12-13",
+  "jkbProjectionsUsed": false,
+  "methodology": {
+    "scope": "All nine Sunday 1 PM ET games; full regular-season statistics through Week 13; no JKB model lines.",
+    "confidence": "Subjective 1–10 conviction; not a win probability. Bet = acceptable only if specified price and latest injury checks met; conditional_bet = explicit personnel gate; lean = directional, do not treat as actionable; pass = no wager.",
+    "stats": "EPA offensive positive is better; defensive EPA allowed lower is better. Rankings provider-specific. True venue splits remove international games. ATS closing-line outcomes use Statz, not necessarily identical to sportsbook ATS records; small samples descriptive.",
+    "odds": "Reference board is frozen Thursday morning. Opening and quote are separate books/timestamps and may diverge. No implied sharp betting from tickets vs handle.",
+    "validation": "12 completed games per team; ATS outcome checked against closing point spread and result; picks checked against projected score and reference market. Missing numbers null, no invented Friday updates."
+  },
+  "game": {
+    "game_id": "2026_REG_14_TB_BAL",
+    "season": 2026,
+    "week": 14,
+    "kickoff_at": "2026-12-13T13:00:00-05:00",
+    "venue": "M&T Bank Stadium, Baltimore",
+    "away": {
+      "code": "TB",
+      "name": "Tampa Bay Buccaneers",
+      "season_record": {
+        "games": 12,
+        "wins": 4,
+        "losses": 8,
+        "ties": 0,
+        "ats_wins": 5,
+        "ats_losses": 6,
+        "ats_pushes": 1,
+        "points_for_per_game": 21.9,
+        "points_against_per_game": 21.6
+      },
+      "home_away_splits": {
+        "home": {
+          "games": 7,
+          "wins": 2,
+          "losses": 5,
+          "ties": 0,
+          "ats_wins": 2,
+          "ats_losses": 4,
+          "ats_pushes": 1,
+          "points_for_per_game": 17.7,
+          "points_against_per_game": 19.9
+        },
+        "away": {
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "ties": 0,
+          "ats_wins": 3,
+          "ats_losses": 2,
+          "ats_pushes": 0,
+          "points_for_per_game": 27.8,
+          "points_against_per_game": 24
+        },
+        "neutral": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "ats_wins": 0,
+          "ats_losses": 0,
+          "ats_pushes": 0,
+          "points_for_per_game": null,
+          "points_against_per_game": null
+        }
+      },
+      "recent_form": {
+        "games": 5,
+        "wins": 2,
+        "losses": 3,
+        "ties": 0,
+        "ats_wins": 3,
+        "ats_losses": 2,
+        "ats_pushes": 0,
+        "points_for_per_game": 20.2,
+        "points_against_per_game": 21.6
+      },
+      "recent_games": [
+        {
+          "week": 13,
+          "opponent": "Los Angeles Chargers",
+          "result": "W",
+          "pf": 20,
+          "pa": 12,
+          "spread": -6,
+          "ats": "Covered",
+          "venue": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "Carolina Panthers",
+          "result": "L",
+          "pf": 20,
+          "pa": 38,
+          "spread": -3.5,
+          "ats": "Missed",
+          "venue": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "Detroit Lions",
+          "result": "L",
+          "pf": 21,
+          "pa": 31,
+          "spread": 3.5,
+          "ats": "Missed",
+          "venue": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "Chicago Bears",
+          "result": "L",
+          "pf": 24,
+          "pa": 27,
+          "spread": 6.5,
+          "ats": "Covered",
+          "venue": "away"
+        },
+        {
+          "week": 8,
+          "opponent": "Atlanta Falcons",
+          "result": "W",
+          "pf": 16,
+          "pa": 0,
+          "spread": -2.5,
+          "ats": "Covered",
+          "venue": "home"
+        }
+      ],
+      "traditional": {
+        "Points/Game": {
+          "offense": 21.9,
+          "offense_rank": 18,
+          "defense": 21.6,
+          "defense_rank": 14
+        },
+        "Yards/Game": {
+          "offense": 316.3,
+          "offense_rank": 21,
+          "defense": 313.4,
+          "defense_rank": 7
+        },
+        "Rush Yards/Game": {
+          "offense": 154.6,
+          "offense_rank": 1,
+          "defense": 90.2,
+          "defense_rank": 4
+        },
+        "Pass Yards/Game": {
+          "offense": 161.7,
+          "offense_rank": 31,
+          "defense": 223.3,
+          "defense_rank": 18
+        },
+        "3D Conversion %": {
+          "offense": 40.8,
+          "offense_rank": 12,
+          "defense": 37.7,
+          "defense_rank": 12
+        },
+        "RZ Scoring % (TD)": {
+          "offense": 52.5,
+          "offense_rank": 22,
+          "defense": 54.3,
+          "defense_rank": 13
+        },
+        "QB Sacked %": {
+          "offense": 10.66,
+          "offense_rank": 29,
+          "defense": 5.61,
+          "defense_rank": 28
+        },
+        "TO Margin/Game": {
+          "value": 0.5,
+          "rank": null
+        }
+      },
+      "advanced": {
+        "EPA per play": -0.039,
+        "EPA per dropback": -0.098,
+        "EPA per rush": 0.013,
+        "Success rate": 42.5,
+        "Explosive-play rate": 8,
+        "Third-down conversion": 41.5,
+        "EPA per play allowed": -0.044,
+        "EPA per dropback allowed": -0.034,
+        "EPA per rush allowed": -0.06,
+        "Success rate allowed": 43,
+        "Explosive-play rate allowed": 7.2,
+        "Third-down conversion allowed": 37.8
+      },
+      "strength_of_schedule_rank": 18
+    },
+    "home": {
+      "code": "BAL",
+      "name": "Baltimore Ravens",
+      "season_record": {
+        "games": 12,
+        "wins": 4,
+        "losses": 8,
+        "ties": 0,
+        "ats_wins": 4,
+        "ats_losses": 7,
+        "ats_pushes": 1,
+        "points_for_per_game": 22.1,
+        "points_against_per_game": 26.7
+      },
+      "home_away_splits": {
+        "home": {
+          "games": 5,
+          "wins": 1,
+          "losses": 4,
+          "ties": 0,
+          "ats_wins": 0,
+          "ats_losses": 5,
+          "ats_pushes": 0,
+          "points_for_per_game": 16.8,
+          "points_against_per_game": 26.6
+        },
+        "away": {
+          "games": 6,
+          "wins": 2,
+          "losses": 4,
+          "ties": 0,
+          "ats_wins": 4,
+          "ats_losses": 2,
+          "ats_pushes": 0,
+          "points_for_per_game": 24.5,
+          "points_against_per_game": 26
+        },
+        "neutral": {
+          "games": 1,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "ats_wins": 0,
+          "ats_losses": 0,
+          "ats_pushes": 1,
+          "points_for_per_game": 34,
+          "points_against_per_game": 31
+        }
+      },
+      "recent_form": {
+        "games": 5,
+        "wins": 0,
+        "losses": 5,
+        "ties": 0,
+        "ats_wins": 2,
+        "ats_losses": 3,
+        "ats_pushes": 0,
+        "points_for_per_game": 19.2,
+        "points_against_per_game": 30.6
+      },
+      "recent_games": [
+        {
+          "week": 12,
+          "opponent": "Houston Texans",
+          "result": "L",
+          "pf": 23,
+          "pa": 26,
+          "spread": 6.5,
+          "ats": "Covered",
+          "venue": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "Carolina Panthers",
+          "result": "L",
+          "pf": 33,
+          "pa": 35,
+          "spread": 2.5,
+          "ats": "Covered",
+          "venue": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "Los Angeles Chargers",
+          "result": "L",
+          "pf": 20,
+          "pa": 23,
+          "spread": -4.5,
+          "ats": "Missed",
+          "venue": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "Jacksonville Jaguars",
+          "result": "L",
+          "pf": 10,
+          "pa": 33,
+          "spread": 8.5,
+          "ats": "Missed",
+          "venue": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "Buffalo Bills",
+          "result": "L",
+          "pf": 10,
+          "pa": 36,
+          "spread": 3,
+          "ats": "Missed",
+          "venue": "away"
+        }
+      ],
+      "traditional": {
+        "Points/Game": {
+          "offense": 22.1,
+          "offense_rank": 20,
+          "defense": 26.7,
+          "defense_rank": 26
+        },
+        "Yards/Game": {
+          "offense": 340.3,
+          "offense_rank": 13,
+          "defense": 334.8,
+          "defense_rank": 19
+        },
+        "Rush Yards/Game": {
+          "offense": 128.4,
+          "offense_rank": 8,
+          "defense": 106.8,
+          "defense_rank": 12
+        },
+        "Pass Yards/Game": {
+          "offense": 211.8,
+          "offense_rank": 18,
+          "defense": 228,
+          "defense_rank": 22
+        },
+        "3D Conversion %": {
+          "offense": 36.6,
+          "offense_rank": 20,
+          "defense": 37.7,
+          "defense_rank": 11
+        },
+        "RZ Scoring % (TD)": {
+          "offense": 55.3,
+          "offense_rank": 19,
+          "defense": 59.1,
+          "defense_rank": 18
+        },
+        "QB Sacked %": {
+          "offense": 7.5,
+          "offense_rank": 18,
+          "defense": 7.96,
+          "defense_rank": 14
+        },
+        "TO Margin/Game": {
+          "value": -0.6,
+          "rank": null
+        }
+      },
+      "advanced": {
+        "EPA per play": 0,
+        "EPA per dropback": 0.036,
+        "EPA per rush": -0.043,
+        "Success rate": 44.8,
+        "Explosive-play rate": 8.6,
+        "Third-down conversion": 35.7,
+        "EPA per play allowed": 0.034,
+        "EPA per dropback allowed": 0.079,
+        "EPA per rush allowed": -0.031,
+        "Success rate allowed": 45.6,
+        "Explosive-play rate allowed": 8,
+        "Third-down conversion allowed": 36.7
+      },
+      "strength_of_schedule_rank": 27
+    },
+    "market": {
+      "reference": {
+        "home_spread": -2.5,
+        "away_spread": 2.5,
+        "total": 43.5,
+        "source_id": "market",
+        "as_of": "2026-12-10T10:10:00-05:00"
+      },
+      "opening": {
+        "home_spread": -1.5,
+        "away_spread": 1.5,
+        "total": null,
+        "source_id": "opening",
+        "book": "Borgata (as reported)"
+      },
+      "sportsbook_quote": {
+        "book": "FanDuel (embedded board, retrieved Dec 10; quote timestamp not shown)",
+        "home_spread": -2.5,
+        "away_spread": 2.5,
+        "away_spread_price": -115,
+        "home_spread_price": -105,
+        "away_moneyline": 114,
+        "home_moneyline": -134,
+        "total": 43.5,
+        "over_price": -108,
+        "under_price": -112,
+        "source_id": "quote"
+      },
+      "betting_splits": [
+        {
+          "selection": "BAL -2.5",
+          "tickets_percent": 46,
+          "handle_percent": 56,
+          "source_id": "splits",
+          "as_of": "2026-12-10T15:21:00-05:00"
+        },
+        {
+          "selection": "Over 43.5",
+          "tickets_percent": 83,
+          "handle_percent": 96,
+          "source_id": "splits",
+          "as_of": "2026-12-10T15:21:00-05:00"
+        },
+        {
+          "selection": "TB ML",
+          "tickets_percent": 55,
+          "handle_percent": 76,
+          "source_id": "splits",
+          "as_of": "2026-12-10T15:21:00-05:00"
+        }
+      ]
+    },
+    "prediction": {
+      "away_score": 23,
+      "home_score": 20,
+      "winner": "TB",
+      "fair_home_spread": 3,
+      "fair_total": 43,
+      "method": "Independent qualitative matchup estimate, not calibrated probability or JKB output."
+    },
+    "ats": {
+      "team": "TB",
+      "line": 2.5,
+      "confidence_out_of_10": 6.5,
+      "decision": "bet",
+      "price_and_line_condition": "+2.5 or better; -110 or better",
+      "projected_cover_margin_points": 5.5
+    },
+    "total": {
+      "direction": "Under",
+      "line": 43.5,
+      "confidence_out_of_10": 5,
+      "decision": "pass",
+      "price_and_line_condition": "Under 45 or higher only after review",
+      "projected_difference_points": 0.5
+    },
+    "analysis": {
+      "quarterbacks": "Baker Mayfield vs. Jacoby Brissett (listed starters; confirmation pending).",
+      "injuries": "TB: Chris Godwin Jr. (shoulder), Cody Mauch (knee/hamstring), Antoine Winfield Jr. (ankle) DNP Wednesday; Calijah Kancey (ankle) limited. BAL: Trey Hendrickson (elbow), Rashod Bateman (illness) DNP; Nnamdi Madubuike (hamstring) limited. Campbell rest DNP. Monitor pass protection and safety availability.",
+      "rest_and_travel": "Tampa played Sunday; Baltimore had its Week 13 bye (14 vs. 7 days). This is a meaningful recovery/preparation edge for Baltimore, although the Ravens have struggled at home.",
+      "weather": "Outdoor; 55°F, wind 9 mph, rain probability 0%.",
+      "away_offense_vs_home_defense": "Bucky Irving and the league-leading rushing attack are Tampa’s foundation (154.6 yards/game). Baltimore’s run defense is much better than its overall scoring defense; feature Irving on early downs but avoid predictable third-and-long. Mayfield’s passing efficiency has been poor and the line allows sacks at a high rate. Baltimore’s pass defense is vulnerable, but Godwin/Mauch absences could limit the counterattack.",
+      "home_offense_vs_away_defense": "Baltimore’s offense has more efficient passing but the Bucs have been strong against the run and pass by EPA. Brissett rather than Lamar Jackson is listed atop the depth chart, so do not price in Jackson’s mobility. Use quick throws and play action, particularly if Winfield sits. Tampa’s pass rush rate is low, providing a route to sustained drives.",
+      "keys": [
+        "Tampa’s top-ranked rushing production vs. Baltimore’s 12th-ranked run defense.",
+        "Tampa’s +6 turnover margin vs. Baltimore’s -7 (team preview).",
+        "Baltimore’s extra rest and Tampa’s injured protection."
+      ],
+      "case_favorite": "Baltimore’s bye and home setting could reset a seven-game skid. If Hendrickson plays and pressure exposes Tampa’s protection, the Ravens can control field position.",
+      "case_underdog": "Tampa has a sustainable run game, better defensive EPA and favorable turnover profile. Baltimore’s 0-5 home ATS record is concerning, though not a predictor by itself.",
+      "case_over": "Baltimore’s leaky pass defense, turnovers and both teams’ ability to score on short fields create upside.",
+      "case_under": "Tampa’s run-first script and both defenses’ respectable run success metrics can shorten the game; QB and receiving uncertainty matter.",
+      "unit_edge_matrix": "QB: BAL slight; rush offense: TB strong; pass protection: BAL slight; pass rush: BAL slight; secondary/run defense: TB moderate; ball security: TB strong; rest: BAL moderate; overall: TB slight.",
+      "line_sensitivity": "TB +3 stronger; +2.5 modest; +1.5 lean; pick’em pass. Under 43.5 is only a directional preference.",
+      "recommendation_rationale": "I prefer the visitor at plus points: Tampa’s defensive efficiency and run game are more reliable than Baltimore’s recent defense. Baltimore’s bye and personnel uncertainty cap confidence."
+    },
+    "sources": [
+      {
+        "id": "schedule_web",
+        "label": "NFL official Week 14 schedule",
+        "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "schedule",
+        "label": "NFL official Week 14 capsules",
+        "url": "https://media.nfl.com/content/dam/communications/football-communications/2026/capsules/Week%2014%20Capsules.pdf",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "neutral",
+        "label": "NFL international schedule",
+        "url": "https://media.nfl.com/news-and-releases/international/nfl-unveils-2026-international-games-schedule",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "market",
+        "label": "Pro Football Rankings: reference board (10:10 AM ET)",
+        "url": "https://www.profootballrankings.com/2026/lines",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "opening",
+        "label": "VegasInsider: reported Borgata opening lines",
+        "url": "https://www.vegasinsider.com/nfl/nfl-week-14-odds-2026/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "quote",
+        "label": "FanDuel: embedded sportsbook quote table (retrieved Dec 10)",
+        "url": "https://www.fanduel.com/research/nfl-odds-week-14-schedule-betting-odds-for-every-game",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "splits",
+        "label": "CLEATZ: public betting board (3:21 PM ET; KC spread 7:21 AM)",
+        "url": "https://cleatz.com/public-betting/nfl/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "weather",
+        "label": "MySportsWeather: preliminary game forecasts",
+        "url": "https://mysportsweather.com/nfl",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "depth",
+        "label": "Lineup Field: listed starting quarterbacks",
+        "url": "https://lineupfield.com/starting-quarterbacks/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "depth2",
+        "label": "Scores and Stats: depth charts",
+        "url": "https://www.scoresandstats.com/blog/nfl-depth-charts",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "logs_away",
+        "label": "Statz: away team game-by-game closing lines",
+        "url": "https://statz.ai/nfl/teams/tampa-bay-buccaneers/ats",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "logs_home",
+        "label": "Statz: home team game-by-game closing lines",
+        "url": "https://statz.ai/nfl/teams/baltimore-ravens/ats",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "advanced",
+        "label": "The Stat Drop: 2026 team EPA/success rates",
+        "url": "https://www.thestatdrop.com/nfl/game/202612130rav/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "traditional",
+        "label": "Buccaneers: official Week 14 team comparison",
+        "url": "https://www.buccaneers.com/news/2026-game-preview-buccaneers-ravens-week-14",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "sos",
+        "label": "TeamRankings: opponent strength / power ratings",
+        "url": "https://www.teamrankings.com/nfl/matchup/buccaneers-ravens-week-14-2026/power-ratings",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "injury_1",
+        "label": "Injury report 1",
+        "url": "https://www.buccaneers.com/news/buccaneers-ravens-injury-report-dec-9-week-14-2026",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "injury_2",
+        "label": "Injury report 2",
+        "url": "https://www.buccaneers.com/team/injury-report/",
+        "retrieved_date": "2026-12-10"
+      }
+    ],
+    "quality": {
+      "status": "preliminary",
+      "missing_or_unsettled": [
+        "Final Friday injury designations and Sunday active lists not yet available.",
+        "Exact fresh-market executable prices not guaranteed; embedded sportsbook quotes and reference board differ in time.",
+        "Splits are provider-specific; sample sizes and customer mix unavailable.",
+        "No independently verified venue-specific EPA or success-rate values; season EPA shown separately from true venue scoring/ATS splits.",
+        "Opening total and takeaways/giveaways detail not verified; not supplied. Tampa/Baltimore turnover margin per game rounded from season totals."
+      ]
+    }
+  }
+}
