@@ -2,21 +2,21 @@
   "coverage": {
     "evaluable_by_type": {
       "passing": 1635,
-      "receiving": 14693,
-      "rushing": 6440,
+      "receiving": 14683,
+      "rushing": 6436,
       "spread": 8461,
       "team_opportunity": 1754,
       "team_total": 1658
     },
     "ledger_by_status": {
       "identity_unresolved": 3,
-      "inactive": 2127,
+      "inactive": 2141,
       "not_applicable": 374,
-      "pending_game": 5135,
-      "resolved": 34641
+      "pending_game": 5705,
+      "resolved": 34627
     },
     "non_production_skipped": 0,
-    "predictions_loaded": 42280
+    "predictions_loaded": 42850
   },
   "evaluation_mode": "production",
   "filters": {
@@ -1413,17 +1413,17 @@
       "receiving": {
         "candidate__depth_chart_rank": {
           "1": {
-            "bias": -0.9227071058190904,
+            "bias": -0.9674613267312173,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 2.3373854923894934,
-              "yards_mae": 24.405370277653446,
+              "targets_mae": 2.333501047981396,
+              "yards_mae": 24.388671082642375,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.23978360971413165
             },
-            "correlation": 0.5310747136663599,
+            "correlation": 0.531293888070489,
             "correlation_insufficient_sample": false,
-            "mae": 24.405370277653446,
+            "mae": 24.388671082642375,
             "market_direction": {
               "graded_n": 2877,
               "insufficient_sample": false,
@@ -1432,16 +1432,16 @@
               "push": 0,
               "under": 1430
             },
-            "median_absolute_error": 20.11531668086559,
-            "n": 4519,
-            "rmse": 32.60064348665029,
+            "median_absolute_error": 20.10086201373241,
+            "n": 4514,
+            "rmse": 32.592216506981956,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 4365,
               "non_zero_volume_yards_mae": 24.184046977815044,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 154,
-              "zero_volume_yards_mae": 30.678592380216067
+              "zero_volume_n": 149,
+              "zero_volume_yards_mae": 30.383196032785456
             }
           },
           "2": {
@@ -1509,17 +1509,17 @@
             }
           },
           "4": {
-            "bias": 0.21670500239876878,
+            "bias": 0.1816944844780198,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.325492089777493,
-              "yards_mae": 12.564775618519464,
+              "targets_mae": 1.32370007950892,
+              "yards_mae": 12.556195046266783,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.9039322181250795
             },
-            "correlation": 0.2893896248396434,
+            "correlation": 0.29148866413687585,
             "correlation_insufficient_sample": false,
-            "mae": 12.564775618519464,
+            "mae": 12.556195046266783,
             "market_direction": {
               "graded_n": 240,
               "insufficient_sample": false,
@@ -1528,16 +1528,16 @@
               "push": 0,
               "under": 120
             },
-            "median_absolute_error": 9.48839638152979,
-            "n": 2341,
-            "rmse": 17.706646024998854,
+            "median_absolute_error": 9.469761626155236,
+            "n": 2336,
+            "rmse": 17.708993421828993,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 1157,
               "non_zero_volume_yards_mae": 16.361171349147078,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1184,
-              "zero_volume_yards_mae": 8.854953101343591
+              "zero_volume_n": 1179,
+              "zero_volume_yards_mae": 8.822219149377396
             }
           },
           "5": {
@@ -1639,17 +1639,17 @@
         },
         "candidate__limited_history": {
           "false": {
-            "bias": -0.5469964977603681,
+            "bias": -0.5668261353398756,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.795611313618047,
-              "yards_mae": 18.248034159442163,
+              "targets_mae": 1.794079128134341,
+              "yards_mae": 18.24124756881422,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.3047747172411001
             },
-            "correlation": 0.5998106989431183,
+            "correlation": 0.6001365613645447,
             "correlation_insufficient_sample": false,
-            "mae": 18.248034159442163,
+            "mae": 18.24124756881422,
             "market_direction": {
               "graded_n": 5447,
               "insufficient_sample": false,
@@ -1658,32 +1658,32 @@
               "push": 0,
               "under": 2641
             },
-            "median_absolute_error": 12.291219053904545,
-            "n": 14420,
-            "rmse": 25.930564706502018,
+            "median_absolute_error": 12.273748043804035,
+            "n": 14410,
+            "rmse": 25.927294960911986,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 11152,
               "non_zero_volume_yards_mae": 20.443659740774383,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 3268,
-              "zero_volume_yards_mae": 10.755495455948457
+              "zero_volume_n": 3258,
+              "zero_volume_yards_mae": 10.702481288366005
             }
           }
         },
         "candidate__no_history": {
           "false": {
-            "bias": -0.8197968216550714,
+            "bias": -0.8441323270338175,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.8443287731478535,
-              "yards_mae": 18.88905639077198,
+              "targets_mae": 1.842507310500232,
+              "yards_mae": 18.881347216768656,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.26266722421606903
             },
-            "correlation": 0.6018463350577654,
+            "correlation": 0.6021827854787659,
             "correlation_insufficient_sample": false,
-            "mae": 18.88905639077198,
+            "mae": 18.881347216768656,
             "market_direction": {
               "graded_n": 4914,
               "insufficient_sample": false,
@@ -1692,16 +1692,16 @@
               "push": 0,
               "under": 2384
             },
-            "median_absolute_error": 12.868070288943382,
-            "n": 11864,
-            "rmse": 26.62940381476271,
+            "median_absolute_error": 12.86706159825141,
+            "n": 11854,
+            "rmse": 26.62611519006362,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 9620,
               "non_zero_volume_yards_mae": 20.632862670510807,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 2244,
-              "zero_volume_yards_mae": 11.413380628254973
+              "zero_volume_n": 2234,
+              "zero_volume_yards_mae": 11.339011198415873
             }
           },
           "true": {
@@ -1771,17 +1771,17 @@
             }
           },
           "true": {
-            "bias": -0.5614522405891346,
+            "bias": -0.5813056874605925,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.7953554964672822,
-              "yards_mae": 18.24662146356496,
+              "targets_mae": 1.7938220693150804,
+              "yards_mae": 18.239829178988053,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.307843719502023
             },
-            "correlation": 0.6000162566966871,
+            "correlation": 0.6003426206220062,
             "correlation_insufficient_sample": false,
-            "mae": 18.24662146356496,
+            "mae": 18.239829178988053,
             "market_direction": {
               "graded_n": 5444,
               "insufficient_sample": false,
@@ -1790,32 +1790,32 @@
               "push": 0,
               "under": 2638
             },
-            "median_absolute_error": 12.28823568562575,
-            "n": 14410,
-            "rmse": 25.932089333550824,
+            "median_absolute_error": 12.267920006799482,
+            "n": 14400,
+            "rmse": 25.92881856842824,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 11143,
               "non_zero_volume_yards_mae": 20.44611896030292,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 3267,
-              "zero_volume_yards_mae": 10.74463168512859
+              "zero_volume_n": 3257,
+              "zero_volume_yards_mae": 10.691567885407427
             }
           }
         },
         "candidate__starter_flag": {
           "false": {
-            "bias": -0.3755152092221093,
+            "bias": -0.38407883805405896,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.5483355319931509,
-              "yards_mae": 15.437711776026582,
+              "targets_mae": 1.5480251117449384,
+              "yards_mae": 15.437137853634228,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.34657318259474496
             },
-            "correlation": 0.5233799690118304,
+            "correlation": 0.5234091040878046,
             "correlation_insufficient_sample": false,
-            "mae": 15.437711776026582,
+            "mae": 15.437137853634228,
             "market_direction": {
               "graded_n": 2570,
               "insufficient_sample": false,
@@ -1824,30 +1824,30 @@
               "push": 0,
               "under": 1211
             },
-            "median_absolute_error": 10.450354362998612,
-            "n": 9901,
-            "rmse": 22.23071839432819,
+            "median_absolute_error": 10.445733228282595,
+            "n": 9896,
+            "rmse": 22.233212854306284,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 6787,
               "non_zero_volume_yards_mae": 18.038062232348974,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 3114,
-              "zero_volume_yards_mae": 9.770217059565276
+              "zero_volume_n": 3109,
+              "zero_volume_yards_mae": 9.759275596208239
             }
           },
           "true": {
-            "bias": -0.9227071058190904,
+            "bias": -0.9674613267312173,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 2.3373854923894934,
-              "yards_mae": 24.405370277653446,
+              "targets_mae": 2.333501047981396,
+              "yards_mae": 24.388671082642375,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.23978360971413165
             },
-            "correlation": 0.5310747136663599,
+            "correlation": 0.531293888070489,
             "correlation_insufficient_sample": false,
-            "mae": 24.405370277653446,
+            "mae": 24.388671082642375,
             "market_direction": {
               "graded_n": 2877,
               "insufficient_sample": false,
@@ -1856,32 +1856,32 @@
               "push": 0,
               "under": 1430
             },
-            "median_absolute_error": 20.11531668086559,
-            "n": 4519,
-            "rmse": 32.60064348665029,
+            "median_absolute_error": 20.10086201373241,
+            "n": 4514,
+            "rmse": 32.592216506981956,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 4365,
               "non_zero_volume_yards_mae": 24.184046977815044,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 154,
-              "zero_volume_yards_mae": 30.678592380216067
+              "zero_volume_n": 149,
+              "zero_volume_yards_mae": 30.383196032785456
             }
           }
         },
         "candidate__team_changed": {
           "false": {
-            "bias": -1.2592313207722399,
+            "bias": -1.2837226592695494,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.8150340917007708,
-              "yards_mae": 18.62819856671941,
+              "targets_mae": 1.8132039725303934,
+              "yards_mae": 18.62033829519608,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.4625063609422381
             },
-            "correlation": 0.6087703326172945,
+            "correlation": 0.6091474632174964,
             "correlation_insufficient_sample": false,
-            "mae": 18.62819856671941,
+            "mae": 18.62033829519608,
             "market_direction": {
               "graded_n": 4669,
               "insufficient_sample": false,
@@ -1890,16 +1890,16 @@
               "push": 0,
               "under": 2211
             },
-            "median_absolute_error": 12.515125415635062,
-            "n": 11968,
-            "rmse": 26.6718656651613,
+            "median_absolute_error": 12.487500799786586,
+            "n": 11958,
+            "rmse": 26.66864631954861,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 9285,
               "non_zero_volume_yards_mae": 20.936672332734044,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 2683,
-              "zero_volume_yards_mae": 10.6393133943578
+              "zero_volume_n": 2673,
+              "zero_volume_yards_mae": 10.574262149090488
             }
           },
           "true": {
@@ -1937,17 +1937,17 @@
         },
         "division_game": {
           "false": {
-            "bias": -1.254166320582549,
+            "bias": -1.2833808048436417,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.8508033005795623,
-              "yards_mae": 18.545931886448074,
+              "targets_mae": 1.8486555531036983,
+              "yards_mae": 18.5364720646703,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.5056333339075522
             },
-            "correlation": 0.6016380093517745,
+            "correlation": 0.6021080614739059,
             "correlation_insufficient_sample": false,
-            "mae": 18.545931886448074,
+            "mae": 18.5364720646703,
             "market_direction": {
               "graded_n": 3947,
               "insufficient_sample": false,
@@ -1956,16 +1956,16 @@
               "push": 0,
               "under": 1891
             },
-            "median_absolute_error": 12.437191837105843,
-            "n": 10033,
-            "rmse": 26.430891118370063,
+            "median_absolute_error": 12.420809534528537,
+            "n": 10023,
+            "rmse": 26.42677363678817,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 7766,
               "non_zero_volume_yards_mae": 20.855986569775286,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 2267,
-              "zero_volume_yards_mae": 10.63244063337352
+              "zero_volume_n": 2257,
+              "zero_volume_yards_mae": 10.555368986847439
             }
           },
           "true": {
@@ -2647,17 +2647,17 @@
         },
         "home_away": {
           "away": {
-            "bias": -0.881117261749158,
+            "bias": -0.9202835380207468,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.7849461245607534,
-              "yards_mae": 18.38916891893169,
+              "targets_mae": 1.7819403740241364,
+              "yards_mae": 18.37611060388579,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.34656612549484034
             },
-            "correlation": 0.5937121392940632,
+            "correlation": 0.5943812335057108,
             "correlation_insufficient_sample": false,
-            "mae": 18.38916891893169,
+            "mae": 18.37611060388579,
             "market_direction": {
               "graded_n": 2786,
               "insufficient_sample": false,
@@ -2666,16 +2666,16 @@
               "push": 0,
               "under": 1378
             },
-            "median_absolute_error": 12.164098360914503,
-            "n": 7391,
-            "rmse": 26.231419972535132,
+            "median_absolute_error": 12.112280857576849,
+            "n": 7381,
+            "rmse": 26.225514633701536,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 5722,
               "non_zero_volume_yards_mae": 20.769986063476615,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1669,
-              "zero_volume_yards_mae": 10.226774849976504
+              "zero_volume_n": 1659,
+              "zero_volume_yards_mae": 10.119476860800287
             }
           },
           "home": {
@@ -2713,17 +2713,17 @@
         },
         "market_input_available": {
           "false": {
-            "bias": 1.549094209257464,
+            "bias": 1.5202663191703076,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.52067117328874,
-              "yards_mae": 15.014692719046984,
+              "targets_mae": 1.5179680492578753,
+              "yards_mae": 15.000525251942722,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.05538676408022586
             },
-            "correlation": 0.58138187574809,
+            "correlation": 0.5823234978294723,
             "correlation_insufficient_sample": false,
-            "mae": 15.014692719046984,
+            "mae": 15.000525251942722,
             "market_direction": {
               "graded_n": 0,
               "insufficient_sample": true,
@@ -2732,16 +2732,16 @@
               "push": 0,
               "under": 0
             },
-            "median_absolute_error": 10.137950198407228,
-            "n": 9195,
-            "rmse": 20.916188778537816,
+            "median_absolute_error": 10.135145943291224,
+            "n": 9185,
+            "rmse": 20.903712173862587,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 6109,
               "non_zero_volume_yards_mae": 17.632605169713916,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 3086,
-              "zero_volume_yards_mae": 9.832311915053227
+              "zero_volume_n": 3076,
+              "zero_volume_yards_mae": 9.773159771557594
             }
           },
           "true": {
@@ -2779,17 +2779,17 @@
         },
         "neutral_site": {
           "false": {
-            "bias": -0.6328173138643673,
+            "bias": -0.653182785738293,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.8102515923382183,
-              "yards_mae": 18.343695447749948,
+              "targets_mae": 1.8086931193734632,
+              "yards_mae": 18.336814316643174,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.3201601799266086
             },
-            "correlation": 0.5987920155998402,
+            "correlation": 0.5991262299690426,
             "correlation_insufficient_sample": false,
-            "mae": 18.343695447749948,
+            "mae": 18.336814316643174,
             "market_direction": {
               "graded_n": 5298,
               "insufficient_sample": false,
@@ -2798,16 +2798,16 @@
               "push": 0,
               "under": 2556
             },
-            "median_absolute_error": 12.353146561680177,
-            "n": 14083,
-            "rmse": 26.071618707214306,
+            "median_absolute_error": 12.34509561267096,
+            "n": 14073,
+            "rmse": 26.068388745175806,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 10873,
               "non_zero_volume_yards_mae": 20.58170798176028,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 3210,
-              "zero_volume_yards_mae": 10.763038038935422
+              "zero_volume_n": 3200,
+              "zero_volume_yards_mae": 10.709086560137372
             }
           },
           "true": {
@@ -2877,17 +2877,17 @@
             }
           },
           "TE": {
-            "bias": 1.3163082887497497,
+            "bias": 1.2829355227083903,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.3823655358925364,
-              "yards_mae": 13.2725870801938,
+              "targets_mae": 1.3784639126255482,
+              "yards_mae": 13.249669262378605,
               "ypr_error_mean": null,
               "ypt_error_mean": 0.008897676263128818
             },
-            "correlation": 0.6227959383075902,
+            "correlation": 0.6245888180507165,
             "correlation_insufficient_sample": false,
-            "mae": 13.2725870801938,
+            "mae": 13.249669262378605,
             "market_direction": {
               "graded_n": 1431,
               "insufficient_sample": false,
@@ -2896,30 +2896,30 @@
               "push": 0,
               "under": 723
             },
-            "median_absolute_error": 8.104770230588722,
-            "n": 5723,
-            "rmse": 18.658403046591353,
+            "median_absolute_error": 8.100595998964982,
+            "n": 5718,
+            "rmse": 18.63001282291957,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 3621,
               "non_zero_volume_yards_mae": 16.299088902492134,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 2102,
-              "zero_volume_yards_mae": 8.058998546158278
+              "zero_volume_n": 2097,
+              "zero_volume_yards_mae": 7.984076264356918
             }
           },
           "WR": {
-            "bias": -2.899932468923613,
+            "bias": -2.914255469397205,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 2.1672274187214122,
-              "yards_mae": 23.574257241317127,
+              "targets_mae": 2.1672307344991895,
+              "yards_mae": 23.579406283878427,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.9449109852632115
             },
-            "correlation": 0.5345992709108581,
+            "correlation": 0.5342962128008448,
             "correlation_insufficient_sample": false,
-            "mae": 23.574257241317127,
+            "mae": 23.579406283878427,
             "market_direction": {
               "graded_n": 3043,
               "insufficient_sample": false,
@@ -2928,16 +2928,16 @@
               "push": 0,
               "under": 1445
             },
-            "median_absolute_error": 17.113442400120746,
-            "n": 6803,
-            "rmse": 32.22961148440008,
+            "median_absolute_error": 17.137757190835064,
+            "n": 6798,
+            "rmse": 32.238328628494116,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 5882,
               "non_zero_volume_yards_mae": 24.764296119951418,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 921,
-              "zero_volume_yards_mae": 15.974030657031898
+              "zero_volume_n": 916,
+              "zero_volume_yards_mae": 15.970757795034405
             }
           }
         },
@@ -3007,17 +3007,17 @@
             }
           },
           "2-4": {
-            "bias": 0.5868858373729601,
+            "bias": 0.5668070466952413,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.7750093949712074,
-              "yards_mae": 17.408512763873926,
+              "targets_mae": 1.7745224445915495,
+              "yards_mae": 17.40956136195091,
               "ypr_error_mean": null,
               "ypt_error_mean": 0.3540947122719164
             },
-            "correlation": 0.1631408410811346,
+            "correlation": 0.16231473905545749,
             "correlation_insufficient_sample": false,
-            "mae": 17.408512763873926,
+            "mae": 17.40956136195091,
             "market_direction": {
               "graded_n": 1574,
               "insufficient_sample": false,
@@ -3026,30 +3026,30 @@
               "push": 0,
               "under": 764
             },
-            "median_absolute_error": 14.773962858578283,
-            "n": 3986,
-            "rmse": 22.886347190036478,
+            "median_absolute_error": 14.770159617320976,
+            "n": 3981,
+            "rmse": 22.89318127399575,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 3445,
               "non_zero_volume_yards_mae": 17.267041271733554,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 541,
-              "zero_volume_yards_mae": 18.309380213825065
+              "zero_volume_n": 536,
+              "zero_volume_yards_mae": 18.325572016426303
             }
           },
           "4-6": {
-            "bias": -0.13793155897335324,
+            "bias": -0.20224866139644093,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 2.1353211408585606,
-              "yards_mae": 23.588802518980135,
+              "targets_mae": 2.129300133126155,
+              "yards_mae": 23.56300284200827,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.20681268948558804
             },
-            "correlation": 0.13789006723781058,
+            "correlation": 0.13972857319118634,
             "correlation_insufficient_sample": false,
-            "mae": 23.588802518980135,
+            "mae": 23.56300284200827,
             "market_direction": {
               "graded_n": 1861,
               "insufficient_sample": false,
@@ -3058,16 +3058,16 @@
               "push": 0,
               "under": 920
             },
-            "median_absolute_error": 21.143641500436487,
-            "n": 3085,
-            "rmse": 30.104603795359594,
+            "median_absolute_error": 21.132799544138564,
+            "n": 3080,
+            "rmse": 30.08700593392831,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 3012,
               "non_zero_volume_yards_mae": 23.343944014448525,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 73,
-              "zero_volume_yards_mae": 33.69173150047514
+              "zero_volume_n": 68,
+              "zero_volume_yards_mae": 33.26602032156532
             }
           },
           "6-8": {
@@ -3169,17 +3169,17 @@
             }
           },
           "projected": {
-            "bias": -0.7934605700379698,
+            "bias": -0.8173091193340795,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.8429755460529835,
-              "yards_mae": 18.86936012140127,
+              "targets_mae": 1.8411877801865497,
+              "yards_mae": 18.86178200710015,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.25970581321867314
             },
-            "correlation": 0.6018724619993603,
+            "correlation": 0.6022019880832046,
             "correlation_insufficient_sample": false,
-            "mae": 18.86936012140127,
+            "mae": 18.86178200710015,
             "market_direction": {
               "graded_n": 4963,
               "insufficient_sample": false,
@@ -3188,16 +3188,16 @@
               "push": 0,
               "under": 2405
             },
-            "median_absolute_error": 12.867274060140522,
-            "n": 12095,
-            "rmse": 26.604689924939134,
+            "median_absolute_error": 12.853700450226228,
+            "n": 12085,
+            "rmse": 26.601440705898128,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 9811,
               "non_zero_volume_yards_mae": 20.606297299153187,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 2284,
-              "zero_volume_yards_mae": 11.408287156898345
+              "zero_volume_n": 2274,
+              "zero_volume_yards_mae": 11.335203497718874
             }
           }
         },
@@ -3235,17 +3235,17 @@
             }
           },
           "10-14": {
-            "bias": -0.593149323073448,
+            "bias": -0.6691468285896031,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.8413125163890232,
-              "yards_mae": 18.878394727314316,
+              "targets_mae": 1.8355712044420007,
+              "yards_mae": 18.85410073759844,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.6905323114064834
             },
-            "correlation": 0.5763343742054361,
+            "correlation": 0.5775613592073366,
             "correlation_insufficient_sample": false,
-            "mae": 18.878394727314316,
+            "mae": 18.85410073759844,
             "market_direction": {
               "graded_n": 1981,
               "insufficient_sample": false,
@@ -3254,16 +3254,16 @@
               "push": 0,
               "under": 934
             },
-            "median_absolute_error": 12.603189457082483,
-            "n": 3776,
-            "rmse": 26.81326687376343,
+            "median_absolute_error": 12.487500799786586,
+            "n": 3766,
+            "rmse": 26.803471849295004,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 2920,
               "non_zero_volume_yards_mae": 21.162252879273463,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 856,
-              "zero_volume_yards_mae": 11.08766364820146
+              "zero_volume_n": 846,
+              "zero_volume_yards_mae": 10.887429042928304
             }
           },
           "5-9": {
@@ -3333,33 +3333,33 @@
             }
           },
           "2": {
-            "bias": 1.123570855170758,
+            "bias": 1.0880843324054115,
             "component": {
-              "carries_mae": 3.8076599276858305,
-              "yards_mae": 19.100475788848186,
+              "carries_mae": 3.80659882367593,
+              "yards_mae": 19.101583474599227,
               "ypc_error_mean": 0.5094708250916671
             },
-            "correlation": 0.29351515345550616,
+            "correlation": 0.293342882974791,
             "correlation_insufficient_sample": false,
-            "mae": 19.100475788848186,
+            "mae": 19.101583474599227,
             "market_direction": {
-              "graded_n": 726,
+              "graded_n": 722,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 348,
               "push": 0,
-              "under": 378
+              "under": 374
             },
             "median_absolute_error": 13.189551252139221,
-            "n": 1969,
-            "rmse": 26.79093088630909,
+            "n": 1965,
+            "rmse": 26.805113573384954,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 1474,
               "non_zero_volume_yards_mae": 21.333203546659686,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 495,
-              "zero_volume_yards_mae": 12.451908687809615
+              "zero_volume_n": 491,
+              "zero_volume_yards_mae": 12.402178207354723
             }
           },
           "3": {
@@ -3455,33 +3455,33 @@
         },
         "candidate__limited_history": {
           "false": {
-            "bias": -0.0637200080108789,
+            "bias": -0.07551231020952258,
             "component": {
-              "carries_mae": 3.6842249624700303,
-              "yards_mae": 19.50984025736003,
+              "carries_mae": 3.683816664616909,
+              "yards_mae": 19.51044413012362,
               "ypc_error_mean": 0.29771306744941645
             },
-            "correlation": 0.5989729693234553,
+            "correlation": 0.5989123101526801,
             "correlation_insufficient_sample": false,
-            "mae": 19.50984025736003,
+            "mae": 19.51044413012362,
             "market_direction": {
-              "graded_n": 2893,
+              "graded_n": 2889,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 1331,
               "push": 0,
-              "under": 1562
+              "under": 1558
             },
             "median_absolute_error": 13.435766895375087,
-            "n": 6320,
-            "rmse": 27.8528273779656,
+            "n": 6316,
+            "rmse": 27.85773197765299,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 4919,
               "non_zero_volume_yards_mae": 21.642688524397386,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1401,
-              "zero_volume_yards_mae": 12.021274500359606
+              "zero_volume_n": 1397,
+              "zero_volume_yards_mae": 12.002562830600723
             }
           }
         },
@@ -3517,65 +3517,65 @@
             }
           },
           "true": {
-            "bias": -1.2659339725651828,
+            "bias": -1.3985243346803173,
             "component": {
-              "carries_mae": 4.270893325262264,
-              "yards_mae": 18.11185402694315,
+              "carries_mae": 4.2705051383238875,
+              "yards_mae": 18.108880975861517,
               "ypc_error_mean": 0.5411543906368057
             },
-            "correlation": -3.2093606734331676e-16,
+            "correlation": -2.5330648306260373e-16,
             "correlation_insufficient_sample": false,
-            "mae": 18.11185402694315,
+            "mae": 18.108880975861517,
             "market_direction": {
-              "graded_n": 206,
+              "graded_n": 202,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 97,
               "push": 0,
-              "under": 109
+              "under": 105
             },
             "median_absolute_error": 18.556325163647436,
-            "n": 602,
-            "rmse": 24.468120835233144,
+            "n": 598,
+            "rmse": 24.502862824502568,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 426,
               "non_zero_volume_yards_mae": 17.928222759196874,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 176,
-              "zero_volume_yards_mae": 18.556325163647358
+              "zero_volume_n": 172,
+              "zero_volume_yards_mae": 18.55632516364736
             }
           }
         },
         "candidate__role_conflict": {
           "false": {
-            "bias": -0.3603246875549009,
+            "bias": -0.40525734753400383,
             "component": {
-              "carries_mae": 3.8565145498154103,
-              "yards_mae": 18.03768624104227,
+              "carries_mae": 3.855392429333856,
+              "yards_mae": 18.0364543196109,
               "ypc_error_mean": 0.5853457746200572
             },
-            "correlation": 0.28920008700161876,
+            "correlation": 0.28931619692987176,
             "correlation_insufficient_sample": false,
-            "mae": 18.03768624104227,
+            "mae": 18.0364543196109,
             "market_direction": {
-              "graded_n": 475,
+              "graded_n": 471,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 237,
               "push": 0,
-              "under": 238
+              "under": 234
             },
             "median_absolute_error": 14.313927775186592,
-            "n": 1688,
-            "rmse": 25.779459318092012,
+            "n": 1684,
+            "rmse": 25.794208568984494,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 1146,
               "non_zero_volume_yards_mae": 19.807372048293193,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 542,
-              "zero_volume_yards_mae": 14.29587824268509
+              "zero_volume_n": 538,
+              "zero_volume_yards_mae": 14.264202057399123
             }
           },
           "true": {
@@ -3641,65 +3641,65 @@
             }
           },
           "true": {
-            "bias": -0.0731786660289788,
+            "bias": -0.08500880022785252,
             "component": {
-              "carries_mae": 3.6910491466659465,
-              "yards_mae": 19.541685536165343,
+              "carries_mae": 3.6906440803850242,
+              "yards_mae": 19.54231126112011,
               "ypc_error_mean": 0.29845995977987566
             },
-            "correlation": 0.5984488863837932,
+            "correlation": 0.5983873511002186,
             "correlation_insufficient_sample": false,
-            "mae": 19.541685536165343,
+            "mae": 19.54231126112011,
             "market_direction": {
-              "graded_n": 2890,
+              "graded_n": 2886,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 1330,
               "push": 0,
-              "under": 1560
+              "under": 1556
             },
             "median_absolute_error": 13.453922153190078,
-            "n": 6303,
-            "rmse": 27.883952092265588,
+            "n": 6299,
+            "rmse": 27.888884189428598,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 4910,
               "non_zero_volume_yards_mae": 21.666536178015264,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1393,
-              "zero_volume_yards_mae": 12.052082771280924
+              "zero_volume_n": 1389,
+              "zero_volume_yards_mae": 12.03335205164848
             }
           }
         },
         "candidate__starter_flag": {
           "false": {
-            "bias": 3.043144237506112,
+            "bias": 3.024925586976293,
             "component": {
-              "carries_mae": 3.4553194174678636,
-              "yards_mae": 16.671509049888062,
+              "carries_mae": 3.454293454044396,
+              "yards_mae": 16.6692955253857,
               "ypc_error_mean": 0.5486068755196344
             },
-            "correlation": 0.3308295530193398,
+            "correlation": 0.33090658402809264,
             "correlation_insufficient_sample": false,
-            "mae": 16.671509049888062,
+            "mae": 16.6692955253857,
             "market_direction": {
-              "graded_n": 845,
+              "graded_n": 841,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 409,
               "push": 0,
-              "under": 436
+              "under": 432
             },
-            "median_absolute_error": 12.213016323604037,
-            "n": 3410,
-            "rmse": 23.68701513002926,
+            "median_absolute_error": 12.189589632103937,
+            "n": 3406,
+            "rmse": 23.6923874242775,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 2131,
               "non_zero_volume_yards_mae": 19.744304606086995,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1279,
-              "zero_volume_yards_mae": 11.551784788543252
+              "zero_volume_n": 1275,
+              "zero_volume_yards_mae": 11.529809759915475
             }
           },
           "true": {
@@ -3735,33 +3735,33 @@
         },
         "candidate__team_changed": {
           "false": {
-            "bias": -0.17695654397152666,
+            "bias": -0.1915804953435943,
             "component": {
-              "carries_mae": 3.6229635068152115,
-              "yards_mae": 19.339204826893013,
+              "carries_mae": 3.6224124031729525,
+              "yards_mae": 19.339815974171113,
               "ypc_error_mean": 0.22148886552134253
             },
-            "correlation": 0.6169423552430784,
+            "correlation": 0.616863660015375,
             "correlation_insufficient_sample": false,
-            "mae": 19.339204826893013,
+            "mae": 19.339815974171113,
             "market_direction": {
-              "graded_n": 2468,
+              "graded_n": 2464,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 1145,
               "push": 0,
-              "under": 1323
+              "under": 1319
             },
-            "median_absolute_error": 13.356808002924787,
-            "n": 5128,
-            "rmse": 27.621181232701346,
+            "median_absolute_error": 13.320127277009293,
+            "n": 5124,
+            "rmse": 27.62709580740419,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 4063,
               "non_zero_volume_yards_mae": 21.525915132283586,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1065,
-              "zero_volume_yards_mae": 10.996853680599854
+              "zero_volume_n": 1061,
+              "zero_volume_yards_mae": 10.968354259363107
             }
           },
           "true": {
@@ -3797,33 +3797,33 @@
         },
         "division_game": {
           "false": {
-            "bias": 0.4617520468021248,
+            "bias": 0.44531737548800543,
             "component": {
-              "carries_mae": 3.632348917037374,
-              "yards_mae": 19.08916005913683,
+              "carries_mae": 3.6317162391486244,
+              "yards_mae": 19.089644014536912,
               "ypc_error_mean": 0.3244083400319568
             },
-            "correlation": 0.6131766458995243,
+            "correlation": 0.613098059148547,
             "correlation_insufficient_sample": false,
-            "mae": 19.08916005913683,
+            "mae": 19.089644014536912,
             "market_direction": {
-              "graded_n": 2114,
+              "graded_n": 2110,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 969,
               "push": 0,
-              "under": 1145
+              "under": 1141
             },
-            "median_absolute_error": 13.328632613897824,
-            "n": 4408,
-            "rmse": 26.75605466892384,
+            "median_absolute_error": 13.320127277009293,
+            "n": 4404,
+            "rmse": 26.762360260493512,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 3416,
               "non_zero_volume_yards_mae": 21.304013753885894,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 992,
-              "zero_volume_yards_mae": 11.46220419092796
+              "zero_volume_n": 988,
+              "zero_volume_yards_mae": 11.433483053386588
             }
           },
           "true": {
@@ -3859,33 +3859,33 @@
         },
         "edge_bucket": {
           "-15..-7.5": {
-            "bias": -9.022023988549744,
+            "bias": -9.390965114331642,
             "component": {
-              "carries_mae": 4.329707580324312,
-              "yards_mae": 22.50204958520435,
+              "carries_mae": 4.329718019224307,
+              "yards_mae": 22.554835196195075,
               "ypc_error_mean": -0.11768510166168103
             },
-            "correlation": 0.6350493892348805,
+            "correlation": 0.6313857327298754,
             "correlation_insufficient_sample": false,
-            "mae": 22.50204958520435,
+            "mae": 22.554835196195075,
             "market_direction": {
-              "graded_n": 303,
+              "graded_n": 299,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 135,
               "push": 0,
-              "under": 168
+              "under": 164
             },
             "median_absolute_error": 16.95683958438763,
-            "n": 303,
-            "rmse": 29.978241558551048,
+            "n": 299,
+            "rmse": 30.10167975898111,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 287,
               "non_zero_volume_yards_mae": 23.309255640643507,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 16,
-              "zero_volume_yards_mae": 8.022790965764443
+              "zero_volume_n": 12,
+              "zero_volume_yards_mae": 4.511612899803443
             }
           },
           "-22.5..-15": {
@@ -4401,33 +4401,33 @@
             }
           },
           "jkb_under": {
-            "bias": -16.90392474014904,
+            "bias": -17.014651515804925,
             "component": {
-              "carries_mae": 5.2239201309424,
-              "yards_mae": 28.369224330693257,
+              "carries_mae": 5.226714800289449,
+              "yards_mae": 28.399865702018925,
               "ypc_error_mean": 0.005746522181146904
             },
-            "correlation": 0.5198041252907447,
+            "correlation": 0.5186844458612624,
             "correlation_insufficient_sample": false,
-            "mae": 28.369224330693257,
+            "mae": 28.399865702018925,
             "market_direction": {
-              "graded_n": 1285,
+              "graded_n": 1281,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 611,
               "push": 0,
-              "under": 674
+              "under": 670
             },
             "median_absolute_error": 18.14267691824593,
-            "n": 1285,
-            "rmse": 39.43252301549939,
+            "n": 1281,
+            "rmse": 39.4804255483408,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 1247,
               "non_zero_volume_yards_mae": 28.90973481971127,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 38,
-              "zero_volume_yards_mae": 10.63194591475947
+              "zero_volume_n": 34,
+              "zero_volume_yards_mae": 9.69966600312559
             }
           }
         },
@@ -4463,33 +4463,33 @@
             }
           },
           "home": {
-            "bias": -0.44720230477465583,
+            "bias": -0.4710835834028959,
             "component": {
-              "carries_mae": 3.6899835700817536,
-              "yards_mae": 19.54333874424307,
+              "carries_mae": 3.689180624806895,
+              "yards_mae": 19.544579100612022,
               "ypc_error_mean": 0.18286952135464973
             },
-            "correlation": 0.5923138098607782,
+            "correlation": 0.5921821884834447,
             "correlation_insufficient_sample": false,
-            "mae": 19.54333874424307,
+            "mae": 19.544579100612022,
             "market_direction": {
-              "graded_n": 1474,
+              "graded_n": 1470,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 674,
               "push": 0,
-              "under": 800
+              "under": 796
             },
             "median_absolute_error": 13.10614230655925,
-            "n": 3187,
-            "rmse": 28.406766155578303,
+            "n": 3183,
+            "rmse": 28.41699686411892,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 2500,
               "non_zero_volume_yards_mae": 21.51113022778194,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 687,
-              "zero_volume_yards_mae": 12.382525485367998
+              "zero_volume_n": 683,
+              "zero_volume_yards_mae": 12.346368532640154
             }
           }
         },
@@ -4525,65 +4525,65 @@
             }
           },
           "true": {
-            "bias": -3.28716268309404,
+            "bias": -3.3171263152569215,
             "component": {
-              "carries_mae": 4.127762703010913,
-              "yards_mae": 23.327674399083634,
+              "carries_mae": 4.127486757099336,
+              "yards_mae": 23.334219459763244,
               "ypc_error_mean": 0.15979908215523556
             },
-            "correlation": 0.5321869406455042,
+            "correlation": 0.5317091438428712,
             "correlation_insufficient_sample": false,
-            "mae": 23.327674399083634,
+            "mae": 23.334219459763244,
             "market_direction": {
-              "graded_n": 2920,
+              "graded_n": 2916,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 1346,
               "push": 0,
-              "under": 1574
+              "under": 1570
             },
             "median_absolute_error": 15.931141429715318,
-            "n": 2920,
-            "rmse": 32.341856882989795,
+            "n": 2916,
+            "rmse": 32.35673347476572,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 2780,
               "non_zero_volume_yards_mae": 23.718263564777317,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 140,
-              "zero_volume_yards_mae": 15.571689537452906
+              "zero_volume_n": 136,
+              "zero_volume_yards_mae": 15.483906136682476
             }
           }
         },
         "neutral_site": {
           "false": {
-            "bias": -0.047743998701024463,
+            "bias": -0.0598108507602743,
             "component": {
-              "carries_mae": 3.717259239954217,
-              "yards_mae": 19.6477361076228,
+              "carries_mae": 3.7168625037566527,
+              "yards_mae": 19.64844401159165,
               "ypc_error_mean": 0.32660830620590997
             },
-            "correlation": 0.5952722953900863,
+            "correlation": 0.5952076152742134,
             "correlation_insufficient_sample": false,
-            "mae": 19.6477361076228,
+            "mae": 19.64844401159165,
             "market_direction": {
-              "graded_n": 2793,
+              "graded_n": 2789,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 1286,
               "push": 0,
-              "under": 1507
+              "under": 1503
             },
-            "median_absolute_error": 13.551855279605235,
-            "n": 6171,
-            "rmse": 28.086482775906937,
+            "median_absolute_error": 13.546077846809922,
+            "n": 6167,
+            "rmse": 28.091614978409,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 4794,
               "non_zero_volume_yards_mae": 21.78142315633195,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1377,
-              "zero_volume_yards_mae": 12.219344160264535
+              "zero_volume_n": 1373,
+              "zero_volume_yards_mae": 12.200882453044189
             }
           },
           "true": {
@@ -4649,33 +4649,33 @@
             }
           },
           "RB": {
-            "bias": -1.2310131506429165,
+            "bias": -1.2480308572129364,
             "component": {
-              "carries_mae": 4.285985004555785,
-              "yards_mae": 22.02966744209688,
+              "carries_mae": 4.285948072912704,
+              "yards_mae": 22.032654621007605,
               "ypc_error_mean": 0.3991368828103729
             },
-            "correlation": 0.5727721431690538,
+            "correlation": 0.5725969550408402,
             "correlation_insufficient_sample": false,
-            "mae": 22.02966744209688,
+            "mae": 22.032654621007605,
             "market_direction": {
-              "graded_n": 2012,
+              "graded_n": 2008,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 977,
               "push": 0,
-              "under": 1035
+              "under": 1031
             },
-            "median_absolute_error": 16.10329378368171,
-            "n": 4655,
-            "rmse": 30.978839394837763,
+            "median_absolute_error": 16.102781925651392,
+            "n": 4651,
+            "rmse": 30.98737986471932,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 3708,
               "non_zero_volume_yards_mae": 24.57706644008533,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 947,
-              "zero_volume_yards_mae": 12.055268831176159
+              "zero_volume_n": 943,
+              "zero_volume_yards_mae": 12.02769277038095
             }
           }
         },
@@ -4771,33 +4771,33 @@
             }
           },
           "4-8": {
-            "bias": -0.6850472825877107,
+            "bias": -0.7242354138427721,
             "component": {
-              "carries_mae": 4.036350030355564,
-              "yards_mae": 20.816558246809404,
+              "carries_mae": 4.035754150025229,
+              "yards_mae": 20.821161572844357,
               "ypc_error_mean": 0.4328834662542959
             },
-            "correlation": 0.029343249785996662,
+            "correlation": 0.02778389799210763,
             "correlation_insufficient_sample": false,
-            "mae": 20.816558246809404,
+            "mae": 20.821161572844357,
             "market_direction": {
-              "graded_n": 864,
+              "graded_n": 860,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 365,
               "push": 0,
-              "under": 499
+              "under": 495
             },
             "median_absolute_error": 18.556325163647436,
-            "n": 1968,
-            "rmse": 27.47704913380543,
+            "n": 1964,
+            "rmse": 27.492264104089664,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 1612,
               "non_zero_volume_yards_mae": 20.566269737314897,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 356,
-              "zero_volume_yards_mae": 21.94988711564412
+              "zero_volume_n": 352,
+              "zero_volume_yards_mae": 21.98845031964408
             }
           },
           "8-12": {
@@ -4833,33 +4833,33 @@
         },
         "role_status": {
           "eligible_insufficient_history": {
-            "bias": -1.3489035945224925,
+            "bias": -1.4798590468788735,
             "component": {
-              "carries_mae": 4.279538859163206,
-              "yards_mae": 18.12473222911728,
+              "carries_mae": 4.279213935390927,
+              "yards_mae": 18.121892801916427,
               "ypc_error_mean": 0.5395417981400368
             },
-            "correlation": 1.316824620692055e-16,
+            "correlation": -2.833745183417744e-16,
             "correlation_insufficient_sample": false,
-            "mae": 18.12473222911728,
+            "mae": 18.121892801916427,
             "market_direction": {
-              "graded_n": 207,
+              "graded_n": 203,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 98,
               "push": 0,
-              "under": 109
+              "under": 105
             },
             "median_absolute_error": 18.556325163647436,
-            "n": 612,
-            "rmse": 24.442143982398363,
+            "n": 608,
+            "rmse": 24.476180468848547,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 433,
               "non_zero_volume_yards_mae": 17.946313902833545,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 179,
-              "zero_volume_yards_mae": 18.556325163647355
+              "zero_volume_n": 175,
+              "zero_volume_yards_mae": 18.556325163647358
             }
           },
           "projected": {
@@ -4925,33 +4925,33 @@
             }
           },
           "10-14": {
-            "bias": -0.005908711919842031,
+            "bias": -0.05266496853336154,
             "component": {
-              "carries_mae": 3.864426127796027,
-              "yards_mae": 21.175250339493612,
+              "carries_mae": 3.8632560997236,
+              "yards_mae": 21.181847128349645,
               "ypc_error_mean": 0.47281572098356656
             },
-            "correlation": 0.5582704864957142,
+            "correlation": 0.5579561216669995,
             "correlation_insufficient_sample": false,
-            "mae": 21.175250339493612,
+            "mae": 21.181847128349645,
             "market_direction": {
-              "graded_n": 939,
+              "graded_n": 935,
               "insufficient_sample": false,
               "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
               "over": 446,
               "push": 0,
-              "under": 493
+              "under": 489
             },
-            "median_absolute_error": 14.446630056836973,
-            "n": 1592,
-            "rmse": 30.45540686770389,
+            "median_absolute_error": 14.348145434205875,
+            "n": 1588,
+            "rmse": 30.47951462076507,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 1201,
               "non_zero_volume_yards_mae": 23.928103495403345,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 391,
-              "zero_volume_yards_mae": 12.719555607402606
+              "zero_volume_n": 387,
+              "zero_volume_yards_mae": 12.659227239896197
             }
           },
           "5-9": {
@@ -6720,17 +6720,17 @@
       {
         "fitted_model_hash": "8451d69f40e5f920b1f7c588f1a4a720e862834f5bcd6da8ce5a57cd98593413",
         "metrics": {
-          "bias": -0.5248512311745731,
+          "bias": -0.5442970954294837,
           "component": {
             "receptions_mae": null,
-            "targets_mae": 1.7934292667071035,
-            "yards_mae": 18.22766720390255,
+            "targets_mae": 1.791924082937485,
+            "yards_mae": 18.22099292476994,
             "ypr_error_mean": null,
             "ypt_error_mean": -0.30557629267600556
           },
-          "correlation": 0.6000861638070728,
+          "correlation": 0.6004058665257955,
           "correlation_insufficient_sample": false,
-          "mae": 18.22766720390255,
+          "mae": 18.22099292476994,
           "market_direction": {
             "graded_n": 5498,
             "insufficient_sample": false,
@@ -6739,16 +6739,16 @@
             "push": 0,
             "under": 2662
           },
-          "median_absolute_error": 12.282200439255893,
-          "n": 14693,
-          "rmse": 25.901394165481893,
+          "median_absolute_error": 12.263593568743513,
+          "n": 14683,
+          "rmse": 25.898161722852134,
           "small_sample": false,
           "volume_decomposition": {
             "non_zero_volume_n": 11363,
             "non_zero_volume_yards_mae": 20.418178553875727,
             "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-            "zero_volume_n": 3330,
-            "zero_volume_yards_mae": 10.75295835412911
+            "zero_volume_n": 3320,
+            "zero_volume_yards_mae": 10.700926568285187
           }
         },
         "model_name": "nfl-receiving-targets-x-shrunk-ypt",
@@ -6758,33 +6758,33 @@
       {
         "fitted_model_hash": "bf98f3949e344d12a9e14f684db82cb0772bc431d785b055a95e049006678988",
         "metrics": {
-          "bias": -0.0751843652798566,
+          "bias": -0.08676392371921475,
           "component": {
-            "carries_mae": 3.6843657479889007,
-            "yards_mae": 19.48827737097861,
+            "carries_mae": 3.6839651503975026,
+            "yards_mae": 19.488856583040345,
             "ypc_error_mean": 0.29710158985220664
           },
-          "correlation": 0.6005193976402265,
+          "correlation": 0.600459963864589,
           "correlation_insufficient_sample": false,
-          "mae": 19.48827737097861,
+          "mae": 19.488856583040345,
           "market_direction": {
-            "graded_n": 2920,
+            "graded_n": 2916,
             "insufficient_sample": false,
             "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
             "over": 1346,
             "push": 0,
-            "under": 1574
+            "under": 1570
           },
           "median_absolute_error": 13.435766895375087,
-          "n": 6440,
-          "rmse": 27.80542289945535,
+          "n": 6436,
+          "rmse": 27.810214782459735,
           "small_sample": false,
           "volume_decomposition": {
             "non_zero_volume_n": 5013,
             "non_zero_volume_yards_mae": 21.610147581299252,
             "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-            "zero_volume_n": 1427,
-            "zero_volume_yards_mae": 12.034223156305753
+            "zero_volume_n": 1423,
+            "zero_volume_yards_mae": 12.015889770480477
           }
         },
         "model_name": "nfl-rushing-carries-x-shrunk-ypc",
@@ -7022,17 +7022,17 @@
       },
       {
         "metrics": {
-          "bias": -0.5248512311745731,
+          "bias": -0.5442970954294837,
           "component": {
             "receptions_mae": null,
-            "targets_mae": 1.7934292667071035,
-            "yards_mae": 18.22766720390255,
+            "targets_mae": 1.791924082937485,
+            "yards_mae": 18.22099292476994,
             "ypr_error_mean": null,
             "ypt_error_mean": -0.30557629267600556
           },
-          "correlation": 0.6000861638070728,
+          "correlation": 0.6004058665257955,
           "correlation_insufficient_sample": false,
-          "mae": 18.22766720390255,
+          "mae": 18.22099292476994,
           "market_direction": {
             "graded_n": 5498,
             "insufficient_sample": false,
@@ -7041,16 +7041,16 @@
             "push": 0,
             "under": 2662
           },
-          "median_absolute_error": 12.282200439255893,
-          "n": 14693,
-          "rmse": 25.901394165481893,
+          "median_absolute_error": 12.263593568743513,
+          "n": 14683,
+          "rmse": 25.898161722852134,
           "small_sample": false,
           "volume_decomposition": {
             "non_zero_volume_n": 11363,
             "non_zero_volume_yards_mae": 20.418178553875727,
             "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-            "zero_volume_n": 3330,
-            "zero_volume_yards_mae": 10.75295835412911
+            "zero_volume_n": 3320,
+            "zero_volume_yards_mae": 10.700926568285187
           }
         },
         "model_name": "nfl-receiving-targets-x-shrunk-ypt",
@@ -7059,33 +7059,33 @@
       },
       {
         "metrics": {
-          "bias": -0.0751843652798566,
+          "bias": -0.08676392371921475,
           "component": {
-            "carries_mae": 3.6843657479889007,
-            "yards_mae": 19.48827737097861,
+            "carries_mae": 3.6839651503975026,
+            "yards_mae": 19.488856583040345,
             "ypc_error_mean": 0.29710158985220664
           },
-          "correlation": 0.6005193976402265,
+          "correlation": 0.600459963864589,
           "correlation_insufficient_sample": false,
-          "mae": 19.48827737097861,
+          "mae": 19.488856583040345,
           "market_direction": {
-            "graded_n": 2920,
+            "graded_n": 2916,
             "insufficient_sample": false,
             "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
             "over": 1346,
             "push": 0,
-            "under": 1574
+            "under": 1570
           },
           "median_absolute_error": 13.435766895375087,
-          "n": 6440,
-          "rmse": 27.80542289945535,
+          "n": 6436,
+          "rmse": 27.810214782459735,
           "small_sample": false,
           "volume_decomposition": {
             "non_zero_volume_n": 5013,
             "non_zero_volume_yards_mae": 21.610147581299252,
             "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-            "zero_volume_n": 1427,
-            "zero_volume_yards_mae": 12.034223156305753
+            "zero_volume_n": 1423,
+            "zero_volume_yards_mae": 12.015889770480477
           }
         },
         "model_name": "nfl-rushing-carries-x-shrunk-ypc",
@@ -7285,17 +7285,17 @@
         }
       },
       "receiving": {
-        "bias": -0.5248512311745731,
+        "bias": -0.5442970954294837,
         "component": {
           "receptions_mae": null,
-          "targets_mae": 1.7934292667071035,
-          "yards_mae": 18.22766720390255,
+          "targets_mae": 1.791924082937485,
+          "yards_mae": 18.22099292476994,
           "ypr_error_mean": null,
           "ypt_error_mean": -0.30557629267600556
         },
-        "correlation": 0.6000861638070728,
+        "correlation": 0.6004058665257955,
         "correlation_insufficient_sample": false,
-        "mae": 18.22766720390255,
+        "mae": 18.22099292476994,
         "market_direction": {
           "graded_n": 5498,
           "insufficient_sample": false,
@@ -7304,46 +7304,46 @@
           "push": 0,
           "under": 2662
         },
-        "median_absolute_error": 12.282200439255893,
-        "n": 14693,
-        "rmse": 25.901394165481893,
+        "median_absolute_error": 12.263593568743513,
+        "n": 14683,
+        "rmse": 25.898161722852134,
         "small_sample": false,
         "volume_decomposition": {
           "non_zero_volume_n": 11363,
           "non_zero_volume_yards_mae": 20.418178553875727,
           "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-          "zero_volume_n": 3330,
-          "zero_volume_yards_mae": 10.75295835412911
+          "zero_volume_n": 3320,
+          "zero_volume_yards_mae": 10.700926568285187
         }
       },
       "rushing": {
-        "bias": -0.0751843652798566,
+        "bias": -0.08676392371921475,
         "component": {
-          "carries_mae": 3.6843657479889007,
-          "yards_mae": 19.48827737097861,
+          "carries_mae": 3.6839651503975026,
+          "yards_mae": 19.488856583040345,
           "ypc_error_mean": 0.29710158985220664
         },
-        "correlation": 0.6005193976402265,
+        "correlation": 0.600459963864589,
         "correlation_insufficient_sample": false,
-        "mae": 19.48827737097861,
+        "mae": 19.488856583040345,
         "market_direction": {
-          "graded_n": 2920,
+          "graded_n": 2916,
           "insufficient_sample": false,
           "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
           "over": 1346,
           "push": 0,
-          "under": 1574
+          "under": 1570
         },
         "median_absolute_error": 13.435766895375087,
-        "n": 6440,
-        "rmse": 27.80542289945535,
+        "n": 6436,
+        "rmse": 27.810214782459735,
         "small_sample": false,
         "volume_decomposition": {
           "non_zero_volume_n": 5013,
           "non_zero_volume_yards_mae": 21.610147581299252,
           "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-          "zero_volume_n": 1427,
-          "zero_volume_yards_mae": 12.034223156305753
+          "zero_volume_n": 1423,
+          "zero_volume_yards_mae": 12.015889770480477
         }
       },
       "spread": {
@@ -7455,17 +7455,17 @@
       },
       {
         "metrics": {
-          "bias": -0.5248512311745731,
+          "bias": -0.5442970954294837,
           "component": {
             "receptions_mae": null,
-            "targets_mae": 1.7934292667071035,
-            "yards_mae": 18.22766720390255,
+            "targets_mae": 1.791924082937485,
+            "yards_mae": 18.22099292476994,
             "ypr_error_mean": null,
             "ypt_error_mean": -0.30557629267600556
           },
-          "correlation": 0.6000861638070728,
+          "correlation": 0.6004058665257955,
           "correlation_insufficient_sample": false,
-          "mae": 18.22766720390255,
+          "mae": 18.22099292476994,
           "market_direction": {
             "graded_n": 5498,
             "insufficient_sample": false,
@@ -7474,16 +7474,16 @@
             "push": 0,
             "under": 2662
           },
-          "median_absolute_error": 12.282200439255893,
-          "n": 14693,
-          "rmse": 25.901394165481893,
+          "median_absolute_error": 12.263593568743513,
+          "n": 14683,
+          "rmse": 25.898161722852134,
           "small_sample": false,
           "volume_decomposition": {
             "non_zero_volume_n": 11363,
             "non_zero_volume_yards_mae": 20.418178553875727,
             "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-            "zero_volume_n": 3330,
-            "zero_volume_yards_mae": 10.75295835412911
+            "zero_volume_n": 3320,
+            "zero_volume_yards_mae": 10.700926568285187
           }
         },
         "prediction_type": "receiving",
@@ -7491,33 +7491,33 @@
       },
       {
         "metrics": {
-          "bias": -0.0751843652798566,
+          "bias": -0.08676392371921475,
           "component": {
-            "carries_mae": 3.6843657479889007,
-            "yards_mae": 19.48827737097861,
+            "carries_mae": 3.6839651503975026,
+            "yards_mae": 19.488856583040345,
             "ypc_error_mean": 0.29710158985220664
           },
-          "correlation": 0.6005193976402265,
+          "correlation": 0.600459963864589,
           "correlation_insufficient_sample": false,
-          "mae": 19.48827737097861,
+          "mae": 19.488856583040345,
           "market_direction": {
-            "graded_n": 2920,
+            "graded_n": 2916,
             "insufficient_sample": false,
             "note": "Directional counts only; price and break-even are on each row. Raw hit rate is not a promotion signal.",
             "over": 1346,
             "push": 0,
-            "under": 1574
+            "under": 1570
           },
           "median_absolute_error": 13.435766895375087,
-          "n": 6440,
-          "rmse": 27.80542289945535,
+          "n": 6436,
+          "rmse": 27.810214782459735,
           "small_sample": false,
           "volume_decomposition": {
             "non_zero_volume_n": 5013,
             "non_zero_volume_yards_mae": 21.610147581299252,
             "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-            "zero_volume_n": 1427,
-            "zero_volume_yards_mae": 12.034223156305753
+            "zero_volume_n": 1423,
+            "zero_volume_yards_mae": 12.015889770480477
           }
         },
         "prediction_type": "rushing",
