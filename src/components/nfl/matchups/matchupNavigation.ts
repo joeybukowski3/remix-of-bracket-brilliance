@@ -44,7 +44,7 @@ export const MATCHUP_TABS: readonly MatchupTab[] = [
   { id: "trends", label: "Situational Trends" },
   { id: "availability", label: "Availability & Snaps" },
   { id: "model", label: "Model Details" },
-  { id: "aiPicks", label: "AI Picks" },
+  { id: "aiPicks", label: "JKB Picks" },
 ] as const;
 
 export const MATCHUP_TAB_IDS: readonly MatchupTabId[] = MATCHUP_TABS.map((tab) => tab.id);

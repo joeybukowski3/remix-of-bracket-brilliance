@@ -1,0 +1,596 @@
+{
+  "schemaVersion": "nfl-jkb-breakdown-v1",
+  "gameId": "2026_14_CHI_MIA",
+  "season": 2026,
+  "week": 14,
+  "edition": "Thursday preliminary / Sunday early window",
+  "researchDate": "2026-12-10",
+  "slateDate": "2026-12-13",
+  "jkbProjectionsUsed": false,
+  "methodology": {
+    "scope": "All nine Sunday 1 PM ET games; full regular-season statistics through Week 13; no JKB model lines.",
+    "confidence": "Subjective 1–10 conviction; not a win probability. Bet = acceptable only if specified price and latest injury checks met; conditional_bet = explicit personnel gate; lean = directional, do not treat as actionable; pass = no wager.",
+    "stats": "EPA offensive positive is better; defensive EPA allowed lower is better. Rankings provider-specific. True venue splits remove international games. ATS closing-line outcomes use Statz, not necessarily identical to sportsbook ATS records; small samples descriptive.",
+    "odds": "Reference board is frozen Thursday morning. Opening and quote are separate books/timestamps and may diverge. No implied sharp betting from tickets vs handle.",
+    "validation": "12 completed games per team; ATS outcome checked against closing point spread and result; picks checked against projected score and reference market. Missing numbers null, no invented Friday updates."
+  },
+  "game": {
+    "game_id": "2026_REG_14_CHI_MIA",
+    "season": 2026,
+    "week": 14,
+    "kickoff_at": "2026-12-13T13:00:00-05:00",
+    "venue": "Hard Rock Stadium, Miami Gardens",
+    "away": {
+      "code": "CHI",
+      "name": "Chicago Bears",
+      "season_record": {
+        "games": 12,
+        "wins": 10,
+        "losses": 2,
+        "ties": 0,
+        "ats_wins": 8,
+        "ats_losses": 4,
+        "ats_pushes": 0,
+        "points_for_per_game": 27.3,
+        "points_against_per_game": 20.1
+      },
+      "home_away_splits": {
+        "home": {
+          "games": 7,
+          "wins": 6,
+          "losses": 1,
+          "ties": 0,
+          "ats_wins": 4,
+          "ats_losses": 3,
+          "ats_pushes": 0,
+          "points_for_per_game": 22.6,
+          "points_against_per_game": 14
+        },
+        "away": {
+          "games": 5,
+          "wins": 4,
+          "losses": 1,
+          "ties": 0,
+          "ats_wins": 4,
+          "ats_losses": 1,
+          "ats_pushes": 0,
+          "points_for_per_game": 34,
+          "points_against_per_game": 28.6
+        },
+        "neutral": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "ats_wins": 0,
+          "ats_losses": 0,
+          "ats_pushes": 0,
+          "points_for_per_game": null,
+          "points_against_per_game": null
+        }
+      },
+      "recent_form": {
+        "games": 5,
+        "wins": 5,
+        "losses": 0,
+        "ties": 0,
+        "ats_wins": 3,
+        "ats_losses": 2,
+        "ats_pushes": 0,
+        "points_for_per_game": 29.6,
+        "points_against_per_game": 19.6
+      },
+      "recent_games": [
+        {
+          "week": 13,
+          "opponent": "Jacksonville Jaguars",
+          "result": "W",
+          "pf": 27,
+          "pa": 9,
+          "spread": -3,
+          "ats": "Covered",
+          "venue": "home"
+        },
+        {
+          "week": 12,
+          "opponent": "Detroit Lions",
+          "result": "W",
+          "pf": 39,
+          "pa": 35,
+          "spread": -1.5,
+          "ats": "Covered",
+          "venue": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "New Orleans Saints",
+          "result": "W",
+          "pf": 21,
+          "pa": 13,
+          "spread": -11.5,
+          "ats": "Missed",
+          "venue": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "Tampa Bay Buccaneers",
+          "result": "W",
+          "pf": 27,
+          "pa": 24,
+          "spread": -6.5,
+          "ats": "Missed",
+          "venue": "home"
+        },
+        {
+          "week": 8,
+          "opponent": "Seattle Seahawks",
+          "result": "W",
+          "pf": 34,
+          "pa": 17,
+          "spread": 3,
+          "ats": "Covered",
+          "venue": "away"
+        }
+      ],
+      "traditional": {
+        "Points/Game": {
+          "offense": 27.3,
+          "offense_rank": 6,
+          "defense": 20.1,
+          "defense_rank": 7
+        },
+        "Yards/Game": {
+          "offense": 377.7,
+          "offense_rank": 4,
+          "defense": 324.9,
+          "defense_rank": 12
+        },
+        "3D Conversion %": {
+          "offense": 43.86,
+          "offense_rank": 5,
+          "defense": 26.28,
+          "defense_rank": 1
+        },
+        "RZ Scoring % (TD)": {
+          "offense": 55.32,
+          "offense_rank": 18,
+          "defense": 55.88,
+          "defense_rank": 15
+        },
+        "Rush Yards/Game": {
+          "offense": 138.2,
+          "offense_rank": 4,
+          "defense": 108.3,
+          "defense_rank": 13
+        },
+        "Pass Yards/Game": {
+          "offense": 239.5,
+          "offense_rank": 9,
+          "defense": 216.6,
+          "defense_rank": 11
+        },
+        "QB Sacked %": {
+          "offense": 6.14,
+          "offense_rank": 14,
+          "defense": 8.5,
+          "defense_rank": 4
+        },
+        "TO Margin/Game": {
+          "value": 0,
+          "rank": 18
+        },
+        "Giveaways/Game": {
+          "value": 1.7,
+          "rank": 27
+        },
+        "Takeaways/Game": {
+          "value": 1.7,
+          "rank": 4
+        }
+      },
+      "advanced": {
+        "EPA per play": 0.037,
+        "EPA per dropback": 0.1,
+        "EPA per rush": -0.027,
+        "Success rate": 45.5,
+        "Explosive-play rate": 8.4,
+        "Third-down conversion": 43.9,
+        "EPA per play allowed": -0.039,
+        "EPA per dropback allowed": -0.061,
+        "EPA per rush allowed": -0.02,
+        "Success rate allowed": 42.4,
+        "Explosive-play rate allowed": 8.5,
+        "Third-down conversion allowed": 25.1
+      },
+      "strength_of_schedule_rank": 10
+    },
+    "home": {
+      "code": "MIA",
+      "name": "Miami Dolphins",
+      "season_record": {
+        "games": 12,
+        "wins": 1,
+        "losses": 11,
+        "ties": 0,
+        "ats_wins": 4,
+        "ats_losses": 7,
+        "ats_pushes": 1,
+        "points_for_per_game": 14.9,
+        "points_against_per_game": 26.2
+      },
+      "home_away_splits": {
+        "home": {
+          "games": 5,
+          "wins": 0,
+          "losses": 5,
+          "ties": 0,
+          "ats_wins": 1,
+          "ats_losses": 3,
+          "ats_pushes": 1,
+          "points_for_per_game": 14.8,
+          "points_against_per_game": 24.2
+        },
+        "away": {
+          "games": 7,
+          "wins": 1,
+          "losses": 6,
+          "ties": 0,
+          "ats_wins": 3,
+          "ats_losses": 4,
+          "ats_pushes": 0,
+          "points_for_per_game": 15,
+          "points_against_per_game": 27.6
+        },
+        "neutral": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "ats_wins": 0,
+          "ats_losses": 0,
+          "ats_pushes": 0,
+          "points_for_per_game": null,
+          "points_against_per_game": null
+        }
+      },
+      "recent_form": {
+        "games": 5,
+        "wins": 0,
+        "losses": 5,
+        "ties": 0,
+        "ats_wins": 1,
+        "ats_losses": 4,
+        "ats_pushes": 0,
+        "points_for_per_game": 12.4,
+        "points_against_per_game": 26.6
+      },
+      "recent_games": [
+        {
+          "week": 13,
+          "opponent": "Denver Broncos",
+          "result": "L",
+          "pf": 10,
+          "pa": 41,
+          "spread": 16.5,
+          "ats": "Missed",
+          "venue": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "New York Jets",
+          "result": "L",
+          "pf": 12,
+          "pa": 23,
+          "spread": 6.5,
+          "ats": "Missed",
+          "venue": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "Buffalo Bills",
+          "result": "L",
+          "pf": 9,
+          "pa": 26,
+          "spread": 16.5,
+          "ats": "Missed",
+          "venue": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "Indianapolis Colts",
+          "result": "L",
+          "pf": 22,
+          "pa": 24,
+          "spread": 4.5,
+          "ats": "Covered",
+          "venue": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "Detroit Lions",
+          "result": "L",
+          "pf": 9,
+          "pa": 19,
+          "spread": 6.5,
+          "ats": "Missed",
+          "venue": "home"
+        }
+      ],
+      "traditional": {
+        "Points/Game": {
+          "offense": 14.9,
+          "offense_rank": 32,
+          "defense": 26.2,
+          "defense_rank": 23
+        },
+        "Yards/Game": {
+          "offense": 264.6,
+          "offense_rank": 32,
+          "defense": 332.7,
+          "defense_rank": 17
+        },
+        "3D Conversion %": {
+          "offense": 32.89,
+          "offense_rank": 31,
+          "defense": 46.05,
+          "defense_rank": 30
+        },
+        "RZ Scoring % (TD)": {
+          "offense": 46.15,
+          "offense_rank": 28,
+          "defense": 61.7,
+          "defense_rank": 20
+        },
+        "Rush Yards/Game": {
+          "offense": 103.8,
+          "offense_rank": 25,
+          "defense": 114.1,
+          "defense_rank": 16
+        },
+        "Pass Yards/Game": {
+          "offense": 160.8,
+          "offense_rank": 32,
+          "defense": 218.6,
+          "defense_rank": 12
+        },
+        "QB Sacked %": {
+          "offense": 10.05,
+          "offense_rank": 30,
+          "defense": 5.29,
+          "defense_rank": 29
+        },
+        "TO Margin/Game": {
+          "value": -0.2,
+          "rank": 21
+        },
+        "Giveaways/Game": {
+          "value": 1.2,
+          "rank": 13
+        },
+        "Takeaways/Game": {
+          "value": 1,
+          "rank": 23
+        }
+      },
+      "advanced": {
+        "EPA per play": -0.083,
+        "EPA per dropback": -0.064,
+        "EPA per rush": -0.105,
+        "Success rate": 38,
+        "Explosive-play rate": 7.6,
+        "Third-down conversion": 31.4,
+        "EPA per play allowed": 0.076,
+        "EPA per dropback allowed": 0.179,
+        "EPA per rush allowed": -0.041,
+        "Success rate allowed": 48.4,
+        "Explosive-play rate allowed": 9.8,
+        "Third-down conversion allowed": 46.6
+      },
+      "strength_of_schedule_rank": 9
+    },
+    "market": {
+      "reference": {
+        "home_spread": 15.5,
+        "away_spread": -15.5,
+        "total": 40.5,
+        "source_id": "market",
+        "as_of": "2026-12-10T10:10:00-05:00"
+      },
+      "opening": {
+        "home_spread": 16.5,
+        "away_spread": -16.5,
+        "total": 43,
+        "source_id": "opening",
+        "book": "Borgata (as reported)"
+      },
+      "sportsbook_quote": {
+        "book": "FanDuel (embedded board, retrieved Dec 10; quote timestamp not shown)",
+        "home_spread": 15.5,
+        "away_spread": -15.5,
+        "away_spread_price": -110,
+        "home_spread_price": -110,
+        "away_moneyline": -2000,
+        "home_moneyline": 1040,
+        "total": 40.5,
+        "over_price": -114,
+        "under_price": -106,
+        "source_id": "quote"
+      },
+      "betting_splits": [
+        {
+          "selection": "CHI -15.5",
+          "tickets_percent": 73,
+          "handle_percent": 91,
+          "source_id": "splits",
+          "as_of": "2026-12-10T15:21:00-05:00"
+        },
+        {
+          "selection": "Under 40.5",
+          "tickets_percent": 43,
+          "handle_percent": 79,
+          "source_id": "splits",
+          "as_of": "2026-12-10T15:21:00-05:00"
+        },
+        {
+          "selection": "MIA ML",
+          "tickets_percent": 8,
+          "handle_percent": 52,
+          "source_id": "splits",
+          "as_of": "2026-12-10T15:21:00-05:00"
+        }
+      ]
+    },
+    "prediction": {
+      "away_score": 27,
+      "home_score": 13,
+      "winner": "CHI",
+      "fair_home_spread": 14,
+      "fair_total": 40,
+      "method": "Independent qualitative matchup estimate, not calibrated probability or JKB output."
+    },
+    "ats": {
+      "team": "MIA",
+      "line": 15.5,
+      "confidence_out_of_10": 5.5,
+      "decision": "lean",
+      "price_and_line_condition": "+16.5 or better; only after starting QBs confirmed",
+      "projected_cover_margin_points": 1.5
+    },
+    "total": {
+      "direction": "Under",
+      "line": 40.5,
+      "confidence_out_of_10": 5,
+      "decision": "pass",
+      "price_and_line_condition": "42 or higher if wind persists",
+      "projected_difference_points": 0.5
+    },
+    "analysis": {
+      "quarterbacks": "Caleb Williams (reported questionable by secondary depth-chart source) vs. Kyle McCord (listed starter); verify both.",
+      "injuries": "CHI: Josh Blackwell (ankle), Colston Loveland (knee) DNP Wednesday; D’Andre Swift (knee) limited; Kyler Gordon (shoulder) full. MIA: Austin Jackson (elbow/knee), Ollie Gordon II (ankle), Jared Wayne (quad) DNP; Malik Willis (groin) limited. Wednesday Bears walkthrough estimates; confirm Williams status.",
+      "rest_and_travel": "Both played Sunday. Chicago travels south into much warmer humid conditions; Miami returns from Denver. Normal seven-day rest.",
+      "weather": "Outdoor; 81°F, wind 20 mph gusting 31, rain probability 40%; high wind risk.",
+      "away_offense_vs_home_defense": "Chicago’s balanced offense (138.2 rushing yards/game, 239.5 passing) faces a defense allowing +0.179 EPA/dropback and 48.4% successful plays. Chicago can sustain drives even in wind using the run. Watch turnovers and Williams’ status; a backup or conservative late-game plan reduces the cover ceiling.",
+      "home_offense_vs_away_defense": "Miami rates worst in scoring and passing yards and allows sacks on 10.05% of passes. Chicago has strong defensive pass EPA and league-best third-down defense in the TeamRankings snapshot. McCord faces a difficult task, especially if Austin Jackson is unavailable. Quick throws, designed runs and avoiding early turnovers are critical.",
+      "keys": [
+        "Chicago’s 43.86% third-down offense vs. Miami’s 46.05% allowed.",
+        "Miami’s protection vs. Chicago’s 8.50% sack rate.",
+        "Huge spread plus wind, QB uncertainty and garbage-time variance."
+      ],
+      "case_favorite": "Chicago has major advantages on every down, and Miami’s offensive inefficiency can create short fields and defensive scores.",
+      "case_underdog": "15.5 requires a three-score win. Chicago may run clock with a lead, Miami can score late, and strong winds increase variance. Home underdog value is number dependent.",
+      "case_over": "Chicago can score 30+ on its own if Miami turns it over; a late Miami touchdown can lift the total.",
+      "case_under": "Wind, Miami’s stalled drives and a Chicago run-heavy second half reduce possessions and passing explosives.",
+      "unit_edge_matrix": "QB: CHI strong if healthy; rushing/pass offense: CHI strong; protection/pass rush: CHI strong; secondary: CHI moderate; ball security: MIA slight from season giveaways, caveat QB changes; overall: CHI strong, spread price offsets.",
+      "line_sensitivity": "MIA +17 stronger; +15.5 lean; +14 pass; CHI -12.5 would be a different conversation. Under only above 42 with persistent wind.",
+      "recommendation_rationale": "Chicago is the clear winner, but the spread is larger than my projected margin and QB/weather uncertainty makes a wager unattractive. Bears are 4-1 on the road with 34.0 points/game, a strong counterargument."
+    },
+    "sources": [
+      {
+        "id": "schedule_web",
+        "label": "NFL official Week 14 schedule",
+        "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "schedule",
+        "label": "NFL official Week 14 capsules",
+        "url": "https://media.nfl.com/content/dam/communications/football-communications/2026/capsules/Week%2014%20Capsules.pdf",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "neutral",
+        "label": "NFL international schedule",
+        "url": "https://media.nfl.com/news-and-releases/international/nfl-unveils-2026-international-games-schedule",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "market",
+        "label": "Pro Football Rankings: reference board (10:10 AM ET)",
+        "url": "https://www.profootballrankings.com/2026/lines",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "opening",
+        "label": "VegasInsider: reported Borgata opening lines",
+        "url": "https://www.vegasinsider.com/nfl/nfl-week-14-odds-2026/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "quote",
+        "label": "FanDuel: embedded sportsbook quote table (retrieved Dec 10)",
+        "url": "https://www.fanduel.com/research/nfl-odds-week-14-schedule-betting-odds-for-every-game",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "splits",
+        "label": "CLEATZ: public betting board (3:21 PM ET; KC spread 7:21 AM)",
+        "url": "https://cleatz.com/public-betting/nfl/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "weather",
+        "label": "MySportsWeather: preliminary game forecasts",
+        "url": "https://mysportsweather.com/nfl",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "depth",
+        "label": "Lineup Field: listed starting quarterbacks",
+        "url": "https://lineupfield.com/starting-quarterbacks/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "depth2",
+        "label": "Scores and Stats: depth charts",
+        "url": "https://www.scoresandstats.com/blog/nfl-depth-charts",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "logs_away",
+        "label": "Statz: away team game-by-game closing lines",
+        "url": "https://statz.ai/nfl/teams/chicago-bears/ats",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "logs_home",
+        "label": "Statz: home team game-by-game closing lines",
+        "url": "https://statz.ai/nfl/teams/miami-dolphins/ats",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "advanced",
+        "label": "The Stat Drop: 2026 team EPA/success rates",
+        "url": "https://www.thestatdrop.com/nfl/game/202612130mia/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "traditional",
+        "label": "TeamRankings: matchup statistics",
+        "url": "https://www.teamrankings.com/nfl/matchup/bears-dolphins-week-14-2026/stats",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "sos",
+        "label": "TeamRankings: opponent strength / power ratings",
+        "url": "https://www.teamrankings.com/nfl/matchup/bears-dolphins-week-14-2026/power-ratings",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "injury_1",
+        "label": "Injury report 1",
+        "url": "https://www.windycitygridiron.com/chicago-bears-injuries/129461/bears-vs-dolphins-injury-report-kyler-gordon-full-participant",
+        "retrieved_date": "2026-12-10"
+      }
+    ],
+    "quality": {
+      "status": "preliminary",
+      "missing_or_unsettled": [
+        "Final Friday injury designations and Sunday active lists not yet available.",
+        "Exact fresh-market executable prices not guaranteed; embedded sportsbook quotes and reference board differ in time.",
+        "Splits are provider-specific; sample sizes and customer mix unavailable.",
+        "No independently verified venue-specific EPA or success-rate values; season EPA shown separately from true venue scoring/ATS splits.",
+        "One or both practice reports rely on secondary coverage; confirm official team report."
+      ]
+    }
+  }
+}

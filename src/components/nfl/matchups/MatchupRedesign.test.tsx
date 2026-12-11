@@ -291,7 +291,7 @@ describe("tabs", () => {
     expect(screen.getByRole("tab", { name: "Overview" })).toHaveAttribute("aria-selected", "true");
 
     fireEvent.keyDown(tablist, { key: "End" });
-    expect(screen.getByRole("tab", { name: "AI Picks" })).toHaveAttribute(
+    expect(screen.getByRole("tab", { name: "JKB Picks" })).toHaveAttribute(
       "aria-selected",
       "true"
     );

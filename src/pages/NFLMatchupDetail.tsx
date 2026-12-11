@@ -11,6 +11,8 @@ import { useNflMatchupMarket } from "@/hooks/useNflMatchupMarket";
 import { useNflSituationalTrends } from "@/hooks/useNflSituationalTrends";
 import { useNflPreviewContext } from "@/hooks/useNflPreviewContext";
 import { useClaudeHandicapResults } from "@/hooks/useClaudeHandicapResults";
+import { useNflJkbBreakdown } from "@/hooks/useNflJkbBreakdown";
+import MatchupJkbBreakdown from "@/components/nfl/matchups/MatchupJkbBreakdown";
 import { useNflMatchupProjections } from "@/hooks/useNflMatchupProjections";
 import { projectionFor } from "@/lib/nfl/projectionData";
 import { useNflMatchupTotals } from "@/hooks/useNflMatchupTotals";
@@ -233,6 +235,8 @@ export default function NFLMatchupDetail() {
   // artifact yet leaves only the AI Picks tab unavailable; every other
   // section of the page keeps working.
   const { presentation: aiHandicapPresentation, loading: aiHandicapLoading, error: aiHandicapError } = useNflGameAiHandicaps(CURRENT_SEASON, matchup?.gameId ?? null);
+  // The owner's weekly breakdown, shown first on the JKB Picks tab (docs/features/nfl-jkb-breakdowns.md).
+  const jkbBreakdown = useNflJkbBreakdown(CURRENT_SEASON, matchup?.gameId ?? null);
 
   // The UI addresses teams by guide slug; the artifact is keyed by the canonical
   // abbreviation, so the resolver is built with an explicit two-entry map.
@@ -615,6 +619,12 @@ export default function NFLMatchupDetail() {
       </div>
 
       <div {...panelProps("aiPicks")}>
+        {jkbBreakdown && (
+          <div className="mb-6">
+            <MatchupJkbBreakdown artifact={jkbBreakdown} />
+          </div>
+        )}
+        {jkbBreakdown && <h2 className="mb-2 text-sm font-black tracking-tight text-slate-950">AI Handicappers</h2>}
         <MatchupAiPicksPanel
           presentation={aiHandicapPresentation}
           loading={aiHandicapLoading}
@@ -667,7 +677,7 @@ export default function NFLMatchupDetail() {
 
       {aiHandicapPresentation && (
         <p className="text-[11px] leading-5 text-slate-400">
-          AI Picks (Grokowski / Chatty Ice): independent third-party AI opinions, not JKB&apos;s own model and not
+          AI handicappers (Grokowski / Chatty Ice / Claude): independent AI opinions, not JKB&apos;s own model and not
           betting advice. Each forms its own side/total lean and confidence from public evidence; they never see
           each other&apos;s work, and this page never averages, compares or declares a winner between them.
         </p>

@@ -1,0 +1,608 @@
+{
+  "schemaVersion": "nfl-jkb-breakdown-v1",
+  "gameId": "2026_14_KC_CIN",
+  "season": 2026,
+  "week": 14,
+  "edition": "Thursday preliminary / Sunday early window",
+  "researchDate": "2026-12-10",
+  "slateDate": "2026-12-13",
+  "jkbProjectionsUsed": false,
+  "methodology": {
+    "scope": "All nine Sunday 1 PM ET games; full regular-season statistics through Week 13; no JKB model lines.",
+    "confidence": "Subjective 1–10 conviction; not a win probability. Bet = acceptable only if specified price and latest injury checks met; conditional_bet = explicit personnel gate; lean = directional, do not treat as actionable; pass = no wager.",
+    "stats": "EPA offensive positive is better; defensive EPA allowed lower is better. Rankings provider-specific. True venue splits remove international games. ATS closing-line outcomes use Statz, not necessarily identical to sportsbook ATS records; small samples descriptive.",
+    "odds": "Reference board is frozen Thursday morning. Opening and quote are separate books/timestamps and may diverge. No implied sharp betting from tickets vs handle.",
+    "validation": "12 completed games per team; ATS outcome checked against closing point spread and result; picks checked against projected score and reference market. Missing numbers null, no invented Friday updates."
+  },
+  "game": {
+    "game_id": "2026_REG_14_KC_CIN",
+    "season": 2026,
+    "week": 14,
+    "kickoff_at": "2026-12-13T13:00:00-05:00",
+    "venue": "Paycor Stadium, Cincinnati",
+    "away": {
+      "code": "KC",
+      "name": "Kansas City Chiefs",
+      "season_record": {
+        "games": 12,
+        "wins": 9,
+        "losses": 3,
+        "ties": 0,
+        "ats_wins": 7,
+        "ats_losses": 4,
+        "ats_pushes": 1,
+        "points_for_per_game": 24.8,
+        "points_against_per_game": 15.5
+      },
+      "home_away_splits": {
+        "home": {
+          "games": 5,
+          "wins": 5,
+          "losses": 0,
+          "ties": 0,
+          "ats_wins": 4,
+          "ats_losses": 1,
+          "ats_pushes": 0,
+          "points_for_per_game": 31,
+          "points_against_per_game": 13
+        },
+        "away": {
+          "games": 7,
+          "wins": 4,
+          "losses": 3,
+          "ties": 0,
+          "ats_wins": 3,
+          "ats_losses": 3,
+          "ats_pushes": 1,
+          "points_for_per_game": 20.4,
+          "points_against_per_game": 17.3
+        },
+        "neutral": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "ties": 0,
+          "ats_wins": 0,
+          "ats_losses": 0,
+          "ats_pushes": 0,
+          "points_for_per_game": null,
+          "points_against_per_game": null
+        }
+      },
+      "recent_form": {
+        "games": 5,
+        "wins": 4,
+        "losses": 1,
+        "ties": 0,
+        "ats_wins": 4,
+        "ats_losses": 0,
+        "ats_pushes": 1,
+        "points_for_per_game": 26.2,
+        "points_against_per_game": 11
+      },
+      "recent_games": [
+        {
+          "week": 13,
+          "opponent": "Los Angeles Rams",
+          "result": "W",
+          "pf": 17,
+          "pa": 10,
+          "spread": 1.5,
+          "ats": "Covered",
+          "venue": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "Buffalo Bills",
+          "result": "L",
+          "pf": 10,
+          "pa": 13,
+          "spread": 3,
+          "ats": "Push",
+          "venue": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "Arizona Cardinals",
+          "result": "W",
+          "pf": 34,
+          "pa": 7,
+          "spread": -15.5,
+          "ats": "Covered",
+          "venue": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "Atlanta Falcons",
+          "result": "W",
+          "pf": 35,
+          "pa": 13,
+          "spread": -3,
+          "ats": "Covered",
+          "venue": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "New York Jets",
+          "result": "W",
+          "pf": 35,
+          "pa": 12,
+          "spread": -9.5,
+          "ats": "Covered",
+          "venue": "home"
+        }
+      ],
+      "traditional": {
+        "Points/Game": {
+          "offense": 24.8,
+          "offense_rank": 9,
+          "defense": 15.5,
+          "defense_rank": 1
+        },
+        "Yards/Game": {
+          "offense": 384.1,
+          "offense_rank": 3,
+          "defense": 292.2,
+          "defense_rank": 4
+        },
+        "3D Conversion %": {
+          "offense": 41.61,
+          "offense_rank": 9,
+          "defense": 38.55,
+          "defense_rank": 15
+        },
+        "RZ Scoring % (TD)": {
+          "offense": 60,
+          "offense_rank": 12,
+          "defense": 36.67,
+          "defense_rank": 1
+        },
+        "Rush Yards/Game": {
+          "offense": 125,
+          "offense_rank": 9,
+          "defense": 104.8,
+          "defense_rank": 11
+        },
+        "Pass Yards/Game": {
+          "offense": 259.1,
+          "offense_rank": 5,
+          "defense": 187.4,
+          "defense_rank": 3
+        },
+        "QB Sacked %": {
+          "offense": 3.3,
+          "offense_rank": 1,
+          "defense": 5.98,
+          "defense_rank": 20
+        },
+        "TO Margin/Game": {
+          "value": 0.5,
+          "rank": 5
+        },
+        "Giveaways/Game": {
+          "value": 0.8,
+          "rank": 3
+        },
+        "Takeaways/Game": {
+          "value": 1.3,
+          "rank": 15
+        }
+      },
+      "advanced": {
+        "EPA per play": 0.105,
+        "EPA per dropback": 0.166,
+        "EPA per rush": 0.01,
+        "Success rate": 48.4,
+        "Explosive-play rate": 9.8,
+        "Third-down conversion": 40.5,
+        "EPA per play allowed": -0.084,
+        "EPA per dropback allowed": -0.073,
+        "EPA per rush allowed": -0.104,
+        "Success rate allowed": 41,
+        "Explosive-play rate allowed": 5.9,
+        "Third-down conversion allowed": 37.2
+      },
+      "strength_of_schedule_rank": 13
+    },
+    "home": {
+      "code": "CIN",
+      "name": "Cincinnati Bengals",
+      "season_record": {
+        "games": 12,
+        "wins": 8,
+        "losses": 4,
+        "ties": 0,
+        "ats_wins": 6,
+        "ats_losses": 5,
+        "ats_pushes": 1,
+        "points_for_per_game": 27.2,
+        "points_against_per_game": 20.9
+      },
+      "home_away_splits": {
+        "home": {
+          "games": 5,
+          "wins": 4,
+          "losses": 1,
+          "ties": 0,
+          "ats_wins": 3,
+          "ats_losses": 2,
+          "ats_pushes": 0,
+          "points_for_per_game": 30,
+          "points_against_per_game": 22.4
+        },
+        "away": {
+          "games": 6,
+          "wins": 3,
+          "losses": 3,
+          "ties": 0,
+          "ats_wins": 2,
+          "ats_losses": 3,
+          "ats_pushes": 1,
+          "points_for_per_game": 23.8,
+          "points_against_per_game": 20.3
+        },
+        "neutral": {
+          "games": 1,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "ats_wins": 1,
+          "ats_losses": 0,
+          "ats_pushes": 0,
+          "points_for_per_game": 34,
+          "points_against_per_game": 17
+        }
+      },
+      "recent_form": {
+        "games": 5,
+        "wins": 3,
+        "losses": 2,
+        "ties": 0,
+        "ats_wins": 3,
+        "ats_losses": 2,
+        "ats_pushes": 0,
+        "points_for_per_game": 24.2,
+        "points_against_per_game": 18.6
+      },
+      "recent_games": [
+        {
+          "week": 13,
+          "opponent": "Cleveland Browns",
+          "result": "L",
+          "pf": 10,
+          "pa": 27,
+          "spread": -7,
+          "ats": "Missed",
+          "venue": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "New Orleans Saints",
+          "result": "W",
+          "pf": 19,
+          "pa": 9,
+          "spread": -9.5,
+          "ats": "Covered",
+          "venue": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "Washington Commanders",
+          "result": "L",
+          "pf": 20,
+          "pa": 22,
+          "spread": -6,
+          "ats": "Missed",
+          "venue": "away"
+        },
+        {
+          "week": 10,
+          "opponent": "Pittsburgh Steelers",
+          "result": "W",
+          "pf": 38,
+          "pa": 18,
+          "spread": -4.5,
+          "ats": "Covered",
+          "venue": "home"
+        },
+        {
+          "week": 9,
+          "opponent": "Atlanta Falcons",
+          "result": "W",
+          "pf": 34,
+          "pa": 17,
+          "spread": -3,
+          "ats": "Covered",
+          "venue": "neutral"
+        }
+      ],
+      "traditional": {
+        "Points/Game": {
+          "offense": 27.3,
+          "offense_rank": 7,
+          "defense": 20.9,
+          "defense_rank": 12
+        },
+        "Yards/Game": {
+          "offense": 365.3,
+          "offense_rank": 8,
+          "defense": 347.4,
+          "defense_rank": 24
+        },
+        "3D Conversion %": {
+          "offense": 47.52,
+          "offense_rank": 2,
+          "defense": 43.33,
+          "defense_rank": 25
+        },
+        "RZ Scoring % (TD)": {
+          "offense": 68.89,
+          "offense_rank": 5,
+          "defense": 37.21,
+          "defense_rank": 2
+        },
+        "Rush Yards/Game": {
+          "offense": 81.8,
+          "offense_rank": 30,
+          "defense": 126.8,
+          "defense_rank": 24
+        },
+        "Pass Yards/Game": {
+          "offense": 283.6,
+          "offense_rank": 1,
+          "defense": 220.6,
+          "defense_rank": 13
+        },
+        "QB Sacked %": {
+          "offense": 5.51,
+          "offense_rank": 7,
+          "defense": 7.62,
+          "defense_rank": 11
+        },
+        "TO Margin/Game": {
+          "value": 0.2,
+          "rank": 15
+        },
+        "Giveaways/Game": {
+          "value": 1,
+          "rank": 8
+        },
+        "Takeaways/Game": {
+          "value": 1.2,
+          "rank": 18
+        }
+      },
+      "advanced": {
+        "EPA per play": 0.124,
+        "EPA per dropback": 0.224,
+        "EPA per rush": -0.105,
+        "Success rate": 49.6,
+        "Explosive-play rate": 8.8,
+        "Third-down conversion": 47.6,
+        "EPA per play allowed": 0.019,
+        "EPA per dropback allowed": 0.05,
+        "EPA per rush allowed": -0.051,
+        "Success rate allowed": 45.9,
+        "Explosive-play rate allowed": 9.9,
+        "Third-down conversion allowed": 43.4
+      },
+      "strength_of_schedule_rank": 29
+    },
+    "market": {
+      "reference": {
+        "home_spread": 2.5,
+        "away_spread": -2.5,
+        "total": 46.5,
+        "source_id": "market",
+        "as_of": "2026-12-10T10:10:00-05:00"
+      },
+      "opening": {
+        "home_spread": 1.5,
+        "away_spread": -1.5,
+        "total": 47,
+        "source_id": "opening",
+        "book": "Borgata (as reported)"
+      },
+      "sportsbook_quote": {
+        "book": "FanDuel (embedded board, retrieved Dec 10; quote timestamp not shown)",
+        "home_spread": 2.5,
+        "away_spread": -2.5,
+        "away_spread_price": -115,
+        "home_spread_price": -105,
+        "away_moneyline": -144,
+        "home_moneyline": 122,
+        "total": 47.5,
+        "over_price": -105,
+        "under_price": -115,
+        "source_id": "quote"
+      },
+      "betting_splits": [
+        {
+          "selection": "KC -2.5",
+          "tickets_percent": 78,
+          "handle_percent": 84,
+          "source_id": "splits",
+          "as_of": "2026-12-10T07:21:00-05:00"
+        },
+        {
+          "selection": "Under 47.5",
+          "tickets_percent": 33,
+          "handle_percent": 64,
+          "source_id": "splits",
+          "as_of": "2026-12-10T15:21:00-05:00"
+        },
+        {
+          "selection": "KC ML",
+          "tickets_percent": 65,
+          "handle_percent": 85,
+          "source_id": "splits",
+          "as_of": "2026-12-10T15:21:00-05:00"
+        }
+      ]
+    },
+    "prediction": {
+      "away_score": 24,
+      "home_score": 20,
+      "winner": "KC",
+      "fair_home_spread": 4,
+      "fair_total": 44,
+      "method": "Independent qualitative matchup estimate, not calibrated probability or JKB output."
+    },
+    "ats": {
+      "team": "KC",
+      "line": -2.5,
+      "confidence_out_of_10": 6,
+      "decision": "lean",
+      "price_and_line_condition": "-2.5 or better; -110 or better; reassess Burrow",
+      "projected_cover_margin_points": 1.5
+    },
+    "total": {
+      "direction": "Under",
+      "line": 46.5,
+      "confidence_out_of_10": 6,
+      "decision": "lean",
+      "price_and_line_condition": "47 or higher at -110 or better",
+      "projected_difference_points": 2.5
+    },
+    "analysis": {
+      "quarterbacks": "Patrick Mahomes vs. Joe Burrow (Burrow ankle/ribs).",
+      "injuries": "CIN: Burrow (ankle/ribs), Tee Higgins (hamstring), Demetrius Knight Jr. (knee) limited Wednesday; Jonathan Allen rest DNP. KC: Jaylon Moore (ankle) limited Wednesday, reported upgraded Thursday; Josh Ezeudu (foot), L’Jarius Sneed (knee), Omarr Norman-Lott (knee) limited Wednesday. Confirm Friday designations.",
+      "rest_and_travel": "Both played Week 13. KC traveled to Los Angeles last Sunday and travels again; Cincinnati returns home from Cleveland. Short cross-time-zone travel does not create a large rest edge.",
+      "weather": "Outdoor; around 48°F, 7 mph wind, rain probability 92%; forecast may change.",
+      "away_offense_vs_home_defense": "Kansas City pairs strong passing EPA with better rushing efficiency than Cincinnati and the lowest QB sack rate in the TeamRankings snapshot (3.30%). Cincinnati’s defense allows 45.9% successful plays by Stat Drop, but its elite red-zone rate is a significant counterweight. In rain, the Chiefs can shift toward Kenneth Walker and Emmett Johnson and attack underneath.",
+      "home_offense_vs_away_defense": "Cincinnati’s passing EPA is excellent and its third-down conversion is near the top of the league, but Kansas City’s defense allows negative EPA against both pass and run. Burrow’s availability and Higgins’ hamstring matter for explosive passing. The Bengals’ weak rushing EPA makes long-yardage situations more dangerous.",
+      "keys": [
+        "Chiefs defense -0.084 EPA/play vs. Cincinnati’s +0.124 offense.",
+        "KC protection (3.30% sack rate) and rushing versatility.",
+        "Burrow/Higgins availability and wet-weather execution."
+      ],
+      "case_favorite": "Kansas City’s defense and cleaner protection are sustainable edges against an offense that is heavily dependent on passing.",
+      "case_underdog": "A healthy Burrow can convert third downs, attack single coverage and exploit a Chiefs team with several narrow road wins; Cincinnati’s low red-zone TD rate allowed can turn touchdowns into field goals.",
+      "case_over": "Two high-end passing offenses, explosive Mahomes/Burrow plays and short fields can overcome moderate rain.",
+      "case_under": "Chiefs defense, red-zone resistance at both ends and rain forecast can suppress explosive drives. If Burrow is limited, the case strengthens.",
+      "unit_edge_matrix": "QB: even when healthy; run offense/protection: KC moderate; receivers/pass offense: CIN slight; pass and run defense: KC strong; red-zone defense: even; rest: even; overall: KC moderate.",
+      "line_sensitivity": "KC -1.5 strengthens; -2.5 lean; -3 pass; CIN +4.5 becomes appealing. Under 47.5 lean; at 44 pass.",
+      "recommendation_rationale": "Kansas City’s defense separates the teams, but Cincinnati’s high-end passing and home advantage prevent a stronger recommendation."
+    },
+    "sources": [
+      {
+        "id": "schedule_web",
+        "label": "NFL official Week 14 schedule",
+        "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "schedule",
+        "label": "NFL official Week 14 capsules",
+        "url": "https://media.nfl.com/content/dam/communications/football-communications/2026/capsules/Week%2014%20Capsules.pdf",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "neutral",
+        "label": "NFL international schedule",
+        "url": "https://media.nfl.com/news-and-releases/international/nfl-unveils-2026-international-games-schedule",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "market",
+        "label": "Pro Football Rankings: reference board (10:10 AM ET)",
+        "url": "https://www.profootballrankings.com/2026/lines",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "opening",
+        "label": "VegasInsider: reported Borgata opening lines",
+        "url": "https://www.vegasinsider.com/nfl/nfl-week-14-odds-2026/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "quote",
+        "label": "FanDuel: embedded sportsbook quote table (retrieved Dec 10)",
+        "url": "https://www.fanduel.com/research/nfl-odds-week-14-schedule-betting-odds-for-every-game",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "splits",
+        "label": "CLEATZ: public betting board (3:21 PM ET; KC spread 7:21 AM)",
+        "url": "https://cleatz.com/public-betting/nfl/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "weather",
+        "label": "MySportsWeather: preliminary game forecasts",
+        "url": "https://mysportsweather.com/nfl",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "depth",
+        "label": "Lineup Field: listed starting quarterbacks",
+        "url": "https://lineupfield.com/starting-quarterbacks/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "depth2",
+        "label": "Scores and Stats: depth charts",
+        "url": "https://www.scoresandstats.com/blog/nfl-depth-charts",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "logs_away",
+        "label": "Statz: away team game-by-game closing lines",
+        "url": "https://statz.ai/nfl/teams/kansas-city-chiefs/ats",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "logs_home",
+        "label": "Statz: home team game-by-game closing lines",
+        "url": "https://statz.ai/nfl/teams/cincinnati-bengals/ats",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "advanced",
+        "label": "The Stat Drop: 2026 team EPA/success rates",
+        "url": "https://www.thestatdrop.com/nfl/game/202612130cin/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "traditional",
+        "label": "TeamRankings: matchup statistics",
+        "url": "https://www.teamrankings.com/nfl/matchup/chiefs-bengals-week-14-2026/stats",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "sos",
+        "label": "TeamRankings: opponent strength / power ratings",
+        "url": "https://www.teamrankings.com/nfl/matchup/chiefs-bengals-week-14-2026/power-ratings",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "injury_1",
+        "label": "Injury report 1",
+        "url": "https://www.bengals.com/news/week-14-2026-injury-report-chiefs-bengals",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "injury_2",
+        "label": "Injury report 2",
+        "url": "https://www.chiefs.com/news/week-14-injury-report-chiefs-vs-bengals-2026",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "injury_3",
+        "label": "Injury report 3",
+        "url": "https://www.arrowheadpride.com/kansas-city-chiefs-injuries/218925/chiefs-bengals-week-14-thursday-injury-report-jaylon-moore-upgraded",
+        "retrieved_date": "2026-12-10"
+      }
+    ],
+    "quality": {
+      "status": "preliminary",
+      "missing_or_unsettled": [
+        "Final Friday injury designations and Sunday active lists not yet available.",
+        "Exact fresh-market executable prices not guaranteed; embedded sportsbook quotes and reference board differ in time.",
+        "Splits are provider-specific; sample sizes and customer mix unavailable.",
+        "No independently verified venue-specific EPA or success-rate values; season EPA shown separately from true venue scoring/ATS splits.",
+        "Chiefs spread ticket/handle snapshot is 7:21 AM ET, older than remainder of splits."
+      ]
+    }
+  }
+}

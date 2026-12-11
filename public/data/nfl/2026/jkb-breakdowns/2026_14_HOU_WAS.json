@@ -1,0 +1,607 @@
+{
+  "schemaVersion": "nfl-jkb-breakdown-v1",
+  "gameId": "2026_14_HOU_WAS",
+  "season": 2026,
+  "week": 14,
+  "edition": "Thursday preliminary / Sunday early window",
+  "researchDate": "2026-12-10",
+  "slateDate": "2026-12-13",
+  "jkbProjectionsUsed": false,
+  "methodology": {
+    "scope": "All nine Sunday 1 PM ET games; full regular-season statistics through Week 13; no JKB model lines.",
+    "confidence": "Subjective 1–10 conviction; not a win probability. Bet = acceptable only if specified price and latest injury checks met; conditional_bet = explicit personnel gate; lean = directional, do not treat as actionable; pass = no wager.",
+    "stats": "EPA offensive positive is better; defensive EPA allowed lower is better. Rankings provider-specific. True venue splits remove international games. ATS closing-line outcomes use Statz, not necessarily identical to sportsbook ATS records; small samples descriptive.",
+    "odds": "Reference board is frozen Thursday morning. Opening and quote are separate books/timestamps and may diverge. No implied sharp betting from tickets vs handle.",
+    "validation": "12 completed games per team; ATS outcome checked against closing point spread and result; picks checked against projected score and reference market. Missing numbers null, no invented Friday updates."
+  },
+  "game": {
+    "game_id": "2026_REG_14_HOU_WAS",
+    "season": 2026,
+    "week": 14,
+    "kickoff_at": "2026-12-13T13:00:00-05:00",
+    "venue": "Northwest Stadium, Landover",
+    "away": {
+      "code": "HOU",
+      "name": "Houston Texans",
+      "season_record": {
+        "games": 12,
+        "wins": 5,
+        "losses": 7,
+        "ties": 0,
+        "ats_wins": 4,
+        "ats_losses": 8,
+        "ats_pushes": 0,
+        "points_for_per_game": 24.6,
+        "points_against_per_game": 21.5
+      },
+      "home_away_splits": {
+        "home": {
+          "games": 6,
+          "wins": 2,
+          "losses": 4,
+          "ties": 0,
+          "ats_wins": 1,
+          "ats_losses": 5,
+          "ats_pushes": 0,
+          "points_for_per_game": 23.3,
+          "points_against_per_game": 23.8
+        },
+        "away": {
+          "games": 5,
+          "wins": 2,
+          "losses": 3,
+          "ties": 0,
+          "ats_wins": 2,
+          "ats_losses": 3,
+          "ats_pushes": 0,
+          "points_for_per_game": 24.2,
+          "points_against_per_game": 16.8
+        },
+        "neutral": {
+          "games": 1,
+          "wins": 1,
+          "losses": 0,
+          "ties": 0,
+          "ats_wins": 1,
+          "ats_losses": 0,
+          "ats_pushes": 0,
+          "points_for_per_game": 34,
+          "points_against_per_game": 31
+        }
+      },
+      "recent_form": {
+        "games": 5,
+        "wins": 3,
+        "losses": 2,
+        "ties": 0,
+        "ats_wins": 2,
+        "ats_losses": 3,
+        "ats_pushes": 0,
+        "points_for_per_game": 26,
+        "points_against_per_game": 17.6
+      },
+      "recent_games": [
+        {
+          "week": 13,
+          "opponent": "Pittsburgh Steelers",
+          "result": "L",
+          "pf": 10,
+          "pa": 13,
+          "spread": -2.5,
+          "ats": "Missed",
+          "venue": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "Baltimore Ravens",
+          "result": "W",
+          "pf": 26,
+          "pa": 23,
+          "spread": -6.5,
+          "ats": "Missed",
+          "venue": "home"
+        },
+        {
+          "week": 11,
+          "opponent": "Indianapolis Colts",
+          "result": "W",
+          "pf": 26,
+          "pa": 3,
+          "spread": -12.5,
+          "ats": "Covered",
+          "venue": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "Cleveland Browns",
+          "result": "L",
+          "pf": 24,
+          "pa": 27,
+          "spread": -4.5,
+          "ats": "Missed",
+          "venue": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "Los Angeles Chargers",
+          "result": "W",
+          "pf": 44,
+          "pa": 22,
+          "spread": -5.5,
+          "ats": "Covered",
+          "venue": "away"
+        }
+      ],
+      "traditional": {
+        "Points/Game": {
+          "offense": 24.6,
+          "offense_rank": 10,
+          "defense": 21.5,
+          "defense_rank": 13
+        },
+        "Yards/Game": {
+          "offense": 347.3,
+          "offense_rank": 11,
+          "defense": 332,
+          "defense_rank": 15
+        },
+        "3D Conversion %": {
+          "offense": 41.03,
+          "offense_rank": 11,
+          "defense": 37.11,
+          "defense_rank": 10
+        },
+        "RZ Scoring % (TD)": {
+          "offense": 60,
+          "offense_rank": 12,
+          "defense": 52.78,
+          "defense_rank": 10
+        },
+        "Rush Yards/Game": {
+          "offense": 90.4,
+          "offense_rank": 28,
+          "defense": 96.1,
+          "defense_rank": 8
+        },
+        "Pass Yards/Game": {
+          "offense": 256.9,
+          "offense_rank": 6,
+          "defense": 235.9,
+          "defense_rank": 29
+        },
+        "QB Sacked %": {
+          "offense": 5.9,
+          "offense_rank": 9,
+          "defense": 8.03,
+          "defense_rank": 7
+        },
+        "TO Margin/Game": {
+          "value": 0.3,
+          "rank": 9
+        },
+        "Giveaways/Game": {
+          "value": 0.6,
+          "rank": 1
+        },
+        "Takeaways/Game": {
+          "value": 0.9,
+          "rank": 27
+        }
+      },
+      "advanced": {
+        "EPA per play": 0.064,
+        "EPA per dropback": 0.172,
+        "EPA per rush": -0.138,
+        "Success rate": 44,
+        "Explosive-play rate": 8.6,
+        "Third-down conversion": 40.7,
+        "EPA per play allowed": 0.003,
+        "EPA per dropback allowed": 0.056,
+        "EPA per rush allowed": -0.073,
+        "Success rate allowed": 41,
+        "Explosive-play rate allowed": 9.1,
+        "Third-down conversion allowed": 36.4
+      },
+      "strength_of_schedule_rank": 24
+    },
+    "home": {
+      "code": "WAS",
+      "name": "Washington Commanders",
+      "season_record": {
+        "games": 12,
+        "wins": 5,
+        "losses": 6,
+        "ties": 1,
+        "ats_wins": 7,
+        "ats_losses": 5,
+        "ats_pushes": 0,
+        "points_for_per_game": 22.1,
+        "points_against_per_game": 23.9
+      },
+      "home_away_splits": {
+        "home": {
+          "games": 5,
+          "wins": 3,
+          "losses": 1,
+          "ties": 1,
+          "ats_wins": 3,
+          "ats_losses": 2,
+          "ats_pushes": 0,
+          "points_for_per_game": 24.4,
+          "points_against_per_game": 21.6
+        },
+        "away": {
+          "games": 6,
+          "wins": 2,
+          "losses": 4,
+          "ties": 0,
+          "ats_wins": 4,
+          "ats_losses": 2,
+          "ats_pushes": 0,
+          "points_for_per_game": 21.7,
+          "points_against_per_game": 24.8
+        },
+        "neutral": {
+          "games": 1,
+          "wins": 0,
+          "losses": 1,
+          "ties": 0,
+          "ats_wins": 0,
+          "ats_losses": 1,
+          "ats_pushes": 0,
+          "points_for_per_game": 13,
+          "points_against_per_game": 30
+        }
+      },
+      "recent_form": {
+        "games": 5,
+        "wins": 3,
+        "losses": 2,
+        "ties": 0,
+        "ats_wins": 3,
+        "ats_losses": 2,
+        "ats_pushes": 0,
+        "points_for_per_game": 21.2,
+        "points_against_per_game": 21
+      },
+      "recent_games": [
+        {
+          "week": 13,
+          "opponent": "Tennessee Titans",
+          "result": "L",
+          "pf": 20,
+          "pa": 27,
+          "spread": -3.5,
+          "ats": "Missed",
+          "venue": "away"
+        },
+        {
+          "week": 12,
+          "opponent": "Arizona Cardinals",
+          "result": "W",
+          "pf": 27,
+          "pa": 17,
+          "spread": -6,
+          "ats": "Covered",
+          "venue": "away"
+        },
+        {
+          "week": 11,
+          "opponent": "Cincinnati Bengals",
+          "result": "W",
+          "pf": 22,
+          "pa": 20,
+          "spread": 6,
+          "ats": "Covered",
+          "venue": "home"
+        },
+        {
+          "week": 10,
+          "opponent": "New York Giants",
+          "result": "W",
+          "pf": 24,
+          "pa": 21,
+          "spread": 1.5,
+          "ats": "Covered",
+          "venue": "away"
+        },
+        {
+          "week": 9,
+          "opponent": "Los Angeles Rams",
+          "result": "L",
+          "pf": 13,
+          "pa": 20,
+          "spread": 4.5,
+          "ats": "Missed",
+          "venue": "home"
+        }
+      ],
+      "traditional": {
+        "Points/Game": {
+          "offense": 22.1,
+          "offense_rank": 18,
+          "defense": 23.9,
+          "defense_rank": 19
+        },
+        "Yards/Game": {
+          "offense": 328.2,
+          "offense_rank": 16,
+          "defense": 346.3,
+          "defense_rank": 23
+        },
+        "3D Conversion %": {
+          "offense": 33.55,
+          "offense_rank": 30,
+          "defense": 40.36,
+          "defense_rank": 20
+        },
+        "RZ Scoring % (TD)": {
+          "offense": 51.61,
+          "offense_rank": 25,
+          "defense": 70,
+          "defense_rank": 31
+        },
+        "Rush Yards/Game": {
+          "offense": 116.2,
+          "offense_rank": 14,
+          "defense": 102.7,
+          "defense_rank": 10
+        },
+        "Pass Yards/Game": {
+          "offense": 212,
+          "offense_rank": 17,
+          "defense": 243.6,
+          "defense_rank": 31
+        },
+        "QB Sacked %": {
+          "offense": 6.67,
+          "offense_rank": 16,
+          "defense": 5.15,
+          "defense_rank": 30
+        },
+        "TO Margin/Game": {
+          "value": 0.9,
+          "rank": 1
+        },
+        "Giveaways/Game": {
+          "value": 0.8,
+          "rank": 3
+        },
+        "Takeaways/Game": {
+          "value": 1.7,
+          "rank": 4
+        }
+      },
+      "advanced": {
+        "EPA per play": 0,
+        "EPA per dropback": 0.036,
+        "EPA per rush": -0.066,
+        "Success rate": 43,
+        "Explosive-play rate": 7.7,
+        "Third-down conversion": 33,
+        "EPA per play allowed": 0.03,
+        "EPA per dropback allowed": 0.078,
+        "EPA per rush allowed": -0.103,
+        "Success rate allowed": 47,
+        "Explosive-play rate allowed": 7.1,
+        "Third-down conversion allowed": 40.3
+      },
+      "strength_of_schedule_rank": 21
+    },
+    "market": {
+      "reference": {
+        "home_spread": 3,
+        "away_spread": -3,
+        "total": 44.5,
+        "source_id": "market",
+        "as_of": "2026-12-10T10:10:00-05:00"
+      },
+      "opening": {
+        "home_spread": 3.5,
+        "away_spread": -3.5,
+        "total": 44,
+        "source_id": "opening",
+        "book": "Borgata (as reported)"
+      },
+      "sportsbook_quote": {
+        "book": "FanDuel (embedded board, retrieved Dec 10; quote timestamp not shown)",
+        "home_spread": 3,
+        "away_spread": -3,
+        "away_spread_price": -110,
+        "home_spread_price": -110,
+        "away_moneyline": -164,
+        "home_moneyline": 138,
+        "total": 45.5,
+        "over_price": -104,
+        "under_price": -116,
+        "source_id": "quote"
+      },
+      "betting_splits": [
+        {
+          "selection": "HOU -3",
+          "tickets_percent": 63,
+          "handle_percent": 68,
+          "source_id": "splits",
+          "as_of": "2026-12-10T15:21:00-05:00"
+        },
+        {
+          "selection": "Over 44.5",
+          "tickets_percent": 50,
+          "handle_percent": 64,
+          "source_id": "splits",
+          "as_of": "2026-12-10T15:21:00-05:00"
+        },
+        {
+          "selection": "HOU ML",
+          "tickets_percent": 72,
+          "handle_percent": 56,
+          "source_id": "splits",
+          "as_of": "2026-12-10T15:21:00-05:00"
+        }
+      ]
+    },
+    "prediction": {
+      "away_score": 24,
+      "home_score": 20,
+      "winner": "HOU",
+      "fair_home_spread": 4,
+      "fair_total": 44,
+      "method": "Independent qualitative matchup estimate, not calibrated probability or JKB output."
+    },
+    "ats": {
+      "team": "HOU",
+      "line": -3,
+      "confidence_out_of_10": 5.5,
+      "decision": "lean",
+      "price_and_line_condition": "Prefer -2.5 at -110 or better; wait on tackles/Hunter",
+      "projected_cover_margin_points": 1
+    },
+    "total": {
+      "direction": "Under",
+      "line": 44.5,
+      "confidence_out_of_10": 5,
+      "decision": "pass",
+      "price_and_line_condition": "45.5 or higher is a slight lean",
+      "projected_difference_points": 0.5
+    },
+    "analysis": {
+      "quarterbacks": "C.J. Stroud vs. Jayden Daniels (ankle/left hand/elbow); Marcus Mariota backup.",
+      "injuries": "HOU: Danielle Hunter (hamstring), Aireontae Ersery (groin), Trent Brown (finger), Tank Dell (shoulder), Kayshon Boutte (hip) DNP Wednesday. WAS: Daniels limited Wednesday; OC expected full Thursday; Sam Cosmi (knee), Amik Robertson (ankle), Frankie Luvu (illness), Antonio Williams (knee) DNP Wednesday. Diggs rested.",
+      "rest_and_travel": "Both played Sunday; Houston played late and travels again. Washington returns from Tennessee. Normal weekly rest, modest situational edge Washington.",
+      "weather": "Outdoor; about 55°F, 9 mph wind, dry forecast.",
+      "away_offense_vs_home_defense": "Houston’s major edge is Stroud and its passing efficiency (Stat Drop +0.172/dropback). The Commanders concede high passing yardage and 47% successful plays. Houston’s weak rush EPA makes a pass-heavy plan logical. Stroud’s 25 TDs and five INTs help neutralize Washington’s takeaways, but tackle injuries could matter.",
+      "home_offense_vs_away_defense": "Washington’s passing EPA is much lower, although Houston has allowed significant passing yardage. The key is whether Daniels can extend plays with his ankle; Houston’s run defense is top 10 and its pass rush is dangerous, especially Will Anderson. Mariota produced 240 passing and 59 rushing yards in relief last week, so a replacement is not an automatic collapse.",
+      "keys": [
+        "Stroud’s passing efficiency against Washington’s high success rate allowed.",
+        "Houston’s pass rush versus Daniels’ mobility and Washington’s protection.",
+        "Washington +11 turnover margin versus Houston +4; Houston leads in fewest giveaways."
+      ],
+      "case_favorite": "Houston’s offense is more efficient on passes, its third-down defense is stronger, and Stroud protects the ball.",
+      "case_underdog": "Washington has a 3-1-1 true home record, generates takeaways and can exploit Houston’s secondary or injured tackles.",
+      "case_over": "Both pass defenses allow high yardage; Houston can finish drives against Washington’s red-zone defense.",
+      "case_under": "Both run defenses are top 10, Washington has struggled on third down, and Houston has been stingy on the road.",
+      "unit_edge_matrix": "QB/pass offense: HOU moderate; rushing offense: WAS slight; protection: uncertain; pass rush/run defense: HOU moderate; takeaways: WAS strong; home field: WAS moderate; overall: HOU slight/moderate.",
+      "line_sensitivity": "HOU -1.5 stronger; -2.5 modest; -3 lean; -3.5 pass; WAS +4.5 lean. Under 45.5 only, pass at 44.5.",
+      "recommendation_rationale": "The independent projection is 24-20. Market at the key number and injury uncertainty make this a lean, not an immediate bet."
+    },
+    "sources": [
+      {
+        "id": "schedule_web",
+        "label": "NFL official Week 14 schedule",
+        "url": "https://www.nfl.com/schedules/2026/by-week/week-14",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "schedule",
+        "label": "NFL official Week 14 capsules",
+        "url": "https://media.nfl.com/content/dam/communications/football-communications/2026/capsules/Week%2014%20Capsules.pdf",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "neutral",
+        "label": "NFL international schedule",
+        "url": "https://media.nfl.com/news-and-releases/international/nfl-unveils-2026-international-games-schedule",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "market",
+        "label": "Pro Football Rankings: reference board (10:10 AM ET)",
+        "url": "https://www.profootballrankings.com/2026/lines",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "opening",
+        "label": "VegasInsider: reported Borgata opening lines",
+        "url": "https://www.vegasinsider.com/nfl/nfl-week-14-odds-2026/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "quote",
+        "label": "FanDuel: embedded sportsbook quote table (retrieved Dec 10)",
+        "url": "https://www.fanduel.com/research/nfl-odds-week-14-schedule-betting-odds-for-every-game",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "splits",
+        "label": "CLEATZ: public betting board (3:21 PM ET; KC spread 7:21 AM)",
+        "url": "https://cleatz.com/public-betting/nfl/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "weather",
+        "label": "MySportsWeather: preliminary game forecasts",
+        "url": "https://mysportsweather.com/nfl",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "depth",
+        "label": "Lineup Field: listed starting quarterbacks",
+        "url": "https://lineupfield.com/starting-quarterbacks/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "depth2",
+        "label": "Scores and Stats: depth charts",
+        "url": "https://www.scoresandstats.com/blog/nfl-depth-charts",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "logs_away",
+        "label": "Statz: away team game-by-game closing lines",
+        "url": "https://statz.ai/nfl/teams/houston-texans/ats",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "logs_home",
+        "label": "Statz: home team game-by-game closing lines",
+        "url": "https://statz.ai/nfl/teams/washington-commanders/ats",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "advanced",
+        "label": "The Stat Drop: 2026 team EPA/success rates",
+        "url": "https://www.thestatdrop.com/nfl/game/202612130was/",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "traditional",
+        "label": "TeamRankings: matchup statistics",
+        "url": "https://www.teamrankings.com/nfl/matchup/texans-commanders-week-14-2026/stats",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "sos",
+        "label": "TeamRankings: opponent strength / power ratings",
+        "url": "https://www.teamrankings.com/nfl/matchup/texans-commanders-week-14-2026/power-ratings",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "injury_1",
+        "label": "Injury report 1",
+        "url": "https://www.houstontexans.com/news/week-14-injury-report-texans-at-commanders",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "injury_2",
+        "label": "Injury report 2",
+        "url": "https://www.commanders.com/news/commanders-vs-texans-week-14-injury-report",
+        "retrieved_date": "2026-12-10"
+      },
+      {
+        "id": "daniels",
+        "label": "Thursday report: expected full practice for Daniels",
+        "url": "https://sports.yahoo.com/nfl/articles/jayden-daniels-set-full-participant-161854484.html",
+        "retrieved_date": "2026-12-10"
+      }
+    ],
+    "quality": {
+      "status": "preliminary",
+      "missing_or_unsettled": [
+        "Final Friday injury designations and Sunday active lists not yet available.",
+        "Exact fresh-market executable prices not guaranteed; embedded sportsbook quotes and reference board differ in time.",
+        "Splits are provider-specific; sample sizes and customer mix unavailable.",
+        "No independently verified venue-specific EPA or success-rate values; season EPA shown separately from true venue scoring/ATS splits."
+      ]
+    }
+  }
+}
