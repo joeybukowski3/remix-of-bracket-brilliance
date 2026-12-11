@@ -124,12 +124,12 @@ export function SupportPage({ stripeSupportUrl, bitcoinAddress }: SupportPagePro
             <div className="mx-auto max-w-5xl">
               <p className="eyebrow-label text-primary">Support Joe Knows Ball</p>
               <h1 className="mt-3 max-w-4xl text-4xl font-semibold leading-tight tracking-[-0.04em] text-slate-950 sm:text-5xl lg:text-6xl">
-                Independent sports analytics, built for the public.
+                Advanced analytics, built for the average Joe.
               </h1>
               <div className="mt-6 max-w-3xl space-y-3 text-base leading-7 text-slate-600 sm:text-lg">
                 <p>
-                  Joe Knows Ball is created and maintained by one person with a passion for sports analytics, betting
-                  research, fantasy sports, and making useful data accessible.
+                  Joe Knows Ball is created and maintained by one person who wants the average Joe to know ball: advanced
+                  models and matchup research, explained clearly enough to make an educated bet or dive deep into a game.
                 </p>
                 <p>
                   This is a growing side project. Support is optional, and the goal is to keep valuable information

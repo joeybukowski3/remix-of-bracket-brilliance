@@ -23,7 +23,7 @@ export const DEFAULT_OG_IMAGE_ALT = "Joe Knows Ball advanced sports analytics an
  */
 export const DEFAULT_TITLE = `${SITE_NAME} | Advanced Sports Analytics`;
 export const DEFAULT_DESCRIPTION =
-  "Free advanced sports analytics, power ratings, matchup research and prop models from Joe Knows Ball.";
+  "Free advanced sports analytics, power ratings, matchup research and prop models from Joe Knows Ball, so the average Joe can make educated betting decisions or dive deep into game research.";
 export const DEFAULT_ROBOTS = "index, follow, max-image-preview:large";
 
 export type StructuredDataItem = Record<string, unknown>;

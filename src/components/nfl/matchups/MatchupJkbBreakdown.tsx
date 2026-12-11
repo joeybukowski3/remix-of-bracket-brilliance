@@ -6,6 +6,8 @@
  * The report is a dated research snapshot, so the date and the "verify the line and
  * final injuries" caveat are always shown next to the picks.
  */
+import { Link } from "react-router-dom";
+import { PICK_OF_THE_WEEK_PATH } from "@/components/nfl/PickOfTheWeekCard";
 import {
   decisionLabel,
   formatPrice,
@@ -39,9 +41,14 @@ function DecisionBadge({ decision }: { decision: JkbDecision }) {
   return <span className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-black tracking-wide ${DECISION_STYLE[decision]}`}>{decisionLabel(decision)}</span>;
 }
 
-function PickCard({ label, pick, decision, confidence, condition, testId }: { label: string; pick: string; decision: JkbDecision; confidence: number; condition: string; testId: string }) {
+function PickCard({ label, pick, decision, confidence, condition, testId, pickOfTheWeek = false }: { label: string; pick: string; decision: JkbDecision; confidence: number; condition: string; testId: string; pickOfTheWeek?: boolean }) {
   return (
-    <div data-testid={testId} className="rounded-lg border border-slate-300 bg-white p-3">
+    <div data-testid={testId} className={`rounded-lg border bg-white p-3 ${pickOfTheWeek ? "border-2 border-cyan-600" : "border-slate-300"}`}>
+      {pickOfTheWeek && (
+        <Link to={PICK_OF_THE_WEEK_PATH} data-testid="jkb-breakdown-potw-badge" className="mb-1 inline-block rounded bg-cyan-600 px-1.5 py-0.5 text-[11px] font-black tracking-wide text-white no-underline">
+          JKB PICK OF THE WEEK
+        </Link>
+      )}
       <p className="text-[11px] font-black uppercase tracking-wide text-slate-500">{label}</p>
       <p className="mt-1 text-lg font-black tabular-nums text-slate-950">{pick}</p>
       <p className="mt-1 flex flex-wrap items-center gap-2 text-[12px] font-semibold text-slate-700">
@@ -238,8 +245,8 @@ export default function MatchupJkbBreakdown({ artifact }: { artifact: NflJkbBrea
           <p className="mt-1 text-lg font-black tabular-nums text-slate-950">{away.code} {prediction.away_score} – {home.code} {prediction.home_score}</p>
           <p className="mt-1 text-[12px] leading-5 text-slate-600">Fair line {home.code} {formatSpread(prediction.fair_home_spread)} • Fair total {prediction.fair_total}</p>
         </div>
-        <PickCard testId="jkb-breakdown-ats" label="Spread" pick={`${ats.team} ${formatSpread(ats.line)}`} decision={ats.decision} confidence={ats.confidence_out_of_10} condition={ats.price_and_line_condition} />
-        <PickCard testId="jkb-breakdown-total" label="Total" pick={`${total.direction} ${total.line}`} decision={total.decision} confidence={total.confidence_out_of_10} condition={total.price_and_line_condition} />
+        <PickCard testId="jkb-breakdown-ats" label="Spread" pick={`${ats.team} ${formatSpread(ats.line)}`} decision={ats.decision} confidence={ats.confidence_out_of_10} condition={ats.price_and_line_condition} pickOfTheWeek={artifact.pickOfTheWeek === "ats"} />
+        <PickCard testId="jkb-breakdown-total" label="Total" pick={`${total.direction} ${total.line}`} decision={total.decision} confidence={total.confidence_out_of_10} condition={total.price_and_line_condition} pickOfTheWeek={artifact.pickOfTheWeek === "total"} />
       </div>
 
       <Section id="jkb-verdict" title="Verdict">

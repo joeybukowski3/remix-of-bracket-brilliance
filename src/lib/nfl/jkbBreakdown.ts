@@ -125,6 +125,12 @@ export interface NflJkbBreakdownArtifact {
   researchDate: string;
   slateDate: string;
   jkbProjectionsUsed: boolean;
+  /**
+   * Set when the owner marked this game as the JKB Pick of the Week in the report
+   * (`"pick_of_the_week": "ats" | "total"`; `true` means "ats"). Null otherwise; absent on
+   * artifacts imported before the field existed.
+   */
+  pickOfTheWeek?: "ats" | "total" | null;
   methodology: Record<string, string>;
   game: JkbBreakdownGame;
 }

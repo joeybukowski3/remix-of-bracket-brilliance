@@ -10,12 +10,15 @@
  * data/nfl/jkb-breakdowns/<season>/week-NN.<generated_date>.json. Nothing is written
  * unless every game in the report validates. A refreshed report for the same games
  * (for example a Friday update) replaces the published artifacts and is archived
- * next to the earlier edition.
+ * next to the earlier edition. It then rebuilds the season Pick of the Week file
+ * (public/data/nfl/<season>/jkb-pick-of-the-week.json) from the game marked
+ * `"pick_of_the_week": "ats" | "total"`, if any.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildJkbBreakdownArtifacts, type ScheduledGame } from "./lib/nfl-jkb-breakdown-import";
+import { rebuildPickOfTheWeek } from "./lib/nfl-jkb-pick-of-the-week-build";
 import { nflJkbBreakdownPath } from "../src/lib/nfl/jkbBreakdown";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -64,6 +67,10 @@ function main(): void {
     mkdirSync(dirname(archive), { recursive: true });
     writeFileSync(archive, text.endsWith("\n") ? text : `${text}\n`, "utf8");
     console.log(`archived report at ${archive.replace(`${ROOT}/`, "")}`);
+    const potw = result.artifacts.find((a) => a.pickOfTheWeek);
+    console.log(potw ? `Pick of the Week: ${potw.gameId} (${potw.pickOfTheWeek})` : "No game is marked pick_of_the_week in this report.");
+    const rebuilt = rebuildPickOfTheWeek(ROOT, season);
+    console.log(`Pick of the Week file: ${rebuilt.status} (${rebuilt.picks} picks).`);
   }
 }
 

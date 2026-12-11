@@ -48,10 +48,10 @@ export const PRERENDER_ROUTES: readonly PrerenderRoute[] = [
     path: "/",
     body: "content",
     expect: {
-      title: "MLB Props, PGA Golf Models & Analytics | Joe Knows Ball",
+      title: "Advanced Sports Analytics & Betting Research | Joe Knows Ball",
       robots: INDEX_FOLLOW,
       jsonLdCount: 1,
-      h1: "Select a League",
+      h1: "Advanced analytics so the average Joe knows ball.",
     },
   },
   {

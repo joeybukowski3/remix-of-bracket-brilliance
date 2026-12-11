@@ -3,6 +3,9 @@ name: NFL Claude Handicap Grading
 run-name: NFL Claude Handicap Grading • ${{ github.event_name }} • ${{ github.ref_name }}
 
 # NFL preview engine, Layer 2 (docs/features/nfl-preview-engine.md).
+# Also regrades the JKB Pick of the Week file (public/data/nfl/<season>/jkb-pick-of-the-week.json,
+# docs/features/nfl-jkb-breakdowns.md) from the same results file.
+#
 # Grades the frozen Claude handicaps (data/nfl/claude-handicaps/) against the
 # final scores in public/data/nfl/<season>/results.json and rewrites
 # public/data/nfl/<season>/claude-handicap-results.json. Free: no model call,
@@ -64,12 +67,22 @@ jobs:
           if [[ "${INPUT_DRY_RUN:-false}" == "true" ]]; then args+=(--dry-run); fi
           npx tsx scripts/grade-nfl-claude-handicaps.ts "${args[@]}"
 
+      - name: Grade JKB Pick of the Week
+        shell: bash
+        env:
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=(--season=2026)
+          if [[ "${INPUT_DRY_RUN:-false}" == "true" ]]; then args+=(--dry-run); fi
+          npx tsx scripts/build-nfl-jkb-pick-of-the-week.ts "${args[@]}"
+
       - name: Commit and push grades
         if: github.event.inputs.dry_run != 'true'
         shell: bash
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain --untracked-files=all -- 'public/data/nfl/*/claude-handicap-results.json')" ]; then
+          if [ -z "$(git status --porcelain --untracked-files=all -- 'public/data/nfl/*/claude-handicap-results.json' 'public/data/nfl/*/jkb-pick-of-the-week.json')" ]; then
             echo "No grade changes."
             exit 0
           fi
@@ -81,4 +94,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- public/data/nfl/*/claude-handicap-results.json
-          bash scripts/ci/commit-and-push.sh "data(nfl): grade Claude handicaps" main
+          if compgen -G "public/data/nfl/*/jkb-pick-of-the-week.json" > /dev/null; then git add -- public/data/nfl/*/jkb-pick-of-the-week.json; fi
+          bash scripts/ci/commit-and-push.sh "data(nfl): grade Claude handicaps and JKB Pick of the Week" main

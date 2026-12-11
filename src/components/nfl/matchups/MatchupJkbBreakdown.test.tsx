@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { render, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import MatchupJkbBreakdown from "@/components/nfl/matchups/MatchupJkbBreakdown";
 import { formatReportDate, formatSpread, isNflJkbBreakdownArtifact, type NflJkbBreakdownArtifact } from "@/lib/nfl/jkbBreakdown";
 
@@ -44,5 +45,13 @@ describe("jkbBreakdown helpers", () => {
     expect(formatReportDate("2026-12-10")).toBe("Thu, Dec 10");
     expect(isNflJkbBreakdownArtifact(ARTIFACT, "2026_14_TB_BAL")).toBe(true);
     expect(isNflJkbBreakdownArtifact(ARTIFACT, "2026_14_KC_CIN")).toBe(false);
+  });
+});
+
+describe("Pick of the Week badge", () => {
+  it("marks only the picked market and links to the Pick of the Week page", () => {
+    render(<MemoryRouter><MatchupJkbBreakdown artifact={{ ...ARTIFACT, pickOfTheWeek: "ats" }} /></MemoryRouter>);
+    expect(within(screen.getByTestId("jkb-breakdown-ats")).getByTestId("jkb-breakdown-potw-badge")).toHaveAttribute("href", "/nfl/pick-of-the-week");
+    expect(within(screen.getByTestId("jkb-breakdown-total")).queryByTestId("jkb-breakdown-potw-badge")).toBeNull();
   });
 });

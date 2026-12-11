@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildJkbBreakdownArtifacts, siteGameId, type ScheduledGame } from "./nfl-jkb-breakdown-import";
+import { buildJkbBreakdownArtifacts, pickOfTheWeekMarket, siteGameId, type ScheduledGame } from "./nfl-jkb-breakdown-import";
 import { isNflJkbBreakdownArtifact } from "../../src/lib/nfl/jkbBreakdown";
 
 const ROOT = join(__dirname, "../..");
@@ -58,5 +58,34 @@ describe("buildJkbBreakdownArtifacts", () => {
     const wrongSchema = clone();
     wrongSchema.schema_version = "2.0";
     expect(buildJkbBreakdownArtifacts(wrongSchema, SCHEDULE).ok).toBe(false);
+  });
+});
+
+describe("pick_of_the_week", () => {
+  it("publishes the marked game's market and nothing for the others; the flag itself is not copied into the game", () => {
+    const report = clone();
+    report.games[0].pick_of_the_week = "ats";
+    const result = buildJkbBreakdownArtifacts(report, SCHEDULE);
+    expect(result.errors).toEqual([]);
+    expect(result.artifacts[0].pickOfTheWeek).toBe("ats");
+    expect(result.artifacts.slice(1).every((a) => a.pickOfTheWeek === null)).toBe(true);
+    expect("pick_of_the_week" in result.artifacts[0].game).toBe(false);
+  });
+
+  it("accepts true as the spread pick and \"total\" for the total", () => {
+    expect(pickOfTheWeekMarket(true)).toBe("ats");
+    expect(pickOfTheWeekMarket("total")).toBe("total");
+    expect(pickOfTheWeekMarket(false)).toBeNull();
+    expect(pickOfTheWeekMarket(undefined)).toBeNull();
+  });
+
+  it("rejects two marked games or an unknown value", () => {
+    const two = clone();
+    two.games[0].pick_of_the_week = "ats";
+    two.games[1].pick_of_the_week = "total";
+    expect(buildJkbBreakdownArtifacts(two, SCHEDULE).errors.join("\n")).toMatch(/Only one game can be the Pick of the Week/);
+    const bad = clone();
+    bad.games[0].pick_of_the_week = "moneyline";
+    expect(buildJkbBreakdownArtifacts(bad, SCHEDULE).errors.join("\n")).toMatch(/pick_of_the_week must be/);
   });
 });

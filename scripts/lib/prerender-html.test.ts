@@ -43,7 +43,7 @@ describe("injectPrerenderedDocument", () => {
     const doc = buildBills();
     expect(doc).not.toContain('href="https://www.joeknowsball.com/"');
     expect(doc).not.toContain('content="https://www.joeknowsball.com/"');
-    expect(doc).not.toContain("MLB Props, PGA Golf Models");
+    expect(doc).not.toContain("Advanced Sports Analytics & Betting Research");
   });
 
   it("keeps each og:* and twitter:* key exactly once", () => {

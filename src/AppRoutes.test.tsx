@@ -22,7 +22,7 @@ describe("shared route tree", () => {
       </MemoryRouter>,
     );
     expect(
-      await screen.findByRole("heading", { level: 1, name: "Independent sports analytics, built for the public." }),
+      await screen.findByRole("heading", { level: 1, name: "Advanced analytics, built for the average Joe." }),
     ).toBeInTheDocument();
   });
 

@@ -3,6 +3,10 @@ import { ArrowRight, Trophy } from "lucide-react";
 import { CANONICAL_BASE, usePageSeo } from "@/hooks/usePageSeo";
 import { getSeoMeta } from "@/lib/seo";
 import SiteShell from "@/components/layout/SiteShell";
+import NewsletterSignup from "@/components/NewsletterSignup";
+import PickOfTheWeekCard from "@/components/nfl/PickOfTheWeekCard";
+import { useJkbPickOfTheWeek } from "@/hooks/useJkbPickOfTheWeek";
+import { SITE_TAGLINE } from "@/lib/brand";
 
 const sports = [
   { id: "mlb", name: "MLB", route: "/mlb", logo: "https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png", logoAlt: "MLB logo" },
@@ -79,6 +83,7 @@ function SportCard({
 
 export default function HomeHeroOnly() {
   const seo = getSeoMeta("home");
+  const { artifact: pickOfTheWeek } = useJkbPickOfTheWeek(2026);
 
   usePageSeo({
     title: seo.title,
@@ -108,7 +113,13 @@ export default function HomeHeroOnly() {
           <div className="relative mx-auto flex min-h-[calc(100vh-72px)] max-w-[1280px] items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
             <div className="w-full max-w-[920px]">
               <div className="mx-auto flex max-w-[820px] flex-col items-center gap-5 text-center">
-                <h1 className="text-[22px] font-bold text-white sm:text-[28px]">Select a League</h1>
+                <div className="space-y-2">
+                  <h1 className="text-[26px] font-black leading-tight text-white sm:text-[36px]">{SITE_TAGLINE}</h1>
+                  <p className="mx-auto max-w-[640px] text-sm leading-6 text-white/85 sm:text-base">
+                    Pro-level models, matchup research and prop data, explained in plain English. Make a more educated bet, or dig as deep into the game as you want.
+                  </p>
+                </div>
+                <h2 className="mt-2 text-[20px] font-bold text-white sm:text-[24px]">Select a League</h2>
                 <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                   {sports.map((sport) => (
                     <SportCard
@@ -144,6 +155,10 @@ export default function HomeHeroOnly() {
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </Link>
+                {pickOfTheWeek && pickOfTheWeek.picks.length > 0 && <PickOfTheWeekCard artifact={pickOfTheWeek} variant="compact" />}
+                <div className="w-full text-left">
+                  <NewsletterSignup source="home" tone="dark" />
+                </div>
                 <section className="mt-4 w-full rounded-[18px] border border-white/15 bg-white/8 px-4 py-5 backdrop-blur-sm sm:px-5">
                   <h2 className="text-base font-bold text-white sm:text-lg">What You Get at Joe Knows Ball</h2>
                   <div className="mt-4 grid gap-3 text-left md:grid-cols-3">

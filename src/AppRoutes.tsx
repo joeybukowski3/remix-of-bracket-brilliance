@@ -19,6 +19,7 @@ import Bracket from "./pages/Bracket";
 import BettingEdge from "./pages/BettingEdge";
 import Donate from "./pages/Donate";
 import Support from "./pages/Support";
+import NflPickOfTheWeek from "./pages/NflPickOfTheWeek";
 import ResearchStudies from "./pages/ResearchStudies";
 import TeamPage from "./pages/TeamPage";
 import MlbLayout from "@/components/mlb/MlbLayout";
@@ -157,6 +158,7 @@ export default function AppRoutes() {
           <Route path={NCAA_BRACKET_PATH} element={<Bracket />} />
           <Route path="/donate" element={<Donate />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/nfl/pick-of-the-week" element={<NflPickOfTheWeek />} />
           <Route path="/research-studies" element={<ResearchStudies />} />
           <Route path="/research-studies/:studySlug" element={<ResearchStudies />} />
           <Route
