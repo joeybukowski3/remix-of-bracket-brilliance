@@ -1,7 +1,7 @@
 {
   "_meta": {
     "schemaVersion": "nfl-v0.1",
-    "generatedAt": "2026-12-14T02:30:28.951Z",
+    "generatedAt": "2026-12-15T08:37:50.637Z",
     "source": "generated (public/data/nfl/performance/{totals,props}.json + data/nfl/predictions/** + data/nfl/prediction-evaluations/jkb-football-evaluation-v1/{summary,resolution-status} + public/data/nfl/<season>/games.json)",
     "season": 2026,
     "week": null,
@@ -15,16 +15,16 @@
   "schemaVersion": "nfl-performance-health-v1",
   "performanceMeta": {
     "schemaVersion": "nfl-performance-health-v1",
-    "generatedAt": "2026-12-14T02:30:28.951Z",
+    "generatedAt": "2026-12-15T08:37:50.637Z",
     "season": 2026
   },
   "totals": {
-    "status": "HEALTHY",
-    "latest_prediction_timestamp": "2026-12-13T05:42:23.120Z",
-    "latest_generation_timestamp": "2026-12-14T02:30:21.789Z",
-    "expected_games": 207,
+    "status": "DEGRADED",
+    "latest_prediction_timestamp": "2026-12-14T05:12:23.373Z",
+    "latest_generation_timestamp": "2026-12-15T08:37:46.026Z",
+    "expected_games": 208,
     "archived_games": 207,
-    "missing_team_total_rows": 0,
+    "missing_team_total_rows": 1,
     "duplicate_prediction_ids": 0,
     "unresolved_completed_games": 0,
     "model_versions_seen": [
@@ -34,20 +34,20 @@
       "7e35e3fe3e188932e1b147bd2a639ac5d55fb0a11833f33c91a8012c97ac5602",
       "f1ae2affd483962b246a8b9bf36bb7472481874381a3aa0acc7079c001e7869d"
     ],
-    "public_artifact_age_ms": 7162
+    "public_artifact_age_ms": 4611
   },
   "props": {
     "status": "DEGRADED",
-    "latest_passing_prediction_timestamp": "2026-12-13T05:42:28.574Z",
-    "latest_rushing_prediction_timestamp": "2026-12-13T05:42:28.574Z",
-    "latest_receiving_prediction_timestamp": "2026-12-13T05:42:28.574Z",
+    "latest_passing_prediction_timestamp": "2026-12-14T05:12:29.244Z",
+    "latest_rushing_prediction_timestamp": "2026-12-14T05:12:29.244Z",
+    "latest_receiving_prediction_timestamp": "2026-12-14T05:12:29.244Z",
     "starter_cohort_row_count": 2401,
     "expected_starter_slot_count": 2484,
     "missing_starter_slots": 83,
-    "starter_prop_evaluation_row_count": 1807,
-    "unresolved_final_games": 2527,
+    "starter_prop_evaluation_row_count": 1823,
+    "unresolved_final_games": 2619,
     "missing_comparison_line_count": 521,
-    "player_outcome_backlog": 52,
+    "player_outcome_backlog": 57,
     "model_versions_seen": [
       "nfl-passing-direct-ridge-alpha10-production-2022-2025-v1",
       "nfl-receiving-share-x-efficiency-v2.0.0",
@@ -58,27 +58,27 @@
       "8f87884149813c4eb4c00c4aec9d7c86770a0dab62b3f790fb48706ff7dcc616",
       "bf98f3949e344d12a9e14f684db82cb0772bc431d785b055a95e049006678988"
     ],
-    "public_artifact_age_ms": 1177
+    "public_artifact_age_ms": 821
   },
   "sides": {
     "status": "HEALTHY",
     "latest_spread_prediction_timestamp": "2026-12-11T06:33:03.825Z",
-    "latest_spread_evaluation_timestamp": "2026-12-14T02:29:55.568Z",
-    "latest_sides_artifact_generation_timestamp": "2026-12-14T02:30:15.692Z",
+    "latest_spread_evaluation_timestamp": "2026-12-15T08:37:27.825Z",
+    "latest_sides_artifact_generation_timestamp": "2026-12-15T08:37:42.281Z",
     "model_versions_seen": [
       "jkb-power-number-v1.0.0",
       "jkb-power-number-v1.1.0",
       "jkb-power-number-v1.2.0"
     ],
     "unresolved_final_games": 0,
-    "sides_artifact_graded_games": 206,
-    "sides_artifact_age_ms": 13259,
+    "sides_artifact_graded_games": 208,
+    "sides_artifact_age_ms": 8356,
     "public_performance_view_status": "HEALTHY"
   },
   "coaching": {
     "status": "HEALTHY",
     "rating_version": "coaching-v1.0.0",
-    "artifact_generated_at": "2026-12-14T02:30:15.145Z",
+    "artifact_generated_at": "2026-12-15T08:37:41.877Z",
     "source_cutoff": "completed games through 2026 season",
     "current_coach_count": 32,
     "unrated_coach_count": 0,
@@ -88,16 +88,16 @@
     "latest_snapshot_season": 2025,
     "latest_snapshot_week": 22,
     "stale_after_hours": 36,
-    "public_artifact_age_ms": 13806
+    "public_artifact_age_ms": 8760
   },
   "workflow": {
     "generated_at_by_artifact": {
-      "public/data/nfl/performance/totals.json": "2026-12-14T02:30:21.789Z",
-      "public/data/nfl/performance/props.json": "2026-12-14T02:30:27.774Z",
-      "public/data/nfl/performance/sides.json": "2026-12-14T02:30:15.692Z",
-      "data/nfl/prediction-evaluations/jkb-football-evaluation-v1/summary": "2026-12-14T02:29:55.568Z",
-      "data/nfl/prediction-evaluations/jkb-football-evaluation-v1/resolution-status": "2026-12-14T02:29:49.845Z",
-      "public/data/nfl/coaching-ratings.json": "2026-12-14T02:30:15.145Z"
+      "public/data/nfl/performance/totals.json": "2026-12-15T08:37:46.026Z",
+      "public/data/nfl/performance/props.json": "2026-12-15T08:37:49.816Z",
+      "public/data/nfl/performance/sides.json": "2026-12-15T08:37:42.281Z",
+      "data/nfl/prediction-evaluations/jkb-football-evaluation-v1/summary": "2026-12-15T08:37:27.825Z",
+      "data/nfl/prediction-evaluations/jkb-football-evaluation-v1/resolution-status": "2026-12-15T08:37:23.166Z",
+      "public/data/nfl/coaching-ratings.json": "2026-12-15T08:37:41.877Z"
     }
   }
 }
