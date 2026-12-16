@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "nfl-handicap-v2",
+  "gameId": "2026_15_SEA_PHI",
+  "provider": "claude",
+  "generatedAt": "2026-12-16T14:29:42.636Z",
+  "stageAGeneratedAt": "2026-12-16T14:29:27.558Z",
+  "contextHash": "bfbb950cc3bc9a3c224319627db8daa553c41984230424d4c0659a242cb8b30f",
+  "promptVersion": "nfl-handicap-v2-prompts-2",
+  "researchMode": "site-only",
+  "marketSpread": {
+    "sportsbook": "draftkings",
+    "homeLine": 11.5,
+    "awayLine": -11.5,
+    "homePrice": -111,
+    "awayPrice": -108,
+    "asOf": "2026-12-16T06:15:28.632Z"
+  },
+  "marketTotal": 39.5,
+  "preferredSide": "home",
+  "preferredTeam": "phi",
+  "preferredLine": 11.5,
+  "coverProbabilityPreferred": 56,
+  "coverProbabilityOther": 44,
+  "impliedPushProbability": 0,
+  "fairSpread": {
+    "team": "sea",
+    "line": -7
+  },
+  "fairScoreAway": 25,
+  "fairScoreHome": 18,
+  "projectedTotal": 42,
+  "confidence": "MEDIUM",
+  "uncertainty": "MEDIUM",
+  "verdict": "LEAN",
+  "keyNumberSensitivity": null,
+  "keyNumberContext": {
+    "favoriteLine": 11.5,
+    "onKeyNumber": null,
+    "nearKeyNumber": null,
+    "halfPointBetterForFavorite": {
+      "favoriteLine": 11,
+      "crossesKeyNumbers": []
+    },
+    "halfPointWorseForFavorite": {
+      "favoriteLine": 12,
+      "crossesKeyNumbers": []
+    },
+    "bookRangeCrossesKeyNumber": false,
+    "material": false
+  },
+  "keyDrivers": [
+    {
+      "summary": "Seattle has outscored opponents by about seven and a half points a game this season while Philadelphia has been outscored by about the same margin, a roughly fifteen-point per-game gap in scoring margin that I regress heavily but that still makes Seattle a clear road favorite.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.points",
+        "teamForm.home.seasonToDate.points"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "The per-play efficiency backs the scoreboard: Seattle is positive on offense and stingy on defense, while the Eagles are negative on offense and leaking yardage through the air on defense, so the gap is not just turnover or close-game luck.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.efficiency",
+        "teamForm.home.seasonToDate.efficiency"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Philadelphia's pass defense has been the weakest unit on the field and the injury report lists three cornerbacks out with another questionable, which sets up Seattle's efficient passing game, explosive through the air all year, for a big day.",
+      "factRefs": [
+        "teamForm.home.seasonToDate.efficiency.defense.epaPerPass",
+        "teamForm.away.seasonToDate.efficiency.offense.epaPerPass",
+        "availability.injuries"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Both teams were solid last season, with Philadelphia an eleven-win team, so I pull the Eagles back toward that baseline and give them home field, which keeps this line closer to a touchdown than the raw current-season margins suggest.",
+      "factRefs": [
+        "teamMetrics.priorSeasonBaseline",
+        "teamMetrics.epa"
+      ],
+      "evidenceRefs": []
+    }
+  ],
+  "mainRisk": "Seattle's run game has been inefficient all season and the Seahawks are missing right tackle Abraham Lucas with guard Quenton Nelson questionable, so if the Eagles pass rush wins up front and stalls the Seattle passing attack, Philadelphia can keep this a one-score game.",
+  "counterargument": "Philadelphia's offense was shut out at home last week and its secondary is missing three cornerbacks, so if Seattle's passing game gets loose early the Eagles may not have the offense to stay within eleven.",
+  "analysisMarkdown": "I'd take Eagles +11.5, but only as a lean. Seattle is the better team and I expect them to win, but I make this closer to a touchdown than a double-digit number, and that's enough of a gap to side with the home dog without calling it an automatic play.\n\nThe market has Seahawks -11.5 at one book with no movement, and the total sits at 39.5. Neither 3 nor 7 is in play here, so this is purely about whether Seattle wins by twelve or more on the road.\n\nThe case for Seattle is real. Through 13 games they've outscored people by about seven and a half a game, and the Eagles have been outscored by about the same, so the raw gap is massive. The efficiency backs it: Seattle's passing game has been productive and their defense is stingy, while Philadelphia's offense has been below water all year. Where I part with the number is how much of that to trust. Philadelphia won 11 games last season and was a respectable unit on both sides, Seattle's own run game has been poor all year, and laying double digits on the road asks a team to dominate for four quarters. Seattle's scoring has also been helped by a hot three-game stretch, including a 38-point game against the Giants.\n\nThe injury report does matter. The Eagles have cornerbacks Riq Woolen, Jonathan Jones and Kelee Ringo out with Kenny Moore questionable, which is exactly the wrong spot to be thin against a Seattle passing game that creates explosives. On the other side, Seattle is without right tackle Abraham Lucas, and guard Quenton Nelson is questionable, which could help a Philadelphia pass rush that needs to be the equalizer.\n\nWhat keeps this from being a bet is that the Eagles just got shut out at home by Indianapolis. If that offense is as broken as it looked, Seattle can win this 27-10 and none of my regression matters.\n\n**Eagles +11.5: ~56% cover probability**\n**Seahawks -11.5: ~44%**\n**Fair-ish score: Seahawks 25, Eagles 18**\n**Projected total: ~42**\n\nSo at the exact line I'd choose Eagles +11.5 as a modest lean at -111, where break-even is about 52.6%. If this came down to Seahawks -10 or lower, I'd pass, and at +13 or better I'd consider stepping up to a real bet.",
+  "wordCount": 387,
+  "factRefsUsed": [
+    "teamForm.away.seasonToDate.points",
+    "teamForm.home.seasonToDate.points",
+    "teamForm.away.seasonToDate.efficiency",
+    "teamForm.home.seasonToDate.efficiency",
+    "teamForm.home.recentGame.facts.points",
+    "teamForm.away.recentWindow.facts.points",
+    "teamMetrics.priorSeasonBaseline",
+    "availability.injuries"
+  ],
+  "evidenceRefsUsed": [],
+  "sources": [
+    {
+      "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+      "url": null,
+      "type": "market"
+    },
+    {
+      "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+      "url": null,
+      "type": "other"
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "nfl-ai-handicap-presentation-v1",
+  "gameId": "2026_15_NO_TB",
+  "season": 2026,
+  "week": 15,
+  "kickoff": "2026-12-20T18:00:00.000Z",
+  "homeTeam": "tb",
+  "awayTeam": "no",
+  "generatedAt": "2026-12-16T14:29:43.777Z",
+  "handicappers": {
+    "grokowski": {
+      "status": "analysis_unavailable",
+      "provider": "grok",
+      "displayName": "Grokowski",
+      "reason": "no_analysis_yet"
+    },
+    "chattyIce": {
+      "status": "analysis_unavailable",
+      "provider": "chatgpt",
+      "displayName": "Chatty Ice",
+      "reason": "no_analysis_yet"
+    }
+  },
+  "handicapV2": {
+    "grokowski": null,
+    "chattyIce": null,
+    "claude": {
+      "schemaVersion": "nfl-handicap-v2",
+      "provider": "claude",
+      "displayName": "Claude",
+      "generatedAt": "2026-12-16T14:29:43.777Z",
+      "verdict": "PASS",
+      "preferredSide": "away",
+      "preferredTeam": "no",
+      "preferredLine": 6.5,
+      "marketSpread": {
+        "sportsbook": "draftkings",
+        "homeLine": -6.5,
+        "awayLine": 6.5,
+        "homePrice": -115,
+        "awayPrice": -104,
+        "asOf": "2026-12-16T06:15:28.632Z"
+      },
+      "marketTotal": 42.5,
+      "coverProbabilityPreferred": 52,
+      "coverProbabilityOther": 48,
+      "impliedPushProbability": 0,
+      "fairSpread": {
+        "team": "tb",
+        "line": -6
+      },
+      "fairScoreAway": 19,
+      "fairScoreHome": 25,
+      "projectedTotal": 44.5,
+      "confidence": "MEDIUM",
+      "uncertainty": "MEDIUM",
+      "keyNumberSensitivity": "The half point matters here because 7 is the most important number in this range. At Saints +7 or better I would start to get interested, while at +6 or lower the small lean toward New Orleans disappears entirely.",
+      "analysisMarkdown": "I have the Saints +6.5 as the slightly better side, but this is a pass for me. My number sits within a half point of the line, and that is not enough to put money down on a three-win team starting a backup quarterback.\n\nThere is only one book posted, Buccaneers -6.5 with the Saints getting a cheap price at -104, and a total of 42.5. The half point under 7 is the interesting part. Getting the Saints at +6.5 means a seven-point Tampa win beats you, so you really want the hook on the other side of that number before this side has value.\n\nThe case for Tampa Bay is real. The Saints defense has been a sieve all year and gave up almost 35 points a game during this three-game losing streak, while the Buccaneers offense has been noticeably sharper over its last three games. Across all 13 games Tampa is roughly even on points while New Orleans is about six points a game underwater, and that gap plus home field is basically where the line already sits. What I judge is that the market has priced that correctly rather than missed it.\n\nAvailability is the swing factor. New Orleans is without Tyler Shough plus a starting corner and two skill players, which drags their scoring down. But Tampa Bay is missing Antoine Winfield Jr. on the back end and a starting tackle, with Chris Godwin Jr. and a guard questionable, so the Bucs are not at full strength either. Those cancel out more than people will assume.\n\nWhat keeps me off the Saints is simple: a backup quarterback behind an offense that already runs the ball poorly could produce a game where they barely reach the teens, and then nothing about the spread matters.\n\n**Saints +6.5: ~52% cover probability**\n**Buccaneers -6.5: ~48%**\n**Fair-ish score: Saints 19, Buccaneers 25**\n**Projected total: ~44.5**\n\nSo at the exact line I would pass, with a mild preference for the Saints. At -104 you need a bit over 51% to break even, and I am barely above that. If this moved to Saints +7.5 I would take a real look, and at +6 I would have no interest at all.",
+      "keyDrivers": [
+        {
+          "summary": "The Saints defense has been one of the leakiest units this season, allowing positive EPA per play overall and badly against the pass, and it gave up over 34 points per game during its three-game losing streak. That gives a Tampa Bay passing game that has surged over its last three games a clear path to points at home."
+        },
+        {
+          "summary": "New Orleans is listed without quarterback Tyler Shough along with a starting corner and two skill players, so a backup is likely under center for an offense that already runs the ball poorly. That lowers the Saints' scoring projection and widens the margin beyond what their season numbers alone imply."
+        },
+        {
+          "summary": "Over the full season Tampa Bay is roughly even in point differential with a defense allowing negative EPA per play, while New Orleans sits at minus six points per game; that season-long gap plus home field supports a touchdown-range number before regressing toward last year's closer baselines."
+        },
+        {
+          "summary": "Tampa Bay is missing safety Antoine Winfield Jr. and a starting tackle, with a guard and Chris Godwin Jr. questionable, which trims some of the edge in both pass coverage and protection and keeps the number short of a full touchdown."
+        }
+      ],
+      "mainRisk": "This is a divisional rematch, and if the Saints' passing game keeps the efficiency it showed in the 35-point loss at Carolina even without Shough, while Tampa Bay's defense continues the slippage of its last three games, the game becomes a shootout decided by a field goal rather than a comfortable Buccaneers win.",
+      "sources": [
+        {
+          "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+          "url": null,
+          "type": "market"
+        },
+        {
+          "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+          "url": null,
+          "type": "other"
+        }
+      ]
+    }
+  }
+}

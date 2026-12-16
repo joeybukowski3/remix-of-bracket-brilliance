@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "nfl-handicap-v2",
+  "gameId": "2026_15_DAL_LA",
+  "provider": "claude",
+  "generatedAt": "2026-12-16T14:30:17.697Z",
+  "stageAGeneratedAt": "2026-12-16T14:29:58.803Z",
+  "contextHash": "8aa4ba262d24055f26b699a6e12ef5d3c6521f4028c05581ff16223368306651",
+  "promptVersion": "nfl-handicap-v2-prompts-2",
+  "researchMode": "site-only",
+  "marketSpread": {
+    "sportsbook": "draftkings",
+    "homeLine": -3.5,
+    "awayLine": 3.5,
+    "homePrice": -109,
+    "awayPrice": -110,
+    "asOf": "2026-12-16T06:15:28.632Z"
+  },
+  "marketTotal": 51.5,
+  "preferredSide": "home",
+  "preferredTeam": "lar",
+  "preferredLine": -3.5,
+  "coverProbabilityPreferred": 54,
+  "coverProbabilityOther": 46,
+  "impliedPushProbability": 0,
+  "fairSpread": {
+    "team": "lar",
+    "line": -5
+  },
+  "fairScoreAway": 22,
+  "fairScoreHome": 27,
+  "projectedTotal": 48,
+  "confidence": "MEDIUM",
+  "uncertainty": "MEDIUM",
+  "verdict": "LEAN",
+  "keyNumberSensitivity": "The hook on 3 is what keeps this a lean instead of a bet: a Rams win by exactly three loses at -3.5. At Rams -3 I would be noticeably more comfortable, and at -4 or higher the edge is basically gone.",
+  "keyNumberContext": {
+    "favoriteLine": 3.5,
+    "onKeyNumber": null,
+    "nearKeyNumber": 3,
+    "halfPointBetterForFavorite": {
+      "favoriteLine": 3,
+      "crossesKeyNumbers": [
+        3
+      ]
+    },
+    "halfPointWorseForFavorite": {
+      "favoriteLine": 4,
+      "crossesKeyNumbers": []
+    },
+    "bookRangeCrossesKeyNumber": false,
+    "material": true
+  },
+  "keyDrivers": [
+    {
+      "summary": "Dallas has one of the worst defenses in the league this season, allowing big efficiency against both pass and run and nearly 30 points per game, which matches last season's equally poor baseline. That consistency makes it a stable weakness the Rams offense should exploit even off a slow stretch.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.efficiency.defense",
+        "teamForm.away.seasonToDate.points",
+        "teamMetrics.priorSeasonBaseline"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "The Rams defense has been well above average over 13 games, allowing negative EPA per play and under 19 points per game, so it is the best unit on the field and the main reason Los Angeles is the clear side despite a weaker record than last year.",
+      "factRefs": [
+        "teamForm.home.seasonToDate.efficiency.defense",
+        "teamForm.home.seasonToDate.points"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "The Dallas passing game is genuinely dangerous, producing strong efficiency all season and even more over its last three games, which keeps the Cowboys in range and pushes the total up rather than letting this become a blowout.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.efficiency.offense.epaPerPass",
+        "teamForm.away.recentWindow.facts.efficiency.offense"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "The Rams offense has cooled sharply, scoring just 16 points per game over its last three with a negative passing efficiency, so I regress their attack below last season's level and shade the spread down from a full touchdown.",
+      "factRefs": [
+        "teamForm.home.recentWindow.facts.points",
+        "teamForm.home.recentWindow.facts.efficiency.offense",
+        "teamMetrics.epa"
+      ],
+      "evidenceRefs": []
+    }
+  ],
+  "mainRisk": "If the Rams passing slump over their last three games is real rather than noise, Dallas's efficient passing attack, which comes in off extra rest, could win the shootout outright instead of losing by a field goal or more.",
+  "counterargument": "The Rams offense has scored only 16 points a game over its last three, and if that slump continues the Dallas passing game, which has been excellent lately, keeps this inside a field goal or wins it outright.",
+  "analysisMarkdown": "I lean Rams -3.5, but it is not an automatic play. I have Los Angeles a little better than a field goal and a half better at home, so there is a small edge on the favorite, but it is the kind I would take at a modest size and not press.\n\nOnly one book is posted: Rams -3.5 at -109, Cowboys +3.5 at -110, and a total of 51.5. The number sitting just past 3 is the whole story. A Rams win by exactly a field goal is one of the most common outcomes and it beats you here, so a lot of my edge has to come from the Rams winning by four or more.\n\nThe case for the Rams starts with their defense, which has allowed under 19 points a game over 13 games and been efficient against both the run and the pass. Dallas sits on the other end of that, giving up nearly 30 a game with a defense that was just as bad last season, so I trust that weakness as real rather than a fluke. What I judge is that a Rams offense that has been in a rut should still find enough against that unit to get to the mid-20s.\n\nAvailability leans slightly against Los Angeles. Omar Speights is out, corner Josh Wallace is doubtful and Myles Garrett is questionable, while Dallas has nothing listed. If Garrett sits, the Rams pass rush loses a lot of its bite against a quarterback who has been carving people up.\n\nWhat keeps me from calling it a bet is the Rams offense. They have scored only 16 a game across their last three and the passing game has gone backward, while the Cowboys passing attack has been even better in that same stretch. If that trend holds, this is a three-point game at best for Los Angeles.\n\n**Rams -3.5: ~54% cover probability**\n**Cowboys +3.5: ~46%**\n**Fair-ish score: Cowboys 22, Rams 27**\n**Projected total: ~48**\n\nSo at the exact line I would choose the Rams as a lean. At -109 you need a little over 52% to break even, so 54% is an edge but a thin one. If this dropped to Rams -3 I would like it more because the push protects me, and at -4 I would pass.",
+  "wordCount": 384,
+  "factRefsUsed": [
+    "teamForm.home.seasonToDate.efficiency.defense",
+    "teamForm.home.seasonToDate.points",
+    "teamForm.away.seasonToDate.points",
+    "teamForm.away.seasonToDate.efficiency.defense",
+    "teamMetrics.priorSeasonBaseline",
+    "teamForm.home.recentWindow.facts.points",
+    "teamForm.away.recentWindow.facts.efficiency.offense",
+    "availability.injuries"
+  ],
+  "evidenceRefsUsed": [],
+  "sources": [
+    {
+      "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+      "url": null,
+      "type": "market"
+    },
+    {
+      "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+      "url": null,
+      "type": "other"
+    }
+  ],
+  "warnings": []
+}

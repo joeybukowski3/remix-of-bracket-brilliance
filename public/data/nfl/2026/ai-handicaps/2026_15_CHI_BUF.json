@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "nfl-ai-handicap-presentation-v1",
+  "gameId": "2026_15_CHI_BUF",
+  "season": 2026,
+  "week": 15,
+  "kickoff": "2026-12-20T01:20:00.000Z",
+  "homeTeam": "buf",
+  "awayTeam": "chi",
+  "generatedAt": "2026-12-16T14:30:11.351Z",
+  "handicappers": {
+    "grokowski": {
+      "status": "analysis_unavailable",
+      "provider": "grok",
+      "displayName": "Grokowski",
+      "reason": "no_analysis_yet"
+    },
+    "chattyIce": {
+      "status": "analysis_unavailable",
+      "provider": "chatgpt",
+      "displayName": "Chatty Ice",
+      "reason": "no_analysis_yet"
+    }
+  },
+  "handicapV2": {
+    "grokowski": null,
+    "chattyIce": null,
+    "claude": {
+      "schemaVersion": "nfl-handicap-v2",
+      "provider": "claude",
+      "displayName": "Claude",
+      "generatedAt": "2026-12-16T14:30:11.351Z",
+      "verdict": "PASS",
+      "preferredSide": "home",
+      "preferredTeam": "buf",
+      "preferredLine": -3,
+      "marketSpread": {
+        "sportsbook": "draftkings",
+        "homeLine": -3,
+        "awayLine": 3,
+        "homePrice": -103,
+        "awayPrice": -117,
+        "asOf": "2026-12-16T06:15:28.632Z"
+      },
+      "marketTotal": 56.5,
+      "coverProbabilityPreferred": 46,
+      "coverProbabilityOther": 45,
+      "impliedPushProbability": 9,
+      "fairSpread": {
+        "team": "buf",
+        "line": -3
+      },
+      "fairScoreAway": 23,
+      "fairScoreHome": 26,
+      "projectedTotal": 49,
+      "confidence": "MEDIUM",
+      "uncertainty": "MEDIUM",
+      "keyNumberSensitivity": "My number is exactly Bills by 3, so the hook matters both ways. At Bills -2.5 I'd be interested in Buffalo, and at Bears +3.5 I'd be interested in Chicago; at a flat 3 there is nothing to bet.",
+      "analysisMarkdown": "I'm passing on this one. The number is Bills -3, and that's exactly where I make it, so I don't have a side. If you forced me, I'd take Bills -3 only because the price is cheaper than Bears +3, but that's a coin flip with a slightly better payout, not a bet.\n\nThere's one book showing this, and the Bills moved half a point toward Buffalo to land right on 3. That matters a lot here, because a Buffalo win by a field goal is a push, and I give that a real chance in a game this even. The total is 56.5, which is a lot higher than how I see it, so the market clearly expects more scoring than I do.\n\nThese teams are both 11-2 through 13 games and their scoring margins are within about a point a game of each other. Buffalo has the best offense on the field, efficient through the air and running the ball well with lots of big plays, and that was true last season too. Chicago pushes back with the better defense, especially against the pass, while the Bills' defense has been getting gashed lately, including 37 allowed at Green Bay last week. Put those together and you get two evenly matched teams with home field as the tiebreaker, which is basically a field goal.\n\nThe injury report doesn't move me much. Chicago is without tight end Colston Loveland and has D'Andre Swift questionable, which trims a little off the Bears' offense, and Buffalo is missing Greg Rousseau, which hurts a pass rush that hasn't been dominant anyway. Those roughly wash.\n\nThe biggest worry about leaning Buffalo is that Chicago's offense has been better over its last three games, scoring over thirty a game, and Buffalo's defense hasn't stopped anybody in that same stretch. If that trend is real, the Bears are the right side and the Bills are overvalued at home.\n\n**Bills -3: ~46% cover probability**\n**Bears +3: ~45%**\n**Fair-ish score: Bears 23, Bills 26**\n**Projected total: ~49**\n\nSo at the exact line I'd pass. If this dropped to Bills -2.5, I'd consider a small play on Buffalo because a three-point win would cash, and if it went to Bears +3.5 I'd look at Chicago for the same reason. At a flat 3 there's no edge for me at either price.",
+      "keyDrivers": [
+        {
+          "summary": "Both teams are 11-2 with nearly identical scoring margins of roughly seven to eight points a game, so on a neutral field this is close to a coin flip and home field is most of what separates them."
+        },
+        {
+          "summary": "Buffalo's offense is the best unit in the game, efficient through the air and on the ground with plenty of explosive plays, and it was also elite last season, which gives the Bills a slight edge in overall quality."
+        },
+        {
+          "summary": "Chicago's defense has been the better of the two defenses this year, especially against the pass, while Buffalo's defense has slipped badly over the last three games, which narrows the Bills' edge and pushes the total up."
+        },
+        {
+          "summary": "Both offenses score in the high twenties or better and neither defense has been dominant, so I project a shootout-leaning total near fifty."
+        }
+      ],
+      "mainRisk": "Chicago's offense has been hotter recently, scoring over thirty a game across its last three wins, and if that continues against a Buffalo defense that just gave up 37 to Green Bay, the Bears can win outright rather than lose by a field goal.",
+      "sources": [
+        {
+          "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+          "url": null,
+          "type": "market"
+        },
+        {
+          "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+          "url": null,
+          "type": "other"
+        }
+      ]
+    }
+  }
+}

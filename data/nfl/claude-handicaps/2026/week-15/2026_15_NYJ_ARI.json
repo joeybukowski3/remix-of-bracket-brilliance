@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "nfl-handicap-v2",
+  "gameId": "2026_15_NYJ_ARI",
+  "provider": "claude",
+  "generatedAt": "2026-12-16T14:29:46.028Z",
+  "stageAGeneratedAt": "2026-12-16T14:29:28.372Z",
+  "contextHash": "c7e37d3352329dc1956a04b2194bfb39b7472a619c94aa18512936811c7cb944",
+  "promptVersion": "nfl-handicap-v2-prompts-2",
+  "researchMode": "site-only",
+  "marketSpread": {
+    "sportsbook": "draftkings",
+    "homeLine": 4.5,
+    "awayLine": -4.5,
+    "homePrice": -110,
+    "awayPrice": -110,
+    "asOf": "2026-12-16T06:15:28.632Z"
+  },
+  "marketTotal": 43.5,
+  "preferredSide": "home",
+  "preferredTeam": "ari",
+  "preferredLine": 4.5,
+  "coverProbabilityPreferred": 54,
+  "coverProbabilityOther": 46,
+  "impliedPushProbability": 0,
+  "fairSpread": {
+    "team": "nyj",
+    "line": -3
+  },
+  "fairScoreAway": 24,
+  "fairScoreHome": 21,
+  "projectedTotal": 45,
+  "confidence": "MEDIUM",
+  "uncertainty": "MEDIUM",
+  "verdict": "LEAN",
+  "keyNumberSensitivity": null,
+  "keyNumberContext": {
+    "favoriteLine": 4.5,
+    "onKeyNumber": null,
+    "nearKeyNumber": null,
+    "halfPointBetterForFavorite": {
+      "favoriteLine": 4,
+      "crossesKeyNumbers": []
+    },
+    "halfPointWorseForFavorite": {
+      "favoriteLine": 5,
+      "crossesKeyNumbers": []
+    },
+    "bookRangeCrossesKeyNumber": false,
+    "material": false
+  },
+  "keyDrivers": [
+    {
+      "summary": "Arizona's pass defense has been the worst unit on the field all season, allowing very high efficiency and explosive throws at a rate well above the Jets' pass defense. That gives the Jets a clear edge through the air and pushes the margin toward New York despite the road trip.",
+      "factRefs": [
+        "teamForm.home.seasonToDate.efficiency.defense",
+        "teamForm.away.seasonToDate.efficiency.offense"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Both teams are 4-9, but the Jets have been outscored by about four points a game while Arizona has been outscored by nearly eleven, a gap large enough to outweigh roughly a point and a half of home field even after regressing toward last year's near-identical records.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.points",
+        "teamForm.home.seasonToDate.points",
+        "teamMetrics.priorSeasonBaseline"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Recent direction favors New York: the Jets' defense has tightened over the last three games while Arizona has given up 33 points a game and turned the ball over repeatedly in that span. Arizona's one-point shootout win over Philadelphia does not change the defensive trend.",
+      "factRefs": [
+        "teamForm.away.recentWindow.facts.efficiency.defense",
+        "teamForm.home.recentWindow.facts.points",
+        "teamForm.home.recentWindow.facts.turnovers"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Arizona has the extra week of rest, and the Jets are missing a starting tackle with a guard questionable, which trims the New York edge and keeps the line near a field goal rather than wider.",
+      "factRefs": [
+        "situational.restDifferential",
+        "availability.injuries"
+      ],
+      "evidenceRefs": []
+    }
+  ],
+  "mainRisk": "The Jets' offense was a bottom-tier unit last season and has negative rushing efficiency this year; if Arizona's run-heavy offense controls the clock and the Jets cannot exploit the Cardinals' secondary, a low-possession game could flip to the home team.",
+  "counterargument": "Arizona's pass defense has been torched all year, and if the Jets' passing game keeps up its recent form the road team can win by a touchdown and blow through the 4.5 without much trouble.",
+  "analysisMarkdown": "I lean Cardinals +4.5 here, but it is a lean and not an automatic play. I do think the Jets are the better team and should win this game, I just have them closer to a field goal favorite than a team that deserves to lay more than four on the road.\n\nThe line is Jets -4.5 at -110 on both sides with only one book posted, and the total sits at 43.5. The Cardinals side has already moved a point in their direction since it was first tracked, so the market has been pushing toward New York. Key numbers are not really in play at 4.5.\n\nThe case for New York is real. Over 13 games Arizona has been outscored by nearly 11 points a game and its pass defense has been the worst unit in this matchup, giving up big plays at a high rate. The Jets have also tightened up defensively over their last three games and gone 2-1. That is why I make them the favorite at all. What stops me from going further is that both of these teams went 3-14 last year, the Jets' offense was one of the least efficient in the league last season, and New York still runs the ball poorly this year. A Jets team that has been outscored by four points a game is not one I want to lay 4.5 with away from home.\n\nThe availability line matters a little here. The Jets are without tackle Blake Freeland and have guard Anez Cooper questionable, which is a dent in a line already struggling to run the ball. Arizona lists nobody and gets an extra week of rest.\n\nMy biggest hesitation is simply that Arizona's secondary may not be able to stop anyone. If the Jets throw the way they have over the last three weeks, they can win by seven or more and this lean looks silly.\n\n**Cardinals +4.5: ~54% cover probability**\n**Jets -4.5: ~46%**\n**Fair-ish score: Jets 24, Cardinals 21**\n**Projected total: ~45**\n\nSo at the exact line I would choose Cardinals +4.5 as a small lean. At -110 I need a bit over 52% to break even, so 54% is a thin edge and I would keep the stake light. If this moved to Cardinals +3.5 or lower I would pass entirely, and at +5.5 or better I would think about upgrading it.",
+  "wordCount": 397,
+  "factRefsUsed": [
+    "teamForm.home.seasonToDate.points",
+    "teamForm.home.seasonToDate.efficiency.defense",
+    "teamForm.away.seasonToDate.points",
+    "teamForm.away.seasonToDate.efficiency.offense",
+    "teamForm.away.recentWindow.facts.efficiency.defense",
+    "teamMetrics.priorSeasonBaseline",
+    "teamMetrics.epa",
+    "situational.restDifferential",
+    "availability.injuries"
+  ],
+  "evidenceRefsUsed": [],
+  "sources": [
+    {
+      "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+      "url": null,
+      "type": "market"
+    },
+    {
+      "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+      "url": null,
+      "type": "other"
+    }
+  ],
+  "warnings": []
+}

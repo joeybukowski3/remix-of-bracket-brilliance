@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "nfl-handicap-v2",
+  "gameId": "2026_15_SF_LAC",
+  "provider": "claude",
+  "generatedAt": "2026-12-16T14:28:54.811Z",
+  "stageAGeneratedAt": "2026-12-16T14:28:39.353Z",
+  "contextHash": "09c2f5e8a3c67ad299b1e880c1a52cbda1ad40a92e5f2f49bbf039a8736d3e16",
+  "promptVersion": "nfl-handicap-v2-prompts-2",
+  "researchMode": "site-only",
+  "marketSpread": {
+    "sportsbook": "draftkings",
+    "homeLine": 10.5,
+    "awayLine": -10.5,
+    "homePrice": -106,
+    "awayPrice": -114,
+    "asOf": "2026-12-16T06:15:28.632Z"
+  },
+  "marketTotal": 50.5,
+  "preferredSide": "home",
+  "preferredTeam": "lac",
+  "preferredLine": 10.5,
+  "coverProbabilityPreferred": 57,
+  "coverProbabilityOther": 43,
+  "impliedPushProbability": 0,
+  "fairSpread": {
+    "team": "sf",
+    "line": -7.5
+  },
+  "fairScoreAway": 27,
+  "fairScoreHome": 19,
+  "projectedTotal": 45.5,
+  "confidence": "MEDIUM",
+  "uncertainty": "MEDIUM",
+  "verdict": "LEAN",
+  "keyNumberSensitivity": null,
+  "keyNumberContext": {
+    "favoriteLine": 10.5,
+    "onKeyNumber": null,
+    "nearKeyNumber": null,
+    "halfPointBetterForFavorite": {
+      "favoriteLine": 10,
+      "crossesKeyNumbers": []
+    },
+    "halfPointWorseForFavorite": {
+      "favoriteLine": 11,
+      "crossesKeyNumbers": []
+    },
+    "bookRangeCrossesKeyNumber": false,
+    "material": false
+  },
+  "keyDrivers": [
+    {
+      "summary": "San Francisco's offense has been one of the most efficient in the league all season, especially through the air, while the Chargers have allowed opponents to pass efficiently. That mismatch is the main reason I make the 49ers a clear road favorite.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.efficiency.offense.epaPerPass",
+        "teamForm.home.seasonToDate.efficiency.defense.epaPerPass"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "The Chargers' offense has been below average for the full season, with a low success rate and 46 sacks taken, and San Francisco's defense has generated steady pressure. That caps the Chargers' scoring and keeps my total in the mid-40s.",
+      "factRefs": [
+        "teamForm.home.seasonToDate.efficiency.offense",
+        "teamForm.away.seasonToDate.efficiency.defense.sacks"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Season scoring margins are far apart: the 49ers outscore opponents by more than ten points a game while the Chargers are minus eight. Even after shrinking that gap for regression and giving Los Angeles home field, the margin stays above a touchdown.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.points",
+        "teamForm.home.seasonToDate.points"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "The Chargers were a solid team last season and just put up 41 points in Las Vegas, so I hold back from the full season gap rather than lay double digits.",
+      "factRefs": [
+        "teamMetrics.priorSeasonBaseline",
+        "teamForm.home.recentGame.facts.points"
+      ],
+      "evidenceRefs": []
+    }
+  ],
+  "mainRisk": "The Chargers' passing game carries its 41-point breakout against Las Vegas into this one and San Francisco's questionable receivers, Deebo Samuel and Mike Evans, are limited, shrinking the 49ers' edge to a field goal.",
+  "counterargument": "San Francisco's passing game has been elite all season and the Chargers' pass defense has been leaky, so a 49ers blowout in the 14-to-17-point range is a realistic outcome that sinks Chargers +10.5.",
+  "analysisMarkdown": "I like Chargers +10.5 here, but as a lean rather than a hammer. I have the 49ers as the clearly better team and still only make them about a touchdown-plus favorite, so double digits feels like a little too much.\n\nThe number sits at 49ers -10.5 with a total of 50.5, and it is a single book, so there is no shopping around. The line has already grown by a point since it was first tracked, which tells me the 49ers money is in. Key numbers are not really in play at this spot.\n\nThe case for San Francisco is obvious. Over 13 games they have been one of the most efficient passing offenses in the league, and the Chargers have allowed opponents to throw on them efficiently all year. The 49ers are outscoring teams by more than ten a game, and the Chargers are 2-11 and minus eight. On the other side, the Chargers' offense has been poor for most of the season and has taken 46 sacks, which is why I do not see them keeping pace if this turns into a shootout.\n\nWhere the number gets too big is in how much it leans on a full season of Chargers misery. This was a decent team last year, they just scored 41 in Las Vegas, and a home team getting more than ten in a dome with a passing game that has shown a pulse recently has a lot of ways to stay inside the number with a late score. San Francisco also has Deebo Samuel and Mike Evans listed as questionable, and if either is limited it trims the very edge that makes the 49ers dangerous.\n\nWhat keeps me from calling it a bet is simple: the 49ers' passing game against this secondary can absolutely produce a three-touchdown win, and a team at 2-11 can fold late. I am betting on the number, not on the Chargers.\n\n**Chargers +10.5: ~57% cover probability**\n**49ers -10.5: ~43%**\n**Fair-ish score: 49ers 27, Chargers 19**\n**Projected total: ~45.5**\n\nSo at the exact line I would choose Chargers +10.5, a modest lean at -106 where the break-even is just over 51%. If it came back to +8.5 or lower I would pass, because that is close to my own number and the edge disappears.",
+  "wordCount": 383,
+  "factRefsUsed": [
+    "teamForm.away.seasonToDate.efficiency.offense.epaPerPass",
+    "teamForm.home.seasonToDate.efficiency.defense.epaPerPass",
+    "teamForm.away.seasonToDate.points",
+    "teamForm.home.seasonToDate.points",
+    "teamForm.home.seasonToDate.efficiency.offense.sacks",
+    "teamForm.home.recentGame.facts.points",
+    "teamMetrics.priorSeasonBaseline",
+    "availability.injuries"
+  ],
+  "evidenceRefsUsed": [],
+  "sources": [
+    {
+      "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+      "url": null,
+      "type": "market"
+    },
+    {
+      "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+      "url": null,
+      "type": "other"
+    }
+  ],
+  "warnings": []
+}

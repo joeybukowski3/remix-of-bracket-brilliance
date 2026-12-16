@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "nfl-ai-handicap-presentation-v1",
+  "gameId": "2026_15_MIA_GB",
+  "season": 2026,
+  "week": 15,
+  "kickoff": "2026-12-20T18:00:00.000Z",
+  "homeTeam": "gb",
+  "awayTeam": "mia",
+  "generatedAt": "2026-12-16T14:30:40.907Z",
+  "handicappers": {
+    "grokowski": {
+      "status": "analysis_unavailable",
+      "provider": "grok",
+      "displayName": "Grokowski",
+      "reason": "no_analysis_yet"
+    },
+    "chattyIce": {
+      "status": "analysis_unavailable",
+      "provider": "chatgpt",
+      "displayName": "Chatty Ice",
+      "reason": "no_analysis_yet"
+    }
+  },
+  "handicapV2": {
+    "grokowski": null,
+    "chattyIce": null,
+    "claude": {
+      "schemaVersion": "nfl-handicap-v2",
+      "provider": "claude",
+      "displayName": "Claude",
+      "generatedAt": "2026-12-16T14:30:40.907Z",
+      "verdict": "LEAN",
+      "preferredSide": "away",
+      "preferredTeam": "mia",
+      "preferredLine": 13.5,
+      "marketSpread": {
+        "sportsbook": "draftkings",
+        "homeLine": -13.5,
+        "awayLine": 13.5,
+        "homePrice": -109,
+        "awayPrice": -110,
+        "asOf": "2026-12-16T06:15:28.632Z"
+      },
+      "marketTotal": 42.5,
+      "coverProbabilityPreferred": 59,
+      "coverProbabilityOther": 41,
+      "impliedPushProbability": 0,
+      "fairSpread": {
+        "team": "gb",
+        "line": -9
+      },
+      "fairScoreAway": 18,
+      "fairScoreHome": 27,
+      "projectedTotal": 44,
+      "confidence": "MEDIUM",
+      "uncertainty": "MEDIUM",
+      "keyNumberSensitivity": null,
+      "analysisMarkdown": "I'll take the Dolphins +13.5, but only as a lean. Green Bay should win this game, I just don't think the Packers have been good enough this year to lay nearly two touchdowns to anyone.\n\nThe Packers are 13.5-point favorites at the one book showing, and the spread hasn't moved. The total has dipped a point to 42.5, which is close to where I'd have it. Pricing is basically standard juice on both sides, so I need a bit over 52% to make this worthwhile.\n\nMiami is bad, and I'm not arguing that. Over 13 games the Dolphins are scoring about 15 points a game, their offense succeeds on only about a third of its plays, and they've lost the last three. Green Bay's passing game has been sharp lately and should have a big day against a Miami pass defense that has been torched recently. But Green Bay is a 7-6 team that has basically broken even on points all season, and its defense has given up close to 29 a game over its last three. A team like that winning by 14 or more requires its defense to hold up, and that hasn't been happening.\n\nThe injury report cuts both ways. Malik Willis is questionable at quarterback for Miami and Austin Jackson is doubtful at tackle, which could make a weak offense worse. For Green Bay, Josh Jacobs is questionable and a few interior linemen are listed, which matters less given how much the Packers lean on the pass.\n\nThe real worry is that Miami simply can't score. If the Dolphins are stuck around 10 points again and Green Bay's offense keeps up its recent pace, this gets out of hand quickly, and backdoor covers don't help much when the underdog can't move the ball.\n\n**Dolphins +13.5: ~59% cover probability**\n**Packers -13.5: ~41%**\n**Fair-ish score: Dolphins 18, Packers 27**\n**Projected total: ~44**\n\nSo at the exact line I would take the Dolphins +13.5 as a lean, not a bet, mainly because Miami's quarterback status is uncertain. If this came down to 10 or below, I'd pass, since that's close to my own number.",
+      "keyDrivers": [
+        {
+          "summary": "Miami's offense has been one of the least efficient in football over 13 games, with a success rate around 35 percent, 40 sacks taken and only about 15 points a game, and it has not improved over the last three. That caps Miami's scoring and is the biggest reason Green Bay is a large favorite."
+        },
+        {
+          "summary": "Green Bay's passing game has been efficient and explosive all year and has been even sharper over its last three games, while Miami's pass defense has been badly beaten lately. That points to a comfortable Packers scoring day in the high twenties."
+        },
+        {
+          "summary": "Green Bay's defense has slipped over its last three games, allowing close to 29 points a game, which keeps me from stretching the line into double digits even against a weak Miami attack."
+        },
+        {
+          "summary": "Last season these teams were much closer than their current records suggest, so I regress the season-long gap somewhat; the gap in scoring margin this year is about eleven points a game before home field."
+        }
+      ],
+      "mainRisk": "Green Bay's defense has given up close to 29 points a game over its last three, and if that continues against Miami, a late Dolphins score could keep this inside nine even in a clear Packers win.",
+      "sources": [
+        {
+          "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+          "url": null,
+          "type": "market"
+        },
+        {
+          "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+          "url": null,
+          "type": "other"
+        }
+      ]
+    }
+  }
+}

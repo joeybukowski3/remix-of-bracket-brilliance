@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "nfl-handicap-v2",
+  "gameId": "2026_15_ATL_WAS",
+  "provider": "claude",
+  "generatedAt": "2026-12-16T14:30:38.715Z",
+  "stageAGeneratedAt": "2026-12-16T14:30:25.477Z",
+  "contextHash": "73b3e702008066db23ca68cb0826c7b0c70098f1a72e20ed10495c0abe4b0442",
+  "promptVersion": "nfl-handicap-v2-prompts-2",
+  "researchMode": "site-only",
+  "marketSpread": {
+    "sportsbook": "draftkings",
+    "homeLine": -5.5,
+    "awayLine": 5.5,
+    "homePrice": -108,
+    "awayPrice": -111,
+    "asOf": "2026-12-16T06:15:28.632Z"
+  },
+  "marketTotal": 41.5,
+  "preferredSide": "away",
+  "preferredTeam": "atl",
+  "preferredLine": 5.5,
+  "coverProbabilityPreferred": 51,
+  "coverProbabilityOther": 49,
+  "impliedPushProbability": 0,
+  "fairSpread": {
+    "team": "wsh",
+    "line": -5
+  },
+  "fairScoreAway": 19,
+  "fairScoreHome": 24,
+  "projectedTotal": 43.5,
+  "confidence": "MEDIUM",
+  "uncertainty": "MEDIUM",
+  "verdict": "PASS",
+  "keyNumberSensitivity": null,
+  "keyNumberContext": {
+    "favoriteLine": 5.5,
+    "onKeyNumber": null,
+    "nearKeyNumber": null,
+    "halfPointBetterForFavorite": {
+      "favoriteLine": 5,
+      "crossesKeyNumbers": []
+    },
+    "halfPointWorseForFavorite": {
+      "favoriteLine": 6,
+      "crossesKeyNumbers": []
+    },
+    "bookRangeCrossesKeyNumber": false,
+    "material": false
+  },
+  "keyDrivers": [
+    {
+      "summary": "Atlanta has been outscored by about seven points a game while Washington has been close to even, so the Commanders are the better team on this season's results and also get home field.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.points",
+        "teamForm.home.seasonToDate.points"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "The Falcons' passing game has been one of the weakest units in this matchup all season and has been even worse during an 0-3 skid in which they scored only 13 a game, which caps how many points they can put up on the road.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.efficiency.offense.epaPerPass",
+        "teamForm.away.recentWindow.facts.points"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Washington's run defense has been stout while Atlanta's offense leans on its run game for whatever efficiency it has, so the Commanders can take away the Falcons' best option.",
+      "factRefs": [
+        "teamForm.home.seasonToDate.efficiency.defense.epaPerRush",
+        "teamForm.away.seasonToDate.efficiency.offense.epaPerRush"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Last season Atlanta was the slightly better team and Washington's defense was poor, so I regress part of the current gap and keep the line under a touchdown.",
+      "factRefs": [
+        "teamMetrics.priorSeasonBaseline",
+        "teamMetrics.epa"
+      ],
+      "evidenceRefs": []
+    }
+  ],
+  "mainRisk": "Washington's pass defense has been leaky all year, so if Atlanta's passing game plays like it did at Cleveland last week, when it moved the ball efficiently through the air, the Falcons can keep this inside a field goal.",
+  "counterargument": "Atlanta has lost three straight while scoring only 13 points a game, and if that passing game stays stuck against a Washington defense that has been stout against the run, the Commanders can win by a touchdown or more.",
+  "analysisMarkdown": "This is a pass for me. I have the Commanders about five points better at home, and the number is Commanders -5.5, so the half point is the whole disagreement. If I had to pick, I'd take Falcons +5.5, but it's a hair's worth of value, nowhere near enough to play.\n\nThere's one book on this game and the line hasn't moved. The total is 41.5, a bit under where I see it. Neither 3 nor 7 is close to this number, so there's no hook to fight over; it's just about whether Washington wins by six or more.\n\nOn the field, Washington is the better team. Through 13 games the Commanders are roughly even in scoring margin, while the Falcons are getting outscored by about seven a game and have dropped three straight, scoring just 13 a game in that run. Atlanta's passing game has been bad all season, and its best offensive option has been running the ball, which runs right into a Washington defense that has been tough against the run. That's the main reason I make Washington a solid favorite. Where I hold back is that Atlanta was actually the slightly better team last season and Washington's defense was poor then, so I don't fully trust a five-win Falcons team to be as bad as its record says.\n\nThe injury list doesn't swing it. Atlanta has a long list of questionable players, including Kyle Pitts and tackle Cameron Williams, and if both sit, the Falcons' offense gets even thinner. Washington is missing pass rusher Charles Omenihu, which helps a Falcons passing game that needs all the help it can get. Neither side's report moves me off my number.\n\nThe real worry with Atlanta is that this offense is in a rut. If the Falcons can't move the ball through the air, Washington wins comfortably and +5.5 is never in play.\n\n**Falcons +5.5: ~51% cover probability**\n**Commanders -5.5: ~49%**\n**Fair-ish score: Falcons 19, Commanders 24**\n**Projected total: ~43.5**\n\nSo at the exact line I'd pass. At -111 you need to win about 52.6% of the time just to break even, and I'm not there. If this got to Falcons +7, I'd take a real look at Atlanta, and if it dropped to Commanders -4 I'd consider Washington.",
+  "wordCount": 380,
+  "factRefsUsed": [
+    "teamForm.away.seasonToDate.points",
+    "teamForm.home.seasonToDate.points",
+    "teamForm.away.recentWindow.facts.points",
+    "teamForm.away.seasonToDate.efficiency.offense",
+    "teamForm.home.seasonToDate.efficiency.defense.epaPerRush",
+    "teamMetrics.priorSeasonBaseline",
+    "availability.injuries"
+  ],
+  "evidenceRefsUsed": [],
+  "sources": [
+    {
+      "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+      "url": null,
+      "type": "market"
+    },
+    {
+      "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+      "url": null,
+      "type": "other"
+    }
+  ],
+  "warnings": []
+}
