@@ -238,6 +238,15 @@ jobs:
         shell: bash
         run: npm run nfl:performance-health
 
+      # /nfl/trends reads this artifact. Offline: it re-qualifies current games
+      # from the games/results/market files already on disk, so it must rerun
+      # whenever results change or the page keeps showing a past week.
+      - name: Generate NFL situational trend matchups
+        id: situational-trends
+        continue-on-error: true
+        shell: bash
+        run: npm run nfl:situational-trends:current
+
       - name: Detect meaningful data changes
         id: changes
         shell: bash
@@ -421,6 +430,13 @@ jobs:
             fi
           done
 
+          trends_file=public/data/nfl/2026/situational-trend-matchups.json
+          if [ "${{ steps.situational-trends.outcome }}" = "success" ] && [ -f "$trends_file" ]; then
+            git add -- "$trends_file"
+          else
+            echo "::warning::Skipping staging of ${trends_file} (generation step outcome=${{ steps.situational-trends.outcome }})."
+          fi
+
           bash scripts/ci/commit-and-push.sh "data(nfl): refresh prediction evaluations and performance artifacts" main
 
       # Make every outcome visible. Most derived steps above are continue-on-error
@@ -462,6 +478,7 @@ jobs:
           props-performance=${{ steps.props-performance.outcome }}
           performance-overview=${{ steps.performance-overview.outcome }}
           performance-health=${{ steps.performance-health.outcome }}
+          situational-trends=${{ steps.situational-trends.outcome }}
           freshness-gate=${{ steps.freshness-gate.outcome }}
           commit-core=${{ steps.commit-core.outcome }}
           commit-derived=${{ steps.commit-derived.outcome }}
