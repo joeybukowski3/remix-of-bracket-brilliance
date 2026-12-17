@@ -1,7 +1,7 @@
 {
   "_meta": {
     "schemaVersion": "nfl-v0.1",
-    "generatedAt": "2026-12-16T22:17:57.529Z",
+    "generatedAt": "2026-12-17T19:12:32.201Z",
     "source": "nflverse stats_player_week + epa_team_game + nfldata games.csv + yardage market archive",
     "season": 2026,
     "week": 15,
@@ -15,7 +15,7 @@
       "Opponent Last-10 tables identify the 'opposing player' per historical game as that game's leader at the requested position by primary volume stat (attempts/carries/targets) -- a documented deterministic choice, not a random or fuzzy match.",
       "epa_team_game's Rams ('LAR') and Washington ('WSH') team codes are aliased to the stats_player_week/teams.json convention ('LA'/'WAS') before ranking (see EPA_TEAM_CODE_ALIAS in nfl-epa-week-rank-core.mjs) -- unaliased, every historical game for those two teams' Opp Def Rank / Opp Off Rank resolved to null despite abundant EPA history, a join-key mismatch rather than genuinely missing data.",
       "currentWeekEpaRanks (keyed by canonical team abbr) is this week's not-yet-played matchup rank, computed with buildPregameRollingEpaAt -- the exact same pregame trailing-10-game EPA/play formula and rankTeamsAt ranking function as the historical Opp Def Rank / Opp Off Rank columns, evaluated at this week's (season, week) cutoff instead of a played game. Apples-to-apples with the historical columns; distinct from (and never sourced from) the frozen Season/Last-5 matchup-epa.json artifact's epaEdge rank used elsewhere in the review panel.",
-      "315 player market(s) had no pregame EPA rank for their most recent Last-10 game (first tracked game in the 2020-2026 EPA window) -- rendered as null, never fabricated."
+      "314 player market(s) had no pregame EPA rank for their most recent Last-10 game (first tracked game in the 2020-2026 EPA window) -- rendered as null, never fabricated."
     ]
   },
   "schemaVersion": "nfl-yardage-history-v2",
@@ -280,36 +280,111 @@
         }
       ]
     },
-    "gsis:00-0041561:passing": {
-      "playerId": "gsis:00-0041561",
-      "playerName": "Carson Beck",
+    "gsis:00-0039577:passing": {
+      "playerId": "gsis:00-0039577",
+      "playerName": "Kedon Slovis",
       "market": "passing",
       "position": "QB",
       "games": [
         {
-          "gameId": "2026_10_LA_ARI",
+          "gameId": "2026_13_PHI_ARI",
           "season": 2026,
-          "week": 10,
-          "dateUtc": "2026-11-15T21:05:00.000Z",
-          "opponentAbbr": "lar",
+          "week": 13,
+          "dateUtc": "2026-12-06T21:05:00.000Z",
+          "opponentAbbr": "phi",
           "homeAway": "home",
-          "oppDefRank": 6,
+          "oppDefRank": 24,
           "oppDefRankPoolSize": 28,
-          "oppYdsAllowAvg": 211.2,
+          "oppYdsAllowAvg": 250.4,
           "stat": {
-            "completions": 11,
-            "attempts": 18,
-            "passingTds": 0,
-            "interceptions": 2
+            "completions": 17,
+            "attempts": 23,
+            "passingTds": 3,
+            "interceptions": 1
           },
-          "actualYards": 108,
-          "fantasyPointsPpr": 0.42,
+          "actualYards": 309,
+          "fantasyPointsPpr": 21.36,
           "gameScore": {
-            "result": "L",
-            "teamScore": 6,
-            "oppScore": 34
+            "result": "W",
+            "teamScore": 39,
+            "oppScore": 38
           },
           "vegasLine": 175.5
+        },
+        {
+          "gameId": "2026_12_WAS_ARI",
+          "season": 2026,
+          "week": 12,
+          "dateUtc": "2026-11-29T21:25:00.000Z",
+          "opponentAbbr": "wsh",
+          "homeAway": "home",
+          "oppDefRank": 20,
+          "oppDefRankPoolSize": 32,
+          "oppYdsAllowAvg": 262.7,
+          "stat": {
+            "completions": 8,
+            "attempts": 11,
+            "passingTds": 1,
+            "interceptions": 1
+          },
+          "actualYards": 98,
+          "fantasyPointsPpr": 6.82,
+          "gameScore": {
+            "result": "L",
+            "teamScore": 17,
+            "oppScore": 27
+          },
+          "vegasLine": null
+        },
+        {
+          "gameId": "2025_12_JAX_ARI",
+          "season": 2025,
+          "week": 12,
+          "dateUtc": "2025-11-23T21:05:00.000Z",
+          "opponentAbbr": "jax",
+          "homeAway": "home",
+          "oppDefRank": 11,
+          "oppDefRankPoolSize": 28,
+          "oppYdsAllowAvg": 247.3,
+          "stat": {
+            "completions": 1,
+            "attempts": 1,
+            "passingTds": 0,
+            "interceptions": 0
+          },
+          "actualYards": -2,
+          "fantasyPointsPpr": -0.08,
+          "gameScore": {
+            "result": "L",
+            "teamScore": 24,
+            "oppScore": 27
+          },
+          "vegasLine": null
+        },
+        {
+          "gameId": "2025_10_ARI_SEA",
+          "season": 2025,
+          "week": 10,
+          "dateUtc": "2025-11-09T21:05:00.000Z",
+          "opponentAbbr": "sea",
+          "homeAway": "away",
+          "oppDefRank": 5,
+          "oppDefRankPoolSize": 28,
+          "oppYdsAllowAvg": 238.5,
+          "stat": {
+            "completions": 0,
+            "attempts": 1,
+            "passingTds": 0,
+            "interceptions": 0
+          },
+          "actualYards": 0,
+          "fantasyPointsPpr": 0,
+          "gameScore": {
+            "result": "L",
+            "teamScore": 22,
+            "oppScore": 44
+          },
+          "vegasLine": null
         }
       ]
     },
@@ -74443,244 +74518,6 @@
         }
       ]
     },
-    "gsis:00-0038996:receiving": {
-      "playerId": "gsis:00-0038996",
-      "playerName": "Tucker Kraft",
-      "market": "receiving",
-      "position": "TE",
-      "games": [
-        {
-          "gameId": "2026_14_BUF_GB",
-          "season": 2026,
-          "week": 14,
-          "dateUtc": "2026-12-14T01:20:00.000Z",
-          "opponentAbbr": "buf",
-          "homeAway": "home",
-          "oppDefRank": null,
-          "oppDefRankPoolSize": null,
-          "oppYdsAllowAvg": 63.4,
-          "stat": {
-            "targets": 4,
-            "receptions": 4,
-            "recTds": 0
-          },
-          "actualYards": 47,
-          "gameScore": {
-            "result": "L",
-            "teamScore": 37,
-            "oppScore": 40
-          },
-          "vegasLine": 31.5
-        },
-        {
-          "gameId": "2026_13_GB_NO",
-          "season": 2026,
-          "week": 13,
-          "dateUtc": "2026-12-06T18:00:00.000Z",
-          "opponentAbbr": "no",
-          "homeAway": "away",
-          "oppDefRank": 21,
-          "oppDefRankPoolSize": 28,
-          "oppYdsAllowAvg": 64.6,
-          "stat": {
-            "targets": 2,
-            "receptions": 2,
-            "recTds": 0
-          },
-          "actualYards": 17,
-          "gameScore": {
-            "result": "W",
-            "teamScore": 33,
-            "oppScore": 20
-          },
-          "vegasLine": 34.5
-        },
-        {
-          "gameId": "2026_12_GB_LA",
-          "season": 2026,
-          "week": 12,
-          "dateUtc": "2026-11-26T01:00:00.000Z",
-          "opponentAbbr": "lar",
-          "homeAway": "away",
-          "oppDefRank": 3,
-          "oppDefRankPoolSize": 32,
-          "oppYdsAllowAvg": 47.1,
-          "stat": {
-            "targets": 5,
-            "receptions": 3,
-            "recTds": 0
-          },
-          "actualYards": 24,
-          "gameScore": {
-            "result": "L",
-            "teamScore": 13,
-            "oppScore": 26
-          },
-          "vegasLine": 38.5
-        },
-        {
-          "gameId": "2026_10_MIN_GB",
-          "season": 2026,
-          "week": 10,
-          "dateUtc": "2026-11-15T18:00:00.000Z",
-          "opponentAbbr": "min",
-          "homeAway": "home",
-          "oppDefRank": 1,
-          "oppDefRankPoolSize": 28,
-          "oppYdsAllowAvg": 37.8,
-          "stat": {
-            "targets": 4,
-            "receptions": 1,
-            "recTds": 0
-          },
-          "actualYards": 19,
-          "gameScore": {
-            "result": "L",
-            "teamScore": 10,
-            "oppScore": 30
-          },
-          "vegasLine": 36.5
-        },
-        {
-          "gameId": "2026_09_GB_NE",
-          "season": 2026,
-          "week": 9,
-          "dateUtc": "2026-11-08T21:25:00.000Z",
-          "opponentAbbr": "ne",
-          "homeAway": "away",
-          "oppDefRank": 7,
-          "oppDefRankPoolSize": 30,
-          "oppYdsAllowAvg": 48.2,
-          "stat": {
-            "targets": 3,
-            "receptions": 1,
-            "recTds": 0
-          },
-          "actualYards": 1,
-          "gameScore": {
-            "result": "W",
-            "teamScore": 45,
-            "oppScore": 27
-          },
-          "vegasLine": 45.5
-        },
-        {
-          "gameId": "2026_08_CAR_GB",
-          "season": 2026,
-          "week": 8,
-          "dateUtc": "2026-10-30T00:15:00.000Z",
-          "opponentAbbr": "car",
-          "homeAway": "home",
-          "oppDefRank": 15,
-          "oppDefRankPoolSize": 28,
-          "oppYdsAllowAvg": 46.7,
-          "stat": {
-            "targets": 6,
-            "receptions": 6,
-            "recTds": 1
-          },
-          "actualYards": 53,
-          "gameScore": {
-            "result": "W",
-            "teamScore": 27,
-            "oppScore": 19
-          },
-          "vegasLine": 46.5
-        },
-        {
-          "gameId": "2026_07_GB_DET",
-          "season": 2026,
-          "week": 7,
-          "dateUtc": "2026-10-25T20:25:00.000Z",
-          "opponentAbbr": "det",
-          "homeAway": "away",
-          "oppDefRank": 24,
-          "oppDefRankPoolSize": 28,
-          "oppYdsAllowAvg": 89.3,
-          "stat": {
-            "targets": 6,
-            "receptions": 4,
-            "recTds": 1
-          },
-          "actualYards": 48,
-          "gameScore": {
-            "result": "L",
-            "teamScore": 17,
-            "oppScore": 20
-          },
-          "vegasLine": 49.5
-        },
-        {
-          "gameId": "2026_06_DAL_GB",
-          "season": 2026,
-          "week": 6,
-          "dateUtc": "2026-10-19T00:20:00.000Z",
-          "opponentAbbr": "dal",
-          "homeAway": "home",
-          "oppDefRank": 28,
-          "oppDefRankPoolSize": 28,
-          "oppYdsAllowAvg": 43.8,
-          "stat": {
-            "targets": 8,
-            "receptions": 5,
-            "recTds": 0
-          },
-          "actualYards": 37,
-          "gameScore": {
-            "result": "W",
-            "teamScore": 23,
-            "oppScore": 13
-          },
-          "vegasLine": 49.5
-        },
-        {
-          "gameId": "2026_05_CHI_GB",
-          "season": 2026,
-          "week": 5,
-          "dateUtc": "2026-10-11T17:00:00.000Z",
-          "opponentAbbr": "chi",
-          "homeAway": "home",
-          "oppDefRank": 18,
-          "oppDefRankPoolSize": 30,
-          "oppYdsAllowAvg": 37.1,
-          "stat": {
-            "targets": 5,
-            "receptions": 5,
-            "recTds": 0
-          },
-          "actualYards": 64,
-          "gameScore": {
-            "result": "W",
-            "teamScore": 31,
-            "oppScore": 7
-          },
-          "vegasLine": 49.5
-        },
-        {
-          "gameId": "2026_04_GB_TB",
-          "season": 2026,
-          "week": 4,
-          "dateUtc": "2026-10-04T17:00:00.000Z",
-          "opponentAbbr": "tb",
-          "homeAway": "away",
-          "oppDefRank": 20,
-          "oppDefRankPoolSize": 32,
-          "oppYdsAllowAvg": 73.9,
-          "stat": {
-            "targets": 7,
-            "receptions": 6,
-            "recTds": 1
-          },
-          "actualYards": 42,
-          "gameScore": {
-            "result": "W",
-            "teamScore": 17,
-            "oppScore": 14
-          },
-          "vegasLine": 41.5
-        }
-      ]
-    },
     "gsis:00-0038997:receiving": {
       "playerId": "gsis:00-0038997",
       "playerName": "Josh Downs",
@@ -80373,6 +80210,83 @@
             "result": "L",
             "teamScore": 7,
             "oppScore": 26
+          },
+          "vegasLine": null
+        }
+      ]
+    },
+    "gsis:00-0039754:receiving": {
+      "playerId": "gsis:00-0039754",
+      "playerName": "Devin Culp",
+      "market": "receiving",
+      "position": "TE",
+      "games": [
+        {
+          "gameId": "2025_15_ATL_TB",
+          "season": 2025,
+          "week": 15,
+          "dateUtc": "2025-12-12T01:15:00.000Z",
+          "opponentAbbr": "atl",
+          "homeAway": "home",
+          "oppDefRank": 22,
+          "oppDefRankPoolSize": 32,
+          "oppYdsAllowAvg": 44.4,
+          "stat": {
+            "targets": 1,
+            "receptions": 1,
+            "recTds": 1
+          },
+          "actualYards": 6,
+          "gameScore": {
+            "result": "L",
+            "teamScore": 28,
+            "oppScore": 29
+          },
+          "vegasLine": null
+        },
+        {
+          "gameId": "2024_18_NO_TB",
+          "season": 2024,
+          "week": 18,
+          "dateUtc": "2025-01-05T18:00:00.000Z",
+          "opponentAbbr": "no",
+          "homeAway": "home",
+          "oppDefRank": 24,
+          "oppDefRankPoolSize": 32,
+          "oppYdsAllowAvg": 57.4,
+          "stat": {
+            "targets": 2,
+            "receptions": 2,
+            "recTds": 0
+          },
+          "actualYards": 36,
+          "gameScore": {
+            "result": "W",
+            "teamScore": 27,
+            "oppScore": 19
+          },
+          "vegasLine": null
+        },
+        {
+          "gameId": "2024_17_CAR_TB",
+          "season": 2024,
+          "week": 17,
+          "dateUtc": "2024-12-29T18:00:00.000Z",
+          "opponentAbbr": "car",
+          "homeAway": "home",
+          "oppDefRank": 30,
+          "oppDefRankPoolSize": 32,
+          "oppYdsAllowAvg": 56.7,
+          "stat": {
+            "targets": 4,
+            "receptions": 3,
+            "recTds": 0
+          },
+          "actualYards": 52,
+          "gameScore": {
+            "result": "W",
+            "teamScore": 48,
+            "oppScore": 14
           },
           "vegasLine": null
         }
@@ -87675,152 +87589,6 @@
             "result": "L",
             "teamScore": 19,
             "oppScore": 23
-          },
-          "vegasLine": null
-        }
-      ]
-    },
-    "gsis:00-0040215:receiving": {
-      "playerId": "gsis:00-0040215",
-      "playerName": "Gavin Bartholomew",
-      "market": "receiving",
-      "position": "TE",
-      "games": [
-        {
-          "gameId": "2026_13_CAR_MIN",
-          "season": 2026,
-          "week": 13,
-          "dateUtc": "2026-12-06T21:25:00.000Z",
-          "opponentAbbr": "car",
-          "homeAway": "home",
-          "oppDefRank": 16,
-          "oppDefRankPoolSize": 28,
-          "oppYdsAllowAvg": 50.2,
-          "stat": {
-            "targets": 2,
-            "receptions": 1,
-            "recTds": 0
-          },
-          "actualYards": 0,
-          "gameScore": {
-            "result": "W",
-            "teamScore": 30,
-            "oppScore": 17
-          },
-          "vegasLine": null
-        },
-        {
-          "gameId": "2026_11_MIN_SF",
-          "season": 2026,
-          "week": 11,
-          "dateUtc": "2026-11-23T01:20:00.000Z",
-          "opponentAbbr": "sf",
-          "homeAway": "away",
-          "oppDefRank": 11,
-          "oppDefRankPoolSize": 26,
-          "oppYdsAllowAvg": 51.5,
-          "stat": {
-            "targets": 3,
-            "receptions": 1,
-            "recTds": 0
-          },
-          "actualYards": 5,
-          "gameScore": {
-            "result": "L",
-            "teamScore": 10,
-            "oppScore": 35
-          },
-          "vegasLine": null
-        },
-        {
-          "gameId": "2026_10_MIN_GB",
-          "season": 2026,
-          "week": 10,
-          "dateUtc": "2026-11-15T18:00:00.000Z",
-          "opponentAbbr": "gb",
-          "homeAway": "away",
-          "oppDefRank": 8,
-          "oppDefRankPoolSize": 28,
-          "oppYdsAllowAvg": 42.5,
-          "stat": {
-            "targets": 4,
-            "receptions": 3,
-            "recTds": 1
-          },
-          "actualYards": 36,
-          "gameScore": {
-            "result": "W",
-            "teamScore": 30,
-            "oppScore": 10
-          },
-          "vegasLine": 20.5
-        },
-        {
-          "gameId": "2026_07_IND_MIN",
-          "season": 2026,
-          "week": 7,
-          "dateUtc": "2026-10-25T17:00:00.000Z",
-          "opponentAbbr": "ind",
-          "homeAway": "home",
-          "oppDefRank": 22,
-          "oppDefRankPoolSize": 28,
-          "oppYdsAllowAvg": 55.9,
-          "stat": {
-            "targets": 1,
-            "receptions": 1,
-            "recTds": 0
-          },
-          "actualYards": 17,
-          "gameScore": {
-            "result": "W",
-            "teamScore": 16,
-            "oppScore": 10
-          },
-          "vegasLine": null
-        },
-        {
-          "gameId": "2026_05_MIN_NO",
-          "season": 2026,
-          "week": 5,
-          "dateUtc": "2026-10-11T17:00:00.000Z",
-          "opponentAbbr": "no",
-          "homeAway": "away",
-          "oppDefRank": 5,
-          "oppDefRankPoolSize": 30,
-          "oppYdsAllowAvg": 58.5,
-          "stat": {
-            "targets": 6,
-            "receptions": 5,
-            "recTds": 0
-          },
-          "actualYards": 33,
-          "gameScore": {
-            "result": "W",
-            "teamScore": 23,
-            "oppScore": 13
-          },
-          "vegasLine": null
-        },
-        {
-          "gameId": "2026_04_MIA_MIN",
-          "season": 2026,
-          "week": 4,
-          "dateUtc": "2026-10-04T20:05:00.000Z",
-          "opponentAbbr": "mia",
-          "homeAway": "home",
-          "oppDefRank": 27,
-          "oppDefRankPoolSize": 32,
-          "oppYdsAllowAvg": 63,
-          "stat": {
-            "targets": 1,
-            "receptions": 1,
-            "recTds": 0
-          },
-          "actualYards": 4,
-          "gameScore": {
-            "result": "W",
-            "teamScore": 15,
-            "oppScore": 10
           },
           "vegasLine": null
         }
@@ -97567,6 +97335,13 @@
     "gsis:00-0041133:receiving": {
       "playerId": "gsis:00-0041133",
       "playerName": "Dallen Bentley",
+      "market": "receiving",
+      "position": "TE",
+      "games": []
+    },
+    "gsis:00-0041314:receiving": {
+      "playerId": "gsis:00-0041314",
+      "playerName": "Tanner Arkin",
       "market": "receiving",
       "position": "TE",
       "games": []
@@ -145740,7 +145515,7 @@
     "schemaVersion": "nfl-individual-yardage-history-v1",
     "season": 2026,
     "week": 15,
-    "asOf": "2026-12-16T22:17:55.908Z",
+    "asOf": "2026-12-17T19:12:30.663Z",
     "lastN": 10,
     "targetGameIds": [
       "2026_15_ATL_WAS",
@@ -214469,298 +214244,6 @@
           "missingReferenceReason": null
         }
       ],
-      "gsis:00-0038996:receiving": [
-        {
-          "rowId": "2026_14_BUF_GB:gsis:00-0038996:receiving",
-          "gameId": "2026_14_BUF_GB",
-          "season": 2026,
-          "week": 14,
-          "dateUtc": "2026-12-14T01:20:00.000Z",
-          "playerId": "gsis:00-0038996",
-          "playerName": "Tucker Kraft",
-          "team": "gb",
-          "opponent": "buf",
-          "homeAway": "home",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 47,
-          "historicalSportsbookLine": {
-            "point": 31.5,
-            "bookmaker": "draftkings",
-            "observedAt": "2026-12-13T05:04:13.275Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "over",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 63.4,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -16.4,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_13_GB_NO:gsis:00-0038996:receiving",
-          "gameId": "2026_13_GB_NO",
-          "season": 2026,
-          "week": 13,
-          "dateUtc": "2026-12-06T18:00:00.000Z",
-          "playerId": "gsis:00-0038996",
-          "playerName": "Tucker Kraft",
-          "team": "gb",
-          "opponent": "no",
-          "homeAway": "away",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 17,
-          "historicalSportsbookLine": {
-            "point": 34.5,
-            "bookmaker": "draftkings",
-            "observedAt": "2026-12-05T21:08:38.821Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "under",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 64.6,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -47.599999999999994,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_12_GB_LA:gsis:00-0038996:receiving",
-          "gameId": "2026_12_GB_LA",
-          "season": 2026,
-          "week": 12,
-          "dateUtc": "2026-11-26T01:00:00.000Z",
-          "playerId": "gsis:00-0038996",
-          "playerName": "Tucker Kraft",
-          "team": "gb",
-          "opponent": "lar",
-          "homeAway": "away",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 24,
-          "historicalSportsbookLine": {
-            "point": 38.5,
-            "bookmaker": "draftkings",
-            "observedAt": "2026-11-25T22:09:29.777Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "under",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 47.1,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -23.1,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_10_MIN_GB:gsis:00-0038996:receiving",
-          "gameId": "2026_10_MIN_GB",
-          "season": 2026,
-          "week": 10,
-          "dateUtc": "2026-11-15T18:00:00.000Z",
-          "playerId": "gsis:00-0038996",
-          "playerName": "Tucker Kraft",
-          "team": "gb",
-          "opponent": "min",
-          "homeAway": "home",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 19,
-          "historicalSportsbookLine": {
-            "point": 36.5,
-            "bookmaker": "draftkings",
-            "observedAt": "2026-11-14T18:39:59.803Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "under",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 37.8,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -18.799999999999997,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_09_GB_NE:gsis:00-0038996:receiving",
-          "gameId": "2026_09_GB_NE",
-          "season": 2026,
-          "week": 9,
-          "dateUtc": "2026-11-08T21:25:00.000Z",
-          "playerId": "gsis:00-0038996",
-          "playerName": "Tucker Kraft",
-          "team": "gb",
-          "opponent": "ne",
-          "homeAway": "away",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 1,
-          "historicalSportsbookLine": {
-            "point": 45.5,
-            "bookmaker": "draftkings",
-            "observedAt": "2026-11-08T18:14:25.425Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "under",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 48.2,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -47.2,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_08_CAR_GB:gsis:00-0038996:receiving",
-          "gameId": "2026_08_CAR_GB",
-          "season": 2026,
-          "week": 8,
-          "dateUtc": "2026-10-30T00:15:00.000Z",
-          "playerId": "gsis:00-0038996",
-          "playerName": "Tucker Kraft",
-          "team": "gb",
-          "opponent": "car",
-          "homeAway": "home",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 53,
-          "historicalSportsbookLine": {
-            "point": 46.5,
-            "bookmaker": "pinnacle",
-            "observedAt": "2026-10-29T18:01:40.520Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "over",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 46.7,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": 6.299999999999997,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_07_GB_DET:gsis:00-0038996:receiving",
-          "gameId": "2026_07_GB_DET",
-          "season": 2026,
-          "week": 7,
-          "dateUtc": "2026-10-25T20:25:00.000Z",
-          "playerId": "gsis:00-0038996",
-          "playerName": "Tucker Kraft",
-          "team": "gb",
-          "opponent": "det",
-          "homeAway": "away",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 48,
-          "historicalSportsbookLine": {
-            "point": 49.5,
-            "bookmaker": "pinnacle",
-            "observedAt": "2026-10-25T15:33:37.153Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "under",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 89.3,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -41.3,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_06_DAL_GB:gsis:00-0038996:receiving",
-          "gameId": "2026_06_DAL_GB",
-          "season": 2026,
-          "week": 6,
-          "dateUtc": "2026-10-19T00:20:00.000Z",
-          "playerId": "gsis:00-0038996",
-          "playerName": "Tucker Kraft",
-          "team": "gb",
-          "opponent": "dal",
-          "homeAway": "home",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 37,
-          "historicalSportsbookLine": {
-            "point": 49.5,
-            "bookmaker": "pinnacle",
-            "observedAt": "2026-10-18T15:25:13.478Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "under",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 43.8,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -6.799999999999997,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_05_CHI_GB:gsis:00-0038996:receiving",
-          "gameId": "2026_05_CHI_GB",
-          "season": 2026,
-          "week": 5,
-          "dateUtc": "2026-10-11T17:00:00.000Z",
-          "playerId": "gsis:00-0038996",
-          "playerName": "Tucker Kraft",
-          "team": "gb",
-          "opponent": "chi",
-          "homeAway": "home",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 64,
-          "historicalSportsbookLine": {
-            "point": 49.5,
-            "bookmaker": "draftkings",
-            "observedAt": "2026-10-08T18:27:03.829Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "over",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 37.1,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": 26.9,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_04_GB_TB:gsis:00-0038996:receiving",
-          "gameId": "2026_04_GB_TB",
-          "season": 2026,
-          "week": 4,
-          "dateUtc": "2026-10-04T17:00:00.000Z",
-          "playerId": "gsis:00-0038996",
-          "playerName": "Tucker Kraft",
-          "team": "gb",
-          "opponent": "tb",
-          "homeAway": "away",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 42,
-          "historicalSportsbookLine": {
-            "point": 41.5,
-            "bookmaker": "draftkings",
-            "observedAt": "2026-10-02T17:28:08.066Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "over",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 73.9,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -31.900000000000006,
-          "missingReferenceReason": null
-        }
-      ],
       "gsis:00-0038997:receiving": [
         {
           "rowId": "2026_14_KC_CIN:gsis:00-0038997:receiving",
@@ -224795,6 +224278,109 @@
           "missingReferenceReason": null
         }
       ],
+      "gsis:00-0039577:passing": [
+        {
+          "rowId": "2026_13_PHI_ARI:gsis:00-0039577:passing",
+          "gameId": "2026_13_PHI_ARI",
+          "season": 2026,
+          "week": 13,
+          "dateUtc": "2026-12-06T21:05:00.000Z",
+          "playerId": "gsis:00-0039577",
+          "playerName": "Kedon Slovis",
+          "team": "ari",
+          "opponent": "phi",
+          "homeAway": "home",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 309,
+          "historicalSportsbookLine": {
+            "point": 175.5,
+            "bookmaker": "draftkings",
+            "observedAt": "2026-12-05T21:08:38.812Z",
+            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
+          },
+          "lineResult": "over",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "player-vs-aggregate-positional-allowance",
+          "opponentPregamePositionalAllowance": 250.4,
+          "opponentPregamePositionalAllowanceSampleSize": 10,
+          "allowanceScope": "entire-position-group-per-defense-game",
+          "actualMinusOpponentAllowance": 58.599999999999994,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2026_12_WAS_ARI:gsis:00-0039577:passing",
+          "gameId": "2026_12_WAS_ARI",
+          "season": 2026,
+          "week": 12,
+          "dateUtc": "2026-11-29T21:25:00.000Z",
+          "playerId": "gsis:00-0039577",
+          "playerName": "Kedon Slovis",
+          "team": "ari",
+          "opponent": "wsh",
+          "homeAway": "home",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 98,
+          "historicalSportsbookLine": null,
+          "lineResult": "unavailable",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "player-vs-aggregate-positional-allowance",
+          "opponentPregamePositionalAllowance": 262.7,
+          "opponentPregamePositionalAllowanceSampleSize": 10,
+          "allowanceScope": "entire-position-group-per-defense-game",
+          "actualMinusOpponentAllowance": -164.7,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2025_12_JAX_ARI:gsis:00-0039577:passing",
+          "gameId": "2025_12_JAX_ARI",
+          "season": 2025,
+          "week": 12,
+          "dateUtc": "2025-11-23T21:05:00.000Z",
+          "playerId": "gsis:00-0039577",
+          "playerName": "Kedon Slovis",
+          "team": "ari",
+          "opponent": "jax",
+          "homeAway": "home",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": -2,
+          "historicalSportsbookLine": null,
+          "lineResult": "unavailable",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "player-vs-aggregate-positional-allowance",
+          "opponentPregamePositionalAllowance": 247.3,
+          "opponentPregamePositionalAllowanceSampleSize": 10,
+          "allowanceScope": "entire-position-group-per-defense-game",
+          "actualMinusOpponentAllowance": -249.3,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2025_10_ARI_SEA:gsis:00-0039577:passing",
+          "gameId": "2025_10_ARI_SEA",
+          "season": 2025,
+          "week": 10,
+          "dateUtc": "2025-11-09T21:05:00.000Z",
+          "playerId": "gsis:00-0039577",
+          "playerName": "Kedon Slovis",
+          "team": "ari",
+          "opponent": "sea",
+          "homeAway": "away",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 0,
+          "historicalSportsbookLine": null,
+          "lineResult": "unavailable",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "player-vs-aggregate-positional-allowance",
+          "opponentPregamePositionalAllowance": 238.5,
+          "opponentPregamePositionalAllowanceSampleSize": 10,
+          "allowanceScope": "entire-position-group-per-defense-game",
+          "actualMinusOpponentAllowance": -238.5,
+          "missingReferenceReason": null
+        }
+      ],
       "gsis:00-0039631:receiving": [
         {
           "rowId": "2025_16_CIN_MIA:gsis:00-0039631:receiving",
@@ -226664,6 +226250,80 @@
           "opponentPregamePositionalAllowanceSampleSize": 10,
           "allowanceScope": "entire-position-group-per-defense-game",
           "actualMinusOpponentAllowance": -117.3,
+          "missingReferenceReason": null
+        }
+      ],
+      "gsis:00-0039754:receiving": [
+        {
+          "rowId": "2025_15_ATL_TB:gsis:00-0039754:receiving",
+          "gameId": "2025_15_ATL_TB",
+          "season": 2025,
+          "week": 15,
+          "dateUtc": "2025-12-12T01:15:00.000Z",
+          "playerId": "gsis:00-0039754",
+          "playerName": "Devin Culp",
+          "team": "tb",
+          "opponent": "atl",
+          "homeAway": "home",
+          "position": "TE",
+          "market": "receiving",
+          "actualYards": 6,
+          "historicalSportsbookLine": null,
+          "lineResult": "unavailable",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "player-vs-aggregate-positional-allowance",
+          "opponentPregamePositionalAllowance": 44.4,
+          "opponentPregamePositionalAllowanceSampleSize": 10,
+          "allowanceScope": "entire-position-group-per-defense-game",
+          "actualMinusOpponentAllowance": -38.4,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2024_18_NO_TB:gsis:00-0039754:receiving",
+          "gameId": "2024_18_NO_TB",
+          "season": 2024,
+          "week": 18,
+          "dateUtc": "2025-01-05T18:00:00.000Z",
+          "playerId": "gsis:00-0039754",
+          "playerName": "Devin Culp",
+          "team": "tb",
+          "opponent": "no",
+          "homeAway": "home",
+          "position": "TE",
+          "market": "receiving",
+          "actualYards": 36,
+          "historicalSportsbookLine": null,
+          "lineResult": "unavailable",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "player-vs-aggregate-positional-allowance",
+          "opponentPregamePositionalAllowance": 57.4,
+          "opponentPregamePositionalAllowanceSampleSize": 10,
+          "allowanceScope": "entire-position-group-per-defense-game",
+          "actualMinusOpponentAllowance": -21.4,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2024_17_CAR_TB:gsis:00-0039754:receiving",
+          "gameId": "2024_17_CAR_TB",
+          "season": 2024,
+          "week": 17,
+          "dateUtc": "2024-12-29T18:00:00.000Z",
+          "playerId": "gsis:00-0039754",
+          "playerName": "Devin Culp",
+          "team": "tb",
+          "opponent": "car",
+          "homeAway": "home",
+          "position": "TE",
+          "market": "receiving",
+          "actualYards": 52,
+          "historicalSportsbookLine": null,
+          "lineResult": "unavailable",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "player-vs-aggregate-positional-allowance",
+          "opponentPregamePositionalAllowance": 56.7,
+          "opponentPregamePositionalAllowanceSampleSize": 10,
+          "allowanceScope": "entire-position-group-per-defense-game",
+          "actualMinusOpponentAllowance": -4.700000000000003,
           "missingReferenceReason": null
         }
       ],
@@ -240202,157 +239862,6 @@
           "opponentPregamePositionalAllowanceSampleSize": 10,
           "allowanceScope": "entire-position-group-per-defense-game",
           "actualMinusOpponentAllowance": -81,
-          "missingReferenceReason": null
-        }
-      ],
-      "gsis:00-0040215:receiving": [
-        {
-          "rowId": "2026_13_CAR_MIN:gsis:00-0040215:receiving",
-          "gameId": "2026_13_CAR_MIN",
-          "season": 2026,
-          "week": 13,
-          "dateUtc": "2026-12-06T21:25:00.000Z",
-          "playerId": "gsis:00-0040215",
-          "playerName": "Gavin Bartholomew",
-          "team": "min",
-          "opponent": "car",
-          "homeAway": "home",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 0,
-          "historicalSportsbookLine": null,
-          "lineResult": "unavailable",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 50.2,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -50.2,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_11_MIN_SF:gsis:00-0040215:receiving",
-          "gameId": "2026_11_MIN_SF",
-          "season": 2026,
-          "week": 11,
-          "dateUtc": "2026-11-23T01:20:00.000Z",
-          "playerId": "gsis:00-0040215",
-          "playerName": "Gavin Bartholomew",
-          "team": "min",
-          "opponent": "sf",
-          "homeAway": "away",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 5,
-          "historicalSportsbookLine": null,
-          "lineResult": "unavailable",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 51.5,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -46.5,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_10_MIN_GB:gsis:00-0040215:receiving",
-          "gameId": "2026_10_MIN_GB",
-          "season": 2026,
-          "week": 10,
-          "dateUtc": "2026-11-15T18:00:00.000Z",
-          "playerId": "gsis:00-0040215",
-          "playerName": "Gavin Bartholomew",
-          "team": "min",
-          "opponent": "gb",
-          "homeAway": "away",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 36,
-          "historicalSportsbookLine": {
-            "point": 20.5,
-            "bookmaker": "draftkings",
-            "observedAt": "2026-11-14T18:39:59.802Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "over",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 42.5,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -6.5,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_07_IND_MIN:gsis:00-0040215:receiving",
-          "gameId": "2026_07_IND_MIN",
-          "season": 2026,
-          "week": 7,
-          "dateUtc": "2026-10-25T17:00:00.000Z",
-          "playerId": "gsis:00-0040215",
-          "playerName": "Gavin Bartholomew",
-          "team": "min",
-          "opponent": "ind",
-          "homeAway": "home",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 17,
-          "historicalSportsbookLine": null,
-          "lineResult": "unavailable",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 55.9,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -38.9,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_05_MIN_NO:gsis:00-0040215:receiving",
-          "gameId": "2026_05_MIN_NO",
-          "season": 2026,
-          "week": 5,
-          "dateUtc": "2026-10-11T17:00:00.000Z",
-          "playerId": "gsis:00-0040215",
-          "playerName": "Gavin Bartholomew",
-          "team": "min",
-          "opponent": "no",
-          "homeAway": "away",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 33,
-          "historicalSportsbookLine": null,
-          "lineResult": "unavailable",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 58.5,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -25.5,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_04_MIA_MIN:gsis:00-0040215:receiving",
-          "gameId": "2026_04_MIA_MIN",
-          "season": 2026,
-          "week": 4,
-          "dateUtc": "2026-10-04T20:05:00.000Z",
-          "playerId": "gsis:00-0040215",
-          "playerName": "Gavin Bartholomew",
-          "team": "min",
-          "opponent": "mia",
-          "homeAway": "home",
-          "position": "TE",
-          "market": "receiving",
-          "actualYards": 4,
-          "historicalSportsbookLine": null,
-          "lineResult": "unavailable",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 63,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -59,
           "missingReferenceReason": null
         }
       ],
@@ -258228,6 +257737,7 @@
         }
       ],
       "gsis:00-0041133:receiving": [],
+      "gsis:00-0041314:receiving": [],
       "gsis:00-0041368:receiving": [
         {
           "rowId": "2026_13_PHI_ARI:gsis:00-0041368:receiving",
@@ -261814,37 +261324,6 @@
           "opponentPregamePositionalAllowanceSampleSize": 10,
           "allowanceScope": "entire-position-group-per-defense-game",
           "actualMinusOpponentAllowance": -29.700000000000003,
-          "missingReferenceReason": null
-        }
-      ],
-      "gsis:00-0041561:passing": [
-        {
-          "rowId": "2026_10_LA_ARI:gsis:00-0041561:passing",
-          "gameId": "2026_10_LA_ARI",
-          "season": 2026,
-          "week": 10,
-          "dateUtc": "2026-11-15T21:05:00.000Z",
-          "playerId": "gsis:00-0041561",
-          "playerName": "Carson Beck",
-          "team": "ari",
-          "opponent": "lar",
-          "homeAway": "home",
-          "position": "QB",
-          "market": "passing",
-          "actualYards": 108,
-          "historicalSportsbookLine": {
-            "point": 175.5,
-            "bookmaker": "fanduel",
-            "observedAt": "2026-11-15T20:04:14.588Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "under",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "player-vs-aggregate-positional-allowance",
-          "opponentPregamePositionalAllowance": 211.2,
-          "opponentPregamePositionalAllowanceSampleSize": 10,
-          "allowanceScope": "entire-position-group-per-defense-game",
-          "actualMinusOpponentAllowance": -103.19999999999999,
           "missingReferenceReason": null
         }
       ],
@@ -305249,6 +304728,278 @@
           "missingReferenceReason": null
         }
       ],
+      "nyj:passing:QB": [
+        {
+          "rowId": "2026_14_DEN_NYJ:gsis:00-0039732:passing",
+          "gameId": "2026_14_DEN_NYJ",
+          "season": 2026,
+          "week": 14,
+          "dateUtc": "2026-12-13T18:00:00.000Z",
+          "playerId": "gsis:00-0039732",
+          "playerName": "Bo Nix",
+          "team": "den",
+          "opponent": "nyj",
+          "homeAway": "away",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 314,
+          "historicalSportsbookLine": {
+            "point": 208.5,
+            "bookmaker": "draftkings",
+            "observedAt": "2026-12-13T05:04:13.262Z",
+            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
+          },
+          "lineResult": "over",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "individual-player-vs-own-pregame-average",
+          "playerPregameTrailing10Average": 196.3,
+          "playerReferenceSampleSize": 10,
+          "actualMinusPlayerAverage": 117.69999999999999,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2026_12_NYJ_MIA:gsis:00-0040014:passing",
+          "gameId": "2026_12_NYJ_MIA",
+          "season": 2026,
+          "week": 12,
+          "dateUtc": "2026-11-29T18:00:00.000Z",
+          "playerId": "gsis:00-0040014",
+          "playerName": "Kyle McCord",
+          "team": "mia",
+          "opponent": "nyj",
+          "homeAway": "home",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 218,
+          "historicalSportsbookLine": {
+            "point": 169.5,
+            "bookmaker": "draftkings",
+            "observedAt": "2026-11-28T20:46:27.963Z",
+            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
+          },
+          "lineResult": "over",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "individual-player-vs-own-pregame-average",
+          "playerPregameTrailing10Average": 155.5,
+          "playerReferenceSampleSize": 2,
+          "actualMinusPlayerAverage": 62.5,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2026_11_NYJ_LAC:gsis:00-0036355:passing",
+          "gameId": "2026_11_NYJ_LAC",
+          "season": 2026,
+          "week": 11,
+          "dateUtc": "2026-11-22T21:05:00.000Z",
+          "playerId": "gsis:00-0036355",
+          "playerName": "Justin Herbert",
+          "team": "lac",
+          "opponent": "nyj",
+          "homeAway": "home",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 131,
+          "historicalSportsbookLine": {
+            "point": 201.5,
+            "bookmaker": "draftkings",
+            "observedAt": "2026-11-22T20:55:35.229Z",
+            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
+          },
+          "lineResult": "under",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "individual-player-vs-own-pregame-average",
+          "playerPregameTrailing10Average": 195.6,
+          "playerReferenceSampleSize": 10,
+          "actualMinusPlayerAverage": -64.6,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2026_10_BUF_NYJ:gsis:00-0034577:passing",
+          "gameId": "2026_10_BUF_NYJ",
+          "season": 2026,
+          "week": 10,
+          "dateUtc": "2026-11-15T18:00:00.000Z",
+          "playerId": "gsis:00-0034577",
+          "playerName": "Kyle Allen",
+          "team": "buf",
+          "opponent": "nyj",
+          "homeAway": "away",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 0,
+          "historicalSportsbookLine": null,
+          "lineResult": "unavailable",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "individual-player-vs-own-pregame-average",
+          "playerPregameTrailing10Average": 1.9,
+          "playerReferenceSampleSize": 10,
+          "actualMinusPlayerAverage": -1.9,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2026_10_BUF_NYJ:gsis:00-0034857:passing",
+          "gameId": "2026_10_BUF_NYJ",
+          "season": 2026,
+          "week": 10,
+          "dateUtc": "2026-11-15T18:00:00.000Z",
+          "playerId": "gsis:00-0034857",
+          "playerName": "Josh Allen",
+          "team": "buf",
+          "opponent": "nyj",
+          "homeAway": "away",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 196,
+          "historicalSportsbookLine": {
+            "point": 235.5,
+            "bookmaker": "draftkings",
+            "observedAt": "2026-11-14T18:39:59.796Z",
+            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
+          },
+          "lineResult": "under",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "individual-player-vs-own-pregame-average",
+          "playerPregameTrailing10Average": 241.9,
+          "playerReferenceSampleSize": 10,
+          "actualMinusPlayerAverage": -45.900000000000006,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2026_09_NYJ_KC:gsis:00-0033873:passing",
+          "gameId": "2026_09_NYJ_KC",
+          "season": 2026,
+          "week": 9,
+          "dateUtc": "2026-11-08T18:00:00.000Z",
+          "playerId": "gsis:00-0033873",
+          "playerName": "Patrick Mahomes",
+          "team": "kc",
+          "opponent": "nyj",
+          "homeAway": "home",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 242,
+          "historicalSportsbookLine": {
+            "point": 245.5,
+            "bookmaker": "fanduel",
+            "observedAt": "2026-11-05T20:29:49.195Z",
+            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
+          },
+          "lineResult": "under",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "individual-player-vs-own-pregame-average",
+          "playerPregameTrailing10Average": 240.5,
+          "playerReferenceSampleSize": 10,
+          "actualMinusPlayerAverage": 1.5,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2026_09_NYJ_KC:gsis:00-0036945:passing",
+          "gameId": "2026_09_NYJ_KC",
+          "season": 2026,
+          "week": 9,
+          "dateUtc": "2026-11-08T18:00:00.000Z",
+          "playerId": "gsis:00-0036945",
+          "playerName": "Justin Fields",
+          "team": "kc",
+          "opponent": "nyj",
+          "homeAway": "home",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 0,
+          "historicalSportsbookLine": null,
+          "lineResult": "unavailable",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "individual-player-vs-own-pregame-average",
+          "playerPregameTrailing10Average": 125.9,
+          "playerReferenceSampleSize": 10,
+          "actualMinusPlayerAverage": -125.9,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2026_08_LV_NYJ:gsis:00-0029604:passing",
+          "gameId": "2026_08_LV_NYJ",
+          "season": 2026,
+          "week": 8,
+          "dateUtc": "2026-11-01T18:00:00.000Z",
+          "playerId": "gsis:00-0029604",
+          "playerName": "Kirk Cousins",
+          "team": "lv",
+          "opponent": "nyj",
+          "homeAway": "away",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 247,
+          "historicalSportsbookLine": {
+            "point": 232.5,
+            "bookmaker": "fanduel",
+            "observedAt": "2026-10-31T16:50:49.323Z",
+            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
+          },
+          "lineResult": "over",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "individual-player-vs-own-pregame-average",
+          "playerPregameTrailing10Average": 238,
+          "playerReferenceSampleSize": 10,
+          "actualMinusPlayerAverage": 9,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2026_07_MIA_NYJ:gsis:00-0038128:passing",
+          "gameId": "2026_07_MIA_NYJ",
+          "season": 2026,
+          "week": 7,
+          "dateUtc": "2026-10-25T17:00:00.000Z",
+          "playerId": "gsis:00-0038128",
+          "playerName": "Malik Willis",
+          "team": "mia",
+          "opponent": "nyj",
+          "homeAway": "away",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 208,
+          "historicalSportsbookLine": {
+            "point": 175.5,
+            "bookmaker": "betmgm",
+            "observedAt": "2026-10-25T15:33:37.143Z",
+            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
+          },
+          "lineResult": "over",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "individual-player-vs-own-pregame-average",
+          "playerPregameTrailing10Average": 140.7,
+          "playerReferenceSampleSize": 10,
+          "actualMinusPlayerAverage": 67.30000000000001,
+          "missingReferenceReason": null
+        },
+        {
+          "rowId": "2026_06_NYJ_NE:gsis:00-0039851:passing",
+          "gameId": "2026_06_NYJ_NE",
+          "season": 2026,
+          "week": 6,
+          "dateUtc": "2026-10-18T17:00:00.000Z",
+          "playerId": "gsis:00-0039851",
+          "playerName": "Drake Maye",
+          "team": "ne",
+          "opponent": "nyj",
+          "homeAway": "home",
+          "position": "QB",
+          "market": "passing",
+          "actualYards": 235,
+          "historicalSportsbookLine": {
+            "point": 236.5,
+            "bookmaker": "fanduel",
+            "observedAt": "2026-10-18T15:25:13.468Z",
+            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
+          },
+          "lineResult": "under",
+          "temporalQuality": "event-time-reconstructed",
+          "comparison": "individual-player-vs-own-pregame-average",
+          "playerPregameTrailing10Average": 249.2,
+          "playerReferenceSampleSize": 10,
+          "actualMinusPlayerAverage": -14.199999999999989,
+          "missingReferenceReason": null
+        }
+      ],
       "lv:passing:QB": [
         {
           "rowId": "2026_14_LAC_LV:gsis:00-0036355:passing",
@@ -310402,278 +310153,6 @@
           "missingReferenceReason": null
         }
       ],
-      "nyj:passing:QB": [
-        {
-          "rowId": "2026_14_DEN_NYJ:gsis:00-0039732:passing",
-          "gameId": "2026_14_DEN_NYJ",
-          "season": 2026,
-          "week": 14,
-          "dateUtc": "2026-12-13T18:00:00.000Z",
-          "playerId": "gsis:00-0039732",
-          "playerName": "Bo Nix",
-          "team": "den",
-          "opponent": "nyj",
-          "homeAway": "away",
-          "position": "QB",
-          "market": "passing",
-          "actualYards": 314,
-          "historicalSportsbookLine": {
-            "point": 208.5,
-            "bookmaker": "draftkings",
-            "observedAt": "2026-12-13T05:04:13.262Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "over",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "individual-player-vs-own-pregame-average",
-          "playerPregameTrailing10Average": 196.3,
-          "playerReferenceSampleSize": 10,
-          "actualMinusPlayerAverage": 117.69999999999999,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_12_NYJ_MIA:gsis:00-0040014:passing",
-          "gameId": "2026_12_NYJ_MIA",
-          "season": 2026,
-          "week": 12,
-          "dateUtc": "2026-11-29T18:00:00.000Z",
-          "playerId": "gsis:00-0040014",
-          "playerName": "Kyle McCord",
-          "team": "mia",
-          "opponent": "nyj",
-          "homeAway": "home",
-          "position": "QB",
-          "market": "passing",
-          "actualYards": 218,
-          "historicalSportsbookLine": {
-            "point": 169.5,
-            "bookmaker": "draftkings",
-            "observedAt": "2026-11-28T20:46:27.963Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "over",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "individual-player-vs-own-pregame-average",
-          "playerPregameTrailing10Average": 155.5,
-          "playerReferenceSampleSize": 2,
-          "actualMinusPlayerAverage": 62.5,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_11_NYJ_LAC:gsis:00-0036355:passing",
-          "gameId": "2026_11_NYJ_LAC",
-          "season": 2026,
-          "week": 11,
-          "dateUtc": "2026-11-22T21:05:00.000Z",
-          "playerId": "gsis:00-0036355",
-          "playerName": "Justin Herbert",
-          "team": "lac",
-          "opponent": "nyj",
-          "homeAway": "home",
-          "position": "QB",
-          "market": "passing",
-          "actualYards": 131,
-          "historicalSportsbookLine": {
-            "point": 201.5,
-            "bookmaker": "draftkings",
-            "observedAt": "2026-11-22T20:55:35.229Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "under",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "individual-player-vs-own-pregame-average",
-          "playerPregameTrailing10Average": 195.6,
-          "playerReferenceSampleSize": 10,
-          "actualMinusPlayerAverage": -64.6,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_10_BUF_NYJ:gsis:00-0034577:passing",
-          "gameId": "2026_10_BUF_NYJ",
-          "season": 2026,
-          "week": 10,
-          "dateUtc": "2026-11-15T18:00:00.000Z",
-          "playerId": "gsis:00-0034577",
-          "playerName": "Kyle Allen",
-          "team": "buf",
-          "opponent": "nyj",
-          "homeAway": "away",
-          "position": "QB",
-          "market": "passing",
-          "actualYards": 0,
-          "historicalSportsbookLine": null,
-          "lineResult": "unavailable",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "individual-player-vs-own-pregame-average",
-          "playerPregameTrailing10Average": 1.9,
-          "playerReferenceSampleSize": 10,
-          "actualMinusPlayerAverage": -1.9,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_10_BUF_NYJ:gsis:00-0034857:passing",
-          "gameId": "2026_10_BUF_NYJ",
-          "season": 2026,
-          "week": 10,
-          "dateUtc": "2026-11-15T18:00:00.000Z",
-          "playerId": "gsis:00-0034857",
-          "playerName": "Josh Allen",
-          "team": "buf",
-          "opponent": "nyj",
-          "homeAway": "away",
-          "position": "QB",
-          "market": "passing",
-          "actualYards": 196,
-          "historicalSportsbookLine": {
-            "point": 235.5,
-            "bookmaker": "draftkings",
-            "observedAt": "2026-11-14T18:39:59.796Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "under",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "individual-player-vs-own-pregame-average",
-          "playerPregameTrailing10Average": 241.9,
-          "playerReferenceSampleSize": 10,
-          "actualMinusPlayerAverage": -45.900000000000006,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_09_NYJ_KC:gsis:00-0033873:passing",
-          "gameId": "2026_09_NYJ_KC",
-          "season": 2026,
-          "week": 9,
-          "dateUtc": "2026-11-08T18:00:00.000Z",
-          "playerId": "gsis:00-0033873",
-          "playerName": "Patrick Mahomes",
-          "team": "kc",
-          "opponent": "nyj",
-          "homeAway": "home",
-          "position": "QB",
-          "market": "passing",
-          "actualYards": 242,
-          "historicalSportsbookLine": {
-            "point": 245.5,
-            "bookmaker": "fanduel",
-            "observedAt": "2026-11-05T20:29:49.195Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "under",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "individual-player-vs-own-pregame-average",
-          "playerPregameTrailing10Average": 240.5,
-          "playerReferenceSampleSize": 10,
-          "actualMinusPlayerAverage": 1.5,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_09_NYJ_KC:gsis:00-0036945:passing",
-          "gameId": "2026_09_NYJ_KC",
-          "season": 2026,
-          "week": 9,
-          "dateUtc": "2026-11-08T18:00:00.000Z",
-          "playerId": "gsis:00-0036945",
-          "playerName": "Justin Fields",
-          "team": "kc",
-          "opponent": "nyj",
-          "homeAway": "home",
-          "position": "QB",
-          "market": "passing",
-          "actualYards": 0,
-          "historicalSportsbookLine": null,
-          "lineResult": "unavailable",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "individual-player-vs-own-pregame-average",
-          "playerPregameTrailing10Average": 125.9,
-          "playerReferenceSampleSize": 10,
-          "actualMinusPlayerAverage": -125.9,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_08_LV_NYJ:gsis:00-0029604:passing",
-          "gameId": "2026_08_LV_NYJ",
-          "season": 2026,
-          "week": 8,
-          "dateUtc": "2026-11-01T18:00:00.000Z",
-          "playerId": "gsis:00-0029604",
-          "playerName": "Kirk Cousins",
-          "team": "lv",
-          "opponent": "nyj",
-          "homeAway": "away",
-          "position": "QB",
-          "market": "passing",
-          "actualYards": 247,
-          "historicalSportsbookLine": {
-            "point": 232.5,
-            "bookmaker": "fanduel",
-            "observedAt": "2026-10-31T16:50:49.323Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "over",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "individual-player-vs-own-pregame-average",
-          "playerPregameTrailing10Average": 238,
-          "playerReferenceSampleSize": 10,
-          "actualMinusPlayerAverage": 9,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_07_MIA_NYJ:gsis:00-0038128:passing",
-          "gameId": "2026_07_MIA_NYJ",
-          "season": 2026,
-          "week": 7,
-          "dateUtc": "2026-10-25T17:00:00.000Z",
-          "playerId": "gsis:00-0038128",
-          "playerName": "Malik Willis",
-          "team": "mia",
-          "opponent": "nyj",
-          "homeAway": "away",
-          "position": "QB",
-          "market": "passing",
-          "actualYards": 208,
-          "historicalSportsbookLine": {
-            "point": 175.5,
-            "bookmaker": "betmgm",
-            "observedAt": "2026-10-25T15:33:37.143Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "over",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "individual-player-vs-own-pregame-average",
-          "playerPregameTrailing10Average": 140.7,
-          "playerReferenceSampleSize": 10,
-          "actualMinusPlayerAverage": 67.30000000000001,
-          "missingReferenceReason": null
-        },
-        {
-          "rowId": "2026_06_NYJ_NE:gsis:00-0039851:passing",
-          "gameId": "2026_06_NYJ_NE",
-          "season": 2026,
-          "week": 6,
-          "dateUtc": "2026-10-18T17:00:00.000Z",
-          "playerId": "gsis:00-0039851",
-          "playerName": "Drake Maye",
-          "team": "ne",
-          "opponent": "nyj",
-          "homeAway": "home",
-          "position": "QB",
-          "market": "passing",
-          "actualYards": 235,
-          "historicalSportsbookLine": {
-            "point": 236.5,
-            "bookmaker": "fanduel",
-            "observedAt": "2026-10-18T15:25:13.468Z",
-            "selectionPolicyVersion": "approved-final-pre-kickoff-v1"
-          },
-          "lineResult": "under",
-          "temporalQuality": "event-time-reconstructed",
-          "comparison": "individual-player-vs-own-pregame-average",
-          "playerPregameTrailing10Average": 249.2,
-          "playerReferenceSampleSize": 10,
-          "actualMinusPlayerAverage": -14.199999999999989,
-          "missingReferenceReason": null
-        }
-      ],
       "den:passing:QB": [
         {
           "rowId": "2026_14_DEN_NYJ:gsis:00-0030565:passing",
@@ -310966,10 +310445,10 @@
     }
   },
   "provenance": {
-    "generatedAt": "2026-12-16T22:17:57.529Z",
+    "generatedAt": "2026-12-17T19:12:32.201Z",
     "playersBuilt": 458,
     "opponentLogsBuilt": 182,
-    "archiveObservations": 15022,
+    "archiveObservations": 15245,
     "statSeasons": [
       2022,
       2023,
