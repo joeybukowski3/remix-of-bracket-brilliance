@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { generateSitemaps } from "./seo-sitemap";
-import { EXCLUDED_ROUTES } from "./seo-sitemap-routes";
+import { matchExcludedRoute, matchUnlistedSection } from "./seo-sitemap-routes";
 import { outputFileForRoute, PRERENDER_ROUTES, SPA_FALLBACK_FILE } from "./prerender-routes";
 
 const sitemapPaths = () =>
@@ -22,11 +22,14 @@ describe("Phase 5A prerender allow-list", () => {
     ]);
   });
 
-  it("only prerenders indexable sitemap URLs, never excluded ones", () => {
+  it("only prerenders indexable URLs: listed in the sitemap or in an intentionally unlisted section, never excluded", () => {
     const inSitemap = sitemapPaths();
     for (const route of PRERENDER_ROUTES) {
-      expect(inSitemap.has(route.path), route.path).toBe(true);
-      expect(EXCLUDED_ROUTES[route.path], route.path).toBeUndefined();
+      // The CFB team and past-week matchup fixtures stay prerendered (they cover the
+      // content-body and NFL-season-seed paths) although the sitemap no longer lists them.
+      const pastWeekMatchup = /^\/nfl\/matchups\/2026\/week-\d+\//.test(route.path);
+      expect(inSitemap.has(route.path) || matchUnlistedSection(route.path) !== undefined || pastWeekMatchup, route.path).toBe(true);
+      expect(matchExcludedRoute(route.path), route.path).toBeUndefined();
     }
   });
 

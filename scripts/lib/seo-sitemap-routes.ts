@@ -27,15 +27,6 @@ import { buildMatchupFromGame } from "@/lib/nfl/matchups";
 import { nflTeamPath } from "@/lib/nfl/teamRoutes";
 import { nflMatchupPath } from "@/lib/nfl/matchupRoutes";
 import type { NflGameRecord } from "@/lib/nfl/standings";
-import { getAllTeams, getTeamsByConference } from "@/data/cfb";
-import { CFB_CONFERENCES, CFB_CONFERENCE_ORDER } from "@/data/cfb/conferences";
-import {
-  CFB_BASE_PATH,
-  CFB_RANKINGS_PATH,
-  CFB_SCHEDULE_PATH,
-  getCfbConferencePath,
-  getCfbTeamPath,
-} from "@/lib/cfb/routes";
 import { researchStudies, researchStudyPath } from "@/data/researchStudies";
 import { rbcHeritage2026Tournament } from "@/data/pga/tournaments/rbc-heritage-2026";
 import { wellsFargoChampionship2026Tournament } from "@/data/pga/tournaments/wells-fargo-championship-2026";
@@ -76,7 +67,13 @@ function toEntries(paths: readonly string[]): SitemapUrlEntry[] {
 
 // ── Static routes ────────────────────────────────────────────────────────────
 
-/** Home, MLB, PGA, World Cup, 16-0, research and support pages. */
+/**
+ * Home, MLB, PGA, research and support pages.
+ *
+ * Deliberately unlisted (pages stay live and indexable, they are just not
+ * promoted): /world-cup, /16-0 and every /college-football page. See
+ * UNLISTED_SECTIONS.
+ */
 export const STATIC_PAGE_PATHS = [
   "/",
   "/mlb",
@@ -92,9 +89,6 @@ export const STATIC_PAGE_PATHS = [
   "/pga/best-bets",
   "/pga/model",
   "/pga/top-40-golf-picks",
-  "/world-cup",
-  // Every /16-0/* screen canonicalizes to /16-0.
-  "/16-0",
   "/research-studies",
   "/support",
 ] as const;
@@ -123,7 +117,17 @@ export const STATIC_NFL_PATHS = [
   "/fantasy-football/draft-preview",
 ] as const;
 
-export const STATIC_CFB_PATHS = [CFB_BASE_PATH, CFB_RANKINGS_PATH, CFB_SCHEDULE_PATH] as const;
+/**
+ * Indexable sections intentionally left out of the sitemap to focus crawling
+ * on the core NFL, MLB and PGA pages. Unlike EXCLUDED_ROUTES these pages are
+ * not noindex or redirects; they are simply not promoted. Prefix rules end in "/*".
+ */
+export const UNLISTED_SECTIONS: Readonly<Record<string, string>> = {
+  "/world-cup": "off-season, not promoted",
+  "/16-0": "novelty game, not promoted",
+  "/college-football": "college football is not promoted",
+  "/college-football/*": "college football is not promoted",
+};
 
 /**
  * Known routes that must never appear in a sitemap, with the reason. Prefix
@@ -216,15 +220,18 @@ export function buildNflMatchupPaths(games: readonly NflGameRecord[] = loadNflSe
   return paths;
 }
 
-export function buildCfbTeamPaths(): string[] {
-  return getAllTeams().map((team) => getCfbTeamPath(team.slug));
-}
-
-/** Conferences in display order; a conference with no member teams would render empty, so it is skipped. */
-export function buildCfbConferencePaths(): string[] {
-  return CFB_CONFERENCE_ORDER.filter((id) => getTeamsByConference(id).length > 0).map((id) =>
-    getCfbConferencePath(CFB_CONFERENCES[id].slug)
-  );
+/**
+ * The games of the next regular-season week that still has an unplayed game.
+ * Derived from game status in committed data (no clock), so it rolls forward
+ * whenever results land and the sitemap is regenerated. Empty once every
+ * regular-season game is final.
+ */
+export function selectUpcomingWeekGames(games: readonly NflGameRecord[]): NflGameRecord[] {
+  const regular = games.filter((game) => game.seasonType === "REG" && game.season === NFL_SITEMAP_SEASON);
+  const openWeeks = regular.filter((game) => game.status !== "final").map((game) => game.week);
+  if (openWeeks.length === 0) return [];
+  const week = Math.min(...openWeeks);
+  return regular.filter((game) => game.week === week);
 }
 
 export function buildResearchStudyPaths(): string[] {
@@ -251,10 +258,10 @@ export function buildPgaTournamentPaths(): string[] {
 // ── Assembly ─────────────────────────────────────────────────────────────────
 
 export function buildSitemapSections(): SitemapSection[] {
-  return [
+  const sections: SitemapSection[] = [
     {
       file: "sitemap-pages.xml",
-      description: "Home, MLB, PGA, World Cup, 16-0, research studies and support",
+      description: "Home, MLB, PGA, research studies and support",
       entries: toEntries([...STATIC_PAGE_PATHS, ...buildPgaTournamentPaths(), ...buildResearchStudyPaths()]),
     },
     {
@@ -269,15 +276,19 @@ export function buildSitemapSections(): SitemapSection[] {
     },
     {
       file: "sitemap-nfl-matchups.xml",
-      description: `${NFL_SITEMAP_SEASON} NFL regular-season matchups`,
-      entries: toEntries(buildNflMatchupPaths()),
-    },
-    {
-      file: "sitemap-cfb.xml",
-      description: "College football hub, rankings, schedule, conferences and teams",
-      entries: toEntries([...STATIC_CFB_PATHS, ...buildCfbConferencePaths(), ...buildCfbTeamPaths()]),
+      description: `${NFL_SITEMAP_SEASON} NFL matchups for the upcoming regular-season week`,
+      entries: toEntries(buildNflMatchupPaths(selectUpcomingWeekGames(loadNflSeasonGames()))),
     },
   ];
+  // After the regular season every game is final; omit the matchups file rather than publish an empty urlset.
+  return sections.filter((section) => section.entries.length > 0);
+}
+
+/** Returns the UNLISTED_SECTIONS key matching `path`, if any. */
+export function matchUnlistedSection(path: string): string | undefined {
+  return Object.keys(UNLISTED_SECTIONS).find((rule) =>
+    rule.endsWith("/*") ? path.startsWith(rule.slice(0, -1)) : path === rule
+  );
 }
 
 /** Returns the EXCLUDED_ROUTES key matching `path`, if any. */
