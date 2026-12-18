@@ -5,7 +5,6 @@ import { CANONICAL_BASE } from "@/hooks/usePageSeo";
 import { getNflSeasonGuide } from "@/lib/nfl/guideData";
 import { findNflMatchup, nflMatchupPath, parseNflMatchupRoute } from "@/lib/nfl/matchupRoutes";
 import { nflTeamCanonicalUrl } from "@/lib/nfl/teamPageSeo";
-import { getAllTeams, getConferenceBySlug, getTeamBySlug } from "@/data/cfb";
 import { researchStudies } from "@/data/researchStudies";
 import { GENERATED_PGA_TOURNAMENTS } from "@/data/pga/generated/registry";
 import { rbcHeritage2026Tournament } from "@/data/pga/tournaments/rbc-heritage-2026";
@@ -13,8 +12,12 @@ import { generateSitemaps, SITEMAP_INDEX_FILE } from "./seo-sitemap";
 import {
   EXCLUDED_ROUTES,
   NFL_SITEMAP_SEASON,
+  UNLISTED_SECTIONS,
+  buildSitemapSections,
   loadNflSeasonGames,
   matchExcludedRoute,
+  matchUnlistedSection,
+  selectUpcomingWeekGames,
 } from "./seo-sitemap-routes";
 import { SITE_ORIGIN, SITEMAP_NAMESPACE, renderUrlset, toAbsoluteUrl } from "./seo-sitemap-xml";
 import {
@@ -144,13 +147,16 @@ describe("child sitemaps", () => {
       "/nfl/matchups",
       "/nfl/guide",
       "/fantasy-football/weekly-rankings",
-      "/college-football",
-      "/college-football/rankings",
-      "/college-football/schedule",
       "/research-studies",
       "/support",
     ];
     for (const path of required) expect(allPaths, path).toContain(path);
+  });
+
+  it("never list intentionally unlisted sections (college football, World Cup, 16-0)", () => {
+    for (const path of allPaths) expect(matchUnlistedSection(path), path).toBeUndefined();
+    for (const rule of Object.keys(UNLISTED_SECTIONS)) expect(EXCLUDED_ROUTES[rule], rule).toBeUndefined();
+    expect(files.has("sitemap-cfb.xml")).toBe(false);
   });
 });
 
@@ -179,11 +185,20 @@ describe("data-derived URLs resolve through the pages' own resolvers", () => {
     expect(committed.match(/<loc>https:\/\/www\.joeknowsball\.com\/nfl\/teams\/[a-z0-9-]+<\/loc>/g)).toHaveLength(32);
   });
 
-  it("lists one unique season/week matchup URL per regular-season game, each resolved by the page's own resolver", () => {
+  it("picks the earliest regular-season week with an unplayed game, and nothing once all are final", () => {
+    const game = (week: number, status: string, seasonType = "REG") =>
+      ({ season: NFL_SITEMAP_SEASON, seasonType, week, status, gameId: `${week}-${status}-${seasonType}` }) as never;
+    const games = [game(14, "final"), game(15, "final"), game(15, "scheduled"), game(16, "scheduled"), game(1, "scheduled", "POST")];
+    expect(selectUpcomingWeekGames(games).map((g: { week: number }) => g.week)).toEqual([15, 15]);
+    expect(selectUpcomingWeekGames([game(18, "final"), game(1, "scheduled", "POST")])).toEqual([]);
+  });
+
+  it("lists one unique season/week matchup URL per game of the upcoming week, each resolved by the page's own resolver", () => {
     const games = loadNflSeasonGames();
-    const regular = games.filter((game) => game.seasonType === "REG" && game.season === NFL_SITEMAP_SEASON);
+    const regular = selectUpcomingWeekGames(games);
     const matchupPaths = pathsIn("sitemap-nfl-matchups.xml", "/nfl/matchups/");
-    expect(regular).toHaveLength(272);
+    expect(regular.length).toBeGreaterThan(0);
+    expect(new Set(regular.map((game) => game.week)).size).toBe(1);
     expect(matchupPaths).toHaveLength(locsIn("sitemap-nfl-matchups.xml").length);
     expect(new Set(matchupPaths).size).toBe(matchupPaths.length);
     expect(matchupPaths.length).toBe(regular.length);
@@ -208,20 +223,14 @@ describe("data-derived URLs resolve through the pages' own resolvers", () => {
     expect(legacy).toEqual([]);
     const committed = readFileSync(resolve(ROOT, "public", "sitemap-nfl-matchups.xml"), "utf8");
     const locs = committed.match(/<loc>[^<]*<\/loc>/g) ?? [];
-    expect(locs).toHaveLength(272);
+    expect(locs).toHaveLength(locsIn("sitemap-nfl-matchups.xml").length);
     for (const loc of locs) {
       expect(loc).toMatch(/^<loc>https:\/\/www\.joeknowsball\.com\/nfl\/matchups\/2026\/week-([1-9]|1[0-8])\/[a-z0-9]+(-[a-z0-9]+)*<\/loc>$/);
     }
   });
 
-  it("lists every CFB team and conference, each resolving to real data", () => {
-    const teamPaths = pathsIn("sitemap-cfb.xml", "/college-football/team/");
-    const conferencePaths = pathsIn("sitemap-cfb.xml", "/college-football/conference/");
-    expect(teamPaths).toHaveLength(getAllTeams().length);
-    for (const path of teamPaths) expect(getTeamBySlug(path.split("/").pop()!), path).toBeDefined();
-    expect(conferencePaths.length).toBeGreaterThan(0);
-    for (const path of conferencePaths) expect(getConferenceBySlug(path.split("/").pop()!), path).toBeDefined();
-    expect(pathsIn("sitemap-cfb.xml", "/college-football/matchup/")).toEqual([]);
+  it("omits the matchups file instead of publishing an empty one", () => {
+    for (const section of buildSitemapSections()) expect(section.entries.length, section.file).toBeGreaterThan(0);
   });
 
   it("lists every research study and only indexable PGA tournament pages", () => {

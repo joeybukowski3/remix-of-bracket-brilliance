@@ -24,7 +24,8 @@ const TEST_TIMEOUT = 20_000;
 const EDITORIAL_EXCLUSIONS = new Set(["/fantasy-football/start-sit", "/pga/the-open-2026-picks-best-bets-odds"]);
 
 const { sections } = generateSitemaps();
-const pathsOf = (file: string) => sections.find((section) => section.file === file)!.entries.map((entry) => entry.path);
+// The matchups file is omitted once every regular-season game is final.
+const pathsOf = (file: string) => sections.find((section) => section.file === file)?.entries.map((entry) => entry.path) ?? [];
 const sample = <T,>(items: T[], count: number) =>
   items.filter((_, index) => index % Math.ceil(items.length / count) === 0);
 
@@ -33,8 +34,6 @@ const listedPaths = [
   ...pathsOf("sitemap-nfl.xml"),
   ...pathsOf("sitemap-nfl-teams.xml"),
   ...sample(pathsOf("sitemap-nfl-matchups.xml"), 8),
-  ...pathsOf("sitemap-cfb.xml").filter((path) => !path.startsWith("/college-football/team/")),
-  ...sample(pathsOf("sitemap-cfb.xml").filter((path) => path.startsWith("/college-football/team/")), 6),
 ];
 
 function head() {
