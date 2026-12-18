@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "nfl-ai-handicap-presentation-v1",
+  "gameId": "2026_15_IND_TEN",
+  "season": 2026,
+  "week": 15,
+  "kickoff": "2026-12-20T18:00:00.000Z",
+  "homeTeam": "ten",
+  "awayTeam": "ind",
+  "generatedAt": "2026-12-16T14:29:43.417Z",
+  "handicappers": {
+    "grokowski": {
+      "status": "analysis_unavailable",
+      "provider": "grok",
+      "displayName": "Grokowski",
+      "reason": "no_analysis_yet"
+    },
+    "chattyIce": {
+      "status": "analysis_unavailable",
+      "provider": "chatgpt",
+      "displayName": "Chatty Ice",
+      "reason": "no_analysis_yet"
+    }
+  },
+  "handicapV2": {
+    "grokowski": null,
+    "chattyIce": null,
+    "claude": {
+      "schemaVersion": "nfl-handicap-v2",
+      "provider": "claude",
+      "displayName": "Claude",
+      "generatedAt": "2026-12-16T14:29:43.417Z",
+      "verdict": "LEAN",
+      "preferredSide": "away",
+      "preferredTeam": "ind",
+      "preferredLine": 1.5,
+      "marketSpread": {
+        "sportsbook": "draftkings",
+        "homeLine": -1.5,
+        "awayLine": 1.5,
+        "homePrice": 103,
+        "awayPrice": -124,
+        "asOf": "2026-12-16T06:15:28.632Z"
+      },
+      "marketTotal": 48.5,
+      "coverProbabilityPreferred": 58,
+      "coverProbabilityOther": 42,
+      "impliedPushProbability": 0,
+      "fairSpread": {
+        "team": "ind",
+        "line": -2.5
+      },
+      "fairScoreAway": 24,
+      "fairScoreHome": 21,
+      "projectedTotal": 44.5,
+      "confidence": "MEDIUM",
+      "uncertainty": "HIGH",
+      "keyNumberSensitivity": null,
+      "analysisMarkdown": "I like the Colts +1.5 here, but it's a lean, not an automatic play. I have Indianapolis as the slightly better team even on the road, so getting points with them feels like the right side of this number.\n\nThe market has the Titans laying 1.5 with only one book posted, and the spread hasn't moved. The catch is the price: Colts +1.5 is juiced to -124, which means I need to win a bit over 55% of the time just to break even. The total sits at 48.5, which is higher than I'd make it. Key numbers don't really come into play at this spread.\n\nThe biggest thing in this game is the Tennessee pass defense. Over 13 games it has given up a pass success rate above 50% and close to one explosive pass in every five dropbacks, and it hasn't improved over the last three weeks. Even a shaky Colts passing attack should find room. On the other side, the Titans' own pass offense has picked up lately, so they will score some, but they are allowing 29 points a game for the season against Indianapolis's 25. That scoring gap, plus last year's much wider talent gap between these rosters, is why I have the Colts winning a close game rather than losing one.\n\nThe injury report doesn't move me much. Tennessee is missing a starting tackle and has two guards listed questionable, which could matter against a Colts pass rush that is itself down a defensive end, but neither side has a key skill player out.\n\nWhat keeps me from calling it a bet is the Colts' passing game. For the full season it has been one of the least efficient units on the field, and their 27-0 win in Philadelphia is carrying a lot of the recent improvement. If that was noise, Tennessee can win by three at home and this ticket loses.\n\n**Colts +1.5: ~58% cover probability**\n**Titans -1.5: ~42%**\n**Fair-ish score: Colts 24, Titans 21**\n**Projected total: ~44.5**\n\nSo at the exact line I would take the Colts +1.5 as a lean, and the -124 price is the main reason it stays a lean instead of a bet. If this moved to Colts +2.5 or the juice came down near even money, I'd be a lot more interested; if it flipped to Colts pick'em, I'd pass.",
+      "keyDrivers": [
+        {
+          "summary": "Tennessee's pass defense has been the worst unit on the field all year, allowing a large positive EPA per dropback, a pass success rate above 50 percent and nearly one explosive pass in five. That gives a limited Colts passing game a soft target and pushes Indianapolis's expected scoring above its season average."
+        },
+        {
+          "summary": "The Colts' offense has been below average all season, driven by a poor passing game, but it steadied over the last three games and the rushing attack keeps a strong success rate. That keeps Indianapolis's projection modest rather than explosive."
+        },
+        {
+          "summary": "Tennessee's passing offense has trended up over its last three games, with a near 50 percent pass success rate, so the Titans should move the ball against an Indianapolis defense that has been roughly average this year."
+        },
+        {
+          "summary": "Season scoring margins favor Indianapolis by roughly three and a half points per game over Tennessee, and last season's baseline showed a much wider gap between the two rosters. Home field for the Titans trims that to a small road edge for the Colts."
+        }
+      ],
+      "mainRisk": "Indianapolis's passing offense has been one of the least efficient units in this matchup all season, and if the shutout win in Philadelphia was an outlier rather than a turn, the Titans' improving pass offense at home could flip the margin.",
+      "sources": [
+        {
+          "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+          "url": null,
+          "type": "market"
+        },
+        {
+          "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+          "url": null,
+          "type": "other"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "nfl-handicap-v2",
+  "gameId": "2026_15_CLE_NYG",
+  "provider": "claude",
+  "generatedAt": "2026-12-16T14:30:50.125Z",
+  "stageAGeneratedAt": "2026-12-16T14:30:29.884Z",
+  "contextHash": "3d56da8bdbbfbb5cac99b9bcd4544046891ebe3e0b23bd48ab38a93124474508",
+  "promptVersion": "nfl-handicap-v2-prompts-2",
+  "researchMode": "site-only",
+  "marketSpread": {
+    "sportsbook": "draftkings",
+    "homeLine": -3,
+    "awayLine": 3,
+    "homePrice": 100,
+    "awayPrice": -120,
+    "asOf": "2026-12-16T06:15:28.632Z"
+  },
+  "marketTotal": 41.5,
+  "preferredSide": "away",
+  "preferredTeam": "cle",
+  "preferredLine": 3,
+  "coverProbabilityPreferred": 55,
+  "coverProbabilityOther": 37,
+  "impliedPushProbability": 8,
+  "fairSpread": {
+    "team": "cle",
+    "line": -1
+  },
+  "fairScoreAway": 22,
+  "fairScoreHome": 21,
+  "projectedTotal": 42,
+  "confidence": "MEDIUM",
+  "uncertainty": "MEDIUM",
+  "verdict": "BET",
+  "keyNumberSensitivity": "Sitting exactly on 3 means a Giants field-goal win is a push rather than a loss, which protects the Browns side. At +3.5 this becomes a stronger play, while at +2.5 I would downgrade it to a lean because a three-point Giants win would beat me.",
+  "keyNumberContext": {
+    "favoriteLine": 3,
+    "onKeyNumber": 3,
+    "nearKeyNumber": 3,
+    "halfPointBetterForFavorite": {
+      "favoriteLine": 2.5,
+      "crossesKeyNumbers": [
+        3
+      ]
+    },
+    "halfPointWorseForFavorite": {
+      "favoriteLine": 3.5,
+      "crossesKeyNumbers": [
+        3
+      ]
+    },
+    "bookRangeCrossesKeyNumber": false,
+    "material": true
+  },
+  "keyDrivers": [
+    {
+      "summary": "Cleveland's defense has been the best unit in this game, allowing under 20 points per game with negative efficiency allowed and only 13 a game over its last three, and it was also strong last season. That is the main reason I rate the Browns slightly better on a neutral field.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.efficiency.defense.epaPerPlay",
+        "teamForm.away.recentWindow.facts.points",
+        "teamMetrics.priorSeasonBaseline"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "New York's pass defense has been poor all season and has collapsed over the last three games, allowing nearly 34 points a game. Cleveland's passing game has been efficient over that same stretch, which gives the Browns a path to move the ball on the road.",
+      "factRefs": [
+        "teamForm.home.seasonToDate.efficiency.defense.epaPerPass",
+        "teamForm.home.recentWindow.facts.efficiency.defense.epaPerPass",
+        "teamForm.away.recentWindow.facts.efficiency.offense.epaPerPass"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Neither team has a working run game this season, and Cleveland's offense has been below average overall while taking a lot of sacks. That limits the Browns' ceiling and, with home field to the Giants, keeps this close to a coin flip.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.efficiency.offense.epaPerRush",
+        "teamForm.away.seasonToDate.efficiency.offense.sacks",
+        "teamForm.home.seasonToDate.efficiency.offense.epaPerRush"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Cleveland's games have averaged under 40 combined points while New York's have run closer to the high 40s, so I land in the low 40s for the total, leaning on the Browns' defense.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.points",
+        "teamForm.home.seasonToDate.points"
+      ],
+      "evidenceRefs": []
+    }
+  ],
+  "mainRisk": "Cleveland's offense was among the worst in the league last season and is still below average this year, so if its recent passing efficiency fades, the Giants' home edge is enough to win a low-scoring game.",
+  "counterargument": "Cleveland's offense was one of the league's worst last season and is still below average this year with no run game and a lot of sacks, so if its recent passing efficiency fades, the Giants can win by a touchdown at home.",
+  "analysisMarkdown": "I like Browns +3 enough to bet it. I make Cleveland the slightly better team even on the road, so getting a full field goal is a real gap between my number and the market. It is not a slam dunk, but it is a play.\n\nThe only book showing has the Giants -3 with the Browns +3 at -120, and the total at 41.5. Three is the key number here and the line sits right on it, so a Giants field-goal win is a push, not a loss. The price is the cost: at -120 I need to win about 54.5% of the decided bets, and I think the Browns clear that comfortably once pushes are taken out. The line has also ticked toward New York, which I disagree with.\n\nThe matchup comes down to Cleveland's defense against a Giants defense that is falling apart. Over 13 games the Browns have allowed under 20 points a game with stingy efficiency, and over their last three they have allowed only 13 a game. New York has gone the other way: its pass defense was poor all season and over its last three games it has given up nearly 34 a game, including 38 at Seattle. Cleveland's passing game has been efficient over that same three-game stretch, which is exactly where the Giants are weakest.\n\nThe injury report is current. Cleveland is without running back Quinshon Judkins, which hurts, but the Browns' run game has been poor all year, so it changes less than the name suggests. The Giants list only a questionable corner in Korie Black, which matters a little against a Browns offense that will have to throw.\n\nThe bigger concern is Cleveland's offense. It was one of the worst units in football last season, it is still below average this year, and it takes a lot of sacks. If the recent passing efficiency is a three-game blip, the Browns could be stuck in the teens and lose by more than a field goal.\n\n**Browns +3: ~55% cover probability**\n**Giants -3: ~37%**\n**Fair-ish score: Browns 22, Giants 21**\n**Projected total: ~42**\n\nSo at the exact line I would bet Browns +3. If it moved to +3.5, I would like it even more because a Giants field-goal win would become a cover. If it dropped to +2.5, I would back off to a lean at most.",
+  "wordCount": 396,
+  "factRefsUsed": [
+    "teamForm.away.seasonToDate.efficiency.defense.epaPerPlay",
+    "teamForm.away.recentWindow.facts.points",
+    "teamForm.home.seasonToDate.efficiency.defense.epaPerPass",
+    "teamForm.home.recentWindow.facts.points",
+    "teamForm.home.recentGame.facts.points",
+    "teamForm.away.recentWindow.facts.efficiency.offense.epaPerPass",
+    "teamMetrics.epa",
+    "teamForm.away.seasonToDate.efficiency.offense.sacks",
+    "availability.injuries"
+  ],
+  "evidenceRefsUsed": [],
+  "sources": [
+    {
+      "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+      "url": null,
+      "type": "market"
+    },
+    {
+      "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+      "url": null,
+      "type": "other"
+    }
+  ],
+  "warnings": []
+}

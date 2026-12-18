@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "nfl-handicap-v2",
+  "gameId": "2026_15_NE_KC",
+  "provider": "claude",
+  "generatedAt": "2026-12-16T14:30:42.015Z",
+  "stageAGeneratedAt": "2026-12-16T14:30:30.081Z",
+  "contextHash": "a8edb97f58fc0c3795e8ebaa4cda534f5da11f8b1d4bae067f2890c26c7fcefb",
+  "promptVersion": "nfl-handicap-v2-prompts-2",
+  "researchMode": "site-only",
+  "marketSpread": {
+    "sportsbook": "draftkings",
+    "homeLine": -10.5,
+    "awayLine": 10.5,
+    "homePrice": -110,
+    "awayPrice": -109,
+    "asOf": "2026-12-16T06:15:28.632Z"
+  },
+  "marketTotal": 38.5,
+  "preferredSide": "away",
+  "preferredTeam": "ne",
+  "preferredLine": 10.5,
+  "coverProbabilityPreferred": 51,
+  "coverProbabilityOther": 49,
+  "impliedPushProbability": 0,
+  "fairSpread": {
+    "team": "kc",
+    "line": -10
+  },
+  "fairScoreAway": 14,
+  "fairScoreHome": 24,
+  "projectedTotal": 38,
+  "confidence": "LOW",
+  "uncertainty": "HIGH",
+  "verdict": "PASS",
+  "keyNumberSensitivity": null,
+  "keyNumberContext": {
+    "favoriteLine": 10.5,
+    "onKeyNumber": null,
+    "nearKeyNumber": null,
+    "halfPointBetterForFavorite": {
+      "favoriteLine": 10,
+      "crossesKeyNumbers": []
+    },
+    "halfPointWorseForFavorite": {
+      "favoriteLine": 11,
+      "crossesKeyNumbers": []
+    },
+    "bookRangeCrossesKeyNumber": false,
+    "material": false
+  },
+  "keyDrivers": [
+    {
+      "summary": "New England is without starting quarterback Drake Maye, which removes the engine of a passing game that carries an offense that cannot run the ball efficiently. That is worth several points on its own and drags the Patriots' scoring projection well below their season average.",
+      "factRefs": [
+        "availability.injuries",
+        "teamForm.away.seasonToDate.efficiency.offense"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Kansas City has been the clearly better team over 13 games, outscoring opponents by nearly eight points a game with an efficient offense and a defense that has been strong against the pass, while New England has essentially broken even. That gap makes the Chiefs a sizable home favorite even before the quarterback news.",
+      "factRefs": [
+        "teamForm.home.seasonToDate.points",
+        "teamForm.home.seasonToDate.efficiency",
+        "teamForm.away.seasonToDate.points"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Both teams have cooled recently: Kansas City is 1-2 over its last three with a flat offense, and New England's defense has played very well in that span. Those trends, plus the Patriots' strong prior season, keep me from pushing the line past ten.",
+      "factRefs": [
+        "teamForm.home.recentWindow.facts",
+        "teamForm.away.recentWindow.facts.efficiency.defense",
+        "teamMetrics.priorSeasonBaseline"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Kansas City is missing cornerback L'Jarius Sneed and has three fewer days of rest, small factors that trim the margin a bit but matter less against a backup quarterback.",
+      "factRefs": [
+        "availability.injuries",
+        "situational.restDifferential"
+      ],
+      "evidenceRefs": []
+    }
+  ],
+  "mainRisk": "New England's defense has allowed under 15 points a game over its last three, and if it holds a sputtering Kansas City offense in check, a low-scoring game makes a double-digit margin hard to reach even with the Patriots' backup quarterback.",
+  "counterargument": "With Drake Maye out, New England's offense could collapse the way it did in the 9-point loss to Minnesota, and Kansas City can win this by two touchdowns without needing its offense to be sharp.",
+  "analysisMarkdown": "I pass on this one. If you forced me to pick, I would take Patriots +10.5 by the slimmest of margins, but my number is right on top of the market and there is nothing here worth paying the juice for.\n\nThe line is Chiefs -10.5 at -110, with the Patriots at -109, and only one book posted. It has not moved since it went up, and the total sits at 38.5, which is basically where I have it too. The market and I are reading this game the same way.\n\nThe case for a big Chiefs win is simple. Over 13 games Kansas City has outscored teams by nearly eight points a game with an efficient offense and a defense that has been tough to throw on, while New England has been a break-even team. Then you take away the Patriots' quarterback. The pull the other way is that Kansas City has been flat lately, going 1-2 over its last three and scoring under 16 points a game in that stretch, while New England's defense has been excellent over that same span. A slow Chiefs offense makes laying double digits uncomfortable.\n\nThe availability line is the whole story here. Drake Maye is out for New England, and that is why this spread is in double digits. Kansas City is without cornerback L'Jarius Sneed, which helps a backup quarterback a little but not enough to change much.\n\nMy hesitation on the Patriots side is just as real as the one on the Chiefs side. Without Maye, New England's offense could look like it did against Minnesota, when it managed only 9 points, and then even a sluggish Kansas City offense covers. That is why I am not taking the points.\n\n**Patriots +10.5: ~51% cover probability**\n**Chiefs -10.5: ~49%**\n**Fair-ish score: Patriots 14, Chiefs 24**\n**Projected total: ~38**\n\nSo at the exact line I pass. At -109 I need about 52% to break even, and I am below that. If this moved to Patriots +12 or higher I would start to get interested, and if the Chiefs came down to -8.5 or lower I would look at laying it.",
+  "wordCount": 358,
+  "factRefsUsed": [
+    "teamForm.home.seasonToDate.points",
+    "teamForm.home.seasonToDate.efficiency",
+    "teamForm.away.seasonToDate.points",
+    "teamForm.home.recentWindow.facts",
+    "teamForm.away.recentWindow.facts.efficiency.defense",
+    "teamForm.away.recentGame.facts.points",
+    "availability.injuries"
+  ],
+  "evidenceRefsUsed": [],
+  "sources": [
+    {
+      "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+      "url": null,
+      "type": "market"
+    },
+    {
+      "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+      "url": null,
+      "type": "other"
+    }
+  ],
+  "warnings": []
+}

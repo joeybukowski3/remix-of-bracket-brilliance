@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "nfl-ai-handicap-presentation-v1",
+  "gameId": "2026_15_JAX_HOU",
+  "season": 2026,
+  "week": 15,
+  "kickoff": "2026-12-20T18:00:00.000Z",
+  "homeTeam": "hou",
+  "awayTeam": "jax",
+  "generatedAt": "2026-12-16T14:30:14.282Z",
+  "handicappers": {
+    "grokowski": {
+      "status": "analysis_unavailable",
+      "provider": "grok",
+      "displayName": "Grokowski",
+      "reason": "no_analysis_yet"
+    },
+    "chattyIce": {
+      "status": "analysis_unavailable",
+      "provider": "chatgpt",
+      "displayName": "Chatty Ice",
+      "reason": "no_analysis_yet"
+    }
+  },
+  "handicapV2": {
+    "grokowski": null,
+    "chattyIce": null,
+    "claude": {
+      "schemaVersion": "nfl-handicap-v2",
+      "provider": "claude",
+      "displayName": "Claude",
+      "generatedAt": "2026-12-16T14:30:14.282Z",
+      "verdict": "LEAN",
+      "preferredSide": "away",
+      "preferredTeam": "jax",
+      "preferredLine": 3.5,
+      "marketSpread": {
+        "sportsbook": "draftkings",
+        "homeLine": -3.5,
+        "awayLine": 3.5,
+        "homePrice": 100,
+        "awayPrice": -120,
+        "asOf": "2026-12-16T06:15:28.632Z"
+      },
+      "marketTotal": 42.5,
+      "coverProbabilityPreferred": 60,
+      "coverProbabilityOther": 40,
+      "impliedPushProbability": 0,
+      "fairSpread": {
+        "team": "jax",
+        "line": -3.5
+      },
+      "fairScoreAway": 24,
+      "fairScoreHome": 20,
+      "projectedTotal": 43.5,
+      "confidence": "MEDIUM",
+      "uncertainty": "MEDIUM",
+      "keyNumberSensitivity": "The hook matters here: at Jaguars +3.5 a Texans win by exactly three still cashes, which is the most common margin. At Jaguars +3 I would still lean their way but with less cushion, and at +2.5 I would likely pass.",
+      "analysisMarkdown": "I'm on the Jaguars +3.5, and I think the better team is getting points here. It's a lean rather than a bet, though, because the market is telling me something I can't see in the numbers.\n\nThe Texans are laying 3.5 with only one book posted, and that line has moved two points toward Houston since it was first tracked. The total has also dropped three points to 42.5. The hook over three is the big deal on this number: a Houston win by exactly a field goal is still a Jacksonville ticket. The -120 price means I need about 55% to break even.\n\nOn the field, Jacksonville has been the better team all year. Over 13 games the Jaguars are outscoring people by roughly ten points a game, while Houston is barely above even. The matchup that stands out is Jacksonville's run defense, which has been elite for the season and even better over the last three games, against a Houston ground game that has struggled to gain anything. That makes the Texans throw into a pass rush, and they have already given up plenty of sacks.\n\nThe injury report adds to that. Houston is listed without both Aireontae Ersery and Trent Brown at tackle, which is a real problem for a pass-heavy offense. Jacksonville is only missing Parker Washington at receiver, which I don't think moves much.\n\nMy hesitation is the line move itself. A two-point swing toward the home team is not nothing, and I only have the football data, not whatever is driving that move. Houston's passing game has also been efficient most of the year, and Jacksonville's own passing offense has cooled over its last three games. If the Jaguars can't score into the twenties, the Texans can win this by four.\n\n**Jaguars +3.5: ~60% cover probability**\n**Texans -3.5: ~40%**\n**Fair-ish score: Jaguars 24, Texans 20**\n**Projected total: ~43.5**\n\nSo at the exact line I would take the Jaguars +3.5 as a lean. I like having the hook over three, and I'd still be interested at +3, but if this dropped to +2.5 I'd want a much clearer reason to trust my number over the market's move before playing it.",
+      "keyDrivers": [
+        {
+          "summary": "Jacksonville has been the clearly better team over 13 games, outscoring opponents by about ten points a game while Houston is only slightly positive. That full-season gap, with both offenses and defenses favoring the Jaguars on a per-play basis, is the main reason Jacksonville is favored on the road."
+        },
+        {
+          "summary": "The Jaguars' run defense has been elite all year and even stronger over the last three games, while Houston's ground game has been among the least efficient in this matchup. That should make the Texans one-dimensional and lower their scoring ceiling."
+        },
+        {
+          "summary": "Houston is listed without two offensive tackles, which matters for a Texans offense that already leans heavily on the pass and has taken plenty of sacks. That tilts the line a bit further toward Jacksonville."
+        },
+        {
+          "summary": "Jacksonville's passing offense has cooled over the last three games compared with its season level, and Houston was a strong defense last season, so I regress the Jaguars' edge rather than paying the full season-long scoring gap."
+        }
+      ],
+      "mainRisk": "Houston's passing game has been efficient for most of the season, and if Jacksonville's pass defense gives up the explosive plays it has at times, the Texans can keep this within a field goal at home.",
+      "sources": [
+        {
+          "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+          "url": null,
+          "type": "market"
+        },
+        {
+          "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+          "url": null,
+          "type": "other"
+        }
+      ]
+    }
+  }
+}

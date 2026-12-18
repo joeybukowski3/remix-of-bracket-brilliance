@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "nfl-handicap-v2",
+  "gameId": "2026_15_DET_MIN",
+  "provider": "claude",
+  "generatedAt": "2026-12-16T14:30:16.120Z",
+  "stageAGeneratedAt": "2026-12-16T14:30:00.449Z",
+  "contextHash": "d5864da57d063657668c924050d52dc4d3954e5d6dfc141f18331b91926aa5dc",
+  "promptVersion": "nfl-handicap-v2-prompts-2",
+  "researchMode": "site-only",
+  "marketSpread": {
+    "sportsbook": "draftkings",
+    "homeLine": -4.5,
+    "awayLine": 4.5,
+    "homePrice": -112,
+    "awayPrice": -107,
+    "asOf": "2026-12-16T06:15:28.632Z"
+  },
+  "marketTotal": 45.5,
+  "preferredSide": "away",
+  "preferredTeam": "det",
+  "preferredLine": 4.5,
+  "coverProbabilityPreferred": 57,
+  "coverProbabilityOther": 43,
+  "impliedPushProbability": 0,
+  "fairSpread": {
+    "team": "min",
+    "line": -1
+  },
+  "fairScoreAway": 21,
+  "fairScoreHome": 22,
+  "projectedTotal": 42.5,
+  "confidence": "MEDIUM",
+  "uncertainty": "HIGH",
+  "verdict": "LEAN",
+  "keyNumberSensitivity": null,
+  "keyNumberContext": {
+    "favoriteLine": 4.5,
+    "onKeyNumber": null,
+    "nearKeyNumber": null,
+    "halfPointBetterForFavorite": {
+      "favoriteLine": 4,
+      "crossesKeyNumbers": []
+    },
+    "halfPointWorseForFavorite": {
+      "favoriteLine": 5,
+      "crossesKeyNumbers": []
+    },
+    "bookRangeCrossesKeyNumber": false,
+    "material": false
+  },
+  "keyDrivers": [
+    {
+      "summary": "Detroit has the most efficient offense in this matchup by a wide margin, especially through the air, while Minnesota's offense has been below average all season. On a neutral field that would make the Lions roughly a field-goal-or-less better team.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.efficiency.offense",
+        "teamForm.home.seasonToDate.efficiency.offense",
+        "teamMetrics.epa"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Minnesota's defense is elite against the pass and has held opponents to about 15 points a game, with a strong pass rush that matches its prior-season profile. That unit is the best counter to Detroit's passing game and pulls both the margin and the total down.",
+      "factRefs": [
+        "teamForm.home.seasonToDate.efficiency.defense",
+        "teamForm.home.seasonToDate.points",
+        "teamMetrics.priorSeasonBaseline"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Detroit is without right tackle Penei Sewell, with Jahmyr Gibbs and center Seth McLaughlin questionable, which is a real hit to the offense that gives the Lions their edge, right as they face Minnesota's pass rush.",
+      "factRefs": [
+        "availability.injuries"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Minnesota is at home in a dome with three extra days of rest, which together with home field is enough to tip a near-even divisional game slightly to the Vikings.",
+      "factRefs": [
+        "situational.restDifferential",
+        "schedule"
+      ],
+      "evidenceRefs": []
+    }
+  ],
+  "mainRisk": "If Gibbs plays and Detroit's passing game produces explosive plays the way it has all season, the Lions' offense can simply outscore a Minnesota offense that managed only 10 points last week, making the Lions the rightful favorite.",
+  "counterargument": "Minnesota's pass defense and pass rush could swallow a Detroit offense playing without Penei Sewell and possibly without Jahmyr Gibbs, turning this into a game where the Vikings win by a touchdown on defense alone.",
+  "analysisMarkdown": "I like Lions +4.5 here. It is not an automatic play, but I have this game close to a coin flip with Minnesota a slight favorite at home, so getting more than four points with the better offense is the side I want.\n\nThe line is Vikings -4.5 at -112, with the Lions at -107, and only one book posted. The Vikings side has already moved a point toward Minnesota, and the total is 45.5. The cheaper price on Detroit helps a little: at -107 I only need a shade under 52% to break even.\n\nThe matchup is two 10-3 teams that win in very different ways. Over 13 games Detroit has been the far more efficient offense, scoring close to 29 points a game and throwing it at an explosive rate, while Minnesota's offense has been below average and scored just 10 points last week. The Vikings win with defense, holding teams to around 15 points a game and getting after the quarterback. That defense is the real thing and it is why I make Minnesota a slight favorite at home with the extra rest. What I cannot get to is a Vikings offense this inefficient being worth more than a field goal over a team this explosive.\n\nAvailability matters a lot here and it is the reason the number has moved. Detroit is without right tackle Penei Sewell, and Jahmyr Gibbs and center Seth McLaughlin are both questionable. Losing Sewell against this pass rush is a real problem, and if Gibbs sits the Lions lose their best big-play threat on the ground. I already built some of that into my number, but it is the part I am least sure of.\n\nMy biggest hesitation is that Minnesota's defense, playing at home against a weakened Detroit line, can win this game by itself. If the Lions cannot protect, a couple of sacks and a turnover can turn a close game into a seven-point Vikings win.\n\n**Lions +4.5: ~57% cover probability**\n**Vikings -4.5: ~43%**\n**Fair-ish score: Lions 21, Vikings 22**\n**Projected total: ~42.5**\n\nSo at the exact line I would choose Lions +4.5 as a lean rather than a full bet, mostly because the injury picture is not settled. If Gibbs is ruled out and this drops to Lions +3.5, I would be noticeably less interested, and at +3 I would pass. If it climbs to +5.5 I would get more aggressive.",
+  "wordCount": 402,
+  "factRefsUsed": [
+    "teamForm.away.seasonToDate.points",
+    "teamForm.away.seasonToDate.efficiency.offense",
+    "teamForm.home.seasonToDate.efficiency.offense",
+    "teamForm.home.seasonToDate.efficiency.defense",
+    "teamForm.home.seasonToDate.points",
+    "teamForm.home.recentGame.facts.points",
+    "situational.restDifferential",
+    "availability.injuries"
+  ],
+  "evidenceRefsUsed": [],
+  "sources": [
+    {
+      "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+      "url": null,
+      "type": "market"
+    },
+    {
+      "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+      "url": null,
+      "type": "other"
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "nfl-handicap-v2",
+  "gameId": "2026_15_BAL_PIT",
+  "provider": "claude",
+  "generatedAt": "2026-12-16T14:29:43.847Z",
+  "stageAGeneratedAt": "2026-12-16T14:29:28.244Z",
+  "contextHash": "b61dc123f90a05568de791557eca13c120e39f9cd0af1b917bcec9c92f4ec519",
+  "promptVersion": "nfl-handicap-v2-prompts-2",
+  "researchMode": "site-only",
+  "marketSpread": {
+    "sportsbook": "draftkings",
+    "homeLine": -2.5,
+    "awayLine": 2.5,
+    "homePrice": -115,
+    "awayPrice": -104,
+    "asOf": "2026-12-16T06:15:28.632Z"
+  },
+  "marketTotal": 38.5,
+  "preferredSide": "home",
+  "preferredTeam": "pit",
+  "preferredLine": -2.5,
+  "coverProbabilityPreferred": 52,
+  "coverProbabilityOther": 48,
+  "impliedPushProbability": 0,
+  "fairSpread": {
+    "team": "pit",
+    "line": -3
+  },
+  "fairScoreAway": 20,
+  "fairScoreHome": 23,
+  "projectedTotal": 42.5,
+  "confidence": "MEDIUM",
+  "uncertainty": "MEDIUM",
+  "verdict": "PASS",
+  "keyNumberSensitivity": "At -2.5 the Steelers win the bet on any three-point win, which is the main reason they are the slightly better side here. At -3 that edge disappears and I would lean toward the Ravens getting the full field goal.",
+  "keyNumberContext": {
+    "favoriteLine": 2.5,
+    "onKeyNumber": null,
+    "nearKeyNumber": 3,
+    "halfPointBetterForFavorite": {
+      "favoriteLine": 2,
+      "crossesKeyNumbers": []
+    },
+    "halfPointWorseForFavorite": {
+      "favoriteLine": 3,
+      "crossesKeyNumbers": [
+        3
+      ]
+    },
+    "bookRangeCrossesKeyNumber": false,
+    "material": true
+  },
+  "keyDrivers": [
+    {
+      "summary": "Baltimore's defense has been the weakest unit on the field, allowing over 27 points per game and a positive per-play efficiency driven by pass defense, and it has allowed more than 31 per game during an 0-3 slide. That gives a limited Pittsburgh offense a softer matchup than usual and pushes the margin toward the home side.",
+      "factRefs": [
+        "teamForm.away.seasonToDate.points",
+        "teamForm.away.seasonToDate.efficiency.defense.epaPerPass",
+        "teamForm.away.recentWindow.facts.points"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Pittsburgh's defense is the best unit in the game, holding opponents under 19 points per game with negative efficiency allowed, especially against the run. Baltimore's offense is only modestly above average through the air and below average on the ground, so it should struggle to keep pace in a lower-scoring script.",
+      "factRefs": [
+        "teamForm.home.seasonToDate.efficiency.defense.epaPerPlay",
+        "teamForm.home.seasonToDate.points",
+        "teamForm.away.seasonToDate.efficiency.offense.epaPerRush"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Pittsburgh's offense is below average and cratered in the loss at Jacksonville, with its run game producing almost nothing over the last three games. That caps how far I extend the Steelers' edge and keeps the total in the low 40s.",
+      "factRefs": [
+        "teamForm.home.seasonToDate.efficiency.offense.epaPerPlay",
+        "teamForm.home.recentWindow.facts.efficiency.offense.epaPerRush",
+        "teamForm.home.recentGame.facts.points"
+      ],
+      "evidenceRefs": []
+    },
+    {
+      "summary": "Season point differentials separate these teams by close to six points per game, but last season they were near equals, so I regress the gap meaningfully and add a standard home-field edge to land near a field goal.",
+      "factRefs": [
+        "teamForm.home.seasonToDate.points",
+        "teamForm.away.seasonToDate.points",
+        "teamMetrics.priorSeasonBaseline"
+      ],
+      "evidenceRefs": []
+    }
+  ],
+  "mainRisk": "Pittsburgh's offense has been inefficient enough lately that if its run game stays stalled, Baltimore's more productive passing attack can win a close divisional game outright.",
+  "counterargument": "Pittsburgh's offense has been stuck in the mud for three straight games, and if its run game stays dead, Baltimore's passing attack is good enough to win a close divisional game outright.",
+  "analysisMarkdown": "I slightly prefer Steelers -2.5, but this is not a play for me. My number on this game is Pittsburgh by a field goal, so the market and I are basically in the same place, and a half point is not enough to lay a juiced price.\n\nThe only book showing has the Steelers at -2.5 at -115 with the Ravens at +2.5, and the total sits at 38.5. The key number matters here: at -2.5 a three-point Pittsburgh win cashes, and three is the most likely margin in a game I project this close. That is the real reason I lean Pittsburgh rather than Baltimore. The total is well below where I have it, but that is a separate question.\n\nThe game comes down to Pittsburgh's defense against a Baltimore defense that has been leaking. Over 13 games the Steelers have held opponents under 19 points a game and been especially stingy against the run, while the Ravens have allowed more than 27 a game and over 31 during their three-game losing streak, mostly through the air. The flip side is that Pittsburgh's offense has been poor, and over its last three games the run game has produced almost nothing, capped by scoring just 9 at Jacksonville. Baltimore's offense, meanwhile, has been more productive than its 4-9 record suggests. Last season these teams were near equals, so I regress the gap between their records rather than trusting it fully.\n\nThe injury report is current but does not move much. Baltimore is without Trey Hendrickson, which takes some pressure off a shaky Pittsburgh passing game, while the Steelers are down two corners in Brandin Echols and Donte Kent, which helps the Ravens' passing attack. Those roughly cancel out.\n\nWhat keeps me off Pittsburgh is its offense. If the Steelers cannot run the ball again, they are leaning on a passing game that has been below average all year, and a Ravens offense that has scored over 29 a game lately can steal this outright in a divisional game.\n\n**Steelers -2.5: ~52% cover probability**\n**Ravens +2.5: ~48%**\n**Fair-ish score: Ravens 20, Steelers 23**\n**Projected total: ~42.5**\n\nSo at the exact line I would pass. At -115 I need about 53.5% to break even, and I am just under that. If this moved to -3, I would flip to a small interest in the Ravens getting the full field goal; I would only consider Pittsburgh at -1.5 or better.",
+  "wordCount": 407,
+  "factRefsUsed": [
+    "teamForm.home.seasonToDate.points",
+    "teamForm.away.seasonToDate.points",
+    "teamForm.away.recentWindow.facts.points",
+    "teamForm.home.recentWindow.facts.efficiency.offense.epaPerRush",
+    "teamForm.home.recentGame.facts.points",
+    "teamMetrics.priorSeasonBaseline",
+    "availability.injuries"
+  ],
+  "evidenceRefsUsed": [],
+  "sources": [
+    {
+      "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+      "url": null,
+      "type": "market"
+    },
+    {
+      "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+      "url": null,
+      "type": "other"
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "nfl-ai-handicap-presentation-v1",
+  "gameId": "2026_15_CIN_CAR",
+  "season": 2026,
+  "week": 15,
+  "kickoff": "2026-12-20T18:00:00.000Z",
+  "homeTeam": "car",
+  "awayTeam": "cin",
+  "generatedAt": "2026-12-16T14:30:15.433Z",
+  "handicappers": {
+    "grokowski": {
+      "status": "analysis_unavailable",
+      "provider": "grok",
+      "displayName": "Grokowski",
+      "reason": "no_analysis_yet"
+    },
+    "chattyIce": {
+      "status": "analysis_unavailable",
+      "provider": "chatgpt",
+      "displayName": "Chatty Ice",
+      "reason": "no_analysis_yet"
+    }
+  },
+  "handicapV2": {
+    "grokowski": null,
+    "chattyIce": null,
+    "claude": {
+      "schemaVersion": "nfl-handicap-v2",
+      "provider": "claude",
+      "displayName": "Claude",
+      "generatedAt": "2026-12-16T14:30:15.433Z",
+      "verdict": "LEAN",
+      "preferredSide": "home",
+      "preferredTeam": "car",
+      "preferredLine": 3.5,
+      "marketSpread": {
+        "sportsbook": "draftkings",
+        "homeLine": 3.5,
+        "awayLine": -3.5,
+        "homePrice": -106,
+        "awayPrice": -113,
+        "asOf": "2026-12-16T06:15:28.632Z"
+      },
+      "marketTotal": 55.5,
+      "coverProbabilityPreferred": 55,
+      "coverProbabilityOther": 45,
+      "impliedPushProbability": 0,
+      "fairSpread": {
+        "team": "cin",
+        "line": -2.5
+      },
+      "fairScoreAway": 25,
+      "fairScoreHome": 23,
+      "projectedTotal": 48,
+      "confidence": "MEDIUM",
+      "uncertainty": "MEDIUM",
+      "keyNumberSensitivity": "The hook is the whole case: at +3.5 the Panthers cover on a three-point Bengals win, which is a likely result in a game I make Cincinnati by less than a field goal. At +3 the edge mostly turns into a push, and I would pass.",
+      "analysisMarkdown": "I like Panthers +3.5, but only as a lean. I make Cincinnati a small road favorite, a bit less than a field goal, so getting the hook past 3 is where the value sits. It is not an automatic play, because the gap between my number and this line is only one point.\n\nThe only book showing has the Bengals -3.5 at -113 and the Panthers +3.5 at -106, with the total up at 55.5. Three is the number that matters most here. Carolina covers every three-point Bengals win at this line, and that is one of the most likely outcomes in a game I project this tight. At -106 I need a little under 52% to break even, so a mid-50s estimate is a real but modest edge.\n\nCincinnati is the better team over 13 games. Its passing game has been the most efficient unit on the field, and it has outscored opponents by more than six points a game while Carolina has been roughly break-even. But I do not trust that gap fully, because both teams had losing records and negative scoring margins last season. The recent trend also cuts the other way: over the last three games Carolina has scored nearly 36 a game with strong efficiency running and throwing, while Cincinnati's offense has slipped to under 20 a game in that same stretch.\n\nThe injury report is current and mostly quiet. Cincinnati lists nobody, and Carolina is out a linebacker in Patrick Jones II with Ikem Ekwonu questionable at tackle. If Ekwonu sits, that does hurt the Panthers' line against a Bengals pass rush, but it does not change my number much.\n\nWhat worries me is Carolina's pass defense. It has allowed clearly positive efficiency through the air all season and given up more than 28 a game recently, and the Bengals' passing attack is built to exploit exactly that. If Cincinnati's offense returns to its early-season form, a seven-point Bengals win is easy to picture.\n\n**Panthers +3.5: ~55% cover probability**\n**Bengals -3.5: ~45%**\n**Fair-ish score: Bengals 25, Panthers 23**\n**Projected total: ~48**\n\nSo at the exact line I would take Panthers +3.5 as a lean, not a bet. If it moved to +3, I would pass, because the most likely losing margin becomes a push instead of a win. At +4 I would like it a little more, though the jump past 3.5 matters far less than the jump past 3.",
+      "keyDrivers": [
+        {
+          "summary": "Cincinnati's passing game has been the most efficient unit in this matchup over 13 games, and Carolina's pass defense has allowed clearly positive efficiency. That is the biggest single reason I make the Bengals the better team on a neutral field."
+        },
+        {
+          "summary": "Season scoring margins favor Cincinnati by about six points per game, but both teams were below .500 with negative margins last season, so I regress that gap and give Carolina a normal home edge, landing near a field goal."
+        },
+        {
+          "summary": "Carolina's offense is surging, scoring nearly 36 a game over its last three with strong efficiency both running and passing, while Cincinnati's offense has cooled to under 20 a game over the same stretch. That recent trend narrows the gap and keeps me from going past a field goal."
+        },
+        {
+          "summary": "Carolina's defense has allowed over 27 points per game and leaked even more recently, while both offenses rate above average this season, which points to a total in the high 40s."
+        }
+      ],
+      "mainRisk": "Carolina's offense has been producing at an elite rate over its last three games, and if that is real improvement rather than a hot streak against soft defenses, the Panthers are at least even with Cincinnati at home.",
+      "sources": [
+        {
+          "label": "draftkings spread and total (JKB betting lines, as of 2026-12-16T06:15:28.632Z)",
+          "url": null,
+          "type": "market"
+        },
+        {
+          "label": "Team game data: nflverse play-by-play and official team stats (JKB)",
+          "url": null,
+          "type": "other"
+        }
+      ]
+    }
+  }
+}
