@@ -49,10 +49,9 @@ describe("HomeHeroOnly league grid", () => {
     expect(link).toBeTruthy();
   });
 
-  it("renders the 16-0 promo exactly once, linking to /16-0", () => {
+  it("no longer links to the 16-0 game", () => {
     renderHome();
-    const links = screen.getAllByRole("link", { name: /play 16-0 fantasy draft/i });
-    expect(links).toHaveLength(1);
-    expect(links[0].getAttribute("href")).toBe("/16-0");
+    const hrefs = screen.getAllByRole("link").map((node) => node.getAttribute("href"));
+    expect(hrefs).not.toContain("/16-0");
   });
 });

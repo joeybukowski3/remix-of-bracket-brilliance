@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Trophy } from "lucide-react";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import { getSeoMeta } from "@/lib/seo";
 import NflPageHeader from "@/components/nfl/ui/NflPageHeader";
@@ -82,26 +81,6 @@ export default function NFLPowerRatings() {
         description="Joe Knows Ball projected team strength, updated as 2026 results are incorporated."
       />
 
-      <Link
-        to="/16-0"
-        className="nfl-pr-promo"
-        aria-label="Start Draft: 16-0 Fantasy Draft Simulator. Build a team in a fast 12-team PPR draft, then simulate the regular season and playoffs"
-      >
-        <span className="nfl-pr-promo-icon" aria-hidden="true">
-          <Trophy className="h-4 w-4" />
-        </span>
-        <span className="nfl-pr-promo-body">
-          <span className="nfl-pr-promo-eyebrow">Fantasy Game</span>
-          <span className="nfl-pr-promo-title">16-0 Fantasy Draft Simulator</span>
-          <span className="nfl-pr-promo-desc">
-            Draft a 17-player roster in a fast 12-team PPR draft, then simulate the season.
-          </span>
-        </span>
-        <span className="nfl-pr-promo-cta">
-          Start Draft
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </span>
-      </Link>
 
       <div className="nfl-pr-layout">
         <section className="nfl-pr-panel">

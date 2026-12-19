@@ -12,7 +12,6 @@ const LIVE_NFL_ROUTES = new Set([
   "/nfl",
   "/nfl/power-ratings",
   "/nfl/performance",
-  "/16-0",
   "/nfl/standings",
   "/nfl/schedule",
   "/nfl/team-schedules",
@@ -37,7 +36,6 @@ describe("NFL section navigation", () => {
       "/nfl",
       "/nfl/power-ratings",
       "/nfl/performance",
-      "/16-0",
       "/nfl/standings",
       "/nfl/schedule",
       "/nfl/team-schedules",
@@ -92,13 +90,6 @@ describe("NFL section navigation", () => {
     // Prefix matching must not bleed into the sibling schedule route.
     expect(isNflSectionPathActive("/nfl/schedule", "/nfl/matchups")).toBe(false);
     expect(isNflSectionPathActive("/nfl/matchups", "/nfl/schedule")).toBe(false);
-  });
-
-  it("marks the 16-0 draft game active for its base route and nested routes", () => {
-    expect(getActiveNflSectionCategoryId("/16-0")).toBe("overview");
-    expect(isNflSectionPathActive("/16-0", "/16-0")).toBe(true);
-    expect(isNflSectionPathActive("/16-0/draft", "/16-0")).toBe(true);
-    expect(isNflSectionPathActive("/nfl/standings", "/16-0")).toBe(false);
   });
 
   it("keeps team dashboards grouped under the 2026 guide", () => {
