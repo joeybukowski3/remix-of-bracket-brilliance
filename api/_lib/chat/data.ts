@@ -9,24 +9,32 @@ import type { ChatData, GameRow, MarketRow, TdPropRow, TeamRow, YardagePropRow }
 const SEASON = 2026;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 
+// Each disk path is a top-level constant written out in full so Vercel's file tracer
+// bundles only these five files. A computed path makes it bundle all of public/ (366 MB),
+// and a path built inside a function is not traced at all (checked with @vercel/nft).
+const TEAMS_PATH = path.join(process.cwd(), "public/data/nfl/teams.json");
+const GAMES_PATH = path.join(process.cwd(), "public/data/nfl/2026/games.json");
+const MARKET_PATH = path.join(process.cwd(), "public/data/nfl/matchup-market.json");
+const YARDAGE_PATH = path.join(process.cwd(), "public/data/nfl/nfl-yardage-market.json");
+const TD_PATH = path.join(process.cwd(), "public/data/nfl/nfl-anytime-td-market.json");
+
 const FILES = {
-  teams: "data/nfl/teams.json",
-  games: `data/nfl/${SEASON}/games.json`,
-  market: "data/nfl/matchup-market.json",
-  yardage: "data/nfl/nfl-yardage-market.json",
-  td: "data/nfl/nfl-anytime-td-market.json",
+  teams: { url: "data/nfl/teams.json", disk: TEAMS_PATH },
+  games: { url: `data/nfl/${SEASON}/games.json`, disk: GAMES_PATH },
+  market: { url: "data/nfl/matchup-market.json", disk: MARKET_PATH },
+  yardage: { url: "data/nfl/nfl-yardage-market.json", disk: YARDAGE_PATH },
+  td: { url: "data/nfl/nfl-anytime-td-market.json", disk: TD_PATH },
 } as const;
 
 let cache: { data: ChatData; at: number } | null = null;
 
-async function loadJson(relPath: string, origin: string | null): Promise<unknown> {
+async function loadJson(file: { url: string; disk: string }, origin: string | null): Promise<unknown> {
   try {
-    const text = await readFile(path.join(process.cwd(), "public", relPath), "utf8");
-    return JSON.parse(text);
+    return JSON.parse(await readFile(file.disk, "utf8"));
   } catch (diskError) {
     if (!origin) throw diskError;
-    const response = await fetch(`${origin}/${relPath}`, { headers: { Accept: "application/json" } });
-    if (!response.ok) throw new Error(`${relPath} HTTP ${response.status}`);
+    const response = await fetch(`${origin}/${file.url}`, { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error(`${file.url} HTTP ${response.status}`);
     return response.json();
   }
 }
