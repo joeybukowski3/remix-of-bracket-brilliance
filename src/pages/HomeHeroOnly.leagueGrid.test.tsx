@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router-dom";
 import HomeHeroOnly from "@/pages/HomeHeroOnly";
@@ -27,30 +27,20 @@ describe("HomeHeroOnly league grid", () => {
     expect(screen.queryByRole("link", { name: /world cup/i })).not.toBeInTheDocument();
   });
 
-  it("keeps MLB, College Football, NFL, NBA, and PGA tiles in the same logical order", () => {
+  it("shows NFL, MLB, and PGA tiles in that order", () => {
     renderHome();
     const heading = screen.getByRole("heading", { name: "Select a League" });
     const grid = heading.nextElementSibling as HTMLElement;
     const cardNames = Array.from(grid.children).map((card) => card.children[1]?.textContent);
-    expect(cardNames).toEqual(["MLB", "College Football", "NFL", "NBA", "PGA"]);
+    expect(cardNames).toEqual(["NFL", "MLB", "PGA"]);
   });
 
-  it("renders the local NCAA logo once in the College Football tile", () => {
+  it("hides the College Football and NBA tiles", () => {
     renderHome();
-    const logo = screen.getByRole("img", { name: "NCAA logo" });
-    const link = logo.closest("a");
-
-    expect(logo).toHaveAttribute("src", "/images/leagues/ncaa.svg");
-    expect(logo).toHaveClass("h-16", "w-16", "object-contain");
-    expect(link).not.toBeNull();
-    expect(within(link!).getAllByText("College Football")).toHaveLength(1);
-    expect(within(link!).getByText("Open")).toBeInTheDocument();
-  });
-
-  it("links College Football to /college-football", () => {
-    renderHome();
-    const link = screen.getAllByRole("link").find((node) => node.getAttribute("href") === "/college-football");
-    expect(link).toBeTruthy();
+    expect(screen.queryByRole("img", { name: "NCAA logo" })).not.toBeInTheDocument();
+    const hrefs = screen.getAllByRole("link").map((node) => node.getAttribute("href"));
+    expect(hrefs).not.toContain("/college-football");
+    expect(hrefs).not.toContain("/nba");
   });
 
   it("still links the NFL tile to its route", () => {

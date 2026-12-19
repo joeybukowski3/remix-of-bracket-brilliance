@@ -9,12 +9,17 @@ import { useJkbPickOfTheWeek } from "@/hooks/useJkbPickOfTheWeek";
 import { SITE_TAGLINE } from "@/lib/brand";
 
 const sports = [
-  { id: "mlb", name: "MLB", route: "/mlb", logo: "https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png", logoAlt: "MLB logo" },
-  { id: "cfb", name: "College Football", route: "/college-football", logo: "/images/leagues/ncaa.svg", logoAlt: "NCAA logo", logoClassName: "h-16 w-16 object-contain", hideLogoFallback: true },
   { id: "nfl", name: "NFL", route: "/nfl", logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png", logoAlt: "NFL logo" },
-  { id: "nba", name: "NBA", route: "/nba", logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png", logoAlt: "NBA logo", locked: true },
+  { id: "mlb", name: "MLB", route: "/mlb", logo: "https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png", logoAlt: "MLB logo" },
   { id: "pga", name: "PGA", route: "/pga", logo: "/logos/pga.svg", logoAlt: "PGA logo" },
+  { id: "cfb", name: "College Football", route: "/college-football", logo: "/images/leagues/ncaa.svg", logoAlt: "NCAA logo", logoClassName: "h-16 w-16 object-contain", hideLogoFallback: true },
+  { id: "nba", name: "NBA", route: "/nba", logo: "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png", logoAlt: "NBA logo", locked: true },
 ] as const;
+
+// Leagues hidden from the home grid while the site focuses on NFL, MLB and PGA.
+// Their pages stay live. Remove an id here to show the tile again.
+const HIDDEN_SPORT_IDS: ReadonlySet<string> = new Set(["cfb", "nba"]);
+const visibleSports = sports.filter((sport) => !HIDDEN_SPORT_IDS.has(sport.id));
 
 function SportCard({
   locked = false,
@@ -121,7 +126,7 @@ export default function HomeHeroOnly() {
                 </div>
                 <h2 className="mt-2 text-[20px] font-bold text-white sm:text-[24px]">Select a League</h2>
                 <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                  {sports.map((sport) => (
+                  {visibleSports.map((sport) => (
                     <SportCard
                       key={sport.id}
                       locked={Boolean("locked" in sport && sport.locked)}
