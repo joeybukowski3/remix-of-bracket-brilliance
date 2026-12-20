@@ -1,7 +1,7 @@
 {
   "_meta": {
     "schemaVersion": "nfl-v0.1",
-    "generatedAt": "2026-12-19T15:54:53.389Z",
+    "generatedAt": "2026-12-20T16:09:54.585Z",
     "source": "generated (data/nfl/predictions/**/jkb-power-number.jsonl + prediction-outcome resolver + embedded market_snapshot_refs)",
     "season": null,
     "week": null,
@@ -19,7 +19,7 @@
   "schemaVersion": "nfl-sides-performance-v1",
   "performanceMeta": {
     "schemaVersion": "nfl-sides-performance-v1",
-    "generatedAt": "2026-12-19T15:54:53.389Z",
+    "generatedAt": "2026-12-20T16:09:54.585Z",
     "seasons": [
       2026
     ],
@@ -29,40 +29,40 @@
       "jkb-power-number-v1.2.0"
     ],
     "liveModelVersion": "jkb-power-number-v1.2.0",
-    "gradedGames": 209,
+    "gradedGames": 211,
     "latestPredictionTimestamp": "2026-12-17T18:22:39.438Z",
     "latestOutcomeTimestamp": "2026-12-17T18:22:39.438Z",
-    "marketCoverageCount": 195,
+    "marketCoverageCount": 197,
     "contextCoverage": {
-      "trenches": 209,
-      "ypp": 209,
-      "epa": 209,
+      "trenches": 211,
+      "ypp": 211,
+      "epa": 211,
       "coaching": 0
     }
   },
   "summary": {
-    "graded_games": 209,
-    "margin_mae": 9.745927045949113,
-    "margin_rmse": 12.542472477712256,
-    "margin_median_absolute_error": 7.536701113303364,
-    "mean_signed_error": 0.9732161017568239,
-    "correlation_projected_actual_margin": 0.40287019442280775,
-    "directional_wins": 89,
+    "graded_games": 211,
+    "margin_mae": 9.667837524351704,
+    "margin_rmse": 12.484181561057232,
+    "margin_median_absolute_error": 7.520802766842016,
+    "mean_signed_error": 0.9538934899608684,
+    "correlation_projected_actual_margin": 0.4052081358864054,
+    "directional_wins": 91,
     "directional_losses": 98,
     "directional_pushes": 8,
     "directional_neutral": 0,
-    "ats_directional_hit_rate": 0.47593582887700536,
-    "average_abs_jkb_market_difference": 2.43068595501354,
+    "ats_directional_hit_rate": 0.48148148148148145,
+    "average_abs_jkb_market_difference": 2.4281884382853165,
     "winner_accuracy": {
-      "correct": 137,
-      "total": 209,
-      "accuracy": 0.6555023923444976
+      "correct": 139,
+      "total": 211,
+      "accuracy": 0.6587677725118484
     },
     "market_comparison": {
-      "comparable_n": 195,
-      "jkb_mae": 9.637879623204046,
-      "market_mae": 9.282051282051283,
-      "jkb_minus_market_mae": 0.3558283411527636
+      "comparable_n": 197,
+      "jkb_mae": 9.555337520607278,
+      "market_mae": 9.220812182741117,
+      "jkb_minus_market_mae": 0.334525337866161
     }
   },
   "buckets": {
@@ -209,13 +209,13 @@
       },
       {
         "key": "15",
-        "n": 1,
-        "mae": 2.7578613948255217,
-        "bias": -2.7578613948255217,
-        "directional_wins": 0,
+        "n": 3,
+        "mae": 1.9242754765566696,
+        "bias": -1.6295000934194983,
+        "directional_wins": 2,
         "directional_losses": 1,
         "directional_pushes": 0,
-        "hit_rate": 0
+        "hit_rate": 0.6666666666666666
       }
     ],
     "by_jkb_market_difference_bucket": [
@@ -231,13 +231,13 @@
       },
       {
         "key": "3-4",
-        "n": 25,
-        "mae": 9.417521710793674,
-        "bias": -2.137778084339228,
-        "directional_wins": 10,
+        "n": 26,
+        "mae": 9.072315609405676,
+        "bias": -2.038549578222113,
+        "directional_wins": 11,
         "directional_losses": 14,
         "directional_pushes": 1,
-        "hit_rate": 0.4166666666666667
+        "hit_rate": 0.44
       },
       {
         "key": "4+",
@@ -261,13 +261,13 @@
       },
       {
         "key": "<1",
-        "n": 49,
-        "mae": 8.898879945122355,
-        "bias": -1.9166803955861162,
-        "directional_wins": 24,
+        "n": 50,
+        "mae": 8.772358385422683,
+        "bias": -1.9298028268771685,
+        "directional_wins": 25,
         "directional_losses": 21,
         "directional_pushes": 4,
-        "hit_rate": 0.5333333333333333
+        "hit_rate": 0.5434782608695652
       }
     ],
     "by_market_spread_bucket": [
@@ -283,13 +283,13 @@
       },
       {
         "key": "3-7",
-        "n": 102,
-        "mae": 10.103378238408018,
-        "bias": 1.5042632809787944,
-        "directional_wins": 46,
+        "n": 103,
+        "mae": 10.03026584735686,
+        "bias": 1.4646801232980418,
+        "directional_wins": 47,
         "directional_losses": 51,
         "directional_pushes": 5,
-        "hit_rate": 0.4742268041237113
+        "hit_rate": 0.47959183673469385
       },
       {
         "key": "<3",
@@ -303,35 +303,35 @@
       },
       {
         "key": "10+",
-        "n": 21,
-        "mae": 9.786236744727749,
-        "bias": -3.879926641927205,
-        "directional_wins": 7,
+        "n": 22,
+        "mae": 9.361506123363112,
+        "bias": -3.683468018443888,
+        "directional_wins": 8,
         "directional_losses": 13,
         "directional_pushes": 1,
-        "hit_rate": 0.35
+        "hit_rate": 0.38095238095238093
       }
     ],
     "by_favorite_underdog": [
       {
         "key": "underdog",
-        "n": 138,
-        "mae": 9.065298561194007,
-        "bias": 0.1212177728558129,
-        "directional_wins": 63,
+        "n": 139,
+        "mae": 9.003261615248048,
+        "bias": 0.1235267318619276,
+        "directional_wins": 64,
         "directional_losses": 70,
         "directional_pushes": 5,
-        "hit_rate": 0.47368421052631576
+        "hit_rate": 0.47761194029850745
       },
       {
         "key": "favorite",
-        "n": 57,
-        "mae": 11.024128510175734,
-        "bias": 2.04228732497389,
-        "directional_wins": 26,
+        "n": 58,
+        "mae": 10.878415983450958,
+        "bias": 1.9627168200581553,
+        "directional_wins": 27,
         "directional_losses": 28,
         "directional_pushes": 3,
-        "hit_rate": 0.48148148148148145
+        "hit_rate": 0.4909090909090909
       }
     ],
     "by_jkb_ats_side": [
@@ -347,13 +347,13 @@
       },
       {
         "key": "home",
-        "n": 108,
-        "mae": 10.1293195520738,
-        "bias": 3.574639775024325,
-        "directional_wins": 50,
+        "n": 110,
+        "mae": 9.972558878716502,
+        "bias": 3.49027688015631,
+        "directional_wins": 52,
         "directional_losses": 54,
         "directional_pushes": 4,
-        "hit_rate": 0.4807692307692308
+        "hit_rate": 0.49056603773584906
       }
     ]
   },
@@ -22617,6 +22617,220 @@
     {
       "season": 2026,
       "week": 15,
+      "game_id": "2026_15_CHI_BUF",
+      "kickoff_time": "2026-12-20T01:20:00.000Z",
+      "away_team": "chi",
+      "home_team": "buf",
+      "projected_home_margin": 3.4271980398612696,
+      "projected_spread_line": -3.4,
+      "projected_spread_team": "buf",
+      "home_power_number": 4.58901241095161,
+      "away_power_number": 3.1618143710903404,
+      "home_field_adjustment": 2,
+      "model_version": "jkb-power-number-v1.2.0",
+      "fitted_model_hash": null,
+      "prediction_timestamp": "2026-12-17T18:22:39.438Z",
+      "market_spread": -3,
+      "market_implied_home_margin": 3,
+      "market_team_orientation": "home_line",
+      "market_provider": "the-odds-api/draftkings",
+      "market_snapshot_timestamp": "2026-12-17T16:20:57.969Z",
+      "market_snapshot_ref": "de897ad62bd44caf0f3a26f44eb359c27e6e92b99a0371df7e9998a93d75e1ed",
+      "market_observation_id": "33c76b5c-bd13-483f-89f9-00040505c5e8",
+      "jkb_minus_market": 0.4271980398612696,
+      "actual_home_points": 34,
+      "actual_away_points": 28,
+      "actual_margin": 6,
+      "game_completion_status": "final",
+      "resolution_status": "resolved",
+      "signed_margin_error": -2.5728019601387304,
+      "absolute_margin_error": 2.5728019601387304,
+      "squared_margin_error": 6.619309926093694,
+      "jkb_ats_side": "home",
+      "jkb_supports_team": "buf",
+      "projected_winner": "home",
+      "actual_winner": "home",
+      "projected_winner_correct": true,
+      "ats_result": "WIN",
+      "jkb_market_difference_bucket": "<1",
+      "market_spread_bucket": "3-7",
+      "favorite_underdog": "favorite",
+      "context": {
+        "epa": {
+          "metric": "off.epaPerPlay",
+          "window": "prior-season-full",
+          "home_epa_value": 0.14516434988243312,
+          "away_epa_value": 0.0757662329350532,
+          "epa_advantage_team": "home",
+          "epa_differential": 0.06939811694737992,
+          "source_season": 2025,
+          "source_timestamp": "2026-01-04T21:25:00.000Z",
+          "provenance_status": "available"
+        },
+        "ypp": {
+          "metric": "off.yardsPerPlay",
+          "window": "prior-season-full",
+          "home_ypp": 6.19,
+          "away_ypp": 5.84,
+          "ypp_advantage_team": "home",
+          "ypp_differential": 0.35000000000000053,
+          "source_season": 2025,
+          "source_timestamp": "2026-01-04T21:25:00.000Z",
+          "provenance_status": "available"
+        },
+        "trenches": {
+          "metric": "espn_trench_composite",
+          "window": "prior_season_through_week_18",
+          "home_trenches_value": {
+            "off_pass_block_win_rate": 71,
+            "off_run_block_win_rate": 75,
+            "def_pass_rush_win_rate": 31,
+            "def_run_stop_win_rate": 30
+          },
+          "away_trenches_value": {
+            "off_pass_block_win_rate": 74,
+            "off_run_block_win_rate": 74,
+            "def_pass_rush_win_rate": 29,
+            "def_run_stop_win_rate": 29
+          },
+          "trenches_advantage_team": "away",
+          "trenches_differential": -2,
+          "source_season": 2025,
+          "source_timestamp": "2026-01-06T15:51:59Z",
+          "provenance_status": "available"
+        },
+        "coaching": {
+          "home_coach": null,
+          "away_coach": null,
+          "home_coaching_rating": null,
+          "away_coaching_rating": null,
+          "coaching_differential": null,
+          "coaching_advantage_team": null,
+          "home_coach_context": null,
+          "away_coach_context": null,
+          "rating_version": null,
+          "source_timestamp": null,
+          "pregame_cutoff": null,
+          "coaching_context_status": "SOURCE_UNAVAILABLE"
+        }
+      },
+      "provenance": {
+        "prediction_id_ref": "pred_0543b4d4e27ec399d02d9f83c8d17b3057bcd6810116a532e3219660d3eeee34",
+        "market_snapshot_ref": "de897ad62bd44caf0f3a26f44eb359c27e6e92b99a0371df7e9998a93d75e1ed",
+        "market_observation_id": "33c76b5c-bd13-483f-89f9-00040505c5e8",
+        "outcome_source_state_hash": "302d5b4da5afa8d1dbc31023324ef3820a5412f3fd1e1229e6865e7179e1f040"
+      }
+    },
+    {
+      "season": 2026,
+      "week": 15,
+      "game_id": "2026_15_SEA_PHI",
+      "kickoff_time": "2026-12-19T22:00:00.000Z",
+      "away_team": "sea",
+      "home_team": "phi",
+      "projected_home_margin": -7.557836925294243,
+      "projected_spread_line": -7.6,
+      "projected_spread_team": "sea",
+      "home_power_number": -5.067072814426746,
+      "away_power_number": 4.490764110867498,
+      "home_field_adjustment": 2,
+      "model_version": "jkb-power-number-v1.2.0",
+      "fitted_model_hash": null,
+      "prediction_timestamp": "2026-12-17T18:22:39.438Z",
+      "market_spread": 11.5,
+      "market_implied_home_margin": -11.5,
+      "market_team_orientation": "home_line",
+      "market_provider": "the-odds-api/draftkings",
+      "market_snapshot_timestamp": "2026-12-17T16:20:57.969Z",
+      "market_snapshot_ref": "963e68f0179fc6a29868d1609b3b173a22ed2496745869e93ed58102fcd5708c",
+      "market_observation_id": "2859b6cf-9899-49a0-b3e0-df55c5004310",
+      "jkb_minus_market": 3.942163074705757,
+      "actual_home_points": 17,
+      "actual_away_points": 25,
+      "actual_margin": -8,
+      "game_completion_status": "final",
+      "resolution_status": "resolved",
+      "signed_margin_error": 0.442163074705757,
+      "absolute_margin_error": 0.442163074705757,
+      "squared_margin_error": 0.19550818463324884,
+      "jkb_ats_side": "home",
+      "jkb_supports_team": "phi",
+      "projected_winner": "away",
+      "actual_winner": "away",
+      "projected_winner_correct": true,
+      "ats_result": "WIN",
+      "jkb_market_difference_bucket": "3-4",
+      "market_spread_bucket": "10+",
+      "favorite_underdog": "underdog",
+      "context": {
+        "epa": {
+          "metric": "off.epaPerPlay",
+          "window": "prior-season-full",
+          "home_epa_value": 0.03425848494592637,
+          "away_epa_value": 0.03645761613838031,
+          "epa_advantage_team": "away",
+          "epa_differential": -0.0021991311924539417,
+          "source_season": 2025,
+          "source_timestamp": "2026-01-04T21:25:00.000Z",
+          "provenance_status": "available"
+        },
+        "ypp": {
+          "metric": "off.yardsPerPlay",
+          "window": "prior-season-full",
+          "home_ypp": 5.43,
+          "away_ypp": 6.07,
+          "ypp_advantage_team": "away",
+          "ypp_differential": -0.6400000000000006,
+          "source_season": 2025,
+          "source_timestamp": "2026-01-04T21:25:00.000Z",
+          "provenance_status": "available"
+        },
+        "trenches": {
+          "metric": "espn_trench_composite",
+          "window": "prior_season_through_week_18",
+          "home_trenches_value": {
+            "off_pass_block_win_rate": 64,
+            "off_run_block_win_rate": 71,
+            "def_pass_rush_win_rate": 35,
+            "def_run_stop_win_rate": 30
+          },
+          "away_trenches_value": {
+            "off_pass_block_win_rate": 65,
+            "off_run_block_win_rate": 73,
+            "def_pass_rush_win_rate": 41,
+            "def_run_stop_win_rate": 32
+          },
+          "trenches_advantage_team": "away",
+          "trenches_differential": -3,
+          "source_season": 2025,
+          "source_timestamp": "2026-01-06T15:51:59Z",
+          "provenance_status": "available"
+        },
+        "coaching": {
+          "home_coach": null,
+          "away_coach": null,
+          "home_coaching_rating": null,
+          "away_coaching_rating": null,
+          "coaching_differential": null,
+          "coaching_advantage_team": null,
+          "home_coach_context": null,
+          "away_coach_context": null,
+          "rating_version": null,
+          "source_timestamp": null,
+          "pregame_cutoff": null,
+          "coaching_context_status": "SOURCE_UNAVAILABLE"
+        }
+      },
+      "provenance": {
+        "prediction_id_ref": "pred_3ad0010f602c07f777c298d2adae8db8fb7823ed2ee7b5df64ca16f1340b097c",
+        "market_snapshot_ref": "963e68f0179fc6a29868d1609b3b173a22ed2496745869e93ed58102fcd5708c",
+        "market_observation_id": "2859b6cf-9899-49a0-b3e0-df55c5004310",
+        "outcome_source_state_hash": "c0170974fb05616fef20c29df267ccce071c9443a4269089df7da064e40fd97a"
+      }
+    },
+    {
+      "season": 2026,
+      "week": 15,
       "game_id": "2026_15_SF_LAC",
       "kickoff_time": "2026-12-18T01:15:00.000Z",
       "away_team": "sf",
@@ -22725,6 +22939,6 @@
   "exclusions": {
     "missing": 0,
     "model_version_mismatch": 0,
-    "not_resolved": 63
+    "not_resolved": 61
   }
 }
