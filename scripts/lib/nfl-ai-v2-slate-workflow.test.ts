@@ -121,7 +121,7 @@ describe("workflow definition", () => {
   });
 
   it("shares the main data-writer lock, and a failed slate still commits what succeeded before failing the run", () => {
-    expect(workflow.concurrency).toEqual({ group: "main-data-writers-${{ github.repository }}", "cancel-in-progress": false });
+    expect(workflow.concurrency).toEqual({ group: "main-data-writers-${{ github.repository }}", "cancel-in-progress": false, queue: "max" });
     expect(step("Plan and run the v2 slate")["continue-on-error"]).toBe(true);
     expect(steps.indexOf(step("Fail the run if the slate reported failures"))).toBeGreaterThan(steps.indexOf(step("Commit and push generated AI handicap v2 artifacts")));
   });
