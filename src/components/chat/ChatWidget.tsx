@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { MessageCircle, Send, X } from "lucide-react";
+import { Send, Sparkles, X } from "lucide-react";
 
 // Floating betting-analyst chat.
 // Part A: free intent + confirmation. Part B: email + 21+ check -> Stripe Checkout -> the paid
@@ -38,6 +38,7 @@ const GREETING =
 const VISITOR_KEY = "jkb-chat-visitor";
 const CONVERSATION_KEY = "jkb-chat-conversation";
 const EMAIL_KEY = "jkb-chat-email";
+const LAUNCHER_HIDDEN_KEY = "jkb-chat-launcher-hidden";
 const PICK_POLL_MS = 4000;
 const PICK_POLL_LIMIT_MS = 6 * 60 * 1000;
 
@@ -221,6 +222,8 @@ function FlagForm({ sessionId }: { sessionId: string }) {
 export default function ChatWidget() {
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  // The full launcher pill can be shrunk to a small icon; remembered across visits.
+  const [launcherHidden, setLauncherHidden] = useState(() => readStored(LAUNCHER_HIDDEN_KEY) === "1");
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [entries, setEntries] = useState<ChatEntry[]>(() => [entry({ role: "assistant", text: GREETING, kind: "info" })]);
@@ -288,6 +291,15 @@ export default function ChatWidget() {
       ]);
     } finally {
       setBusy(false);
+    }
+  }
+
+  function setLauncherCollapsed(hidden: boolean) {
+    setLauncherHidden(hidden);
+    try {
+      window.localStorage.setItem(LAUNCHER_HIDDEN_KEY, hidden ? "1" : "0");
+    } catch {
+      // storage unavailable; ignore
     }
   }
 
@@ -366,33 +378,71 @@ export default function ChatWidget() {
 
   return (
     <>
-      {!open && (
+      {!open && launcherHidden && (
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open the betting analyst chat"
-          className="fixed bottom-4 right-4 z-[110] flex h-14 w-14 items-center justify-center rounded-full bg-[#111] text-white shadow-lg transition hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+          title="AI Betting Analyst"
+          className="fixed bottom-4 right-4 z-[110] flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#0b1220] to-[#1e293b] text-[#4ade80] shadow-lg ring-2 ring-[#22c55e]/70 transition hover:scale-105 focus:outline-none focus-visible:ring-4"
         >
-          <MessageCircle className="h-6 w-6" aria-hidden />
+          <Sparkles className="h-5 w-5" aria-hidden />
         </button>
+      )}
+
+      {!open && !launcherHidden && (
+        <div className="fixed bottom-4 right-4 z-[110]">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open the betting analyst chat"
+            className="group flex items-center gap-3 rounded-full bg-gradient-to-r from-[#0b1220] to-[#1e293b] py-2 pl-2 pr-5 text-left text-white shadow-[0_10px_30px_rgba(22,163,74,0.35)] ring-2 ring-[#22c55e]/70 transition hover:-translate-y-0.5 hover:ring-[#22c55e] focus:outline-none focus-visible:ring-4"
+          >
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#16a34a] text-white">
+              <Sparkles className="h-5 w-5" aria-hidden />
+              <span className="absolute -right-0.5 -top-0.5 flex h-3 w-3" aria-hidden>
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-75 motion-reduce:animate-none" />
+                <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-[#0b1220] bg-[#4ade80]" />
+              </span>
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="text-sm font-bold tracking-wide">AI Betting Analyst</span>
+              <span className="hidden text-xs text-[#86efac] sm:block">Ask The Sharp for a pick</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setLauncherCollapsed(true)}
+            aria-label="Shrink the betting analyst button"
+            title="Shrink"
+            className="absolute -left-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#d4d4d4] bg-white text-[#444] shadow hover:bg-[#f2f2f2] focus:outline-none focus-visible:ring-2"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden />
+          </button>
+        </div>
       )}
 
       {open && (
         <section
           role="dialog"
           aria-label="Betting analyst chat"
-          className="fixed inset-0 z-[110] flex flex-col bg-white sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[600px] sm:max-h-[calc(100vh-2rem)] sm:w-[380px] sm:rounded-2xl sm:border sm:border-[#e5e5e5] sm:shadow-2xl"
+          className="fixed inset-0 z-[110] flex flex-col bg-white sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[640px] sm:max-h-[calc(100vh-2rem)] sm:w-[400px] sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#e5e5e5] sm:shadow-2xl lg:h-[760px] lg:w-[460px]"
         >
-          <header className="flex items-center justify-between border-b border-[#eeeeee] px-4 py-3">
-            <div>
-              <p className="text-sm font-semibold text-[#111]">JKB Betting Analyst</p>
-              <p className="text-xs text-[#666]">NFL sides, totals &amp; player props</p>
+          <header className="flex items-center justify-between bg-gradient-to-r from-[#0b1220] to-[#1e293b] px-4 py-3 text-white">
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#16a34a]">
+                <Sparkles className="h-4 w-4" aria-hidden />
+              </span>
+              <div>
+                <p className="text-sm font-bold">JKB AI Betting Analyst</p>
+                <p className="text-xs text-[#86efac]">NFL sides, totals &amp; player props</p>
+              </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close chat"
-              className="rounded-full p-2 text-[#444] hover:bg-[#f2f2f2]"
+              className="rounded-full p-2 text-white/80 hover:bg-white/10 hover:text-white"
             >
               <X className="h-5 w-5" aria-hidden />
             </button>
