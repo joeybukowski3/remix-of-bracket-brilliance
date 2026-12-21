@@ -1,29 +1,45 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { MessageCircle, Send, X } from "lucide-react";
 
-// Floating betting-analyst chat (Part A): free intent + confirmation flow.
-// Paid analysis/checkout arrives in Part B; "Yes, analyze" currently freezes the request only.
+// Floating betting-analyst chat.
+// Part A: free intent + confirmation. Part B: email + 21+ check -> Stripe Checkout -> the paid
+// pick shows here on return (?jkb_pick=<session id>), with a "Flag this response" button.
 
 type Hint = { gameId: string; market: string; playerId?: string; propStat?: string; pickMarket?: boolean };
 type Choice = { label: string; hint: Hint };
 type ReplyKind = "confirm" | "choose" | "refuse" | "clarify" | "info" | "confirmed";
 type ApiReply = { kind: ReplyKind; text: string; choices?: Choice[]; request?: { hint: Hint } };
+type EntryKind = ReplyKind | "pick";
 
 type ChatEntry = {
   id: number;
   role: "user" | "assistant";
   text: string;
-  kind?: ReplyKind;
+  kind?: EntryKind;
   choices?: Choice[];
   confirmHint?: Hint;
+  checkoutHint?: Hint;
+  pickSessionId?: string;
   used?: boolean;
+};
+
+type PickResponse = {
+  status?: "pending" | "paid" | "generating" | "delivered" | "failed";
+  lineLabel?: string;
+  matchup?: string;
+  pickText?: string | null;
+  flagged?: boolean;
+  error?: string;
 };
 
 const GREETING =
   "Hey! I can give you an expert betting analysis of any NFL game, side, total or player prop. What are you looking at?";
 const VISITOR_KEY = "jkb-chat-visitor";
 const CONVERSATION_KEY = "jkb-chat-conversation";
+const EMAIL_KEY = "jkb-chat-email";
+const PICK_POLL_MS = 4000;
+const PICK_POLL_LIMIT_MS = 6 * 60 * 1000;
 
 function newId(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
@@ -42,8 +58,165 @@ function storedId(storage: () => Storage, key: string): string {
   }
 }
 
+function readStored(key: string): string {
+  try {
+    return window.localStorage.getItem(key) ?? "";
+  } catch {
+    return "";
+  }
+}
+
 let entrySeq = 0;
 const entry = (e: Omit<ChatEntry, "id">): ChatEntry => ({ ...e, id: ++entrySeq });
+
+function CheckoutForm({ hint, disabled, onDone }: { hint: Hint; disabled: boolean; onDone: (error?: string) => void }) {
+  const location = useLocation();
+  const [email, setEmail] = useState(() => readStored(EMAIL_KEY));
+  const [age, setAge] = useState(false);
+  const [optIn, setOptIn] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (!age) {
+      setError("Please confirm you are 21 or older.");
+      return;
+    }
+    setSubmitting(true);
+    setError("");
+    try {
+      const ids = {
+        visitorId: storedId(() => window.localStorage, VISITOR_KEY),
+        conversationId: storedId(() => window.sessionStorage, CONVERSATION_KEY),
+      };
+      const response = await fetch("/api/chat/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...ids, hint, email, emailOptIn: optIn, ageConfirmed: age, pagePath: location.pathname }),
+      });
+      const payload = (await response.json().catch(() => null)) as { url?: string; error?: string } | null;
+      if (!response.ok || !payload?.url) {
+        setError(payload?.error ?? "Checkout is unavailable right now. You have not been charged.");
+        return;
+      }
+      try {
+        window.localStorage.setItem(EMAIL_KEY, email.trim());
+      } catch {
+        // storage unavailable; ignore
+      }
+      onDone();
+      window.location.assign(payload.url);
+    } catch {
+      setError("I couldn't reach checkout. You have not been charged.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <form onSubmit={submit} className="mt-2 flex flex-col gap-2" aria-label="Checkout">
+      <label className="text-xs text-[#444]" htmlFor="jkb-chat-email">
+        Email (decides $1 first pick vs $5 after)
+      </label>
+      <input
+        id="jkb-chat-email"
+        type="email"
+        required
+        value={email}
+        onChange={(ev) => setEmail(ev.target.value)}
+        placeholder="you@example.com"
+        className="rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 text-base sm:text-sm focus:border-[#111] focus:outline-none"
+      />
+      <label className="flex items-start gap-2 text-xs text-[#333]">
+        <input type="checkbox" checked={age} onChange={(ev) => setAge(ev.target.checked)} className="mt-0.5" />
+        <span>I am 21 or older and sports betting is legal where I am.</span>
+      </label>
+      <label className="flex items-start gap-2 text-xs text-[#333]">
+        <input type="checkbox" checked={optIn} onChange={(ev) => setOptIn(ev.target.checked)} className="mt-0.5" />
+        <span>Email me a copy of this pick and future picks and analysis.</span>
+      </label>
+      {error && <p className="text-xs text-red-700">{error}</p>}
+      <button
+        type="submit"
+        disabled={disabled || submitting}
+        className="rounded-lg bg-[#111] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
+      >
+        {submitting ? "Opening checkout…" : "Continue to secure checkout"}
+      </button>
+      <p className="text-[11px] text-[#666]">
+        No guaranteed results. See the{" "}
+        <Link to="/refund-policy" className="underline">
+          refund policy
+        </Link>
+        .
+      </p>
+    </form>
+  );
+}
+
+function FlagForm({ sessionId }: { sessionId: string }) {
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const [error, setError] = useState("");
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    if (!reason.trim()) return;
+    setState("sending");
+    setError("");
+    try {
+      const response = await fetch("/api/chat/flag", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId, reason }),
+      });
+      const payload = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (!response.ok || !payload?.ok) {
+        setError(payload?.error ?? "Could not send the flag. Please try again.");
+        setState("idle");
+        return;
+      }
+      setState("sent");
+    } catch {
+      setError("Could not send the flag. Please try again.");
+      setState("idle");
+    }
+  }
+
+  if (state === "sent") return <p className="mt-2 text-xs text-[#444]">Thanks. A person will review this pick.</p>;
+  if (!open) {
+    return (
+      <button type="button" onClick={() => setOpen(true)} className="mt-2 text-xs text-[#555] underline">
+        Flag this response
+      </button>
+    );
+  }
+  return (
+    <form onSubmit={submit} className="mt-2 flex flex-col gap-1.5">
+      <label htmlFor={`jkb-flag-${sessionId}`} className="text-xs text-[#444]">
+        What's wrong with this pick?
+      </label>
+      <textarea
+        id={`jkb-flag-${sessionId}`}
+        value={reason}
+        onChange={(ev) => setReason(ev.target.value)}
+        maxLength={500}
+        rows={3}
+        className="rounded-lg border border-[#d4d4d4] bg-white px-2 py-1.5 text-base sm:text-sm"
+      />
+      {error && <p className="text-xs text-red-700">{error}</p>}
+      <button
+        type="submit"
+        disabled={state === "sending" || !reason.trim()}
+        className="rounded-lg border border-[#111] bg-white px-3 py-1.5 text-sm disabled:opacity-50"
+      >
+        Send flag
+      </button>
+    </form>
+  );
+}
 
 export default function ChatWidget() {
   const location = useLocation();
@@ -53,10 +226,70 @@ export default function ChatWidget() {
   const [entries, setEntries] = useState<ChatEntry[]>(() => [entry({ role: "assistant", text: GREETING, kind: "info" })]);
   const ids = useRef<{ visitorId: string; conversationId: string } | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const pollingRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
   }, [entries, open]);
+
+  // Returning from Stripe: ?jkb_pick=<session id> or ?jkb_checkout=cancelled.
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const sessionId = params.get("jkb_pick");
+    const cancelled = params.get("jkb_checkout") === "cancelled";
+    if (!sessionId && !cancelled) return;
+    params.delete("jkb_pick");
+    params.delete("jkb_checkout");
+    const rest = params.toString();
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
+    setOpen(true);
+    if (cancelled) {
+      setEntries((prev) => [...prev, entry({ role: "assistant", text: "Checkout cancelled. You have not been charged.", kind: "info" })]);
+      return;
+    }
+    if (sessionId && /^cs_[A-Za-z0-9_]{10,220}$/.test(sessionId) && pollingRef.current !== sessionId) {
+      pollingRef.current = sessionId;
+      void pollPick(sessionId);
+    }
+  }, [location.search]);
+
+  async function pollPick(sessionId: string) {
+    setEntries((prev) => [
+      ...prev,
+      entry({ role: "assistant", text: "Payment received. The Sharp is researching your pick; this usually takes 1–2 minutes.", kind: "info" }),
+    ]);
+    setBusy(true);
+    const started = Date.now();
+    try {
+      while (Date.now() - started < PICK_POLL_LIMIT_MS) {
+        const response = await fetch(`/api/chat/pick?session_id=${encodeURIComponent(sessionId)}`).catch(() => null);
+        const payload = (response ? await response.json().catch(() => null) : null) as PickResponse | null;
+        if (payload?.status === "delivered" && payload.pickText) {
+          setEntries((prev) => [...prev, entry({ role: "assistant", text: payload.pickText as string, kind: "pick", pickSessionId: sessionId })]);
+          return;
+        }
+        if (payload?.status === "failed") {
+          setEntries((prev) => [
+            ...prev,
+            entry({
+              role: "assistant",
+              text: "Something went wrong generating your pick. Joey has been notified and will make it right, including a refund if needed.",
+              kind: "info",
+            }),
+          ]);
+          return;
+        }
+        if (response && response.status === 404) break;
+        await new Promise((resolve) => setTimeout(resolve, PICK_POLL_MS));
+      }
+      setEntries((prev) => [
+        ...prev,
+        entry({ role: "assistant", text: "Your pick is taking longer than usual. Refresh this page in a minute to see it.", kind: "info" }),
+      ]);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   function getIds() {
     if (!ids.current) {
@@ -86,6 +319,7 @@ export default function ChatWidget() {
           kind: reply.kind,
           choices: reply.kind === "choose" ? reply.choices : undefined,
           confirmHint: reply.kind === "confirm" ? reply.request?.hint : undefined,
+          checkoutHint: reply.kind === "confirmed" ? reply.request?.hint : undefined,
         }),
       ]);
     } catch {
@@ -171,7 +405,9 @@ export default function ChatWidget() {
                   className={
                     e.role === "user"
                       ? "max-w-[85%] rounded-2xl rounded-br-sm bg-[#111] px-3 py-2 text-sm text-white"
-                      : "max-w-[90%] rounded-2xl rounded-bl-sm bg-[#f3f3f3] px-3 py-2 text-sm text-[#111]"
+                      : e.kind === "pick"
+                        ? "max-w-[95%] rounded-2xl rounded-bl-sm border border-[#111] bg-white px-3 py-2 text-sm text-[#111]"
+                        : "max-w-[90%] rounded-2xl rounded-bl-sm bg-[#f3f3f3] px-3 py-2 text-sm text-[#111]"
                   }
                 >
                   <p className="whitespace-pre-wrap">{e.text}</p>
@@ -212,6 +448,19 @@ export default function ChatWidget() {
                       </button>
                     </div>
                   )}
+
+                  {e.kind === "confirmed" && e.checkoutHint && !e.used && (
+                    <CheckoutForm hint={e.checkoutHint} disabled={busy} onDone={() => markUsed(e.id)} />
+                  )}
+
+                  {e.kind === "pick" && e.pickSessionId && (
+                    <>
+                      <p className="mt-2 text-[11px] text-[#666]">
+                        21+. For entertainment and information only; no guaranteed results. Gambling problem? Call 1-800-GAMBLER.
+                      </p>
+                      <FlagForm sessionId={e.pickSessionId} />
+                    </>
+                  )}
                 </div>
               </div>
             ))}
@@ -240,7 +489,10 @@ export default function ChatWidget() {
             </button>
           </form>
           <p className="px-4 pb-3 text-[11px] leading-snug text-[#777]">
-            21+. For entertainment and information only; no guaranteed results. Gambling problem? Call 1-800-GAMBLER.
+            21+. For entertainment and information only; no guaranteed results. Gambling problem? Call 1-800-GAMBLER.{" "}
+            <Link to="/refund-policy" className="underline">
+              Refund policy
+            </Link>
           </p>
         </section>
       )}
