@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { coerceIntent, parseIntentKeywords } from "./intent";
 import { formatKickoffEt, gameFromPagePath, resolveIntent, resolveSelection } from "./resolve";
 import { isRateLimited, FREE_MESSAGES_PER_HOUR } from "./store";
-import { parseHint } from "../../chat/message";
+import { parseHint } from "../../chat/[action]";
 import type { ChatData, ChatIntent } from "./types";
 
 const NOW = Date.parse("2026-12-19T15:00:00Z");

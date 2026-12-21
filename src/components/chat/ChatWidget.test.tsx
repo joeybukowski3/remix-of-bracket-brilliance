@@ -38,4 +38,46 @@ describe("ChatWidget", () => {
     expect(screen.getByText(/Tell me the game, market or player/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Yes, analyze/ })).toBeDisabled();
   });
+
+  it("after confirming, requires 21+ and posts the email to checkout", async () => {
+    const confirmed = {
+      reply: {
+        kind: "confirmed",
+        text: "Locked in: Dallas Cowboys @ LA Rams — Spread: Rams -3.5. Enter your email to check out.",
+        request: { hint: { gameId: "2026_16_DAL_LA", market: "spread" } },
+      },
+    };
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response(JSON.stringify(confirmReply)))
+      .mockResolvedValueOnce(new Response(JSON.stringify(confirmed)))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ error: "Paid picks aren't open yet." }), { status: 503 }));
+    render(
+      <MemoryRouter initialEntries={["/nfl"]}>
+        <ChatWidget />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /open the betting analyst chat/i }));
+    fireEvent.change(screen.getByLabelText(/ask about a game/i), { target: { value: "rams spread" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    fireEvent.click(await screen.findByRole("button", { name: /Yes, analyze/ }));
+
+    const emailInput = await screen.findByLabelText(/Email \(decides/);
+    fireEvent.change(emailInput, { target: { value: "fan@example.com" } });
+    fireEvent.click(screen.getByRole("button", { name: /Continue to secure checkout/ }));
+    expect(screen.getByText(/confirm you are 21 or older/i)).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    fireEvent.click(screen.getByLabelText(/I am 21 or older/));
+    fireEvent.click(screen.getByRole("button", { name: /Continue to secure checkout/ }));
+    await waitFor(() => expect(screen.getByText(/Paid picks aren't open yet/)).toBeInTheDocument());
+    expect(fetchMock.mock.calls[2][0]).toBe("/api/chat/checkout");
+    expect(JSON.parse(String(fetchMock.mock.calls[2][1]?.body))).toMatchObject({
+      email: "fan@example.com",
+      ageConfirmed: true,
+      emailOptIn: true,
+      hint: { gameId: "2026_16_DAL_LA", market: "spread" },
+      pagePath: "/nfl",
+    });
+  });
 });
