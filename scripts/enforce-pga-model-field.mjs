@@ -120,6 +120,13 @@ function runCli() {
   const modelPath = path.join(DATA_DIR, "current-tournament.json");
   const field = JSON.parse(readFileSync(fieldPath, "utf8"));
   const model = JSON.parse(readFileSync(modelPath, "utf8"));
+  if (field.fieldPending) {
+    if (model.tournamentId !== field.localScheduleId) {
+      throw new Error(`Pending field is for ${field.tournament}, but the model is for ${model.tournamentName}.`);
+    }
+    console.log(`[pga-model-field] ${field.tournament}: field not set yet; keeping all ${model.rows.length} ranked players.`);
+    return;
+  }
   const output = enforceCurrentPgaModelField(field, model);
   writeFileSync(modelPath, `${JSON.stringify(output, null, 2)}\n`, "utf8");
   console.log(

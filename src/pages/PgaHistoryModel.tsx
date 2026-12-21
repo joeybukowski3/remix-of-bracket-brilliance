@@ -15,8 +15,8 @@ import {
 import { usePgaPlayerHistory } from "@/hooks/usePgaPlayerHistory";
 import { usePgaCurrentField } from "@/hooks/usePgaCurrentField";
 import { assessPgaFreshness } from "@/lib/pga/pgaFreshness";
-import { getPgaTourBreak } from "@/lib/pga/pgaTourBreak";
-import PgaTourBreakNotice from "@/components/pga/PgaTourBreakNotice";
+import { getPgaFieldPending } from "@/lib/pga/pgaFieldPending";
+import PgaFieldPendingNotice from "@/components/pga/PgaFieldPendingNotice";
 import {
   buildPgaCurrentFieldKeys,
   isPgaCurrentFieldUsable,
@@ -57,7 +57,6 @@ export default function PgaHistoryModel() {
 
   const { active, current } = useMemo(() => getCurrentAndNextEvents(schedule), [schedule]);
   const event = active ?? current;
-  const tourBreak = getPgaTourBreak(event, new Date().toISOString().slice(0, 10));
   const statsAsOf = typeof playerStatsMeta?.exportDate === "string"
     ? new Date(playerStatsMeta.exportDate).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })
     : null;
@@ -98,6 +97,9 @@ export default function PgaHistoryModel() {
   }, [fieldLoaded, fieldFreshness, playerStatsMetaLoaded, playerStatsFreshness]);
 
   const fieldUsable = isPgaCurrentFieldUsable(currentField, event ?? null);
+  const fieldPending = fieldLoaded
+    ? getPgaFieldPending(event, fieldUsable, new Date().toISOString().slice(0, 10))
+    : null;
 
   const fieldSet = useMemo(
     () => buildPgaCurrentFieldKeys(currentField, fieldUsable, playerStats),
@@ -165,18 +167,19 @@ export default function PgaHistoryModel() {
         </aside>
         <main className="order-1 min-w-0 lg:order-2">
           <div className="mb-4 flex flex-wrap gap-2"><Link to="/pga/best-bets" className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Best Bets</Link><Link to="/pga/dfs" className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">DFS Upload</Link></div>
-          {tourBreak ? (
-            <PgaTourBreakNotice tourBreak={tourBreak}>
-              {`Rankings cover all tracked players until the official field is announced${statsAsOf ? `, using player stats from ${statsAsOf}` : ""}.`}
-            </PgaTourBreakNotice>
-          ) : (
+          {fieldPending ? (
+            <PgaFieldPendingNotice pending={fieldPending}>
+              {`The field isn't set yet, so these rankings include all players until it is.${statsAsOf ? ` Player stats are from ${statsAsOf}.` : ""}`}
+            </PgaFieldPendingNotice>
+          ) : null}
+          {!fieldPending || fieldPending.showWarnings ? (
             <PgaFreshnessStatusPanel
               items={freshnessItems}
               cleanTitle="PGA data status:"
               warningTitle="PGA data freshness warning"
               cleanMessage={`Field and player-stat metadata are within freshness checks for ${eventName}.`}
             />
-          )}
+          ) : null}
           <PgaFieldCoverageNote coverage={fieldCoverage} className="mb-3 rounded-xl border bg-white p-3 shadow-sm" />
           <div className="mb-3 flex flex-wrap items-center gap-3 rounded-xl border bg-white p-3 shadow-sm">
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search player..." className="min-w-52 flex-1 rounded-lg border px-3 py-2 text-sm" />
@@ -186,7 +189,7 @@ export default function PgaHistoryModel() {
               onClick={() => setFieldOnly((value) => !value)}
               className={`rounded-full px-3 py-1.5 text-xs font-black ${!fieldUsable ? "cursor-not-allowed bg-slate-100 text-slate-400" : fieldOnly ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700"}`}
             >
-              {!fieldUsable ? "Field sync pending" : fieldOnly ? `Field only (${filtered.length})` : "All players"}
+              {!fieldUsable ? fieldPending ? "All players (field not set)" : "Field sync pending" : fieldOnly ? `Field only (${filtered.length})` : "All players"}
             </button>
             <div className="inline-flex rounded-full border p-0.5 text-xs font-bold"><button onClick={() => setStatView("percentile")} className={`rounded-full px-3 py-1 ${statView === "percentile" ? "bg-emerald-600 text-white" : ""}`}>Percentile</button><button onClick={() => setStatView("raw")} className={`rounded-full px-3 py-1 ${statView === "raw" ? "bg-emerald-600 text-white" : ""}`}>Raw</button></div>
           </div>
@@ -196,7 +199,7 @@ export default function PgaHistoryModel() {
               <span><strong>Official PGA TOUR field:</strong> {currentField.fieldCount ?? currentField.players.length} players for {currentField.tournament}{currentField.alternatesExcluded ? " · alternates excluded" : ""}</span>
               {currentField.sourceUrl ? <a href={currentField.sourceUrl} target="_blank" rel="noreferrer" className="font-black text-emerald-800 underline">View source</a> : null}
             </div>
-          ) : currentField && !tourBreak ? (
+          ) : currentField && (!fieldPending || fieldPending.showWarnings) ? (
             <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
               The saved field is for <strong>{currentField.tournament}</strong>, not {eventName}. Current field filtering may be disabled or unreliable until the official PGA TOUR field sync runs.
             </div>

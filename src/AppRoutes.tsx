@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useParams } from "react-router-dom";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import MlbMobileHubEnhancements from "@/components/mlb/MlbMobileHubEnhancements";
 import NflPlatformLayout from "@/components/nfl/NflPlatformLayout";
+import PgaModelRoute from "@/components/pga/PgaModelRoute";
 import CollegeFootballLayout from "@/components/cfb/CollegeFootballLayout";
 import CollegeFootballLanding from "./pages/cfb/CollegeFootballLanding";
 import CollegeFootballRankings from "./pages/cfb/CollegeFootballRankings";
@@ -262,13 +263,13 @@ export default function AppRoutes() {
           <Route path="/pga/the-open-2026-picks-best-bets-odds" element={<PgaOpenChampionshipBestBets />} />
           <Route path="/pga/best-bets" element={<PgaBestBets />} />
           <Route path="/pga/the-open-2026-model-value-bets" element={<Navigate to="/pga/the-open-2026-picks-best-bets-odds" replace />} />
-          <Route path="/pga/model" element={<PGAModel />} />
-          <Route path="/pga/model/table" element={<PGAModelTableView />} />
+          <Route path="/pga/model" element={<PgaModelRoute><PGAModel /></PgaModelRoute>} />
+          <Route path="/pga/model/table" element={<PgaModelRoute><PGAModelTableView /></PgaModelRoute>} />
           <Route path="/pga/:tournamentSlug" element={<PGA />} />
           <Route path={getTournamentModelPath(FEATURED_PGA_TOURNAMENT)} element={<PGAModel />} />
           <Route path={getTournamentModelTablePath(FEATURED_PGA_TOURNAMENT)} element={<PGAModelTableView />} />
-          <Route path="/pga/:tournamentSlug/model" element={<PGAModel />} />
-          <Route path="/pga/:tournamentSlug/model/table" element={<PGAModelTableView />} />
+          <Route path="/pga/:tournamentSlug/model" element={<PgaModelRoute><PGAModel /></PgaModelRoute>} />
+          <Route path="/pga/:tournamentSlug/model/table" element={<PgaModelRoute><PGAModelTableView /></PgaModelRoute>} />
           {PGA_TOURNAMENTS.map((tournament) => (
             <Route
               key={`${tournament.slug}-legacy-alias`}

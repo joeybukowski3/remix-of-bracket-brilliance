@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
 import srcSchedule from "@/data/pga/schedule.json";
 import publicSchedule from "../../../public/data/pga/schedule.json";
-import { selectLocalTarget } from "../../../scripts/lib/pga-field-selection.mjs";
+import { checkFieldSync } from "../../../scripts/check-pga-field-sync.mjs";
+import { buildPendingField, canFieldBePending, selectLocalTarget } from "../../../scripts/lib/pga-field-selection.mjs";
 import {
   findLocalEventForSheetRow,
   selectEventsBeyondSheet,
   shouldKeepExistingStats,
 } from "../../../scripts/lib/pga-sheet-carryover.mjs";
 import { resolveStatsSeason, validateStatsRefresh } from "../../../scripts/fetch-pga-player-stats.mjs";
-import { getPgaTourBreak } from "@/lib/pga/pgaTourBreak";
+import { getPgaFieldPending } from "@/lib/pga/pgaFieldPending";
 
 const lower = (value: string) => value.toLowerCase();
 
@@ -81,13 +82,28 @@ describe("PGA Tour stats fallback", () => {
   });
 });
 
-describe("getPgaTourBreak", () => {
-  const next = { name: "The American Express", startDate: "2027-01-21", endDate: "2027-01-24" };
+describe("field not set yet", () => {
+  const next = { id: "the-american-express-2027", slug: "x", name: "The American Express", startDate: "2027-01-21", endDate: "2027-01-24" };
 
-  it("reports a break only while the next event is more than a week away", () => {
-    expect(getPgaTourBreak(next, "2026-12-21")).toEqual({ nextEvent: "The American Express", startLabel: "January 21, 2027" });
-    expect(getPgaTourBreak(next, "2027-01-14")).toBeNull();
-    expect(getPgaTourBreak(next, "2027-01-22")).toBeNull();
-    expect(getPgaTourBreak(null, "2026-12-21")).toBeNull();
+  it("tells visitors about the next event until the field is ready or play starts", () => {
+    expect(getPgaFieldPending(next, false, "2026-12-21")).toEqual({ nextEvent: "The American Express", startLabel: "January 21, 2027", showWarnings: false });
+    expect(getPgaFieldPending(next, false, "2027-01-20")?.showWarnings).toBe(true);
+    expect(getPgaFieldPending(next, true, "2027-01-18")).toBeNull();
+    expect(getPgaFieldPending(next, false, "2027-01-21")).toBeNull();
+    expect(getPgaFieldPending(null, false, "2026-12-21")).toBeNull();
+  });
+
+  it("lets the sync wait for a field but fails close to the start", () => {
+    expect(canFieldBePending("2027-01-21", "2026-12-21")).toBe(true);
+    expect(canFieldBePending("2027-01-21", "2027-01-18")).toBe(true);
+    expect(canFieldBePending("2027-01-21", "2027-01-19")).toBe(false);
+    expect(canFieldBePending("2027-01-21", "2026-12-21", { lookupFailed: true })).toBe(true);
+    expect(canFieldBePending("2027-01-21", "2027-01-18", { lookupFailed: true })).toBe(false);
+  });
+
+  it("publishes a placeholder the sync guard accepts for the scheduled event", () => {
+    const pending = buildPendingField(next);
+    expect(pending).toMatchObject({ fieldPending: true, validated: false, players: [], tournament: "The American Express" });
+    expect(checkFieldSync(publicSchedule, pending, "2026-12-21").idMatch).toBe(true);
   });
 });
