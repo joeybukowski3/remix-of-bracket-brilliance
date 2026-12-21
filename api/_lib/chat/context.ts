@@ -40,6 +40,11 @@ async function load(file: { url: string; disk: string }, origin: string | null):
   }
 }
 
+/** The injury report, which also carries this week's fantasy availability. */
+export function loadInjuries(origin: string | null): Promise<Raw | null> {
+  return load(FILES.injuries, origin);
+}
+
 const num = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n);
 const fmt = (n: unknown, d = 2) => (num(n) ? n.toFixed(d) : "n/a");
 const rk = (r: unknown) => (num(r) ? `#${r}` : "#?");

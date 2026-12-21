@@ -5,7 +5,7 @@
 import { normalize, teamAliases } from "./resolve.js";
 import type { ChatData, ChatIntent, ChatMarket, ChatSport, PropStat } from "./types.js";
 
-const DEFAULT_INTENT_MODEL = "claude-haiku-5-5";
+export const DEFAULT_INTENT_MODEL = "claude-haiku-5-5";
 const INTENT_TIMEOUT_MS = 6000;
 
 const SPORT_PATTERNS: Array<[ChatSport, RegExp]> = [
@@ -30,7 +30,7 @@ function detectPropStat(text: string): PropStat | null {
   return null;
 }
 
-function detectMarket(text: string, hasPlayer: boolean): ChatMarket | null {
+export function detectMarket(text: string, hasPlayer: boolean): ChatMarket | null {
   if (hasPlayer) return "prop";
   if (/\b(prop|props)\b/.test(text)) return "prop";
   if (/\b(moneyline|money line|ml|straight up|outright)\b/.test(text)) return "moneyline";
@@ -81,6 +81,17 @@ function detectPlayer(text: string, data: ChatData, propHint: boolean): string |
   return null;
 }
 
+/** Lineup wording only: "when does the game start" is not a fantasy question. */
+export function isFantasyText(text: string): boolean {
+  return (
+    /\b(fantasy|ppr|flex|bench|lineup|sit|start sit|waivers?)\b/.test(text) ||
+    /\b(should i|do i|would you|who to|to) start\b/.test(text) ||
+    /^start .+ (or|over) .+/.test(text) ||
+    // "Should I play the over" is a bet; "should I play Lamb or Nacua" is a lineup.
+    (/\b(should i|do i|would you|who to) play\b/.test(text) && !detectMarket(text, false))
+  );
+}
+
 export function parseIntentKeywords(message: string, data: ChatData): ChatIntent {
   const text = normalize(message);
   const sport = detectSport(text);
@@ -89,9 +100,11 @@ export function parseIntentKeywords(message: string, data: ChatData): ChatIntent
   const teams = detectTeams(message, text, data);
   const market = detectMarket(text, player !== null);
   const refersToCurrentGame = /\b(this|that|the) game\b|\bhere\b|\bthis one\b/.test(text);
+  const fantasy = isFantasyText(text);
   const offTopic =
+    !fantasy &&
     !player && teams.length === 0 && !market && !refersToCurrentGame && !sport && !propStat;
-  return { sport, teams, market, player, propStat: market === "prop" ? propStat : null, refersToCurrentGame, offTopic };
+  return { sport, teams, market, player, propStat: market === "prop" ? propStat : null, refersToCurrentGame, offTopic, fantasy };
 }
 
 const INTENT_TOOL = {
@@ -106,9 +119,12 @@ const INTENT_TOOL = {
       player: { type: ["string", "null"], description: "Player name as written, if a player prop." },
       propStat: { type: ["string", "null"], enum: ["passingYards", "rushingYards", "receivingYards", "anytimeTd", null] },
       refersToCurrentGame: { type: "boolean", description: "True for 'this game', 'here', etc." },
-      offTopic: { type: "boolean", description: "True if not asking about a bet (greeting, unrelated)." },
+      offTopic: { type: "boolean", description: "True if not asking about a bet or a fantasy lineup (greeting, unrelated)." },
+      fantasy: { type: "boolean", description: "True if asking who to start, sit, flex or bench in a fantasy football lineup, or which player scores more fantasy points. False for bets and props." },
+      players: { type: "array", items: { type: "string" }, description: "If fantasy: every player named. Expand well-known nicknames (CMC = Christian McCaffrey) and fix obvious typos, but keep a bare surname as is if several players share it. Otherwise empty." },
+      startCount: { type: "integer", description: "If fantasy: how many of the players the user can start. 1 unless stated." },
     },
-    required: ["sport", "teams", "market", "player", "propStat", "refersToCurrentGame", "offTopic"],
+    required: ["sport", "teams", "market", "player", "propStat", "refersToCurrentGame", "offTopic", "fantasy", "players", "startCount"],
   },
 } as const;
 
@@ -135,6 +151,11 @@ export function coerceIntent(input: unknown): ChatIntent | null {
     propStat: pickEnum<PropStat>(o.propStat, ENUMS.propStat),
     refersToCurrentGame: o.refersToCurrentGame === true,
     offTopic: o.offTopic === true,
+    fantasy: o.fantasy === true,
+    players: Array.isArray(o.players)
+      ? o.players.filter((p): p is string => typeof p === "string" && p.trim().length > 0).map((p) => p.trim().slice(0, 60)).slice(0, 6)
+      : undefined,
+    startCount: Number.isInteger(o.startCount) && (o.startCount as number) > 0 ? (o.startCount as number) : 1,
   };
 }
 
@@ -156,7 +177,7 @@ async function extractWithModel(message: string): Promise<ChatIntent | null> {
         model: process.env.CHAT_INTENT_MODEL || DEFAULT_INTENT_MODEL,
         max_tokens: 300,
         system:
-          "You extract structured intent from a sports-betting question. Do not answer it. " +
+          "You extract structured intent from a sports-betting or fantasy-football question. Do not answer it. " +
           "Copy team and player names as the user wrote them. Leave fields null when not stated.",
         tools: [INTENT_TOOL],
         tool_choice: { type: "tool", name: INTENT_TOOL.name },
