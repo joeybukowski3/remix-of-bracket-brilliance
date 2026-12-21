@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import srcSchedule from "@/data/pga/schedule.json";
 import publicSchedule from "../../../public/data/pga/schedule.json";
 import { checkFieldSync } from "../../../scripts/check-pga-field-sync.mjs";
-import { buildPendingField, canFieldBePending, selectLocalTarget } from "../../../scripts/lib/pga-field-selection.mjs";
+import { buildPendingField, canFieldBePending, roundHistoryReferenceDate, selectLocalTarget } from "../../../scripts/lib/pga-field-selection.mjs";
 import {
   findLocalEventForSheetRow,
   selectEventsBeyondSheet,
@@ -25,6 +25,16 @@ describe("2027 schedule", () => {
       events.filter((event) => event.startDate >= "2027").map(({ id, startDate, endDate }) => ({ id, startDate, endDate }));
     expect(pick(publicSchedule)).toEqual(pick(srcSchedule));
     expect(pick(publicSchedule)).toHaveLength(35);
+  });
+});
+
+describe("round history staleness across the winter break", () => {
+  it("judges round history against the last settled event, not today's date", () => {
+    expect(roundHistoryReferenceDate(publicSchedule, "2026-12-21")).toBe("2026-12-06");
+    expect(roundHistoryReferenceDate(publicSchedule, "2027-01-18")).toBe("2026-12-06");
+    expect(roundHistoryReferenceDate(publicSchedule, "2027-01-25")).toBe("2026-12-06");
+    expect(roundHistoryReferenceDate(publicSchedule, "2027-02-01")).toBe("2027-01-24");
+    expect(roundHistoryReferenceDate([], "2027-02-01")).toBe("2027-02-01");
   });
 });
 
