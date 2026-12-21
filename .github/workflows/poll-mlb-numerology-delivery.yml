@@ -176,7 +176,8 @@ jobs:
   deliver-x:
     needs: plan
     if: needs.plan.outputs.x_should_run == 'true'
-    runs-on: ubuntu-latest
+    # ubuntu-latest moved to 26.04, which this Playwright version cannot install on.
+    runs-on: ubuntu-24.04
     concurrency:
       group: post-mlb-numerology-to-x
       cancel-in-progress: false

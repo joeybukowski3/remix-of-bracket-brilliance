@@ -52,7 +52,8 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'push' && contains(github.event.head_commit.message, '[rescue-numerology-x-post]'))
-    runs-on: ubuntu-latest
+    # ubuntu-latest moved to 26.04, which this Playwright version cannot install on.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       X_EXPECTED_USERNAME: _joeknowsball_
