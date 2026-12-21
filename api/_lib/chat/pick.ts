@@ -1,13 +1,17 @@
 // Paid pick generation for "The Sharp" (Chat Part B).
-// Primary: Claude with live web search. Hidden fallback: Grok on site data only, so a paid
-// pick never fails because one provider is down. Every call is a fresh generation.
+// Primary: Claude Opus with live web search. Hidden fallbacks, in order: a cheaper Claude model
+// (also with web search), then Grok on site data only -- Grok is skipped unless its key is set.
+// Every call is a fresh generation.
 
 import type { MemoryPick, PickResult } from "./orders.js";
 import type { FrozenRequest } from "./types.js";
 
 const DEFAULT_PICK_MODEL = "claude-opus-5-5";
+const DEFAULT_CLAUDE_FALLBACK_MODEL = "claude-sonnet-5-5";
 const DEFAULT_FALLBACK_MODEL = "grok-4-1-fast-non-reasoning";
-const CLAUDE_TIMEOUT_MS = 170_000;
+// Primary + Claude fallback must fit inside the function's 300 s limit with room to save.
+const CLAUDE_TIMEOUT_MS = 150_000;
+const CLAUDE_FALLBACK_TIMEOUT_MS = 100_000;
 const FALLBACK_TIMEOUT_MS = 60_000;
 const MAX_CONTINUATIONS = 3;
 
@@ -113,13 +117,12 @@ export function formatPickText(request: FrozenRequest, pick: PickResult): string
 
 type ContentBlock = { type: string; text?: string; [key: string]: unknown };
 
-async function callClaude(prompt: string): Promise<{ text: string; model: string }> {
+async function callClaude(prompt: string, model: string, timeoutMs: number): Promise<{ text: string; model: string }> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");
-  const model = process.env.CHAT_PICK_MODEL || DEFAULT_PICK_MODEL;
   const messages: Array<{ role: "user" | "assistant"; content: string | ContentBlock[] }> = [{ role: "user", content: prompt }];
   const collected: string[] = [];
-  const deadline = Date.now() + CLAUDE_TIMEOUT_MS;
+  const deadline = Date.now() + timeoutMs;
 
   for (let turn = 0; turn <= MAX_CONTINUATIONS; turn += 1) {
     const response = await fetch("https://api.anthropic.com/v1/messages", {
@@ -157,9 +160,12 @@ async function callClaude(prompt: string): Promise<{ text: string; model: string
   throw new Error("Claude did not finish after continuations");
 }
 
-async function callFallback(prompt: string): Promise<{ text: string; model: string }> {
-  const apiKey = process.env.GROK_API_KEY || process.env.XAI_API_KEY;
-  if (!apiKey) throw new Error("GROK_API_KEY/XAI_API_KEY is not set");
+function grokKey(): string {
+  return process.env.GROK_API_KEY || process.env.XAI_API_KEY || "";
+}
+
+async function callGrok(prompt: string): Promise<{ text: string; model: string }> {
+  const apiKey = grokKey();
   const model = process.env.CHAT_FALLBACK_MODEL || DEFAULT_FALLBACK_MODEL;
   const response = await fetch("https://api.x.ai/v1/chat/completions", {
     method: "POST",
@@ -182,10 +188,24 @@ async function callFallback(prompt: string): Promise<{ text: string; model: stri
 
 export type GeneratedPick = { pick: PickResult; model: string; errors: string[] };
 
-/** Claude first, then the hidden fallback. Throws only if every provider fails. */
+type ProviderCall = (prompt: string) => Promise<{ text: string; model: string }>;
+
+/** Provider order: Claude primary, cheaper Claude fallback, then Grok only when its key is set. */
+export function pickProviders(): Array<{ name: string; call: ProviderCall }> {
+  const primary = process.env.CHAT_PICK_MODEL || DEFAULT_PICK_MODEL;
+  const fallback = process.env.CHAT_CLAUDE_FALLBACK_MODEL || DEFAULT_CLAUDE_FALLBACK_MODEL;
+  const providers: Array<{ name: string; call: ProviderCall }> = [
+    { name: primary, call: (p) => callClaude(p, primary, CLAUDE_TIMEOUT_MS) },
+  ];
+  if (fallback !== primary) providers.push({ name: fallback, call: (p) => callClaude(p, fallback, CLAUDE_FALLBACK_TIMEOUT_MS) });
+  if (grokKey()) providers.push({ name: "grok", call: callGrok });
+  return providers;
+}
+
+/** Tries each provider in order. Throws only if every provider fails. */
 export async function generatePick(prompt: string): Promise<GeneratedPick> {
   const errors: string[] = [];
-  for (const call of [callClaude, callFallback]) {
+  for (const { call } of pickProviders()) {
     try {
       const { text, model } = await call(prompt);
       const pick = parsePick(text);

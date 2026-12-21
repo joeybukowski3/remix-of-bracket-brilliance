@@ -112,3 +112,17 @@ describe("pick prompt and parsing", () => {
     expect(withMemory).toContain("Rams -3 (medium confidence");
   });
 });
+
+describe("pick providers", () => {
+  it("uses Claude then a cheaper Claude, and skips Grok when no xAI key is set", async () => {
+    const { pickProviders } = await import("./pick");
+    const saved = { g: process.env.GROK_API_KEY, x: process.env.XAI_API_KEY };
+    delete process.env.GROK_API_KEY;
+    delete process.env.XAI_API_KEY;
+    expect(pickProviders().map((p) => p.name)).toEqual(["claude-opus-5-5", "claude-sonnet-5-5"]);
+    process.env.XAI_API_KEY = "test";
+    expect(pickProviders().map((p) => p.name)).toEqual(["claude-opus-5-5", "claude-sonnet-5-5", "grok"]);
+    if (saved.g === undefined) delete process.env.GROK_API_KEY; else process.env.GROK_API_KEY = saved.g;
+    if (saved.x === undefined) delete process.env.XAI_API_KEY; else process.env.XAI_API_KEY = saved.x;
+  });
+});
