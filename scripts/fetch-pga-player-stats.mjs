@@ -119,6 +119,13 @@ function statValueFor(row, fieldNames) {
   return null;
 }
 
+/** Rounds behind a player's strokes-gained average, or null when the feed omits it. */
+export function readMeasuredRounds(row) {
+  const stat = row.stats?.find((entry) => /measured rounds/i.test(entry.statName ?? ""));
+  const rounds = stat ? Number(String(stat.statValue).replace(/,/g, "")) : NaN;
+  return Number.isFinite(rounds) ? rounds : null;
+}
+
 async function main() {
   console.log(`[pga-player-stats] Fetching ${STAT_MAP.length} stat categories for season ${SEASON}...`);
   console.log(`[pga-player-stats] Using API key: ${API_KEY.slice(0, 10)}...`);
@@ -157,6 +164,7 @@ async function main() {
       const raw = statValueFor(row, fields);
       const value = raw != null ? transform(raw) : null;
       player[outputKey] = Number.isFinite(value) ? value : null;
+      if (outputKey === "sgTotal") player.measuredRounds = readMeasuredRounds(row);
     }
 
     await new Promise((resolve) => setTimeout(resolve, 150));
