@@ -33,6 +33,8 @@ export default defineConfig({
       "scripts/lib/pga-best-bets-schema.test.mjs",
       "api/_lib/mlb-refresh-backup.test.ts",
       "api/_lib/odds-current.test.ts",
+      // On-site betting-analyst chat (Part A): intent parsing, deterministic resolution, rate limit.
+      "api/_lib/chat/*.test.ts",
       // Public hosted NBA board (docs/nba-hosted-props.md): containment, caching, no provider access.
       "api/_lib/nbaBoard/*.test.ts",
       "scripts/lib/nba-blob-state.test.ts",

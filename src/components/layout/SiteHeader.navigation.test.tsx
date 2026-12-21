@@ -3,7 +3,8 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import SiteHeader from "./SiteHeader";
 
-const EXPECTED_ITEMS = ["Home", "MLB", "College Football", "NFL", "Fantasy", "NBA", "PGA", "Support the Site"];
+const EXPECTED_ITEMS = ["Home", "NFL", "MLB", "PGA", "Fantasy", "Support the Site"];
+const HIDDEN_ITEMS = ["College Football", "NBA"];
 
 function renderHeader(path = "/pga") {
   return render(
@@ -44,6 +45,14 @@ describe("SiteHeader navigation", () => {
 
     EXPECTED_ITEMS.forEach((label) => {
       expect(within(container).getAllByRole("link", { name: label }).length).toBeGreaterThan(0);
+    });
+  });
+
+  it("hides College Football and NBA from the navigation", () => {
+    const { container } = renderHeader();
+
+    HIDDEN_ITEMS.forEach((label) => {
+      expect(within(container).queryByRole("link", { name: label })).not.toBeInTheDocument();
     });
   });
 

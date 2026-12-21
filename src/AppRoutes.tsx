@@ -19,6 +19,7 @@ import Bracket from "./pages/Bracket";
 import BettingEdge from "./pages/BettingEdge";
 import Donate from "./pages/Donate";
 import Support from "./pages/Support";
+import RefundPolicy from "./pages/RefundPolicy";
 import NflPickOfTheWeek from "./pages/NflPickOfTheWeek";
 import ResearchStudies from "./pages/ResearchStudies";
 import TeamPage from "./pages/TeamPage";
@@ -95,7 +96,6 @@ import {
 
 const NflV03Review = lazy(() => import("./pages/NflV03Review"));
 const WalterResearch = lazy(() => import("./pages/WalterResearch"));
-const SixteenZeroPage = lazy(() => import("./features/sixteen-zero/SixteenZeroPage"));
 const StevePoolDashboard = lazy(() => import("./pages/StevePoolDashboard"));
 const NbaPlayerProps = lazy(() => import("./pages/NbaPlayerProps"));
 
@@ -158,17 +158,10 @@ export default function AppRoutes() {
           <Route path={NCAA_BRACKET_PATH} element={<Bracket />} />
           <Route path="/donate" element={<Donate />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/refund-policy" element={<RefundPolicy />} />
           <Route path="/nfl/pick-of-the-week" element={<NflPickOfTheWeek />} />
           <Route path="/research-studies" element={<ResearchStudies />} />
           <Route path="/research-studies/:studySlug" element={<ResearchStudies />} />
-          <Route
-            path="/16-0/*"
-            element={
-              <Suspense fallback={<div className="min-h-screen bg-slate-950 p-6 text-sm text-slate-300">Loading 16-0…</div>}>
-                <SixteenZeroPage />
-              </Suspense>
-            }
-          />
           <Route path="/nfl" element={<NflPlatformLayout />}>
             <Route index element={<NFL />} />
             <Route path="power-ratings" element={<NFLPowerRatings />} />

@@ -55,14 +55,6 @@ export const NFL_SECTION_NAV_CATEGORIES: NflSectionNavCategory[] = [
         match: "prefix",
         status: "new",
       },
-      {
-        to: "/16-0",
-        label: "16-0 Draft Game",
-        shortLabel: "16-0 Draft",
-        description: "Draft a 17-player fantasy roster and simulate the season. Can you go 16-0?",
-        icon: "🎮",
-        match: "prefix",
-      },
     ],
   },
   {

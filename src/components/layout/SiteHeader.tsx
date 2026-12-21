@@ -1,17 +1,23 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-const navItems = [
+// Sports hidden from primary navigation while the site focuses on NFL, MLB and PGA.
+// Their routes stay live (SEO, direct links). Remove a label here to show it again.
+const HIDDEN_NAV_LABELS = new Set(["College Football", "NBA"]);
+
+const allNavItems = [
   { to: "/", label: "Home" },
-  { to: "/mlb", label: "MLB" },
-  { to: "/college-football", label: "College Football" },
   { to: "/nfl", label: "NFL" },
-  { to: "/fantasy-football", label: "Fantasy" },
-  { to: "/nba", label: "NBA" },
+  { to: "/mlb", label: "MLB" },
   { to: "/pga", label: "PGA" },
+  { to: "/fantasy-football", label: "Fantasy" },
+  { to: "/college-football", label: "College Football" },
+  { to: "/nba", label: "NBA" },
   { to: "/research-studies", label: "Research Studies" },
   { to: "/support", label: "Support the Site" },
 ];
+
+const navItems = allNavItems.filter((item) => !HIDDEN_NAV_LABELS.has(item.label));
 
 function isActive(pathname: string, item: { to: string | null; label: string }) {
   if (item.label === "Home") return pathname === "/";

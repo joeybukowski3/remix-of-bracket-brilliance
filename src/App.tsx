@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import AppRoutes from "./AppRoutes";
+import ChatWidget from "@/components/chat/ChatWidget";
 import { routerBase } from "@/lib/routerBase";
 
 const queryClient = new QueryClient();
@@ -15,6 +16,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter basename={routerBase}>
         <AppRoutes />
+        <ChatWidget />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
