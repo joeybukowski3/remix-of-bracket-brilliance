@@ -21,6 +21,7 @@
  * Attribution: nflverse; snap counts originate with Pro-Football-Reference.
  */
 
+import type { FantasyAvailability } from "@/lib/fantasy/playerAvailability";
 import type {
   NflGameStatus,
   NflInjuryEntry,
@@ -85,6 +86,8 @@ export type InjuriesArtifact = {
   };
   relevance: { rule: string; reserveMinSnapPct: number };
   teams: Record<string, ArtifactInjuryTeam>;
+  /** Absent on artifacts published before 2026-12-21. See @/lib/fantasy/playerAvailability. */
+  fantasyAvailability?: FantasyAvailability;
   provenance: unknown;
 };
 

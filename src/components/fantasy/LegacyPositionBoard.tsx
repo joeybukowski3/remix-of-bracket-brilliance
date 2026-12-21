@@ -59,7 +59,9 @@ const METRIC_LABELS: Record<FantasyPosition, readonly [string, string, string]> 
 };
 
 
-export default function PositionBoard({ position, query, mobileGroup }: { position: FantasyPosition; query: string; mobileGroup: MobileGroup }) {
+const NO_HIDDEN_RANKS: ReadonlySet<number> = new Set();
+
+export default function PositionBoard({ position, query, mobileGroup, hiddenRanks = NO_HIDDEN_RANKS }: { position: FantasyPosition; query: string; mobileGroup: MobileGroup; hiddenRanks?: ReadonlySet<number> }) {
   const isCompact = useIsCompactLayout("(max-width: 767px)");
   const board = FANTASY_POSITION_RESEARCH_BOARDS[position];
   const allJkbRows = useMemo(
@@ -68,9 +70,9 @@ export default function PositionBoard({ position, query, mobileGroup }: { positi
   );
   const thresholds = useMemo(() => buildThresholds(allJkbRows), [allJkbRows]);
   const tierGroups = board.tierGroups
-    .map((group) => ({ ...group, rows: group.rows.filter((row) => matchesQuery(row.player, row.team, query)) }))
+    .map((group) => ({ ...group, rows: group.rows.filter((row) => !hiddenRanks.has(row.jkb?.overallRank ?? -1) && matchesQuery(row.player, row.team, query)) }))
     .filter((group) => group.rows.length > 0);
-  const outsideRows = board.outsideDraftPool.filter((row) => matchesQuery(row.player, row.team, query));
+  const outsideRows = board.outsideDraftPool.filter((row) => !hiddenRanks.has(row.jkb?.overallRank ?? -1) && matchesQuery(row.player, row.team, query));
   const visibleCount = tierGroups.reduce((total, group) => total + group.rows.length, 0) + outsideRows.length;
   const baseline = board.tierGroups[0]?.rows[0]?.par?.replacementPpg;
   const hasVegas = position === "QB" || position === "RB";

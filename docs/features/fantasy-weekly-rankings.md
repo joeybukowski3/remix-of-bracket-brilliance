@@ -76,7 +76,16 @@ Guarantees (verified in code and
   missing, and never substitutes another week".
 - **No ROS fallback.** The page never falls back to the Rest-of-Season board or
   to PAR when the weekly artifact is missing.
-- **No consumer-side re-ranking / recomputation.** This remains current: the
+- **Unavailable players are hidden.** `useWeeklyFantasyProjectionArtifact`
+  drops players who are out this week, on reserve, off the roster or backup QBs
+  (`src/lib/fantasy/playerAvailability.ts`, fed by `fantasyAvailability` in
+  `matchup-injuries.json`) and closes the gaps in `positionRank`. Projections
+  and relative order are untouched, past weeks are shown as published, and
+  nobody is hidden when the data is missing. The DFS analyzer reads the
+  unfiltered `artifact` because it has its own eligibility rules. The ROS board
+  hides the same players but keeps its original rank numbers, and does not hide
+  one-week absences.
+- **No consumer-side re-ranking / recomputation.** Apart from the above, the
   table renders the artifact's `positionRank` order; user column sorting is a
   view-only re-sort of the displayed rows and does not change the stored
   ranking authority or the projected-points values (test: "sorts research by

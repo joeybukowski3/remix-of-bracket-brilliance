@@ -89,6 +89,7 @@ export default function FantasyWeeklyRankings() {
               <span>Full PPR</span>
               <span>JKB Projection</span>
               <span>As of {formatAsOf(weekly.freshness.inputAsOf)}</span>
+              {weekly.hiddenCount ? <span>{weekly.hiddenCount} injured, unrostered or backup-QB players hidden</span> : null}
             </section>
 
             <WeeklyStatsGlossary />

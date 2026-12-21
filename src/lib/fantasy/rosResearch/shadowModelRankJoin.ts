@@ -81,6 +81,8 @@ const ARTIFACT = shadowRosProjectionsArtifact as ShadowArtifact;
 
 /** Model provenance and rank surfaced to the live board for one player. */
 export type ShadowModelRankRow = {
+  /** `gsis:<id>` canonical identity. */
+  playerId: string;
   /** Overall Model Rank under the applied R2 policy, or null when withheld. */
   modelRank: number | null;
   /** Model rank within position under the applied R2 policy, or null when withheld. */
@@ -103,6 +105,7 @@ export type ShadowModelRankRow = {
 function toModelRankRow(entry: ShadowArtifactPlayer): ShadowModelRankRow {
   const f2 = entry.refinedCandidates.find((candidate) => candidate.candidate === "F2");
   return {
+    playerId: entry.canonicalPlayerId,
     modelRank: entry.rankEligible ? entry.shadowModelRank : null,
     modelPositionRank: entry.rankEligible ? entry.shadowPositionRank : null,
     modelProjectedPpg: f2?.projectedPpg ?? null,

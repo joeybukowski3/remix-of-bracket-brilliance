@@ -54,6 +54,8 @@ const TIER_DISPLAYS: ReadonlyArray<{ value: TierDisplay; label: string }> = [
 /** Below Tailwind's `md`, the board renders as two-line cards instead of a grid. */
 const MOBILE_QUERY = "(max-width: 767px)";
 
+const NO_HIDDEN_RANKS: ReadonlySet<number> = new Set();
+
 /**
  * PAR-first research board, shared by every PAR position. PAR/G is the headline
  * column and drives row order; every other column is secondary context.
@@ -65,9 +67,11 @@ const MOBILE_QUERY = "(max-width: 767px)";
 export default function PositionParBoard({
   position,
   query,
+  hiddenRanks = NO_HIDDEN_RANKS,
 }: {
   position: FantasyPosition;
   query: string;
+  hiddenRanks?: ReadonlySet<number>;
 }) {
   const config = POSITION_BOARD_CONFIGS[position];
   const [tierDisplay, setTierDisplay] = useState<TierDisplay>("compact");
@@ -76,8 +80,8 @@ export default function PositionParBoard({
   const outside = useMemo(() => getOutsideRows(position), [position]);
   const scales = useMemo(() => buildScales(tiered), [tiered]);
 
-  const tieredRows = useMemo(() => filterRows(tiered, query), [tiered, query]);
-  const outsideRows = useMemo(() => filterRows(outside, query), [outside, query]);
+  const tieredRows = useMemo(() => filterRows(tiered, query).filter((entry) => !hiddenRanks.has(entry.row.jkb?.overallRank ?? -1)), [tiered, query, hiddenRanks]);
+  const outsideRows = useMemo(() => filterRows(outside, query).filter((entry) => !hiddenRanks.has(entry.row.jkb?.overallRank ?? -1)), [outside, query, hiddenRanks]);
   const visibleCount = tieredRows.length + outsideRows.length;
   const baseline = tiered[0]?.row.par?.replacementPpg;
   const headingId = `${position.toLowerCase()}-board-heading`;
