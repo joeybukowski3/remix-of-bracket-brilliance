@@ -56,7 +56,7 @@ export default function PgaScheduleSidebarCard({
   return (
     <section className="overflow-hidden rounded-xl border bg-white shadow-sm" aria-labelledby={`${panelId}-heading`}>
       <h2 id={`${panelId}-heading`} className="bg-slate-900 px-4 py-3 text-sm font-black text-white">
-        2026 PGA Tour
+        PGA Tour
       </h2>
 
       <div id={panelId} className={`divide-y ${expanded ? "max-h-[62vh] overflow-y-auto" : ""}`}>

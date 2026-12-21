@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router-dom";
 import SiteShell from "@/components/layout/SiteShell";
 import MlbSectionSidebar, { MlbMobileMenu } from "@/components/mlb/MlbSectionSidebar";
+import MlbOffseasonNotice from "@/components/mlb/MlbOffseasonNotice";
 import { cn } from "@/lib/utils";
 
 // Routes that legitimately need more horizontal room (dense tables,
@@ -33,6 +34,7 @@ export default function MlbLayout() {
           <MlbSectionSidebar />
           <div className="min-w-0">
             <MlbMobileMenu />
+            <MlbOffseasonNotice />
             <Outlet />
           </div>
         </div>

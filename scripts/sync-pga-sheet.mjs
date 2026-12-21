@@ -3,6 +3,11 @@ import { readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  findLocalEventForSheetRow,
+  selectEventsBeyondSheet,
+  shouldKeepExistingStats,
+} from "./lib/pga-sheet-carryover.mjs";
 
 const REQUIRED_COLUMNS = [
   { key: "rank", label: "Rank" },
@@ -488,13 +493,17 @@ function toSlug(value) {
   return normalizeEventKey(value).replace(/\s+/g, "-");
 }
 
-function buildLocalScheduleLookup() {
+function readLocalSchedule() {
   const localSchedulePath = path.resolve(repoRoot, "src/data/pga/schedule.json");
-  const localSchedule = JSON.parse(readFileSync(localSchedulePath, "utf8"));
+  return JSON.parse(readFileSync(localSchedulePath, "utf8"));
+}
 
-  return new Map(
-    localSchedule.map((entry) => [normalizeEventKey(entry.name), entry]),
-  );
+function readExistingStatsMeta() {
+  try {
+    return JSON.parse(readFileSync(path.resolve(repoRoot, "public/data/pga/player-stats-meta.json"), "utf8"));
+  } catch {
+    return null;
+  }
 }
 
 function parseScheduleRows(rows) {
@@ -504,7 +513,7 @@ function parseScheduleRows(rows) {
 
   const headers = rows[0].map((cell) => String(cell ?? "").trim());
   const headerIndex = Object.fromEntries(headers.map((header, index) => [header, index]));
-  const localScheduleLookup = buildLocalScheduleLookup();
+  const localSchedule = readLocalSchedule();
 
   const scheduleRows = rows
     .slice(1)
@@ -522,8 +531,8 @@ function parseScheduleRows(rows) {
     .filter((row) => row.tour.includes("pga") || row.tour === "major")
     .sort((left, right) => left.startDate.localeCompare(right.startDate));
 
-  return scheduleRows.map((row) => {
-    const localEntry = localScheduleLookup.get(normalizeEventKey(row.eventName)) ?? null;
+  const sheetEvents = scheduleRows.map((row) => {
+    const localEntry = findLocalEventForSheetRow(localSchedule, row, normalizeEventKey);
     const eventType = localEntry?.eventType ?? deriveEventType(row);
 
     return {
@@ -545,6 +554,30 @@ function parseScheduleRows(rows) {
       sourceCountry: row.country,
     };
   });
+
+  // Keep next season's events the sheet does not list yet, so the site can
+  // roll over in January without anyone editing the sheet first.
+  const today = getTodayDate();
+  const laterEvents = selectEventsBeyondSheet(localSchedule, scheduleRows).map((event) => ({
+    id: event.id,
+    slug: event.slug,
+    name: event.name,
+    shortName: event.shortName,
+    courseName: event.courseName,
+    location: event.location,
+    startDate: event.startDate,
+    endDate: event.endDate,
+    dateLabel: formatScheduleDateLabel(event.startDate, event.endDate),
+    eventType: event.eventType,
+    category: mapEventTypeToCategory(event.eventType),
+    status: event.endDate < today ? "complete" : event.startDate <= today ? "active" : "upcoming",
+    winner: "",
+    dataFile: event.dataFile ?? "",
+    sourceTour: "pga",
+    sourceCountry: "",
+  }));
+
+  return [...sheetEvents, ...laterEvents];
 }
 
 function deriveEventType(row) {
@@ -1280,17 +1313,24 @@ async function main() {
     return writeJsonFile(section.outputPath, payload);
   });
 
+  const keepExistingStats = shouldKeepExistingStats(readExistingStatsMeta(), playerStatsExportDate);
+  if (keepExistingStats) {
+    console.log(`Keeping newer PGA Tour API player stats (sheet export is ${playerStatsExportDate ?? "undated"}).`);
+  }
+
   await Promise.all([
     ...sectionWritePromises,
     writeJsonFile("public/data/pga/schedule.json", scheduleRows),
     writeJsonFile("public/data/pga/course-weights.json", courseWeightsFeed),
-    writeJsonFile("public/data/pga/player-stats-raw.json", playerStatsFeed),
-    writeJsonFile("public/data/pga/player-stats-meta.json", {
-      exportDate: playerStatsExportDate,
-      syncedAt: new Date().toISOString(),
-      playerCount: playerStatsFeed.length,
-      source: "google-sheet",
-    }),
+    ...(keepExistingStats ? [] : [
+      writeJsonFile("public/data/pga/player-stats-raw.json", playerStatsFeed),
+      writeJsonFile("public/data/pga/player-stats-meta.json", {
+        exportDate: playerStatsExportDate,
+        syncedAt: new Date().toISOString(),
+        playerCount: playerStatsFeed.length,
+        source: "google-sheet",
+      }),
+    ]),
   ]);
 
   for (const section of parsedSections) {

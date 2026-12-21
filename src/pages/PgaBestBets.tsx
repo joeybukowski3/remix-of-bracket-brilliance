@@ -7,6 +7,8 @@ import { usePageSeo } from "@/hooks/usePageSeo";
 import { getSeoMeta } from "@/lib/seo";
 import { getPgaScheduleSelection } from "@/lib/pga/pgaSchedule";
 import { assessPgaFreshness } from "@/lib/pga/pgaFreshness";
+import { getPgaTourBreak } from "@/lib/pga/pgaTourBreak";
+import PgaTourBreakNotice from "@/components/pga/PgaTourBreakNotice";
 import { ACTIVE_PGA_MODEL_TOURNAMENT } from "@/lib/pga/tournaments";
 import { buildBreadcrumbSchema } from "@/lib/seo/pgaSeo";
 import { PGA_MARKET_LABELS, marketOddsFor } from "@/lib/pga/marketOdds";
@@ -443,6 +445,7 @@ export default function PgaBestBets() {
   usePageSeo(getSeoMeta("pga-best-bets"));
   const scheduleSelection = getPgaScheduleSelection();
   const scheduleTournament = scheduleSelection.currentUpcoming;
+  const tourBreak = getPgaTourBreak(scheduleTournament, scheduleSelection.referenceDate);
   const [data, setData] = useState<BestBetsPayload | null>(null);
   // Title falls back to the schedule, then to the artifact -- never to a
   // legacy featured tournament, which previously could title this page
@@ -576,6 +579,10 @@ export default function PgaBestBets() {
             <div className="rounded-xl border border-gray-200 bg-white px-4 py-8 text-sm text-gray-500 shadow-sm">
               Loading best bets analysis...
             </div>
+          ) : !hasCurrentCard && tourBreak ? (
+            <PgaTourBreakNotice tourBreak={tourBreak}>
+              The next best bets card will be posted that week.
+            </PgaTourBreakNotice>
           ) : !hasCurrentCard ? (
             <>
               <PgaFreshnessStatusPanel

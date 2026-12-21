@@ -271,7 +271,7 @@ function ScheduleSidebar({ schedule, current }: { schedule: PgaScheduleFeedEntry
         {/* Header */}
         <div className="bg-slate-900 px-4 py-3">
           <div className="text-[10px] font-black uppercase tracking-widest text-emerald-400">Schedule</div>
-          <div className="text-sm font-bold text-white mt-0.5">2026 PGA Tour</div>
+          <div className="text-sm font-bold text-white mt-0.5">PGA Tour</div>
         </div>
 
         <div className="max-h-[72vh] overflow-y-auto text-sm">

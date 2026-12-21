@@ -15,6 +15,8 @@ import {
 import { usePgaPlayerHistory } from "@/hooks/usePgaPlayerHistory";
 import { usePgaCurrentField } from "@/hooks/usePgaCurrentField";
 import { assessPgaFreshness } from "@/lib/pga/pgaFreshness";
+import { getPgaTourBreak } from "@/lib/pga/pgaTourBreak";
+import PgaTourBreakNotice from "@/components/pga/PgaTourBreakNotice";
 import {
   buildPgaCurrentFieldKeys,
   isPgaCurrentFieldUsable,
@@ -55,6 +57,10 @@ export default function PgaHistoryModel() {
 
   const { active, current } = useMemo(() => getCurrentAndNextEvents(schedule), [schedule]);
   const event = active ?? current;
+  const tourBreak = getPgaTourBreak(event, new Date().toISOString().slice(0, 10));
+  const statsAsOf = typeof playerStatsMeta?.exportDate === "string"
+    ? new Date(playerStatsMeta.exportDate).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })
+    : null;
   const eventSlug = event?.slug ?? "travelers-championship";
   const eventName = event?.shortName || event?.name || "Current Tournament";
   const majorType = resolveMajorType(eventName, eventSlug);
@@ -159,12 +165,18 @@ export default function PgaHistoryModel() {
         </aside>
         <main className="order-1 min-w-0 lg:order-2">
           <div className="mb-4 flex flex-wrap gap-2"><Link to="/pga/best-bets" className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Best Bets</Link><Link to="/pga/dfs" className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">DFS Upload</Link></div>
-          <PgaFreshnessStatusPanel
-            items={freshnessItems}
-            cleanTitle="PGA data status:"
-            warningTitle="PGA data freshness warning"
-            cleanMessage={`Field and player-stat metadata are within freshness checks for ${eventName}.`}
-          />
+          {tourBreak ? (
+            <PgaTourBreakNotice tourBreak={tourBreak}>
+              {`Rankings cover all tracked players until the official field is announced${statsAsOf ? `, using player stats from ${statsAsOf}` : ""}.`}
+            </PgaTourBreakNotice>
+          ) : (
+            <PgaFreshnessStatusPanel
+              items={freshnessItems}
+              cleanTitle="PGA data status:"
+              warningTitle="PGA data freshness warning"
+              cleanMessage={`Field and player-stat metadata are within freshness checks for ${eventName}.`}
+            />
+          )}
           <PgaFieldCoverageNote coverage={fieldCoverage} className="mb-3 rounded-xl border bg-white p-3 shadow-sm" />
           <div className="mb-3 flex flex-wrap items-center gap-3 rounded-xl border bg-white p-3 shadow-sm">
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search player..." className="min-w-52 flex-1 rounded-lg border px-3 py-2 text-sm" />
@@ -184,7 +196,7 @@ export default function PgaHistoryModel() {
               <span><strong>Official PGA TOUR field:</strong> {currentField.fieldCount ?? currentField.players.length} players for {currentField.tournament}{currentField.alternatesExcluded ? " · alternates excluded" : ""}</span>
               {currentField.sourceUrl ? <a href={currentField.sourceUrl} target="_blank" rel="noreferrer" className="font-black text-emerald-800 underline">View source</a> : null}
             </div>
-          ) : currentField ? (
+          ) : currentField && !tourBreak ? (
             <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
               The saved field is for <strong>{currentField.tournament}</strong>, not {eventName}. Current field filtering may be disabled or unreliable until the official PGA TOUR field sync runs.
             </div>
