@@ -140,6 +140,7 @@ async function main() {
       return;
     }
 
+    console.log(`[pga-player-stats] ${outputKey} columns: ${JSON.stringify(rows[0]?.stats)}`);
     for (const row of rows) {
       const name = row.playerName;
       if (!name) continue;
