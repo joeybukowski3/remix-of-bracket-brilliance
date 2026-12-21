@@ -2,7 +2,7 @@ import { renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { usePageSeo } from "./usePageSeo";
 
-const DEFAULT_OG_IMAGE = "https://www.joeknowsball.com/og/joeknowsball-social-preview-v2.png";
+const DEFAULT_OG_IMAGE = "https://www.joeknowsball.com/og/joeknowsball-social-preview-v3.png";
 
 function metaContent(selector: string) {
   return document.head.querySelector(selector)?.getAttribute("content") ?? null;

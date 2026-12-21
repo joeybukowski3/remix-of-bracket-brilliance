@@ -7,6 +7,12 @@
  * because dist/index.html becomes the prerendered homepage. Expectations are asserted on each generated document; a mismatch
  * fails the build rather than shipping wrong metadata.
  */
+import { buildMatchupFromGame } from "@/lib/nfl/matchups";
+import { nflMatchupPath } from "@/lib/nfl/matchupRoutes";
+import { buildNflMatchupTitle } from "@/lib/nfl/matchupPageSeo";
+import type { NflSeasonGuide } from "@/lib/nfl/guideData";
+import type { NflGameRecord } from "@/lib/nfl/standings";
+
 export type PrerenderBody =
   /** The rendered body is meaningful on its own (content from bundled data). */
   | "content"
@@ -32,6 +38,10 @@ export interface PrerenderRoute {
     /** The route's <h1>, when its body is meaningful. */
     h1?: string;
   };
+  /** Site path of a page-specific 1200x630 share image, used when the file is in the build. */
+  shareImage?: { path: string; alt: string };
+  /** A failure is logged and leaves the URL on the SPA shell instead of failing the build. */
+  optional?: boolean;
 }
 
 /**
@@ -90,6 +100,36 @@ export const PRERENDER_ROUTES: readonly PrerenderRoute[] = [
     },
   },
 ];
+
+const HOUR_MS = 3_600_000;
+
+/**
+ * Matchup pages people share now: games from two days ago to 15 days ahead.
+ * Link previews (X, iMessage, Discord) read only the served HTML, so without
+ * these files every matchup link shows the generic site title and image.
+ */
+export function nflMatchupPrerenderRoutes(games: readonly NflGameRecord[], guide: NflSeasonGuide, now: number): PrerenderRoute[] {
+  const allowListed = new Set(PRERENDER_ROUTES.map((route) => route.path));
+  const routes: PrerenderRoute[] = [];
+  for (const game of games) {
+    const kickoff = Date.parse(game.dateUtc ?? "");
+    if (game.seasonType !== "REG" || !(kickoff >= now - 48 * HOUR_MS && kickoff <= now + 15 * 24 * HOUR_MS)) continue;
+    const matchup = buildMatchupFromGame(game, guide);
+    if (!matchup) continue;
+    const path = nflMatchupPath(matchup);
+    if (allowListed.has(path)) continue;
+    const title = buildNflMatchupTitle(matchup);
+    routes.push({
+      path,
+      body: "head-only",
+      seoSeed: { kind: "nfl-season", season: game.season },
+      expect: { title, robots: INDEX_FOLLOW, jsonLdCount: 2 },
+      shareImage: { path: `/og${path}.png`, alt: title },
+      optional: true,
+    });
+  }
+  return routes;
+}
 
 /** dist-relative output file for a route: /a/b -> a/b/index.html. */
 export function outputFileForRoute(path: string): string {

@@ -38,6 +38,8 @@ import { performance } from "node:perf_hooks";
 import { createServer } from "vite";
 import type { NflSeasonData, nflSeasonDataPaths, toNflSeasonData } from "../src/hooks/useNflSeasonData";
 import type { CollectedSeo } from "../src/lib/seo/seoCollector";
+import { getNflSeasonGuide } from "../src/lib/nfl/guideData";
+import { withShareImage } from "../src/lib/seo/pageSeoHead";
 import {
   PRERENDER_MARKER_ATTR,
   injectPrerenderedDocument,
@@ -46,8 +48,9 @@ import {
   validateDocument,
   type DocumentSummary,
 } from "./lib/prerender-html";
-import { PRERENDER_ROUTES, SPA_FALLBACK_FILE, outputFileForRoute, type PrerenderRoute } from "./lib/prerender-routes";
+import { PRERENDER_ROUTES, SPA_FALLBACK_FILE, nflMatchupPrerenderRoutes, outputFileForRoute, type PrerenderRoute } from "./lib/prerender-routes";
 import { findLeakedSecretNames } from "./lib/prerender-secrets";
+import { NFL_SITEMAP_SEASON, loadNflSeasonGames } from "./lib/seo-sitemap-routes";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = resolve(ROOT, "dist");
@@ -176,7 +179,10 @@ function renderRoute(entry: EntryServer, template: string, route: PrerenderRoute
 
   const problems: string[] = [];
   if (seo.pages.length !== 1) problems.push(`expected exactly one usePageSeo declaration, found ${seo.pages.length}`);
-  const page = seo.pages[seo.pages.length - 1];
+  const declared = seo.pages[seo.pages.length - 1];
+  const image = route.shareImage;
+  const page =
+    declared && image && existsSync(resolve(DIST, `.${image.path}`)) ? withShareImage(declared, `${entry.CANONICAL_BASE}${image.path}`, image.alt) : declared;
   let doc = "";
   if (page) {
     doc = injectPrerenderedDocument({ template, headHtml: renderSeoHead(page, seo.jsonLd), bodyHtml: body.html });
@@ -202,6 +208,27 @@ function renderRoute(entry: EntryServer, template: string, route: PrerenderRoute
     writeFileSync(target, doc, "utf8");
   }
   return { route, written: problems.length === 0, file, bytes: Buffer.byteLength(doc), ms: performance.now() - started, summary, problems };
+}
+
+/** Matchup pages in the current share window; none (with a warning) when the schedule cannot be read. */
+function matchupRoutes(): PrerenderRoute[] {
+  try {
+    const guide = getNflSeasonGuide(NFL_SITEMAP_SEASON);
+    return guide ? nflMatchupPrerenderRoutes(loadNflSeasonGames(), guide, Date.now()) : [];
+  } catch (error) {
+    console.warn(`prerender: matchup share pages skipped: ${error instanceof Error ? error.message : String(error)}`);
+    return [];
+  }
+}
+
+/** Optional routes never throw: the URL falls back to the SPA shell. */
+function renderOptionalRoute(entry: EntryServer, template: string, route: PrerenderRoute): RouteReport {
+  try {
+    return renderRoute(entry, template, route);
+  } catch (error) {
+    const problem = error instanceof Error ? error.message : String(error);
+    return { route, written: false, file: outputFileForRoute(route.path), bytes: 0, ms: 0, summary: summarizeDocument(""), problems: [problem] };
+  }
 }
 
 function logReport(report: RouteReport): void {
@@ -255,8 +282,8 @@ async function main(): Promise<void> {
     const entry = (await vite.ssrLoadModule("/src/entry-server.tsx")) as EntryServer;
     importMs = performance.now() - importStarted;
     sampleMemory();
-    for (const route of PRERENDER_ROUTES) {
-      reports.push(renderRoute(entry, template, route));
+    for (const route of [...PRERENDER_ROUTES, ...matchupRoutes()]) {
+      reports.push(route.optional ? renderOptionalRoute(entry, template, route) : renderRoute(entry, template, route));
       sampleMemory();
     }
     assertNoBrowserGlobals();
@@ -275,7 +302,7 @@ async function main(): Promise<void> {
       `peak RSS ${(peakRss / 1024 / 1024).toFixed(0)} MB, network attempts ${attempts.length}`,
   );
 
-  const failures = reports.filter((r) => r.problems.length > 0);
+  const failures = reports.filter((r) => r.problems.length > 0 && !r.route.optional);
   if (attempts.length > 0) {
     for (const attempt of attempts) console.error(`prerender: blocked ${attempt.api} ${attempt.target}`);
   }
