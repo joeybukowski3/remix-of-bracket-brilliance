@@ -43,6 +43,7 @@ import {
   groupRelevantByTeam,
   summarizeTeam,
 } from "./lib/nfl-injury-join.mjs";
+import { buildFantasyAvailability } from "./lib/nfl-fantasy-availability.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE_ROOT = join(ROOT, "data", "nfl", "nflverse");
@@ -67,6 +68,7 @@ const CACHE_DIRS = {
   weeklyRosters: "weekly-rosters",
   snapCounts: "snap-counts",
   players: "players",
+  depthCharts: "depth-charts",
 };
 
 /** Season-scoped sources. players.csv is league-wide (season: null). */
@@ -77,6 +79,7 @@ const REQUIRED_HEADERS = {
   weeklyRosters: ["season", "week", "game_type", "team", "gsis_id", "pfr_id", "status"],
   snapCounts: ["game_id", "season", "game_type", "week", "pfr_player_id", "offense_snaps", "offense_pct", "defense_snaps", "defense_pct"],
   players: ["gsis_id", "pfr_id", "espn_id", "display_name", "position"],
+  depthCharts: ["dt", "team", "gsis_id", "pos_abb", "pos_rank"],
 };
 
 function parseArgs(argv) {
@@ -261,6 +264,12 @@ function buildSeason(season, week, teamAbbrMap) {
     season,
     week: targetWeek,
     teams,
+    fantasyAvailability: buildFantasyAvailability({
+      rosterRows: rosters.rows,
+      injuryRows: injuries.rows,
+      depthRows: loadCachedSource("depthCharts", season)?.rows ?? null,
+      week: targetWeek,
+    }),
     stats: {
       injuryRowsParsed: injuries.rows.length,
       injuryRowsSkipped: injuries.skipped,
@@ -353,6 +362,9 @@ function main() {
     },
 
     teams: built.teams,
+
+    /** Every rostered QB/RB/WR/TE; see scripts/lib/nfl-fantasy-availability.mjs. */
+    fantasyAvailability: built.fantasyAvailability,
 
     provenance: {
       retrievedAt: new Date().toISOString(),

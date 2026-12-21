@@ -8,6 +8,8 @@ import { MatchupOpponentCell, PositionRankBadge } from "@/components/fantasy/Par
 import { getPositionTone, POSITION_TONES, POSITION_TONE_NAMES, type PositionTone } from "@/lib/fantasy/positionTone";
 import { getOverallRowContext } from "@/lib/fantasy/overallRowContext";
 import { formatAdp, formatRank, formatSigned } from "@/lib/fantasy/formatBoardValue";
+import { useNflMatchupInjuries } from "@/hooks/useNflMatchupInjuries";
+import { isFantasyUnavailable, readFantasyAvailability } from "@/lib/fantasy/playerAvailability";
 import { NflFilterChips } from "@/components/nfl/ui/NflFilterBar";
 import {
   DENSE_TABLE_HEAD_ROW,
@@ -53,10 +55,24 @@ export default function FantasyParBoard() {
   const [variant, setVariant] = useState<BoardVariant>("par");
   const deferredQuery = useDeferredValue(query.trim().toLowerCase());
 
+  const { artifact: injuries } = useNflMatchupInjuries();
+  /** Overall ranks of players who are on reserve, off the roster or backup QBs right now. */
+  const hiddenRanks = useMemo<ReadonlySet<number>>(() => {
+    const availability = readFantasyAvailability(injuries);
+    return new Set(FANTASY_RANKINGS.rows
+      .filter((row) => isFantasyUnavailable(availability, getShadowModelRankRow(row.overallRank)?.playerId, null))
+      .map((row) => row.overallRank));
+  }, [injuries]);
+
   const positionCounts = useMemo(
-    () => Object.fromEntries(PAR_POSITIONS.map((item) => [item, FANTASY_POSITION_RESEARCH_BOARDS[item].jkbRowCount])),
-    [],
+    () => Object.fromEntries(PAR_POSITIONS.map((item) => [
+      item,
+      FANTASY_POSITION_RESEARCH_BOARDS[item].jkbRowCount -
+        FANTASY_RANKINGS.rows.filter((row) => row.position === item && hiddenRanks.has(row.overallRank)).length,
+    ])),
+    [hiddenRanks],
   ) as Record<FantasyPosition, number>;
+  const listedCount = FANTASY_RANKINGS.rows.length - hiddenRanks.size;
 
   return (
     <section aria-labelledby="fantasy-board-title" className={FANTASY_TABLE_SHELL}>
@@ -69,7 +85,7 @@ export default function FantasyParBoard() {
             </p>
           </div>
           <div className="flex flex-col items-end gap-1">
-            <span className="text-xs font-semibold tabular-nums text-slate-200">{FANTASY_RANKINGS.rows.length} JKB-ranked players</span>
+            <span className="text-xs font-semibold tabular-nums text-slate-200">{listedCount} JKB-ranked players</span>
             <Link
               to="/fantasy-football/draft-preview"
               className="text-xs font-semibold text-sky-300 underline hover:text-sky-200"
@@ -96,7 +112,7 @@ export default function FantasyParBoard() {
             value={position}
             onChange={setPosition}
             className="[&>button]:min-h-11 lg:[&>button]:min-h-0"
-            formatOption={(item) => item === "ALL" ? `Overall ${FANTASY_RANKINGS.rows.length}` : `${item} ${positionCounts[item]}`}
+            formatOption={(item) => item === "ALL" ? `Overall ${listedCount}` : `${item} ${positionCounts[item]}`}
           />
           <div className="relative w-full lg:max-w-xs">
             <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -110,18 +126,23 @@ export default function FantasyParBoard() {
             />
           </div>
         </div>
+        {hiddenRanks.size > 0 && (
+          <p className="mt-2 text-[11px] leading-4 text-slate-600">
+            {hiddenRanks.size} players are hidden because they are on injured reserve, off an NFL roster or a backup QB. Everyone else keeps their original rank and preseason projection.
+          </p>
+        )}
         {position === "ALL" && <PositionLegend />}
         {position !== "ALL" && (
           <BoardVariantToggle variant={variant} onChange={setVariant} />
         )}
       </div>
 
-      {position === "ALL" && <OverallBoard query={deferredQuery} />}
+      {position === "ALL" && <OverallBoard query={deferredQuery} hiddenRanks={hiddenRanks} />}
       {position !== "ALL" && variant === "par" && (
-        <PositionParBoard position={position} query={deferredQuery} />
+        <PositionParBoard position={position} query={deferredQuery} hiddenRanks={hiddenRanks} />
       )}
       {position !== "ALL" && variant === "legacy" && (
-        <LegacyPositionBoard position={position} query={deferredQuery} mobileGroup="Metrics" />
+        <LegacyPositionBoard position={position} query={deferredQuery} mobileGroup="Metrics" hiddenRanks={hiddenRanks} />
       )}
     </section>
   );
@@ -212,11 +233,11 @@ function PositionLegend() {
  * Presentation-only sort toggle for the Model Rk column. Never mutates
  * `FANTASY_RANKINGS`; default (`false`) keeps the board in JKB RANK order.
  */
-function OverallBoard({ query }: { query: string }) {
+function OverallBoard({ query, hiddenRanks }: { query: string; hiddenRanks: ReadonlySet<number> }) {
   const [modelRankSortActive, setModelRankSortActive] = useState(false);
   const baseRows = useMemo(
-    () => FANTASY_RANKINGS.rows.filter((row) => matchesQuery(row.player, row.team, query)),
-    [query],
+    () => FANTASY_RANKINGS.rows.filter((row) => !hiddenRanks.has(row.overallRank) && matchesQuery(row.player, row.team, query)),
+    [query, hiddenRanks],
   );
   const rows = useMemo(() => {
     if (!modelRankSortActive) return baseRows;
