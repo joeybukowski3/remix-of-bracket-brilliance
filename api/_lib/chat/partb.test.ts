@@ -97,9 +97,9 @@ describe("pick prompt and parsing", () => {
 
   it("includes the frozen request, and the memory note only when there is memory", () => {
     const now = new Date("2026-12-19T15:00:00Z");
-    const plain = buildPickPrompt(request, "JKB model spread: LAR -4.1", [], now);
+    const plain = buildPickPrompt(request, "DAL OFFENSE vs LAR DEFENSE", [], now);
     expect(plain).toContain("Spread: Rams -3.5");
-    expect(plain).toContain("JKB model spread");
+    expect(plain).toContain("DAL OFFENSE vs LAR DEFENSE");
     expect(plain).not.toContain("INTERNAL CONSISTENCY NOTE");
 
     const withMemory = buildPickPrompt(
@@ -124,5 +124,44 @@ describe("pick providers", () => {
     expect(pickProviders().map((p) => p.name)).toEqual(["claude-opus-5-5", "claude-sonnet-5-5", "grok"]);
     if (saved.g === undefined) delete process.env.GROK_API_KEY; else process.env.GROK_API_KEY = saved.g;
     if (saved.x === undefined) delete process.env.XAI_API_KEY; else process.env.XAI_API_KEY = saved.x;
+  });
+});
+
+describe("deeper matchup analysis", () => {
+  it("builds unit-vs-unit matchups from site data and never includes the JKB projection", async () => {
+    const { buildSiteContext } = await import("./context");
+    const text = await buildSiteContext({ ...request, gameId: "2026_15_NE_KC" }, "kc", "ne", null);
+    expect(text).toContain("NE OFFENSE vs KC DEFENSE");
+    expect(text).toContain("KC OFFENSE vs NE DEFENSE");
+    expect(text).toMatch(/EPA\/play \(season\): overall -?\d\.\d{3} #\d+ vs allowed/);
+    expect(text).toMatch(/Success rate \(season\)/);
+    expect(text).toMatch(/Trenches \(ESPN/);
+    expect(text).not.toMatch(/JKB|projection|Power Number/i);
+  });
+
+  it("tells the model not to use JKB projections as evidence", () => {
+    const prompt = buildPickPrompt(request, "", [], new Date("2026-12-19T15:00:00Z"));
+    expect(prompt).not.toMatch(/JKB model spread/);
+  });
+
+  it("keeps matchup edges and the breakdown in the parsed and formatted pick", async () => {
+    const { formatPickText } = await import("./pick");
+    const raw = {
+      bet: "Patriots +10.5",
+      bestLine: "+10.5 (-110)",
+      confidence: "low",
+      summary: "Wind and a slow KC offense.",
+      matchupEdges: [{ area: "KC pass offense vs NE pass defense", edge: "NE", detail: "NE #4 pass success allowed vs KC #18." }, { bad: true }],
+      analysis: "Paragraph one.\n\nParagraph two.",
+      keyStats: ["a", "b", "c", "d"],
+      risks: ["r1", "r2"],
+      passIf: "Pass if +9.5",
+    };
+    const pick = parsePick(JSON.stringify(raw));
+    expect(pick?.matchupEdges).toHaveLength(1);
+    const text = formatPickText(request, pick!);
+    expect(text).toContain("Matchup edges:");
+    expect(text).toContain("KC pass offense vs NE pass defense — edge: NE.");
+    expect(text).toContain("The breakdown:\nParagraph one.");
   });
 });

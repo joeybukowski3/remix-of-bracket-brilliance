@@ -22,7 +22,13 @@ export type PickResult = {
   keyStats: string[];
   risks: string[];
   passIf: string;
+  /** Unit-vs-unit matchup edges (added after launch; older delivered picks may not have it). */
+  matchupEdges?: MatchupEdge[];
+  /** Full written breakdown (2-4 paragraphs). */
+  analysis?: string;
 };
+
+export type MatchupEdge = { area: string; edge: string; detail: string };
 
 export type OrderRow = {
   id: string;
