@@ -12,7 +12,7 @@
 export const SITE_NAME = "Joe Knows Ball";
 export const CANONICAL_BASE = "https://www.joeknowsball.com";
 
-export const DEFAULT_OG_IMAGE = "https://www.joeknowsball.com/og/joeknowsball-social-preview-v2.png";
+export const DEFAULT_OG_IMAGE = "https://www.joeknowsball.com/og/joeknowsball-social-preview-v3.png";
 export const DEFAULT_OG_IMAGE_ALT = "Joe Knows Ball advanced sports analytics and betting models";
 
 /**
