@@ -381,10 +381,10 @@
       "filename": "epa_team_game_2026.csv",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
       "sourceType": "projection",
-      "retrievedDateUtc": "2026-12-09",
-      "byteSize": 37253,
-      "sha256": "03c7f99f47fab206c5cec573c44df6df6e9cacceb13a85675b3e987df4193256",
-      "rowCount": 386,
+      "retrievedDateUtc": "2026-12-21",
+      "byteSize": 43074,
+      "sha256": "a291d712577e622f2504310d2cf6bfc99e7368964564426c73a560cf6b0c9231",
+      "rowCount": 446,
       "headerColumns": [
         "game_id",
         "season",
@@ -399,9 +399,9 @@
         "rush_plays"
       ],
       "upstream": {
-        "byteSize": 13488226,
+        "byteSize": 15581021,
         "sha256": "n/a — raw play-by-play is streamed and discarded, never stored",
-        "rowCount": 33605,
+        "rowCount": 38812,
         "headerColumns": [
           "game_id",
           "season",
@@ -429,12 +429,12 @@
         "rush_plays"
       ],
       "projectionFilter": "(pass == 1 OR rush == 1) AND epa is present AND posteam is present AND two_point_attempt != 1",
-      "upstreamCompressedBytes": 13488226,
-      "upstreamSourceRows": 33605,
+      "upstreamCompressedBytes": 15581021,
+      "upstreamSourceRows": 38812,
       "upstreamColumnCount": 372,
-      "eligiblePlays": 24692,
-      "compactRowCount": 386,
-      "reductionRatio": 362.1
+      "eligiblePlays": 28536,
+      "compactRowCount": 446,
+      "reductionRatio": 361.7
     }
   ],
   "notPublished": [],
