@@ -50,7 +50,7 @@ function PickCard({ label, pick, decision, confidence, condition, testId, pickOf
         </Link>
       )}
       <p className="text-[11px] font-black uppercase tracking-wide text-slate-500">{label}</p>
-      <p className="mt-1 text-lg font-black tabular-nums text-slate-950">{pick}</p>
+      <p className="mt-1 text-lg font-black tabular-nums text-slate-900">{pick}</p>
       <p className="mt-1 flex flex-wrap items-center gap-2 text-[12px] font-semibold text-slate-700">
         <DecisionBadge decision={decision} />
         <span>Confidence {confidence}/10</span>
@@ -232,7 +232,7 @@ export default function MatchupJkbBreakdown({ artifact }: { artifact: NflJkbBrea
   return (
     <article aria-labelledby="jkb-breakdown-heading" data-testid="jkb-breakdown" className="space-y-5 rounded-xl border border-slate-300 bg-white p-3 sm:p-4">
       <header className="space-y-1">
-        <h2 id="jkb-breakdown-heading" className="text-base font-black tracking-tight text-slate-950">JKB Breakdown: {away.name} at {home.name}</h2>
+        <h2 id="jkb-breakdown-heading" className="text-base font-black tracking-tight text-slate-900">JKB Breakdown: {away.name} at {home.name}</h2>
         <p className="text-[12px] text-slate-600">{game.venue} • Week {artifact.week} • {away.code} {formatRecord(away.season_record.wins, away.season_record.losses, away.season_record.ties)} vs {home.code} {formatRecord(home.season_record.wins, home.season_record.losses, home.season_record.ties)}</p>
         <p data-testid="jkb-breakdown-snapshot" className="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-[12px] font-semibold leading-5 text-amber-900">
           Research snapshot: {snapshot}{game.quality.status === "preliminary" ? " (preliminary)" : ""}. Lines, prices and injury designations may have changed since. Verify the current line and the final injury report before acting.
@@ -242,7 +242,7 @@ export default function MatchupJkbBreakdown({ artifact }: { artifact: NflJkbBrea
       <div className="grid gap-3 sm:grid-cols-3">
         <div data-testid="jkb-breakdown-projection" className="rounded-lg border border-slate-300 bg-slate-50 p-3">
           <p className="text-[11px] font-black uppercase tracking-wide text-slate-500">Projection</p>
-          <p className="mt-1 text-lg font-black tabular-nums text-slate-950">{away.code} {prediction.away_score} – {home.code} {prediction.home_score}</p>
+          <p className="mt-1 text-lg font-black tabular-nums text-slate-900">{away.code} {prediction.away_score} – {home.code} {prediction.home_score}</p>
           <p className="mt-1 text-[12px] leading-5 text-slate-600">Fair line {home.code} {formatSpread(prediction.fair_home_spread)} • Fair total {prediction.fair_total}</p>
         </div>
         <PickCard testId="jkb-breakdown-ats" label="Spread" pick={`${ats.team} ${formatSpread(ats.line)}`} decision={ats.decision} confidence={ats.confidence_out_of_10} condition={ats.price_and_line_condition} pickOfTheWeek={artifact.pickOfTheWeek === "ats"} />

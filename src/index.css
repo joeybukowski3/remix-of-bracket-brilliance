@@ -575,3 +575,17 @@
     align-items: center;
   }
 }
+
+/*
+ * Readability: Tailwind slate-400 text (#94a3b8) is ~2.5:1 on white, below the
+ * WCAG AA 4.5:1 minimum for the small labels it is used for in data tables.
+ * On light surfaces, render it as slate-500 (#64748b, ~4.7:1). :where() keeps
+ * specificity equal to the utility so hover:/focus: colors still win, and
+ * dark panels nested inside a light surface keep the original light gray.
+ */
+:where(.bg-white, .bg-slate-50) .text-slate-400 {
+  color: #64748b;
+}
+:where(.bg-white, .bg-slate-50) :where(.bg-slate-800, .bg-slate-900, .bg-slate-950, .bg-\[\#0f172a\], .bg-\[\#031635\]) .text-slate-400 {
+  color: #94a3b8;
+}

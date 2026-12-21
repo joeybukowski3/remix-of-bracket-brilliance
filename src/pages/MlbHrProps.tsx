@@ -1379,7 +1379,7 @@ function parkFactorStyle(v: number): React.CSSProperties {
 function scorePillStyle(v: number | null | undefined): React.CSSProperties {
   const base: React.CSSProperties = { borderRadius: 999, padding: "2px 6px", fontSize: 12, fontWeight: 700, display: "inline-block", minWidth: 52, textAlign: "center", border: "1px solid rgba(148,163,184,0.18)", boxShadow: "0 1px 2px rgba(15,23,42,0.04)" };
   if (!Number.isFinite(v)) return { ...base, backgroundColor: "#cbd5e1", color: "#475569", borderColor: "rgba(148,163,184,0.22)" };
-  if (v! >= 80) return { ...base, backgroundColor: "#10b981", color: "#ffffff", borderColor: "rgba(16,185,129,0.28)" };
+  if (v! >= 80) return { ...base, backgroundColor: "#10b981", color: "#052e16", borderColor: "rgba(16,185,129,0.28)" };
   if (v! >= 60) return { ...base, backgroundColor: "#0ea5e9", color: "#ffffff", borderColor: "rgba(14,165,233,0.28)" };
   if (v! >= 40) return { ...base, backgroundColor: "#fbbf24", color: "#ffffff", borderColor: "rgba(251,191,36,0.28)" };
   return { ...base, backgroundColor: "#cbd5e1", color: "#475569", borderColor: "rgba(148,163,184,0.22)" };

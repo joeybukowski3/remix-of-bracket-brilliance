@@ -29,7 +29,7 @@ function formatTime(iso: string | null): string {
 function Card({ id, title, subtitle, children }: { id: string; title: string; subtitle?: string; children: React.ReactNode }) {
   return (
     <section aria-labelledby={id} className="rounded-xl border border-slate-300 bg-white p-3 sm:p-4">
-      <h2 id={id} className="text-sm font-black tracking-tight text-slate-950">{title}</h2>
+      <h2 id={id} className="text-sm font-black tracking-tight text-slate-900">{title}</h2>
       {subtitle && <p className="mt-0.5 text-[11px] leading-4 text-slate-500">{subtitle}</p>}
       <div className="mt-2 space-y-2 text-sm text-slate-800">{children}</div>
     </section>

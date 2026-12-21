@@ -168,8 +168,8 @@ function TeamIdentityCell({
             <span className="hidden md:inline">{team.teamName}</span>
             <span className="uppercase md:hidden">{team.abbr}</span>
           </span>
-          <span className="block text-[9px] font-semibold tabular-nums text-slate-500">
-            <span className="mr-1 text-[8px] font-bold uppercase tracking-wider text-slate-400">
+          <span className="block text-[10px] font-semibold tabular-nums text-slate-600">
+            <span className="mr-1 text-[9px] font-bold uppercase tracking-wider text-slate-500">
               {side === "away" ? "Away" : "Home"}
             </span>
             {record ?? "—"}

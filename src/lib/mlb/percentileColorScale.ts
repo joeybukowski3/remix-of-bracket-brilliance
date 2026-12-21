@@ -95,7 +95,8 @@ export const PERCENTILE_TIERS: readonly PercentileTier[] = [
     minFavorablePercentile: 80,
     style: {
       backgroundColor: "#10b981",
-      color: "#ffffff",
+      // Dark ink: white on #10b981 is only ~2.5:1 (fails WCAG AA for small bold numbers).
+      color: "#052e16",
       border: "1px solid rgba(16, 185, 129, 0.3)",
     },
   },
