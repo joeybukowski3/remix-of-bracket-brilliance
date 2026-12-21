@@ -390,13 +390,14 @@ export default function ChatWidget() {
         </button>
       )}
 
+      {/* Phones: icon only, so it never covers table data. Larger screens: labeled pill. */}
       {!open && !launcherHidden && (
         <div className="fixed bottom-4 right-4 z-[110]">
           <button
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open the betting analyst chat"
-            className="group flex items-center gap-3 rounded-full bg-gradient-to-r from-[#0b1220] to-[#1e293b] py-2 pl-2 pr-5 text-left text-white shadow-[0_10px_30px_rgba(22,163,74,0.35)] ring-2 ring-[#22c55e]/70 transition hover:-translate-y-0.5 hover:ring-[#22c55e] focus:outline-none focus-visible:ring-4"
+            className="group flex items-center gap-3 rounded-full bg-gradient-to-r from-[#0b1220] to-[#1e293b] p-1 text-left sm:py-2 sm:pl-2 sm:pr-5 text-white shadow-[0_10px_30px_rgba(22,163,74,0.35)] ring-2 ring-[#22c55e]/70 transition hover:-translate-y-0.5 hover:ring-[#22c55e] focus:outline-none focus-visible:ring-4"
           >
             <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#16a34a] text-white">
               <Sparkles className="h-5 w-5" aria-hidden />
@@ -405,9 +406,9 @@ export default function ChatWidget() {
                 <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-[#0b1220] bg-[#4ade80]" />
               </span>
             </span>
-            <span className="flex flex-col leading-tight">
+            <span className="hidden flex-col leading-tight sm:flex">
               <span className="text-sm font-bold tracking-wide">AI Betting Analyst</span>
-              <span className="hidden text-xs text-[#86efac] sm:block">Ask The Sharp for a pick</span>
+              <span className="text-xs text-[#86efac]">Ask The Sharp for a pick</span>
             </span>
           </button>
           <button
@@ -415,7 +416,7 @@ export default function ChatWidget() {
             onClick={() => setLauncherCollapsed(true)}
             aria-label="Shrink the betting analyst button"
             title="Shrink"
-            className="absolute -left-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full border border-[#d4d4d4] bg-white text-[#444] shadow hover:bg-[#f2f2f2] focus:outline-none focus-visible:ring-2"
+            className="absolute -left-2 -top-2 hidden h-6 w-6 sm:flex items-center justify-center rounded-full border border-[#d4d4d4] bg-white text-[#444] shadow hover:bg-[#f2f2f2] focus:outline-none focus-visible:ring-2"
           >
             <X className="h-3.5 w-3.5" aria-hidden />
           </button>
