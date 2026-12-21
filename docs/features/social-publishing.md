@@ -229,3 +229,17 @@ Proven by current committed code and workflows:
 5. **K social candidates reuse the canonical Strikeout Props selection authority** — `buildCanonicalKCandidatePool` → `buildPitcherStrikeoutRows` + `buildKPropBestBets`; no separate/independent K model, no HTML scrape.
 6. **Live publishing fails closed unless explicitly enabled** — event gate + `X_ALLOW_LIVE_POST === "true"` + credentials + account verification; unset = no post; K `--source=production` throws rather than posting fixture data.
 7. **Receipts and leases protect duplicate-post behavior** — receipt written before reply, re-read under the lease on the strongly-consistent state branch; races surface, never silently overwrite.
+
+## NFL daily post drafts (preview only)
+
+`npm run nfl:x-posts:preview` (`scripts/preview-nfl-x-posts.mjs`, rules in `scripts/lib/nfl-x-daily-posts.mjs`) prints the
+day's drafts for the same X account from committed `public/data/nfl` artifacts. It has no posting code, workflow, or credentials;
+live posting is a later change that needs the owner's approval.
+
+- No game today (ET): one free data post.
+- Game day: one pick post, plus one data post inviting readers to ask The Sharp ($1 first pick), from a different game when possible.
+- Pick source, in order: the published Claude BET/LEAN whose spread is still as good as when written (and has not moved more than
+  2.5 points), then a passing-yards prop at least 15 yards off the line. Totals, rushing and receiving props are not used. If
+  nothing qualifies there is no pick post.
+- Drafts never state a win rate or record.
+- Test: `node --test scripts/lib/nfl-x-daily-posts.test.mjs`.
