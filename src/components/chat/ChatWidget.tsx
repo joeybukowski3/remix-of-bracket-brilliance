@@ -7,9 +7,10 @@ import { Send, Sparkles, X } from "lucide-react";
 // pick shows here on return (?jkb_pick=<session id>), with a "Flag this response" button.
 
 type Hint = { gameId: string; market: string; playerId?: string; propStat?: string; pickMarket?: boolean };
-type Choice = { label: string; hint: Hint };
-type ReplyKind = "confirm" | "choose" | "refuse" | "clarify" | "info" | "confirmed";
-type ApiReply = { kind: ReplyKind; text: string; choices?: Choice[]; request?: { hint: Hint } };
+type Choice = { label: string; hint?: Hint; message?: string };
+type PageLink = { label: string; href: string };
+type ReplyKind = "confirm" | "choose" | "refuse" | "clarify" | "info" | "confirmed" | "fantasy";
+type ApiReply = { kind: ReplyKind; text: string; choices?: Choice[]; request?: { hint: Hint }; link?: PageLink; upsell?: Choice };
 type EntryKind = ReplyKind | "pick";
 
 type ChatEntry = {
@@ -21,6 +22,8 @@ type ChatEntry = {
   confirmHint?: Hint;
   checkoutHint?: Hint;
   pickSessionId?: string;
+  link?: PageLink;
+  upsell?: Choice;
   used?: boolean;
 };
 
@@ -34,7 +37,7 @@ type PickResponse = {
 };
 
 const GREETING =
-  "Hey! I can give you an expert betting analysis of any NFL game, side, total or player prop. What are you looking at?";
+  "Hey! I can give you an expert betting analysis of any NFL game, side, total or player prop. Fantasy sit/start questions are free. What are you looking at?";
 const VISITOR_KEY = "jkb-chat-visitor";
 const CONVERSATION_KEY = "jkb-chat-conversation";
 const EMAIL_KEY = "jkb-chat-email";
@@ -314,12 +317,13 @@ export default function ChatWidget() {
   }
 
   async function send(body: { action: "message" | "select" | "confirm"; message?: string; hint?: Hint }) {
+    const afterFantasy = entries.filter((e) => e.role === "assistant").slice(-1)[0]?.kind === "fantasy";
     setBusy(true);
     try {
       const response = await fetch("/api/chat/message", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...getIds(), pagePath: location.pathname, ...body }),
+        body: JSON.stringify({ ...getIds(), pagePath: location.pathname, ...(afterFantasy ? { afterFantasy } : {}), ...body }),
       });
       const payload = (await response.json().catch(() => null)) as { reply?: ApiReply } | null;
       const reply = payload?.reply ?? { kind: "info" as const, text: "Something went wrong. Please try again." };
@@ -329,7 +333,9 @@ export default function ChatWidget() {
           role: "assistant",
           text: reply.text,
           kind: reply.kind,
-          choices: reply.kind === "choose" ? reply.choices : undefined,
+          choices: reply.kind === "choose" || reply.kind === "fantasy" ? reply.choices : undefined,
+          link: reply.kind === "fantasy" ? reply.link : undefined,
+          upsell: reply.kind === "fantasy" ? reply.upsell : undefined,
           confirmHint: reply.kind === "confirm" ? reply.request?.hint : undefined,
           checkoutHint: reply.kind === "confirmed" ? reply.request?.hint : undefined,
         }),
@@ -357,7 +363,8 @@ export default function ChatWidget() {
   function onChoice(e: ChatEntry, choice: Choice) {
     markUsed(e.id);
     setEntries((prev) => [...prev, entry({ role: "user", text: choice.label })]);
-    void send({ action: "select", hint: choice.hint });
+    if (choice.message) void send({ action: "message", message: choice.message });
+    else void send({ action: "select", hint: choice.hint });
   }
 
   function onConfirm(e: ChatEntry) {
@@ -436,7 +443,7 @@ export default function ChatWidget() {
               </span>
               <div>
                 <p className="text-sm font-bold">JKB AI Betting Analyst</p>
-                <p className="text-xs text-[#86efac]">NFL sides, totals &amp; player props</p>
+                <p className="text-xs text-[#86efac]">NFL bets, props &amp; fantasy sit/start</p>
               </div>
             </div>
             <button
@@ -463,7 +470,7 @@ export default function ChatWidget() {
                 >
                   <p className="whitespace-pre-wrap">{e.text}</p>
 
-                  {e.kind === "choose" && e.choices && (
+                  {(e.kind === "choose" || e.kind === "fantasy") && e.choices && (
                     <div className="mt-2 flex flex-col gap-1.5">
                       {e.choices.map((c) => (
                         <button
@@ -476,6 +483,26 @@ export default function ChatWidget() {
                           {c.label}
                         </button>
                       ))}
+                    </div>
+                  )}
+
+                  {e.link && (
+                    <Link to={e.link.href} className="mt-2 inline-block text-xs underline">
+                      {e.link.label}
+                    </Link>
+                  )}
+
+                  {e.upsell && (
+                    <div className="mt-2 border-t border-[#dddddd] pt-2">
+                      <p className="text-xs text-[#444]">Betting this game too? First pick is $1.</p>
+                      <button
+                        type="button"
+                        disabled={e.used || busy}
+                        onClick={() => onChoice(e, e.upsell as Choice)}
+                        className="mt-1.5 w-full rounded-lg border border-[#d4d4d4] bg-white px-3 py-1.5 text-left text-sm hover:border-[#111] disabled:opacity-50"
+                      >
+                        {e.upsell.label}
+                      </button>
                     </div>
                   )}
 

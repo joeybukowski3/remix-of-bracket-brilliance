@@ -7,9 +7,10 @@
 //   POST flag      buyer flags a delivered pick with a reason -> FLAGGED email to admin
 
 import { randomUUID } from "node:crypto";
-import { extractIntent } from "../_lib/chat/intent.js";
+import { detectMarket, extractIntent } from "../_lib/chat/intent.js";
 import { loadChatData } from "../_lib/chat/data.js";
-import { resolveIntent, resolveSelection } from "../_lib/chat/resolve.js";
+import { answerFantasy, lineupWeek, loadFantasyData, scanFantasyMentions } from "../_lib/chat/fantasy.js";
+import { normalize, resolveIntent, resolveSelection } from "../_lib/chat/resolve.js";
 import { isRateLimited, isUuid, logConversationAndMessages, type LoggedMessage } from "../_lib/chat/store.js";
 import {
   attachStripeSession,
@@ -31,7 +32,7 @@ import { createCheckoutSession, isCheckoutSessionId, retrieveCheckoutSession, ve
 import { buildSiteContext } from "../_lib/chat/context.js";
 import { ANALYST_NAME, buildPickPrompt, formatPickText, generatePick } from "../_lib/chat/pick.js";
 import { emailAdminFlag, emailAdminResult, emailBuyerCopy } from "../_lib/chat/email.js";
-import type { ChatMarket, FrozenRequest, PropStat, RequestHint, ResolveResult } from "../_lib/chat/types.js";
+import type { ChatData, ChatIntent, ChatMarket, FantasyReply, FrozenRequest, PropStat, RequestHint, ResolveResult } from "../_lib/chat/types.js";
 
 // Pick generation (web research) can take a minute or two. 300 s is the Hobby maximum with Fluid compute.
 export const config = { maxDuration: 300 };
@@ -39,8 +40,8 @@ export const config = { maxDuration: 300 };
 const MAX_MESSAGE_CHARS = 500;
 const MAX_FLAG_CHARS = 500;
 const GREETING =
-  "I can give you an expert betting analysis of any NFL game, side, total or player prop. " +
-  'Try "What side do you like in the Dallas game?" or "Sam Darnold passing yards".';
+  "I can give you an expert betting analysis of any NFL game, side, total or player prop, or a free fantasy sit/start call. " +
+  'Try "What side do you like in the Dallas game?" or "Start CeeDee Lamb or Justin Jefferson?"';
 
 const MARKETS: ChatMarket[] = ["spread", "total", "moneyline", "prop"];
 const STATS: PropStat[] = ["passingYards", "rushingYards", "receivingYards", "anytimeTd"];
@@ -62,7 +63,7 @@ export function safeReturnPath(pagePath: unknown): string {
   return typeof pagePath === "string" && /^\/(?!\/)[A-Za-z0-9/_\-.]*$/.test(pagePath) ? pagePath.slice(0, 200) : "/";
 }
 
-type Reply = ResolveResult | { kind: "confirmed"; text: string; request: FrozenRequest } | { kind: "info"; text: string };
+type Reply = ResolveResult | FantasyReply | { kind: "confirmed"; text: string; request: FrozenRequest } | { kind: "info"; text: string };
 
 function json(body: unknown, status = 200) {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -109,6 +110,29 @@ export async function GET(request: Request) {
 
 // ---------- message (Part A) ----------
 
+/** Fantasy answer, or null when the message is really about a bet. */
+async function fantasyReply(
+  request: Request,
+  message: string,
+  intent: ChatIntent,
+  data: ChatData,
+  afterFantasy: boolean,
+  now: number,
+): Promise<FantasyReply | null> {
+  const isNfl = !intent.sport || intent.sport === "nfl";
+  // Right after a fantasy reply, bare names ("Lamb or Nacua") or no topic at all continue that conversation.
+  const mayContinue = afterFantasy && intent.teams.length === 0 && !intent.propStat && !detectMarket(normalize(message), false);
+  if (!isNfl || !(intent.fantasy || mayContinue)) return null;
+  const week = lineupWeek(data, now);
+  // Protected preview deployments need the visitor's own cookie to read the site's data files.
+  const cookie = process.env.VERCEL_ENV === "preview" ? request.headers.get("cookie") : null;
+  const fantasy = week === null ? null : await loadFantasyData(new URL(request.url).origin, week, now, cookie);
+  if (intent.fantasy) return answerFantasy(message, intent, data, fantasy, now);
+  const named = intent.players?.length ? intent.players : scanFantasyMentions(message, fantasy?.players ?? []);
+  if (named.length === 0 && !intent.offTopic) return null;
+  return answerFantasy(message, { ...intent, players: named }, data, fantasy, now);
+}
+
 async function handleMessage(request: Request, body: Record<string, unknown>) {
   const { visitorId, conversationId } = body;
   if (!isUuid(visitorId) || !isUuid(conversationId)) return json({ error: "Missing visitor or conversation id" }, 400);
@@ -135,7 +159,9 @@ async function handleMessage(request: Request, body: Record<string, unknown>) {
       if (!message) return json({ error: "Empty message" }, 400);
       logged.push({ conversationId, visitorId, role: "user", content: message, pagePath });
       const { intent, source } = await extractIntent(message, data);
-      reply = intent.offTopic ? { kind: "info", text: GREETING } : resolveIntent(intent, data, { pagePath, now });
+      reply =
+        (await fantasyReply(request, message, intent, data, body.afterFantasy === true, now)) ??
+        (intent.offTopic ? { kind: "info", text: GREETING } : resolveIntent(intent, data, { pagePath, now }));
       logged.push({ conversationId, visitorId, role: "assistant", content: reply.text, payload: { reply, intent, intentSource: source }, pagePath });
     } else {
       const hint = parseHint(body.hint);

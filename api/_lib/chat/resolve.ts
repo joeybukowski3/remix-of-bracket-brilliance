@@ -74,7 +74,7 @@ function kickoffMs(game: GameRow): number {
   return Number.isNaN(t) ? Number.POSITIVE_INFINITY : t;
 }
 
-function hasStarted(game: GameRow, now: number): boolean {
+export function hasStarted(game: GameRow, now: number): boolean {
   return game.status !== "scheduled" || kickoffMs(game) <= now;
 }
 
@@ -266,7 +266,7 @@ function propNotOffered(stat: PropStat): ResolveResult {
   };
 }
 
-function marketChoices(game: GameRow, data: ChatData): ChatChoice[] {
+export function marketChoices(game: GameRow, data: ChatData): ChatChoice[] {
   const m = data.market[game.gameId];
   const choices: ChatChoice[] = [];
   if (m?.spread?.home !== null && m?.spread?.home !== undefined) choices.push({ label: "Spread", hint: { gameId: game.gameId, market: "spread" } });

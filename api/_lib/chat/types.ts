@@ -15,6 +15,12 @@ export type ChatIntent = {
   refersToCurrentGame: boolean;
   /** Not about a bet at all (greeting, off-topic). */
   offTopic?: boolean;
+  /** Fantasy football sit/start question, answered free from the weekly projections. */
+  fantasy?: boolean;
+  /** Every player named in a fantasy question. Undefined: scan the message instead. */
+  players?: string[];
+  /** How many of those players the user can start. */
+  startCount?: number;
 };
 
 export type TeamRow = {
@@ -102,6 +108,15 @@ export type FrozenRequest = {
 export type RefuseReason = "started" | "no_line" | "prop_not_offered" | "unsupported_sport" | "no_upcoming_game";
 
 export type ChatChoice = { label: string; hint: RequestHint };
+
+/** Free sit/start answer. A choice re-sends `message`; `upsell` opens the normal paid-pick flow. */
+export type FantasyReply = {
+  kind: "fantasy";
+  text: string;
+  choices?: Array<{ label: string; message: string }>;
+  link?: { label: string; href: string };
+  upsell?: ChatChoice;
+};
 
 export type ResolveResult =
   | { kind: "confirm"; text: string; request: FrozenRequest }

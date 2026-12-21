@@ -104,4 +104,34 @@ describe("ChatWidget", () => {
     );
     expect(screen.queryByText("AI Betting Analyst")).not.toBeInTheDocument();
   });
+
+  it("shows a free fantasy answer with its link and opens the paid flow from the nudge", async () => {
+    const hint = { gameId: "2026_16_DAL_LA", market: "spread", pickMarket: true };
+    const fantasy = {
+      reply: {
+        kind: "fantasy",
+        text: "Start CeeDee Lamb over Puka Nacua.",
+        link: { label: "Compare players side by side", href: "/fantasy-football/start-sit" },
+        upsell: { label: "Get The Sharp's bet for Dallas Cowboys @ LA Rams", hint },
+      },
+    };
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response(JSON.stringify(fantasy)))
+      .mockResolvedValueOnce(new Response(JSON.stringify(confirmReply)));
+    render(
+      <MemoryRouter initialEntries={["/nfl"]}>
+        <ChatWidget />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /open the betting analyst chat/i }));
+    fireEvent.change(screen.getByLabelText(/ask about a game/i), { target: { value: "Lamb or Nacua?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+
+    await waitFor(() => expect(screen.getByText(/Start CeeDee Lamb over/)).toBeInTheDocument());
+    expect(screen.getByRole("link", { name: /side by side/i })).toHaveAttribute("href", "/fantasy-football/start-sit");
+    fireEvent.click(screen.getByRole("button", { name: /Get The Sharp's bet/ }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({ action: "select", hint, afterFantasy: true });
+  });
 });
