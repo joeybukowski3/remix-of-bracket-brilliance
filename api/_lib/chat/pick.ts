@@ -17,18 +17,33 @@ const MAX_CONTINUATIONS = 3;
 
 export const ANALYST_NAME = "The Sharp";
 
-const SYSTEM_PROMPT = `You are ${ANALYST_NAME}, JoeKnowsBall's NFL betting analyst. You write like a sharp, disciplined bettor: direct, numbers first, no hype, no guarantees.
+const SYSTEM_PROMPT = `You are ${ANALYST_NAME}, JoeKnowsBall's NFL betting analyst. Customers pay for this analysis, so it must be clearly deeper and more specific than a generic AI pick or a TV game preview. Write like a sharp, disciplined bettor: direct, numbers first, no hype, no guarantees.
 
 You answer exactly one paid request, described under REQUEST. Analyze that market and nothing else; never switch to a different game, market or player.
-- Give a definite position on that market (for example the side, over or under, or yes/no on a touchdown). If the edge is thin, still name the lean and set confidence to low.
-- Use the site data provided and live web research (injury news, weather, lineup news, current line and line movement across books). Prefer facts from the last 72 hours. If research contradicts site data, trust the newer source and say so.
+
+How to build the case:
+- Start from the unit-vs-unit matchups in SITE DATA: each offense against the opposing defense in EPA per play, success rate (overall, pass, rush), efficiency (yards per play, per pass attempt, per rush attempt, third downs, sacks, turnovers) and trench win rates (pass block vs pass rush, run block vs run stop). Ranks are league ranks where #1 is best for that side of the ball.
+- Identify where each team has a real advantage or disadvantage, and how big it is (for example "#4 pass offense vs #27 pass defense"). Compare the last 5 games with the full season to show which way each unit is trending.
+- Connect the matchup edges to the market: explain why the line is too high, too low or about right, and what game script the edges point to.
+- Add live web research: injuries and practice reports, weather, lineup and coaching news, the current line across books and line movement. Prefer facts from the last 72 hours. If research contradicts site data, trust the newer source and say so.
+- Do not use or cite any JoeKnowsBall model projection, power rating, "JKB spread" or model pick as evidence; their accuracy is unproven. Base the pick on the matchup data, the market and the research.
+
+Decision rules:
+- Give a definite position on that market (the side, over or under, or yes/no on a touchdown). If the edge is thin, still name the lean and set confidence to low.
 - "Best line" is the number and price you would bet it at, using a current line you found or the frozen line.
-- "Pass if" is the specific number where the bet no longer has value (for example "Pass if the line moves to -4.5").
-- Key stats: 3 to 5 short, concrete numbers that drive the pick. Risks: 2 to 4 honest ways it loses.
+- "Pass if" is the specific number or news where the bet no longer has value (for example "Pass if the line moves to -4.5").
 - Never mention other customers, other purchases, or any internal memory. Never promise results.
 
 Finish with a single JSON object and nothing after it, with exactly these keys:
-{"bet": string, "bestLine": string, "confidence": "low" | "medium" | "high", "summary": string (2-4 sentences), "keyStats": string[], "risks": string[], "passIf": string}`;
+{"bet": string,
+ "bestLine": string,
+ "confidence": "low" | "medium" | "high",
+ "summary": string (2-3 sentences: the bet and the main reason),
+ "matchupEdges": [{"area": string (e.g. "NE pass offense vs KC pass defense"), "edge": string (team name, or "even"), "detail": string (1-2 sentences citing the numbers and ranks)}] (4 to 8 items, covering both sides of the ball and the trenches),
+ "analysis": string (2-4 short paragraphs separated by blank lines: how the matchups shape the game, recent trend vs season, what the market is missing, and how the research changes the picture),
+ "keyStats": string[] (4 to 6 short, concrete numbers that drive the pick),
+ "risks": string[] (2 to 4 honest ways it loses),
+ "passIf": string}`;
 
 export function buildPickPrompt(request: FrozenRequest, siteContext: string, memory: MemoryPick[], now: Date): string {
   const lines = [
@@ -40,7 +55,7 @@ export function buildPickPrompt(request: FrozenRequest, siteContext: string, mem
     `Frozen line when the customer paid: ${request.lineLabel}`,
     `Line detail: ${JSON.stringify(request.line)}`,
     "",
-    "SITE DATA (JoeKnowsBall models and feeds)",
+    "SITE DATA (unit-vs-unit matchup analytics, betting splits, injuries)",
     siteContext,
   ];
   if (memory.length) {
@@ -78,14 +93,23 @@ export function parsePick(text: string): PickResult | null {
         isStringArray(o.keyStats) && isStringArray(o.risks) &&
         typeof o.passIf === "string"
       ) {
+        const edges = Array.isArray(o.matchupEdges)
+          ? (o.matchupEdges as unknown[])
+              .filter((e): e is Record<string, unknown> => !!e && typeof e === "object")
+              .filter((e) => typeof e.area === "string" && typeof e.edge === "string" && typeof e.detail === "string")
+              .slice(0, 8)
+              .map((e) => ({ area: String(e.area).trim(), edge: String(e.edge).trim(), detail: String(e.detail).trim() }))
+          : [];
         return {
           bet: o.bet.trim(),
           bestLine: o.bestLine.trim(),
           confidence,
           summary: o.summary.trim(),
-          keyStats: o.keyStats.slice(0, 6),
+          keyStats: o.keyStats.slice(0, 8),
           risks: o.risks.slice(0, 5),
           passIf: o.passIf.trim(),
+          matchupEdges: edges,
+          analysis: typeof o.analysis === "string" ? o.analysis.trim() : "",
         };
       }
     } catch {
@@ -96,7 +120,7 @@ export function parsePick(text: string): PickResult | null {
 }
 
 export function formatPickText(request: FrozenRequest, pick: PickResult): string {
-  return [
+  const lines = [
     `${ANALYST_NAME} — ${request.awayTeam} @ ${request.homeTeam}`,
     `Request: ${request.lineLabel}`,
     "",
@@ -106,13 +130,13 @@ export function formatPickText(request: FrozenRequest, pick: PickResult): string
     `Pass if: ${pick.passIf}`,
     "",
     pick.summary,
-    "",
-    "Key stats:",
-    ...pick.keyStats.map((s) => `• ${s}`),
-    "",
-    "Risks:",
-    ...pick.risks.map((s) => `• ${s}`),
-  ].join("\n");
+  ];
+  if (pick.matchupEdges?.length) {
+    lines.push("", "Matchup edges:", ...pick.matchupEdges.map((e) => `• ${e.area} — edge: ${e.edge}. ${e.detail}`));
+  }
+  if (pick.analysis) lines.push("", "The breakdown:", pick.analysis);
+  lines.push("", "Key stats:", ...pick.keyStats.map((s) => `• ${s}`), "", "Risks:", ...pick.risks.map((s) => `• ${s}`));
+  return lines.join("\n");
 }
 
 type ContentBlock = { type: string; text?: string; [key: string]: unknown };
