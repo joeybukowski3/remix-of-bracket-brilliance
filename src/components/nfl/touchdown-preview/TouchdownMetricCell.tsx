@@ -8,6 +8,6 @@ export default function TouchdownMetricCell({ value, percentile, format = (v) =>
   const tier = getPercentileTier(percentile, "higherBetter");
   const style = tier ? { backgroundColor: tier.style.backgroundColor, color: tier.style.color, boxShadow: tier.style.border.replace("1px solid ", "inset 0 0 0 1px ") } : undefined;
   return <span className={cn("inline-flex min-w-[3.25rem] items-center justify-center rounded px-1.5 py-0.5 tabular-nums", prominent ? "text-sm font-extrabold" : "font-semibold")} style={style}>
-    {format(value)}{rank && poolSize ? <span className="ml-1 text-[9px] font-medium opacity-75">#{rank}</span> : null}
+    {format(value)}{rank && poolSize ? <span className="ml-1 text-[9px] font-medium opacity-90">#{rank}</span> : null}
   </span>;
 }

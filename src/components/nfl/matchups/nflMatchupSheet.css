@@ -806,6 +806,8 @@ body.nfl-matchup-route[data-nfl-matchup-theme="dark"] > #root > div > header {
 body.nfl-matchup-route[data-nfl-matchup-theme="dark"] > #root > div > header a,
 body.nfl-matchup-route[data-nfl-matchup-theme="dark"] > #root > div > header button,
 body.nfl-matchup-route[data-nfl-matchup-theme="dark"] > #root > div > header span { color: #f6f9fc !important; }
+/* The active nav pill keeps its light #f0f0f0 fill from SiteHeader; darken it so the forced light text stays visible. */
+body.nfl-matchup-route[data-nfl-matchup-theme="dark"] > #root > div > header a.bg-\[\#f0f0f0\] { background-color: #16324a !important; }
 
 @media (max-width: 639px) {
   .nfl-matchup-sheet { margin: 0 -0.625rem; padding-inline: 0.25rem; }

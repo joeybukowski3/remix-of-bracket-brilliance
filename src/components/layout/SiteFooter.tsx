@@ -70,10 +70,10 @@ export default function SiteFooter() {
               <img src="/images/jkb-icon-trimmed.png" alt="Joe Knows Ball" className="h-8 w-auto" />
               <span className="text-[17px] font-bold text-white">Joe Knows Ball</span>
             </Link>
-            <p className="text-[13px] leading-6 text-slate-500">
+            <p className="text-[13px] leading-6 text-slate-400">
               Advanced analytics so the average Joe knows ball. Free NFL, MLB and PGA research and models. No account required.
             </p>
-            <p className="text-[11px] italic text-slate-600">Built by someone who actually bets.</p>
+            <p className="text-[11px] italic text-slate-400">Built by someone who actually bets.</p>
           </div>
 
           {/* Sitemap grid */}
@@ -88,14 +88,14 @@ export default function SiteFooter() {
                   {section.links.map((link) => (
                     <li key={link.to}>
                       {"soon" in link && link.soon ? (
-                        <span className="flex items-center gap-1.5 text-[12px] text-slate-600">
+                        <span className="flex items-center gap-1.5 text-[12px] text-slate-400">
                           {link.label}
-                          <span className="rounded bg-slate-700/60 px-1 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-slate-500">Soon</span>
+                          <span className="rounded bg-slate-700/60 px-1 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-slate-300">Soon</span>
                         </span>
                       ) : (
                         <Link
                           to={link.to}
-                          className="text-[12px] text-slate-500 no-underline transition-colors hover:text-slate-200"
+                          className="text-[12px] text-slate-400 no-underline transition-colors hover:text-slate-200"
                         >
                           {link.label}
                         </Link>
@@ -136,9 +136,9 @@ export default function SiteFooter() {
         <div className="my-8 border-t border-white/5" />
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-2 text-[11px] text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 text-[11px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Joe Knows Ball · All rights reserved.</span>
-          <span>Must be 21+ to gamble · Problem? Call <strong className="text-slate-500">1-800-GAMBLER</strong></span>
+          <span>Must be 21+ to gamble · Problem? Call <strong className="text-slate-300">1-800-GAMBLER</strong></span>
         </div>
 
       </div>

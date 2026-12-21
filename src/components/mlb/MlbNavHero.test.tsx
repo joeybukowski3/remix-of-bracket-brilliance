@@ -68,7 +68,7 @@ describe("MlbNavHero — Vulnerable Pitchers pill", () => {
     renderAt("/mlb");
     const links = screen.getAllByRole("link");
     const bgClasses = links.map((link) => {
-      const match = link.className.match(/bg-\w+-500/);
+      const match = link.className.match(/bg-\w+-700/);
       return match?.[0];
     });
     expect(new Set(bgClasses).size).toBe(bgClasses.length);
@@ -101,7 +101,7 @@ describe("MlbNavHero — Numerology pill", () => {
   it("uses the fuchsia accent, matching Numerology's established sidebar-nav color", () => {
     renderAt("/mlb");
     const link = screen.getByRole("link", { name: /Numerology/ });
-    expect(link.className).toMatch(/bg-fuchsia-500/);
+    expect(link.className).toMatch(/bg-fuchsia-700/);
   });
 
   it("preserves every existing MLB Hub pill", () => {
