@@ -550,7 +550,7 @@ export function PgaScheduleRail({
   const rail = (
     <div className="space-y-3">
       <div className="border-b border-slate-200 pb-3">
-        <div className="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-500">2026 PGA Tour</div>
+        <div className="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-500">PGA Tour</div>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {FILTER_OPTIONS.map((option) => (
             <button

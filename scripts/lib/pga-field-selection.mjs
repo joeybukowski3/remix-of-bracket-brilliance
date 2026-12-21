@@ -29,3 +29,36 @@ export function selectLocalTarget(schedule, asOfDate) {
 
   throw new Error(`No current or future non-alternate PGA event found for ${asOfDate}.`);
 }
+
+/**
+ * Whether it is normal for an event to have no official field yet. Fields are
+ * published the Friday before, so a missing field only fails the sync close to
+ * the start. `lookupFailed` (the PGA Tour could not be read at all) is only
+ * tolerated further out, so an outage in tournament week still fails loudly.
+ */
+export function canFieldBePending(startDate, asOfDate, { lookupFailed = false } = {}) {
+  const daysAway = (Date.parse(`${startDate}T00:00:00Z`) - Date.parse(`${asOfDate}T00:00:00Z`)) / 86_400_000;
+  return daysAway > (lookupFailed ? 7 : 2);
+}
+
+/** Field placeholder for an upcoming event, so the rest of the sync ranks all players. */
+export function buildPendingField(event, { tournamentId = null, fetchedAt = new Date().toISOString() } = {}) {
+  return {
+    version: 2,
+    tournament: event.name,
+    tournamentId,
+    tournamentSlug: event.slug,
+    localScheduleId: event.id,
+    startDate: event.startDate,
+    endDate: event.endDate,
+    source: "pga-tour-official-field",
+    validated: false,
+    fieldPending: true,
+    validationNote: "The official field is not set yet. Rankings cover all tracked players until it is.",
+    fetchedAt,
+    fieldCount: 0,
+    alternatesExcluded: true,
+    players: [],
+    playerDetails: [],
+  };
+}

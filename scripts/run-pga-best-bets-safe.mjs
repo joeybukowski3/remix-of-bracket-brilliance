@@ -159,6 +159,11 @@ function emitWarning(message) {
 function main() {
   const field = readJson(FIELD_PATH);
   const model = readJson(MODEL_PATH);
+  if (field.fieldPending) {
+    console.log(`[pga-best-bets-safe] ${field.tournament}: field not set yet; no picks generated.`);
+    writeJson(OUTPUT_PATH, buildUnavailableArtifact(field, model, "FIELD_NOT_SET"));
+    return;
+  }
   validateBestBetsInputs(field, model);
 
   const previous = existsSync(OUTPUT_PATH) ? readJson(OUTPUT_PATH) : null;

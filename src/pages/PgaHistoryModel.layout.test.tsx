@@ -70,7 +70,7 @@ describe("PGA model page layout", () => {
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent?.trim());
 
-    expect(headings).toEqual(["Latest PGA Articles", "2026 PGA Tour", "Bet with our partners"]);
+    expect(headings).toEqual(["Latest PGA Articles", "PGA Tour", "Bet with our partners"]);
   });
 
   it("places the latest articles card in the left sidebar", async () => {
@@ -131,7 +131,7 @@ describe("PGA model page layout", () => {
 
     expect(sidebar().className).not.toContain("hidden");
     const scope = within(sidebar());
-    expect(scope.getByRole("heading", { name: "2026 PGA Tour" })).toBeInTheDocument();
+    expect(scope.getByRole("heading", { name: "PGA Tour" })).toBeInTheDocument();
     expect(scope.getByRole("heading", { name: "Bet with our partners" })).toBeInTheDocument();
   });
 

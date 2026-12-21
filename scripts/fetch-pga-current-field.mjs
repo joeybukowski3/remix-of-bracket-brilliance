@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { selectLocalTarget } from "./lib/pga-field-selection.mjs";
+import { buildPendingField, canFieldBePending, selectLocalTarget } from "./lib/pga-field-selection.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUTPUT = path.resolve(__dirname, "../public/data/pga/current-field.json");
@@ -162,7 +162,6 @@ async function fetchOfficialField(tournamentId) {
   }
 
   const players = [...playersByKey.values()].sort((a, b) => a.name.localeCompare(b.name));
-  if (players.length < 20) throw new Error(`Official field returned only ${players.length} players for ${tournamentId}.`);
   return { tournament, players };
 }
 
@@ -211,20 +210,46 @@ function updateScheduleMetadata(schedule, localEvent, officialEvent, sourceUrl) 
   } : event);
 }
 
+async function publishPendingField(event, tournamentId) {
+  const existing = JSON.parse(await readFile(OUTPUT, "utf8").catch(() => "null"));
+  if (existing?.localScheduleId === event.id && existing.players?.length) {
+    throw new Error(`The official field for ${event.name} is now empty; keeping the ${existing.players.length} players already saved.`);
+  }
+  await writeFile(OUTPUT, JSON.stringify(buildPendingField(event, { tournamentId }), null, 2) + "\n", "utf8");
+  console.log(`[pga-field] ${event.name} starts ${event.startDate}; its field is not set yet. Rankings will cover all players.`);
+}
+
 async function main() {
   const schedule = await readLocalSchedule();
   const localTarget = selectLocalTargetAsOfNow(schedule);
   const year = Number(String(localTarget.startDate).slice(0, 4)) || AS_OF.getUTCFullYear();
-  const officialSchedule = await fetchOfficialSchedule(year);
-  const officialTarget = matchOfficialTournament(localTarget, officialSchedule);
+  let officialTarget;
+  let official;
+  try {
+    officialTarget = matchOfficialTournament(localTarget, await fetchOfficialSchedule(year));
+    official = await fetchOfficialField(officialTarget.id);
+  } catch (error) {
+    if (!canFieldBePending(localTarget.startDate, AS_OF.toISOString().slice(0, 10), { lookupFailed: true })) throw error;
+    console.warn(`[pga-field] Official lookup failed: ${error.message}`);
+    await publishPendingField(localTarget, officialTarget?.id ?? null);
+    return;
+  }
+  const { tournament, players } = official;
   const tournamentId = officialTarget.id;
   const sourceSlug = slugify(localTarget.name).replace(/-2026$/, "");
   const sourceUrl = OVERRIDE_URL || `https://www.pgatour.com/tournaments/${year}/${sourceSlug}/${tournamentId}`;
-  const { tournament, players } = await fetchOfficialField(tournamentId);
 
   const officialName = tournament?.tournamentName || officialTarget.tournamentName || localTarget.name;
   if (normalizeEventName(officialName) !== normalizeEventName(localTarget.name)) {
     throw new Error(`Official field tournament mismatch: local=${localTarget.name}, official=${officialName}`);
+  }
+
+  if (players.length < 20) {
+    if (!canFieldBePending(localTarget.startDate, AS_OF.toISOString().slice(0, 10))) {
+      throw new Error(`Official field returned only ${players.length} players for ${tournamentId}.`);
+    }
+    await publishPendingField(localTarget, tournamentId);
+    return;
   }
 
   const espnPlayers = await fetchEspnCrossCheck(officialName);

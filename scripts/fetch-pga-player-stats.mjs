@@ -17,8 +17,19 @@ import { fileURLToPath } from "node:url";
 const ROOT = process.cwd();
 const OUTPUT_PATH = path.join(ROOT, "public", "data", "pga", "player-stats-raw.json");
 const GRAPHQL_URL = "https://orchestrator.pgatour.com/graphql";
-const SEASON = parseInt(process.env.PGA_STATS_YEAR || new Date().getFullYear(), 10);
+const SEASON = parseInt(process.env.PGA_STATS_YEAR || resolveStatsSeason(new Date()), 10);
+const SHEET_STALE_AFTER_DAYS = 10; // matches check-pga-stats-freshness.mjs
 const TOUR_CODE = "R";
+
+/**
+ * January and February averages rest on a handful of rounds (and are empty
+ * before the first event), so keep using last season's full-year numbers
+ * until March.
+ */
+export function resolveStatsSeason(date) {
+  const year = date.getUTCFullYear();
+  return date.getUTCMonth() < 2 ? year - 1 : year;
+}
 
 const DEFAULT_API_KEY = "da2-gsrx5bibzbb4njvhI7t37wqyl4";
 const API_KEY = process.env.PGA_API_KEY || DEFAULT_API_KEY;
@@ -161,6 +172,7 @@ async function main() {
   const today = new Date().toISOString().split("T")[0];
   const meta = {
     exportDate: today,
+    season: SEASON,
     syncedAt: new Date().toISOString(),
     playerCount: result.length,
     playersWithIds: result.filter((player) => player.playerId).length,
@@ -240,7 +252,7 @@ export function validateStatsRefresh({ previousRows = [], previousMeta = null, n
       }
     }
   }
-  if (previousMeta?.source && nextMeta.source !== previousMeta.source) {
+  if (previousMeta?.source && nextMeta.source !== previousMeta.source && !isStaleSheet(previousMeta)) {
     throw new Error(`Player stats source changed from ${previousMeta.source} to ${nextMeta.source}.`);
   }
 
@@ -250,6 +262,16 @@ export function validateStatsRefresh({ previousRows = [], previousMeta = null, n
     previousCoverage,
     coverage,
   };
+}
+
+/**
+ * Replacing a stale Google Sheet export is the whole purpose of this fallback,
+ * so that one source change is expected. Any other change still fails.
+ */
+function isStaleSheet(meta) {
+  if (meta.source !== "google-sheet") return false;
+  const exportedAt = Date.parse(meta.exportDate ?? "");
+  return !Number.isFinite(exportedAt) || Date.now() - exportedAt > SHEET_STALE_AFTER_DAYS * 86_400_000;
 }
 
 function normalizePlayerName(value) {
