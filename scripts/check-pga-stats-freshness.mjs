@@ -19,7 +19,7 @@ const ROOT = process.cwd();
 const META_PATH = path.join(ROOT, "public", "data", "pga", "player-stats-meta.json");
 const STATS_PATH = path.join(ROOT, "public", "data", "pga", "player-stats-raw.json");
 const MAX_STALE_DAYS = parseInt(process.env.PGA_STATS_MAX_STALE_DAYS || "10", 10);
-const REQUIRED_DETAILED_FIELDS = ["par4ScoringAverage", "birdie125150", "birdieUnder125"];
+const REQUIRED_DETAILED_FIELDS = ["par4ScoringAverage", "birdie125150", "birdieUnder125", "measuredRounds"];
 const MIN_REQUIRED_FIELD_COVERAGE = 75;
 
 function daysBetween(a, b) {
