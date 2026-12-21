@@ -11,7 +11,10 @@ const confirmReply = {
   },
 };
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+  window.localStorage.clear();
+});
 
 describe("ChatWidget", () => {
   it("opens, sends page context, and shows the confirmation buttons", async () => {
@@ -79,5 +82,26 @@ describe("ChatWidget", () => {
       hint: { gameId: "2026_16_DAL_LA", market: "spread" },
       pagePath: "/nfl",
     });
+  });
+
+  it("shows a labeled launcher that can be shrunk to an icon and remembers it", () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={["/nfl"]}>
+        <ChatWidget />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText("AI Betting Analyst")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /shrink the betting analyst button/i }));
+    expect(screen.queryByText("AI Betting Analyst")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /open the betting analyst chat/i })).toBeInTheDocument();
+    expect(window.localStorage.getItem("jkb-chat-launcher-hidden")).toBe("1");
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={["/nfl"]}>
+        <ChatWidget />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByText("AI Betting Analyst")).not.toBeInTheDocument();
   });
 });
