@@ -4,19 +4,21 @@ run-name: NFL Team Performance Analytics • ${{ github.event_name }} • ${{ gi
 
 on:
   schedule:
-    # 7:55 AM ET Tuesdays during the NFL season window (Sep-Feb) — after the
+    # 7:55 AM ET daily during the NFL season window (Sep-Feb) — nfl-matchup-
+    # projections.yml runs daily and fails unless every final is covered here,
+    # so a Tuesday-only run broke it Friday through Monday. Runs after the
     # daily 6:10 AM schedules/results refresh and the 7:40 AM team-ratings
     # refresh have both ingested the week's finals. The `timezone` field
     # (not a raw UTC cron offset) is what keeps this anchored to 7:55 AM
     # America/New_York across the DST transition each season — GitHub
     # Actions resolves the wall-clock time itself, so this cron string is
     # never hand-translated to UTC and never drifts by an hour in November.
-    - cron: "55 7 * 1,2,9,10,11,12 2"
+    - cron: "55 7 * 1,2,9,10,11,12 *"
       timezone: "America/New_York"
   workflow_dispatch:
 
 # A dedicated pending slot prevents unrelated data writers from evicting this
-# weekly refresh. The commit step rebases/retries against concurrent writers.
+# daily refresh. The commit step rebases/retries against concurrent writers.
 concurrency:
   group: nfl-performance-analytics-${{ github.repository }}
   cancel-in-progress: false

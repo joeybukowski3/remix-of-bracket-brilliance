@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import yaml from "js-yaml";
@@ -86,4 +86,23 @@ test("Yards vs Avg is not part of the yardage-projections backstop (Phase 1)", (
   const runs = yardage.map((step) => step.run ?? "").join("\n");
   assert.ok(!runs.includes("nfl:yards-vs-average"));
   assert.ok(!runs.includes("yards-vs-average-by-position.json"));
+});
+
+test("every workflow on the shared data-writer lock queues instead of evicting a waiting run", () => {
+  const dir = new URL("../.github/workflows/", import.meta.url);
+  const members = readdirSync(dir)
+    .filter((name) => name.endsWith(".yml"))
+    .map((name) => ({ name, concurrency: read(name).concurrency }))
+    .filter(({ concurrency }) => String(concurrency?.group ?? "").startsWith("main-data-writers-"));
+  assert.ok(members.length > 20);
+  for (const { name, concurrency } of members) {
+    assert.equal(concurrency.queue, "max", name);
+    assert.equal(concurrency["cancel-in-progress"], false, name);
+  }
+});
+
+test("position matchups are rebuilt after the player-week cache and committed", () => {
+  const names = steps.map((s) => s.name);
+  assert.ok(names.indexOf("Generate Fantasy Position Matchups") > names.indexOf("Refresh player-week stats cache"));
+  assert.match(steps.at(-1).run, /artifacts=\([^)]*fantasy-position-matchups\.json/);
 });

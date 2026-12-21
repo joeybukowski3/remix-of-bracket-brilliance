@@ -6,6 +6,7 @@ run-name: NFL Allowed by Position • ${{ github.event_name }} • ${{ github.re
 #   /nfl/fantasy-points-allowed  -> public/data/nfl/fantasy-points-allowed.json
 #   TDs Allowed by Position      -> public/data/nfl/tds-allowed-by-position.json
 #   Yards vs Avg (?view=yards)   -> public/data/nfl/yards-vs-average-by-position.json
+#   Position Matchups            -> public/data/nfl/fantasy-position-matchups.json
 # All are full deterministic rebuilds from the nflverse player-week cache
 # (data/nfl/nflverse/stats-player-week), so reruns never double count and
 # every game nflverse has published is incorporated -- the week never has to
@@ -46,6 +47,7 @@ on:
 concurrency:
   group: main-data-writers-${{ github.repository }}-${{ github.ref_name }}
   cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: write
@@ -157,6 +159,10 @@ jobs:
       - name: Validate Yards vs Average by Position
         run: npm run nfl:validate-yards-vs-average -- --season=${{ steps.season.outputs.season }}
 
+      # No --week: the generator uses the same Tuesday rollover as the page.
+      - name: Generate Fantasy Position Matchups
+        run: npm run nfl:fantasy-position-matchups -- --season=${{ steps.season.outputs.season }}
+
       - name: Commit and push refreshed data
         shell: bash
         run: |
@@ -166,7 +172,7 @@ jobs:
           test "$(git branch --show-current)" = "$target_branch"
           # Diagnostics-only schedule refresh: discard so the tree is clean for rebase.
           git checkout -- "public/data/nfl/${season}/games.json" "public/data/nfl/${season}/results.json" 2>/dev/null || true
-          artifacts=(public/data/nfl/fantasy-points-allowed.json public/data/nfl/tds-allowed-by-position.json public/data/nfl/yards-vs-average-by-position.json)
+          artifacts=(public/data/nfl/fantasy-points-allowed.json public/data/nfl/tds-allowed-by-position.json public/data/nfl/yards-vs-average-by-position.json public/data/nfl/fantasy-position-matchups.json)
           # A rebuild from unchanged inputs differs only in generatedAt; keep
           # the committed file so an idle run makes no commit.
           for artifact in "${artifacts[@]}"; do
