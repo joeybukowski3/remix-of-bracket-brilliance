@@ -62,3 +62,16 @@ export function buildPendingField(event, { tournamentId = null, fetchedAt = new 
     playerDetails: [],
   };
 }
+
+/**
+ * Date to judge round history against: the end of the last event whose results
+ * have had a week to arrive. With no tournaments being played (the winter
+ * break), old rounds are still the newest that exist and are not stale.
+ */
+export function roundHistoryReferenceDate(schedule, asOfDate) {
+  const settledBy = new Date(Date.parse(`${asOfDate}T00:00:00Z`) - 7 * 86_400_000).toISOString().slice(0, 10);
+  return schedule
+    .filter((event) => event.endDate && event.endDate <= settledBy)
+    .filter((event) => !String(event.eventType ?? "").toLowerCase().includes("alternate field"))
+    .reduce((latest, event) => (event.endDate > latest ? event.endDate : latest), "") || asOfDate;
+}

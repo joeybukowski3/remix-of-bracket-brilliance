@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { roundHistoryReferenceDate } from "./lib/pga-field-selection.mjs";
 
 const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "public", "data", "pga");
@@ -9,6 +10,7 @@ const PGA_HISTORY_PATH = path.join(DATA_DIR, "player-history.json");
 const STATS_PATH = path.join(DATA_DIR, "player-stats-raw.json");
 const LIV_PATH = path.join(DATA_DIR, "round-history-liv.json");
 const DPWT_PATH = path.join(DATA_DIR, "round-history-dpwt.json");
+const SCHEDULE_PATH = path.join(DATA_DIR, "schedule.json");
 const ALIASES_PATH = path.join(DATA_DIR, "player-aliases.json");
 
 export const DEFAULT_TREND_CONFIG = Object.freeze({
@@ -475,7 +477,10 @@ export function validateTrendOutput(context) {
     }
   }
   const newest = dateValue(sources.PGA.newestUsableRoundDate);
-  if (!newest || Math.floor((asOf.getTime() - newest.getTime()) / 86_400_000) > config.recencyDays) {
+  const staleAsOf = context.schedule
+    ? dateValue(roundHistoryReferenceDate(context.schedule, asOf.toISOString().slice(0, 10)))
+    : asOf;
+  if (!newest || Math.floor((staleAsOf.getTime() - newest.getTime()) / 86_400_000) > config.recencyDays) {
     errors.push(`Newest usable PGA round ${sources.PGA.newestUsableRoundDate ?? "missing"} is stale.`);
   }
   if (errors.length) throw new Error(`JKB Trend validation failed:\n- ${errors.slice(0, 20).join("\n- ")}${errors.length > 20 ? `\n- ... ${errors.length - 20} more` : ""}`);
@@ -526,7 +531,7 @@ export function generateTrendArtifacts(payloads, options = {}) {
     const sourceUrl = tour === "PGA" ? "https://www.pgatour.com/" : tour === "LIV" ? "https://www.livgolf.com/leaderboard" : "https://www.europeantour.com/dpworld-tour/schedule/";
     sources[tour] = sourceHealth(tour, input.rawRoundCount, normalized, usable, rejectedReasons, sourceUrl);
   }
-  const validation = validateTrendOutput({ adjustedRounds: adjusted.rounds, rankings, sources, config, asOf, validationErrors: [...prepared.validationErrors, ...adjusted.validationErrors] });
+  const validation = validateTrendOutput({ adjustedRounds: adjusted.rounds, rankings, sources, config, asOf, schedule: payloads.schedule, validationErrors: [...prepared.validationErrors, ...adjusted.validationErrors] });
   const newestUsableRoundDate = Object.values(sources).map((source) => source.newestUsableRoundDate).filter(Boolean).sort().at(-1) ?? null;
   const playerRows = rankings.map((row) => ({
     player: row.player,
@@ -666,6 +671,7 @@ function loadPayloads() {
     stats: readJson(STATS_PATH, []),
     liv: readJson(LIV_PATH, { rounds: [] }),
     dpwt: readJson(DPWT_PATH, { rounds: [] }),
+    schedule: readJson(SCHEDULE_PATH, null),
   };
 }
 
