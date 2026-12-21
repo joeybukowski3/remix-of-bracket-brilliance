@@ -186,7 +186,7 @@
   ],
   "rewrites": [
     {
-      "source": "/:path*",
+      "source": "/((?!api/.*).*)",
       "destination": "/spa-fallback.html"
     }
   ]
