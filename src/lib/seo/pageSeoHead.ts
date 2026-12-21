@@ -79,17 +79,23 @@ export function buildCanonicalUrl(pathOrUrl: string): string {
 const meta = (attr: SeoMetaTag["attr"], key: string, content: string): SeoMetaTag => ({ attr, key, content });
 
 /** The shared social-image tag set (og:image*, twitter:image*). */
-export function socialImageMetas(image: string): SeoMetaTag[] {
+export function socialImageMetas(image: string, alt = DEFAULT_OG_IMAGE_ALT): SeoMetaTag[] {
   return [
     meta("property", "og:image", image),
     meta("property", "og:image:secure_url", image),
     meta("property", "og:image:type", "image/png"),
     meta("property", "og:image:width", "1200"),
     meta("property", "og:image:height", "630"),
-    meta("property", "og:image:alt", DEFAULT_OG_IMAGE_ALT),
+    meta("property", "og:image:alt", alt),
     meta("name", "twitter:image", image),
-    meta("name", "twitter:image:alt", DEFAULT_OG_IMAGE_ALT),
+    meta("name", "twitter:image:alt", alt),
   ];
+}
+
+/** The same resolved head with its social image swapped for a page-specific one. */
+export function withShareImage(page: ResolvedPageSeo, image: string, alt: string): ResolvedPageSeo {
+  const replacements = new Map(socialImageMetas(image, alt).map((tag) => [tag.key, tag]));
+  return { ...page, metas: page.metas.map((tag) => replacements.get(tag.key) ?? tag) };
 }
 
 export function buildRobots(noindex: boolean, nofollow: boolean): string {
