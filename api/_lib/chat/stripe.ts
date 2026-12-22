@@ -1,5 +1,7 @@
 // Minimal Stripe REST client for Chat Part B (no SDK dependency).
-// Checkout session create/retrieve and webhook signature verification.
+// Checkout session create/retrieve, hold capture/release and webhook signature verification.
+// Checkout only places a hold (manual capture): the money is taken once a complete breakdown is
+// delivered. A hold that is never captured lapses by itself, so any crash means "not charged".
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 
@@ -83,13 +85,51 @@ export async function createCheckoutSession(input: {
         },
       ],
       metadata: input.metadata,
-      payment_intent_data: { metadata: input.metadata, description: input.productName },
+      payment_intent_data: { capture_method: "manual", metadata: input.metadata, description: input.productName },
+      custom_text: { submit: { message: "This places a hold on your card. You are charged only when your complete breakdown is ready." } },
     },
   });
 }
 
 export async function retrieveCheckoutSession(sessionId: string): Promise<CheckoutSession> {
   return stripeRequest<CheckoutSession>(`/checkout/sessions/${encodeURIComponent(sessionId)}`, { method: "GET" });
+}
+
+type PaymentIntent = { id: string; status: string };
+
+async function paymentStatus(paymentIntentId: string): Promise<string> {
+  return (await stripeRequest<PaymentIntent>(`/payment_intents/${encodeURIComponent(paymentIntentId)}`, { method: "GET" })).status;
+}
+
+/** True once the buyer's money is held or taken. A held session is complete but not "paid", so ask the payment itself. */
+export async function isPaymentSecured(session: CheckoutSession): Promise<boolean> {
+  if (session.payment_status === "paid") return true;
+  if (session.status !== "complete" || !session.payment_intent) return false;
+  const status = await paymentStatus(session.payment_intent);
+  return status === "requires_capture" || status === "succeeded";
+}
+
+/** Takes the held money. Tries twice, since a lost response may still have gone through. */
+export async function capturePayment(paymentIntentId: string): Promise<void> {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      if ((await paymentStatus(paymentIntentId)) === "succeeded") return;
+      await stripeRequest(`/payment_intents/${encodeURIComponent(paymentIntentId)}/capture`, { method: "POST" });
+      return;
+    } catch (error) {
+      if (attempt >= 2) throw error;
+    }
+  }
+}
+
+/** Cancels the hold. "charged" means the money was already taken, so there is no hold to cancel. */
+export async function releasePayment(paymentIntentId: string): Promise<"released" | "charged"> {
+  const status = await paymentStatus(paymentIntentId);
+  if (status === "succeeded") return "charged";
+  if (status !== "canceled") {
+    await stripeRequest(`/payment_intents/${encodeURIComponent(paymentIntentId)}/cancel`, { method: "POST" });
+  }
+  return "released";
 }
 
 /** Verifies a Stripe-Signature header (t=...,v1=...) against the raw request body. */

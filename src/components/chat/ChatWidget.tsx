@@ -35,6 +35,7 @@ type PickResponse = {
   lineLabel?: string;
   matchup?: string;
   pickText?: string | null;
+  failedText?: string | null;
   flagged?: boolean;
   error?: string;
 };
@@ -162,7 +163,7 @@ function CheckoutForm({ hint, seenLine, disabled, onDone, onLineChanged }: {
         {submitting ? "Opening checkout…" : "Continue to secure checkout"}
       </button>
       <p className="text-[11px] text-[#666]">
-        No guaranteed results. See the{" "}
+        You are charged only when your complete breakdown is ready. No guaranteed results. See the{" "}
         <Link to="/refund-policy" className="underline">
           refund policy
         </Link>
@@ -275,7 +276,7 @@ export default function ChatWidget() {
   async function pollPick(sessionId: string) {
     setEntries((prev) => [
       ...prev,
-      entry({ role: "assistant", text: "Payment received. Max Evee is checking the latest news and writing your breakdown now; this usually takes 1–2 minutes.", kind: "info" }),
+      entry({ role: "assistant", text: "Checkout complete. Max Evee is checking the latest news and writing your breakdown now; this usually takes 1–2 minutes. Your card is on hold and is charged only when the complete breakdown is ready.", kind: "info" }),
     ]);
     setBusy(true);
     const started = Date.now();
@@ -292,7 +293,7 @@ export default function ChatWidget() {
             ...prev,
             entry({
               role: "assistant",
-              text: "Something went wrong writing your breakdown. Joey has been notified and will make it right, including a refund if needed.",
+              text: payload.failedText ?? "Something went wrong writing your breakdown. Joey has been notified and will make it right.",
               kind: "info",
             }),
           ]);
@@ -303,7 +304,7 @@ export default function ChatWidget() {
       }
       setEntries((prev) => [
         ...prev,
-        entry({ role: "assistant", text: "Your breakdown is taking longer than usual. Refresh this page in a minute to see it.", kind: "info" }),
+        entry({ role: "assistant", text: "Your breakdown is taking longer than usual. Refresh this page in a minute to see it. You are charged only when it is ready.", kind: "info" }),
       ]);
     } finally {
       setBusy(false);

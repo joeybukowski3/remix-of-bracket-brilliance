@@ -85,6 +85,17 @@ describe("ChatWidget", () => {
     });
   });
 
+  it("tells a returning buyer why there is no breakdown and that they were not charged", async () => {
+    const failedText = "I couldn't finish a complete breakdown, so you have not been charged. Why: it came back incomplete.";
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify({ status: "failed", failedText })));
+    render(
+      <MemoryRouter initialEntries={["/nfl?jkb_pick=cs_test_a1B2c3D4e5F6g7"]}>
+        <ChatWidget />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText(failedText)).toBeInTheDocument();
+  });
+
   it("asks for a new confirmation when the line moved before checkout", async () => {
     const line = { homeSpread: -3.5, awaySpread: 3.5, book: "draftkings", checkedAt: "2026-12-20T15:00:00.000Z" };
     const hint = { gameId: "2026_16_DAL_LA", market: "spread" };

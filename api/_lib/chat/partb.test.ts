@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { marketKey, normalizeEmail, priceForPaidCount } from "./orders";
 import { buildPickPrompt, parsePick } from "./pick";
 import { isCheckoutSessionId, toStripeForm, verifyStripeSignature } from "./stripe";
@@ -166,24 +166,115 @@ describe("deeper matchup analysis", () => {
     expect(text.indexOf("THE LEAN: Patriots +10.5")).toBeGreaterThan(text.indexOf("Risks:"));
   });
 
-  it("asks the next provider when a pick has no breakdown, and keeps it only as a last resort", async () => {
-    const { generatePick } = await import("./pick");
-    const thin = { bet: "Rams -3.5", bestLine: "-3.5", confidence: "low", summary: "s", keyStats: ["a"], risks: ["r"], passIf: "p" };
-    const full = { ...thin, bet: "Rams -3", matchupEdges: [{ area: "a", edge: "LAR", detail: "d" }], analysis: "Because." };
-    const reply = (pick: object) =>
-      new Response(JSON.stringify({ content: [{ type: "text", text: JSON.stringify(pick) }], stop_reason: "end_turn", model: "m" }));
+  it("asks the next provider when a breakdown is incomplete, and fails with the reason when none is complete", async () => {
+    const { failureReason, generatePick } = await import("./pick");
     vi.stubEnv("ANTHROPIC_API_KEY", "test");
     vi.stubEnv("GROK_API_KEY", "");
     vi.stubEnv("XAI_API_KEY", "");
     const fetchMock = vi.spyOn(globalThis, "fetch");
     try {
-      fetchMock.mockResolvedValueOnce(reply(thin)).mockResolvedValueOnce(reply(full));
+      fetchMock.mockResolvedValueOnce(claudeReply(thinPick)).mockResolvedValueOnce(claudeReply(fullPick));
       expect((await generatePick("x")).pick.bet).toBe("Rams -3");
-      fetchMock.mockResolvedValueOnce(reply(thin)).mockRejectedValueOnce(new Error("down"));
-      expect((await generatePick("x")).pick.bet).toBe("Rams -3.5");
+      fetchMock.mockResolvedValueOnce(claudeReply(thinPick)).mockRejectedValueOnce(new Error("down"));
+      const incomplete = await generatePick("x").catch((e: Error) => e.message);
+      expect(failureReason(String(incomplete))).toMatch(/came back incomplete \(missing the full written analysis, the matchup edges, the key stats\)/);
+      fetchMock.mockRejectedValue(new Error("secret detail"));
+      const down = await generatePick("x").catch((e: Error) => e.message);
+      expect(failureReason(String(down))).toMatch(/technical problem/);
+      expect(failureReason(String(down))).not.toContain("secret detail");
     } finally {
       fetchMock.mockRestore();
       vi.unstubAllEnvs();
     }
+  });
+});
+
+const thinPick = { bet: "Rams -3.5", bestLine: "-3.5", confidence: "low", summary: "s", keyStats: ["a"], risks: ["r"], passIf: "p" };
+const edge = { area: "a", edge: "LAR", detail: "d" };
+const fullPick = { ...thinPick, bet: "Rams -3", keyStats: ["a", "b", "c"], matchupEdges: [edge, edge, edge], analysis: "Because. ".repeat(60) };
+const claudeReply = (pick: object) =>
+  new Response(JSON.stringify({ content: [{ type: "text", text: JSON.stringify(pick) }], stop_reason: "end_turn", model: "m" }));
+
+describe("charging only for complete breakdowns", () => {
+  const orderId = "11111111-1111-4111-8111-111111111111";
+  const sessionId = "cs_test_a1B2c3D4e5F6g7";
+
+  /** Runs GET pick for a buyer back from checkout, against an in-memory order and Stripe payment. */
+  async function openPick(aiPick: object | null, opts: { payment?: string; cancelFails?: boolean } = {}) {
+    vi.resetModules();
+    vi.doMock("./data", () => ({ loadChatData: async () => ({ games: [] }) }));
+    for (const key of ["STRIPE_SECRET_KEY", "ANTHROPIC_API_KEY", "SUPABASE_SERVICE_ROLE_KEY"]) vi.stubEnv(key, "test");
+    for (const key of ["SUPABASE_URL", "VITE_SUPABASE_URL"]) vi.stubEnv(key, "https://db.example.com");
+    for (const key of ["GROK_API_KEY", "XAI_API_KEY", "RESEND_API_KEY"]) vi.stubEnv(key, "");
+    const order: Record<string, unknown> = { id: orderId, status: "pending", price_cents: 500, request, game_id: request.gameId, market_key: "spread", error: null };
+    const stripe = { payment: opts.payment ?? "requires_capture", calls: [] as string[] };
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const url = String(input instanceof Request ? input.url : input);
+      if (url.includes("api.anthropic.com")) return aiPick ? claudeReply(aiPick) : new Response("overloaded", { status: 529 });
+      if (url.includes("/checkout/sessions/")) {
+        return Response.json({ id: sessionId, status: "complete", payment_status: "unpaid", client_reference_id: orderId, payment_intent: "pi_1" });
+      }
+      if (url.includes("/payment_intents/")) {
+        const action = url.split("pi_1")[1];
+        if (action) stripe.calls.push(action);
+        if (action === "/cancel" && opts.cancelFails) return Response.json({}, { status: 500 });
+        if (action === "/capture") stripe.payment = "succeeded";
+        if (action === "/cancel") stripe.payment = "canceled";
+        return Response.json({ id: "pi_1", status: stripe.payment });
+      }
+      if (url.includes("market_key=eq.")) return Response.json([]);
+      if (init?.method === "PATCH") {
+        const wanted = url.match(/&status=eq\.(\w+)/)?.[1] ?? "paid";
+        if (order.status !== wanted) return Response.json([]);
+        Object.assign(order, JSON.parse(String(init.body)));
+      }
+      return Response.json([order]);
+    });
+    const { GET } = await import("../../chat/[action]");
+    const response = await GET(new Request(`https://example.com/api/chat/pick?session_id=${sessionId}`));
+    return { status: response.status, body: await response.json(), stripe };
+  }
+
+  afterEach(() => {
+    vi.doUnmock("./data");
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  });
+
+  it("takes the held money once a complete breakdown is delivered", async () => {
+    const { body, stripe } = await openPick(fullPick);
+    expect(body).toMatchObject({ status: "delivered", failedText: null });
+    expect(stripe.calls).toEqual(["/capture"]);
+  });
+
+  it("cancels the hold and says why when the breakdown is incomplete", async () => {
+    const { body, stripe } = await openPick(thinPick);
+    expect(body).toMatchObject({ status: "failed", pickText: null });
+    expect(body.failedText).toMatch(/you have not been charged\. Why: the breakdown came back incomplete/);
+    expect(body.failedText).toContain("$5 hold");
+    expect(stripe.calls).toEqual(["/cancel"]);
+  });
+
+  it("cancels the hold when the AI is down", async () => {
+    const { body, stripe } = await openPick(null);
+    expect(body.failedText).toMatch(/you have not been charged\. Why: a technical problem/);
+    expect(stripe.calls).toEqual(["/cancel"]);
+  });
+
+  it("never says not charged when the money was already taken or the hold is still there", async () => {
+    const taken = await openPick(thinPick, { payment: "succeeded" });
+    expect(taken.body.failedText).not.toMatch(/not been charged/);
+    expect(taken.stripe.calls).toEqual([]);
+    vi.restoreAllMocks();
+    const stuck = await openPick(thinPick, { cancelFails: true });
+    expect(stuck.status).toBe(503); // the chat keeps checking, which retries the cancel
+  });
+
+  it("does not start a breakdown when no money is held", async () => {
+    const { body, stripe } = await openPick(fullPick, { payment: "requires_payment_method" });
+    expect(body.status).toBe("pending");
+    expect(stripe.calls).toEqual([]);
   });
 });

@@ -1,8 +1,9 @@
 // /api/chat/:action -- the on-site betting analyst, all in ONE serverless function
 // (Vercel Hobby allows 12 functions and the project is at 12).
 //   POST message   free chat turn: message | select | confirm (Part A)
-//   POST checkout  email + 21+ check -> re-validated, frozen request -> Stripe Checkout ($1 first / $5 after)
-//   POST webhook   Stripe checkout.session.completed -> mark paid -> generate the pick
+//   POST checkout  email + 21+ check -> re-validated, frozen request -> Stripe Checkout hold ($1 first / $5 after)
+//   POST webhook   Stripe checkout.session.completed -> mark paid -> generate the pick -> take the held money
+//                  only if the breakdown is complete; otherwise cancel the hold and tell the buyer why
 //   GET  pick      ?session_id=cs_... -> the buyer's pick (generates it if the webhook has not yet)
 //   POST flag      buyer flags a delivered pick with a reason -> FLAGGED email to admin
 
@@ -29,10 +30,19 @@ import {
   saveFailed,
   type OrderRow,
 } from "../_lib/chat/orders.js";
-import { createCheckoutSession, isCheckoutSessionId, retrieveCheckoutSession, verifyStripeSignature, type CheckoutSession } from "../_lib/chat/stripe.js";
+import {
+  capturePayment,
+  createCheckoutSession,
+  isCheckoutSessionId,
+  isPaymentSecured,
+  releasePayment,
+  retrieveCheckoutSession,
+  verifyStripeSignature,
+  type CheckoutSession,
+} from "../_lib/chat/stripe.js";
 import { buildSiteContext } from "../_lib/chat/context.js";
-import { ANALYST_NAME, buildPickPrompt, formatPickText, generatePick } from "../_lib/chat/pick.js";
-import { emailAdminFlag, emailAdminResult, emailBuyerCopy } from "../_lib/chat/email.js";
+import { ANALYST_NAME, buildPickPrompt, failureReason, formatPickText, generatePick } from "../_lib/chat/pick.js";
+import { emailAdminFlag, emailAdminResult, emailBuyerCopy, emailBuyerFailed } from "../_lib/chat/email.js";
 import type { ChatData, ChatIntent, ChatMarket, FantasyReply, FrozenRequest, PropStat, RequestHint, ResolveResult } from "../_lib/chat/types.js";
 
 // Pick generation (web research) can take a minute or two. 300 s is the Hobby maximum with Fluid compute.
@@ -269,6 +279,21 @@ async function handleCheckout(request: Request, body: Record<string, unknown>) {
 
 // ---------- pick generation (shared by webhook and pick poll) ----------
 
+/** What the buyer is told when there is no breakdown: what it means for their money, and why. */
+export function failedText(order: OrderRow, error: string | null, payment: "released" | "charged"): string {
+  const opening = `I couldn't finish a complete breakdown for ${order.request.lineLabel}`;
+  const why = `Why: ${failureReason(error)}.`;
+  if (payment === "charged") {
+    return `${opening}. ${why} Your payment had already gone through, so Joey has been notified and will make it right, including a refund if needed.`;
+  }
+  const price = `$${(order.price_cents / 100).toFixed(0)}`;
+  return `${opening}, so you have not been charged. ${why} The ${price} hold on your card has been cancelled, though your bank may take a few days to stop showing it. You're welcome to ask again.`;
+}
+
+async function releaseOrder(order: OrderRow): Promise<"released" | "charged"> {
+  return order.stripe_payment_intent ? releasePayment(order.stripe_payment_intent) : "released";
+}
+
 async function generateForOrder(order: OrderRow, origin: string): Promise<void> {
   const now = Date.now();
   const claimed = await claimGeneration(order.id, now);
@@ -284,18 +309,39 @@ async function generateForOrder(order: OrderRow, origin: string): Promise<void> 
     const { pick, model, errors } = await generatePick(prompt);
     if (errors.length) console.warn("[api/chat/pick] primary failed, used fallback:", errors.join(" | "));
     const pickText = formatPickText(claimed.request, pick);
-    await saveDelivered(claimed.id, pick, pickText, model);
-    await Promise.all([emailAdminResult(claimed, { pickText, model }), emailBuyerCopy(claimed, pickText, origin)]);
+    if (!(await saveDelivered(claimed.id, pick, pickText, model))) return;
+    // Taken only after the breakdown is saved, so nobody is charged for one they can't open.
+    let payment = "charged";
+    try {
+      if (!claimed.stripe_payment_intent) throw new Error("no payment id on the order");
+      await capturePayment(claimed.stripe_payment_intent);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error("[api/chat/pick] capture failed:", message);
+      payment = `NOT CHARGED, capture failed (${message}). To collect it, press Capture on the Stripe payment before the hold ends.`;
+    }
+    await Promise.all([emailAdminResult(claimed, { pickText, model, payment }), emailBuyerCopy(claimed, pickText, origin)]);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error("[api/chat/pick] generation failed:", message);
-    await saveFailed(claimed.id, message).catch(() => undefined);
-    await emailAdminResult(claimed, { error: message });
+    // Unless this run marked it failed, another run may still deliver it: leave the hold alone (it lapses if unused).
+    if (!(await saveFailed(claimed.id, message).catch(() => false))) return;
+    try {
+      const outcome = await releaseOrder(claimed);
+      await Promise.all([
+        emailAdminResult(claimed, { error: message, payment: outcome === "released" ? "not charged, hold cancelled" : "ALREADY CHARGED, refund decision is yours" }),
+        emailBuyerFailed(claimed, failedText(claimed, message, outcome)),
+      ]);
+    } catch (releaseError) {
+      const detail = releaseError instanceof Error ? releaseError.message : String(releaseError);
+      console.error("[api/chat/pick] hold release failed:", detail);
+      await emailAdminResult(claimed, { error: message, payment: `hold not cancelled yet (${detail}). It ends by itself in about 7 days.` });
+    }
   }
 }
 
-function paidOrderFromSession(session: CheckoutSession) {
-  return session.payment_status === "paid" && session.client_reference_id && isUuid(session.client_reference_id)
+async function paidOrderFromSession(session: CheckoutSession) {
+  return session.client_reference_id && isUuid(session.client_reference_id) && (await isPaymentSecured(session))
     ? { orderId: session.client_reference_id, sessionId: session.id, paymentIntent: session.payment_intent }
     : null;
 }
@@ -315,10 +361,9 @@ async function handleWebhook(request: Request) {
   if (event.type !== "checkout.session.completed" && event.type !== "checkout.session.async_payment_succeeded") {
     return json({ received: true });
   }
-  const paid = event.data?.object ? paidOrderFromSession(event.data.object) : null;
-  if (!paid) return json({ received: true });
-
   try {
+    const paid = event.data?.object ? await paidOrderFromSession(event.data.object) : null;
+    if (!paid) return json({ received: true });
     const order = await markPaid(paid.orderId, { sessionId: paid.sessionId, paymentIntent: paid.paymentIntent });
     if (order && (order.status === "paid" || order.status === "generating")) {
       const work = generateForOrder(order, new URL(request.url).origin);
@@ -341,7 +386,7 @@ async function handlePick(request: Request) {
 
     if (order.status === "pending") {
       // The webhook may lag; confirm payment directly with Stripe.
-      const paid = paidOrderFromSession(await retrieveCheckoutSession(sessionId));
+      const paid = await paidOrderFromSession(await retrieveCheckoutSession(sessionId));
       if (paid && paid.orderId === order.id) order = (await markPaid(order.id, paid)) ?? order;
     }
     if (order.status === "paid" || order.status === "generating") {
@@ -354,6 +399,8 @@ async function handlePick(request: Request) {
       matchup: `${order.request.awayTeam} @ ${order.request.homeTeam}`,
       pick: order.status === "delivered" ? order.pick : null,
       pickText: order.status === "delivered" ? order.pick_text : null,
+      // Also cancels a hold that could not be cancelled when the breakdown failed.
+      failedText: order.status === "failed" ? failedText(order, order.error, await releaseOrder(order)) : null,
       flagged: Boolean(order.flagged_at),
     });
   } catch (error) {
