@@ -277,7 +277,7 @@ async function generateForOrder(order: OrderRow, origin: string): Promise<void> 
     const data = await loadChatData(origin, now);
     const game = data.games.find((g) => g.gameId === claimed.game_id);
     const siteContext = game
-      ? await buildSiteContext(claimed.request, game.homeAbbr, game.awayAbbr, origin)
+      ? await buildSiteContext(claimed.request, game.homeAbbr, game.awayAbbr, origin, data, now)
       : "No additional site data available for this game.";
     const memory = await recentPicks(claimed.game_id, claimed.market_key, now, claimed.id);
     const prompt = buildPickPrompt(claimed.request, siteContext, memory, new Date(now));

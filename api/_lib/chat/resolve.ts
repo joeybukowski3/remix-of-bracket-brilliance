@@ -226,7 +226,7 @@ export function resolveHint(hint: RequestHint, data: ChatData, now: number): Res
       const row = data.yardageProps[stat]?.[hint.playerId];
       if (!row || row.gameId !== game.gameId) return propNotOffered(stat);
       lineLabel = `${row.playerName} ${STAT_LABEL[stat]} ${row.point} (O ${oddsText(row.over)} / U ${oddsText(row.under)}, ${bookName(row.bookmaker)})`;
-      line = { point: row.point, over: row.over, under: row.under, book: row.bookmaker };
+      line = { point: row.point, over: row.over, under: row.under, book: row.bookmaker, savedAt: row.lastUpdate ?? null };
       player = { id: row.playerId, name: row.playerName, stat };
     }
   }
