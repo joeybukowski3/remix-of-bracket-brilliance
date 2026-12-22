@@ -51,10 +51,8 @@ const NFL_SPORT_KEY = "americanfootball_nfl";
 const TIMEOUT_MS = 20000;
 const HEADERS = { Accept: "application/json", "User-Agent": "JoeKnowsBall/1.0" };
 
-// The live payload does not actually respect this query filter -- it
-// returns all three anytime-TD-flavored market_key families regardless
-// (see module header) -- but the request still costs 3 credits either way
-// per the live characterization, and passing it documents intent.
+// Provider aliases all resolve to this key (see the selection module's
+// header). The request costs 3 credits however many books it returns.
 const REQUEST_MARKETS = "player_anytime_td";
 
 async function fetchJson(url, { extraHeaders = {}, label = url } = {}) {
@@ -228,6 +226,9 @@ async function main() {
   writeFileSync(OUTPUT, JSON.stringify(output, null, 2), "utf8");
   console.log(`✅ Wrote ${OUTPUT}`);
   console.log(`  Canonical anytime-TD quotes: ${Object.keys(canonical).length}`);
+  if (rows.length > 0 && Object.keys(canonical).length === 0) {
+    console.log(`::warning::ParlayAPI returned ${rows.length} anytime-TD rows but none became a price. Market keys seen: ${Object.keys(marketKeyCounts).join(", ")}`);
+  }
   console.log(`  Approved books observed: ${[...observedApprovedBooks].sort().join(", ") || "(none)"}`);
   if (zeroRowApprovedBooks.length > 0) console.log(`  Approved books with zero rows this run: ${zeroRowApprovedBooks.join(", ")}`);
   console.log(`  Bovada duplicate rows collapsed: ${bovadaDuplicatesCollapsed}`);

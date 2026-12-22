@@ -123,6 +123,8 @@ function extractNovigTwoSided(rawRows) {
   for (const row of rawRows) {
     const marketKey = String(row?.market_key ?? "").trim().toLowerCase();
     if (marketKey !== ANYTIME_TD_EXCHANGE_MARKET_KEY) continue;
+    // Sportsbooks share this key since mid-September 2026.
+    if (String(row?.bookmaker ?? "").trim().toLowerCase() !== "novig") continue;
     const line = num(row?.line ?? row?.point ?? row?.handicap);
     if (line != null && Math.abs(line - 0.5) > 1e-6) continue; // 0.5 = anytime; 1.5 = 2+, etc.
     const overPrice = num(row?.over_price ?? row?.over ?? row?.price_over);

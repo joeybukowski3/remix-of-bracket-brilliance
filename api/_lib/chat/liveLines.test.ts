@@ -72,6 +72,13 @@ describe("withLiveLines", () => {
     expect(moneyline.text).toContain("Not a live line: last updated Wed 5:10 PM ET");
   });
 
+  it("labels a touchdown price with the time it was saved", () => {
+    const td = { playerId: "gsis:9", playerName: "Test Back", team: "lar", gameId: GAME, anytimeTdOdds: 150, anytimeTdBook: "fanduel", oddsUpdatedAt: "2026-12-23T22:10:00Z" };
+    const result = resolveHint({ gameId: GAME, market: "prop", playerId: "gsis:9", propStat: "anytimeTd" }, { ...data, tdProps: { "gsis:9": td } }, NOW);
+    expect(result).toMatchObject({ kind: "confirm", request: { lineLabel: "Test Back anytime TD +150 (FanDuel)" } });
+    expect(result.text).toContain("Not a live line: last updated Wed 5:10 PM ET");
+  });
+
   it("reuses a recent answer and refetches an old one", async () => {
     const fetchMock = vi.spyOn(globalThis, "fetch").mockImplementation(async () => respond([event]));
     await withLiveLines(data, GAME, NOW, 60_000);

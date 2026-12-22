@@ -73,6 +73,7 @@ export type TdPropRow = {
   gameId: string;
   anytimeTdOdds: string | number | null;
   anytimeTdBook: string | null;
+  oddsUpdatedAt?: string | null;
 };
 
 export type ChatData = {

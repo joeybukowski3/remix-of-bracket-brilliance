@@ -69,6 +69,28 @@ describe("buildAnytimeTdQuotes", () => {
     expect(rejections.nonScorerMarket).toBe(1);
   });
 
+  it("accepts sportsbook prices under the current provider key at line 0.5", () => {
+    const { quotes, rejections } = buildAnytimeTdQuotes([
+      row({ market_key: "player_anytime_td", bookmaker: "draftkings", line: 0.5, period: "FULL" }),
+      row({ market_key: "player_anytime_td", bookmaker: "fanduel", line: 0.5, over_price: 170 }),
+    ]);
+    expect(rejections).toEqual({ segmented: 0, nonScorerMarket: 0, malformed: 0 });
+    expect(selectAnytimeTdBestPrices(quotes).selections[0]).toMatchObject({ bookmaker: "fanduel", overPrice: 170 });
+  });
+
+  it("rejects 2+/3+ TD lines, missing lines and sub-game periods under the current provider key", () => {
+    const current = (overrides) => row({ market_key: "player_anytime_td", line: 0.5, ...overrides });
+    const { quotes, rejections } = buildAnytimeTdQuotes([
+      current({ line: 1.5 }),
+      current({ line: 2.5 }),
+      current({ line: null }),
+      current({ market_key: "player_anytime_td_1st_half" }),
+      current({ period: "1H" }),
+    ]);
+    expect(quotes).toHaveLength(0);
+    expect(rejections).toMatchObject({ nonScorerMarket: 4, segmented: 1 });
+  });
+
   it("excludes 1H/2H/1Q/2Q/3Q/4Q segmented rows", () => {
     const rows = ["1H", "2H", "1Q", "2Q", "3Q", "4Q"].map((segment) => row({ player: `Ja'Marr Chase - ${segment}` }));
     const { quotes, rejections } = buildAnytimeTdQuotes(rows);

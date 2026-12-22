@@ -17,8 +17,14 @@
  *     approved book was observed here. Deliberately excluded: this module
  *     never builds a quote from it.
  *
- * Only the first two families -- collectively "the scorer markets" -- are
- * ever turned into a quote here. betmgm and pinnacle currently return zero
+ * Between 2026-09-13 and 2026-09-16 ParlayAPI folded the first two families
+ * into the third: every book now returns `player_anytime_td`, with line 0.5
+ * meaning "at least one TD" (https://parlay-api.com/docs). So that key is
+ * accepted for non-exchange books at line 0.5, full game only. Novig is
+ * still never turned into a quote. The two older keys stay accepted.
+ *
+ * As first characterized, only the first two families -- collectively "the
+ * scorer markets" -- were ever turned into a quote here. betmgm and pinnacle currently return zero
  * rows for this market in the live feed; that is a real, expected empty
  * state (see `selectAnytimeTdBestPrices` rejections), not a bug.
  */
@@ -30,6 +36,11 @@ export const ANYTIME_TD_MARKET = "anytimeTd";
 export const ANYTIME_TD_PRIMARY_MARKET_KEY = "player_anytime_touchdown_scorer";
 export const ANYTIME_TD_BOVADA_ALIAS_MARKET_KEY = "anytime_touchdown_scorer";
 export const ANYTIME_TD_EXCHANGE_MARKET_KEY = "player_anytime_td";
+/** Same provider key as the exchange market: since mid-September 2026 it carries every book's price. */
+export const ANYTIME_TD_CANONICAL_MARKET_KEY = "player_anytime_td";
+const ANYTIME_TD_LINE = 0.5;
+/** "UNKNOWN" appears on legacy rows; the unsuffixed market key itself means full game. */
+const FULL_GAME_PERIODS = new Set(["", "FULL", "UNKNOWN"]);
 
 /** Plausible roster positions for the anytime-TD market -- passing TDs are irrelevant to the JKB scorer model, but a QB can score rushing/receiving TDs. */
 export const ANYTIME_TD_PLAUSIBLE_POSITIONS = Object.freeze(["QB", "RB", "WR", "TE"]);
@@ -70,6 +81,16 @@ function parseAmericanOdds(value) {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
+/** A sportsbook's full-game "at least one TD" price under the current provider key. */
+function isCanonicalScorerRow(row, providerMarket) {
+  return (
+    providerMarket === ANYTIME_TD_CANONICAL_MARKET_KEY &&
+    classifyBook(row?.bookmaker) !== "exchange" &&
+    row?.line != null &&
+    Number(row.line) === ANYTIME_TD_LINE
+  );
+}
+
 function parseTimestampMs(value) {
   const parsed = Date.parse(String(value ?? ""));
   return Number.isFinite(parsed) ? parsed : null;
@@ -82,8 +103,8 @@ function bookRank(bookmaker, ranking) {
 
 /**
  * Normalize ParlayAPI rows into anytime-TD quotes. Rejects (does not
- * quote): rows outside the two scorer market_key aliases (including the
- * novig exchange market and any unrecognized key), segmented/sub-period
+ * quote): rows that are not a scorer market (including the novig exchange
+ * market, 2+/3+ TD lines and any unrecognized key), segmented/sub-period
  * rows, and rows missing a usable bookmaker/player/over_price. Returns
  * per-reason counts plus a full market_key tally for QA.
  */
@@ -96,13 +117,18 @@ export function buildAnytimeTdQuotes(rows) {
     const providerMarket = String(row?.market_key ?? "").trim().toLowerCase();
     marketKeyCounts[providerMarket] = (marketKeyCounts[providerMarket] ?? 0) + 1;
 
-    if (providerMarket !== ANYTIME_TD_PRIMARY_MARKET_KEY && providerMarket !== ANYTIME_TD_BOVADA_ALIAS_MARKET_KEY) {
+    const isScorerMarket =
+      providerMarket === ANYTIME_TD_PRIMARY_MARKET_KEY ||
+      providerMarket === ANYTIME_TD_BOVADA_ALIAS_MARKET_KEY ||
+      isCanonicalScorerRow(row, providerMarket);
+    if (!isScorerMarket) {
       rejections.nonScorerMarket += 1;
       continue;
     }
 
     const rawPlayerName = row?.player;
-    if (isSegmentedProviderPlayerName(rawPlayerName)) {
+    const period = String(row?.period ?? "").trim().toUpperCase();
+    if (isSegmentedProviderPlayerName(rawPlayerName) || !FULL_GAME_PERIODS.has(period)) {
       rejections.segmented += 1;
       continue;
     }

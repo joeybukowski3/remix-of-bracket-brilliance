@@ -51,7 +51,9 @@ The extractor excludes postseason, two-point, kneel, spike, passing-only, and un
 Before team/opponent joins and team-game key construction, the generator uses the shared canonical NFL identity normalizer. The reviewed alias families are `AZ`/`ARI` -> `ari`, `JAC`/`JAX` -> `jax`, `LA`/`LAR` -> `lar`, and `WAS`/`WSH` -> `wsh`; other abbreviations are lowercased unchanged. This applies consistently to current candidates, player-week stats, compact touchdown context, results-side comparisons, and opponent positional-TD history.
 
 Anytime-touchdown sportsbook prices are optional presentation context from
-`nfl:anytime-td-market` (ParlayAPI). Exact current-game and pre-kickoff selection
+`nfl:anytime-td-market` (ParlayAPI). Since mid-September 2026 every book's price
+arrives as `player_anytime_td` at line 0.5; the 1.5 and 2.5 lines mean 2+ and
+3+ touchdowns and are ignored. Exact current-game and pre-kickoff selection
 is handled by `nfl-anytime-td-selection.mjs`; missing credentials or a failed
 refresh preserves the prior market artifact. Odds never feed JKB TD Score.
 TD Edge is outside V1.
