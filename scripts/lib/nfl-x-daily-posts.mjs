@@ -3,7 +3,8 @@
  * already-parsed public artifacts and a clock. Nothing here can post.
  *
  * `links: false` is for automatic posting: X charges far more for a post that
- * contains a URL, so those posts say "link in bio". `image` is the picture an automatic post attaches.
+ * contains a URL, so those posts say "link in bio". `card` describes the picture an
+ * automatic post attaches (nfl-x-card.mjs); `image` is the fallback if it cannot be drawn.
  *
  * Non-game day: one free data post. Game day: one pick post plus one data post
  * that invites readers to ask Max Evee about their own pick.
@@ -28,6 +29,10 @@ const MAX_STATS_AGE_HOURS = 96;
 const PICK_LEAD_HOURS = 3.5;
 const DAILY_START_HOUR_ET = 12;
 const DAILY_END_HOUR_ET = 21;
+/** Closer ranks than this would draw as overlapping dots, and say little. */
+const MIN_SHOWN_GAP = 4;
+/** A rank gap this wide is a real mismatch worth leading with. */
+const MIN_RANK_GAP = 10;
 const MAX_WEEKDAYS = { Tue: "assistant", Fri: "assistant", Sat: "fantasy" };
 const LINK_IN_BIO = "Link in bio (21+).";
 
@@ -36,6 +41,10 @@ const DEFENSE_METRICS = [
   ["teRec", "tight ends", "receiving yards"],
   ["rbRush", "running backs", "rushing yards"],
   ["pass", "passing games", "passing yards"],
+];
+const UNITS = [
+  { name: "passing game", offense: "pass offense", defense: "pass defense", off: "off.epaPerPass", def: "def.epaPerPassAllowed" },
+  { name: "run game", offense: "run offense", defense: "run defense", off: "off.epaPerRush", def: "def.epaPerRushAllowed" },
 ];
 
 export function etDate(value) {
@@ -112,19 +121,86 @@ function matchupImage(game, season) {
   return `public/og/nfl/matchups/${season}/week-${game.week}/${game.gameSlug}.png`;
 }
 
-function pickPost(pick, { season, nickname, links }) {
+/** Fields every card shares. Every NFL nickname ends in "s", so possessives only need an apostrophe. */
+function cardFor(game, info, details) {
+  const side = (abbr) => ({ name: info.nickname(abbr), color: info.color(abbr) });
+  return { away: side(game.away), home: side(game.home), label: `NFL Week ${game.week}`, when: kickoffLabel(game.kickoff), ...details };
+}
+
+function pickPost(pick, info) {
+  const { season, nickname, links } = info;
   const { game } = pick;
   const matchup = `${nickname(game.away)} at ${nickname(game.home)}, ${kickoffLabel(game.kickoff)}`;
-  const body =
-    pick.type === "side"
-      ? [`Our lean today: ${nickname(pick.team)} ${formatLine(pick.line)}`, matchup, "", `Our AI's fair line: ${nickname(pick.fairSpread.team)} ${formatLine(pick.fairSpread.line)}`]
-      : [`Our lean today: ${pick.player} ${pick.side} ${pick.line} passing yards`, matchup, "", `Our model projects ${pick.projection}.`];
+  const isSide = pick.type === "side";
+  const call = isSide ? `${nickname(pick.team)} ${formatLine(pick.line)}` : `${pick.player} ${pick.side} ${pick.line} passing yards`;
+  const fair = isSide ? `${nickname(pick.fairSpread.team)} ${formatLine(pick.fairSpread.line)}` : String(pick.projection);
+  const reason = isSide ? `Our AI's fair line: ${fair}` : `Our model projects ${fair}.`;
   const cta = links ? ["See the full matchup and our other picks (21+):", gameUrl(game, season)] : [`Full matchup and our other picks: ${LINK_IN_BIO.toLowerCase()}`];
-  return draft("pick", [...body, "", ...cta], { gameId: game.gameId, image: matchupImage(game, season) });
+  // Both spreads are shown from the side we lean to, so the two numbers compare directly.
+  const fairForPick = isSide ? formatLine(pick.fairSpread.team === pick.team ? pick.fairSpread.line : -pick.fairSpread.line) : fair;
+  const card = cardFor(game, info, {
+    layout: "pick",
+    headline: `Our lean: ${isSide ? nickname(pick.team) : `${pick.player} ${pick.side}`}`,
+    numbers: isSide
+      ? [{ label: "Line right now", value: formatLine(pick.line) }, { label: "Our AI's fair line", value: fairForPick }]
+      : [{ label: "Passing yards line", value: String(pick.line) }, { label: "Our projection", value: fair }],
+    source: "A lean, not a sure thing. 21+",
+  });
+  return draft("pick", [`Our lean today: ${call}`, matchup, "", reason, "", ...cta], { gameId: game.gameId, image: matchupImage(game, season), card });
+}
+
+const ordinal = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
+
+/** Offense-vs-defense rank gaps for one game, widest first. Empty when the stats are missing. */
+export function rankGaps(game, epa) {
+  const teams = epa?.windows?.["season-current"]?.teams ?? {};
+  const rows = [];
+  for (const [offense, defense] of [[game.away, game.home], [game.home, game.away]]) {
+    for (const unit of UNITS) {
+      const offRank = teams[offense]?.metrics?.[unit.off]?.[1];
+      const defRank = teams[defense]?.metrics?.[unit.def]?.[1];
+      if (Number.isFinite(offRank) && Number.isFinite(defRank)) rows.push({ offense, defense, unit, offRank, defRank, gap: defRank - offRank });
+    }
+  }
+  return rows.sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap));
+}
+
+/** The upcoming games with a real mismatch, widest first. */
+function mismatches(games, epa, now) {
+  if (!isFresh(epa?._meta?.generatedAt, now, MAX_STATS_AGE_HOURS)) return [];
+  return games
+    .map((game) => ({ game, gaps: rankGaps(game, epa) }))
+    .filter(({ gaps }) => gaps.length === 4 && Math.abs(gaps[0].gap) >= MIN_RANK_GAP)
+    .sort((a, b) => Math.abs(b.gaps[0].gap) - Math.abs(a.gaps[0].gap));
+}
+
+function mismatchLines(gap, nickname) {
+  return [`${nickname(gap.offense)} ${gap.unit.offense}: ${ordinal(gap.offRank)} in the NFL`, `${nickname(gap.defense)} ${gap.unit.defense}: ${ordinal(gap.defRank)}`];
+}
+
+function mismatchCard({ game, gaps }, info) {
+  const { nickname, color, season } = info;
+  const [top] = gaps;
+  const winner = top.gap > 0 ? `${nickname(top.offense)}\u2019 ${top.unit.name}` : `${nickname(top.defense)}\u2019 ${top.unit.defense}`;
+  return cardFor(game, info, {
+    layout: "matchup",
+    headline: `The ${winner} has the edge`,
+    rows: gaps.filter((g) => Math.abs(g.gap) >= MIN_SHOWN_GAP).slice(0, 3).map((g) => ({
+      offLabel: `${nickname(g.offense)} ${g.unit.offense}`, defLabel: `${nickname(g.defense)} ${g.unit.defense}`,
+      offRank: g.offRank, defRank: g.defRank, offColor: color(g.offense), defColor: color(g.defense),
+    })),
+    source: `Rank by EPA per play, ${season} season. Data: nflverse`,
+  });
 }
 
 /** One strongest fact per game: a defense's last five games vs. what those opponents usually gain. */
 export function defenseFacts(games, yardsVsAverage) {
+  const lastFive = (team, metric) =>
+    (yardsVsAverage?.games ?? [])
+      .filter((g) => g.defense === team && g.season === yardsVsAverage.season)
+      .sort((a, b) => a.week - b.week)
+      .slice(-5)
+      .map((g) => ({ opponent: g.offense, actual: g.actual[metric], usual: g.baseline[metric] }));
   const rows = new Map((yardsVsAverage?.rows ?? []).map((r) => [r.team, r.samples?.last5]));
   const facts = [];
   for (const game of games) {
@@ -134,7 +210,7 @@ export function defenseFacts(games, yardsVsAverage) {
         const value = rows.get(defense)?.[metric];
         if (value?.gamesSampled !== 5 || !Number.isFinite(value.deltaPct)) continue;
         if (value.rankPct > 5 && value.rankPct < 28) continue;
-        options.push({ type: "defense", game, defense, offense, group, unit, pct: value.deltaPct, rank: value.rankPct });
+        options.push({ type: "defense", game, defense, offense, group, unit, pct: value.deltaPct, rank: value.rankPct, lastFive: lastFive(defense, metric) });
       }
     }
     options.sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct));
@@ -158,64 +234,96 @@ function factLines(fact, nickname) {
     return [`${fact.handlePct}% of the spread money at DraftKings is on the ${nickname(fact.team)} ${formatLine(fact.line)}, from ${fact.betsPct}% of the bets.`, "", matchup];
   }
   const pct = Math.round(Math.abs(fact.pct));
-  const trend = fact.pct < 0
-    ? `have held opposing ${fact.group} to ${pct}% below their usual ${fact.unit}`
-    : `have let opposing ${fact.group} go ${pct}% above their usual ${fact.unit}`;
-  return [`Over their last 5 games, the ${nickname(fact.defense)} ${trend}.`, "", `Next up: the ${nickname(fact.offense)}, ${kickoffLabel(fact.game.kickoff)}.`];
+  const group = fact.group === "passing games" ? "Quarterbacks" : fact.group[0].toUpperCase() + fact.group.slice(1);
+  const hook = fact.pct < 0 ? `${group} have gone quiet against the ${nickname(fact.defense)}.` : `${group} have been feasting on the ${nickname(fact.defense)}.`;
+  return [hook, "", `Last 5 games: ${pct}% ${fact.pct < 0 ? "below" : "above"} their usual ${fact.unit}.`, `Next up: the ${nickname(fact.offense)}, ${kickoffLabel(fact.game.kickoff)}.`];
 }
 
-function dataPost(fact, { season, nickname, gameDay, links }) {
+function factCard(fact, info) {
+  const { nickname, color, season } = info;
+  if (fact.type === "split") {
+    return cardFor(fact.game, info, {
+      layout: "money", handlePct: fact.handlePct, betsPct: fact.betsPct, color: color(fact.team),
+      headline: `of the spread money is on the ${nickname(fact.team)} ${formatLine(fact.line)}`,
+      source: "DraftKings betting splits. Splits move until kickoff.",
+    });
+  }
+  if (fact.lastFive.length !== 5) return null;
+  return cardFor(fact.game, info, {
+    layout: "trend", pct: Math.round(fact.pct), games: fact.lastFive, color: color(fact.defense),
+    unit: fact.unit[0].toUpperCase() + fact.unit.slice(1),
+    headline: `${fact.group === "passing games" ? "" : `${fact.group.replace("wide ", "")}: `}${fact.unit} vs. the ${nickname(fact.defense)}, last 5 games`.replace(/^./, (c) => c.toUpperCase()),
+    source: `Compared with each offense's own average, ${season}`,
+  });
+}
+
+function dataPost(fact, info) {
+  const { season, nickname, gameDay, links } = info;
   let cta;
   if (gameDay) cta = links ? "Get Max Evee's in-depth AI breakdown of this game, with a pick or lean. First one $1 (21+):" : `Get Max Evee's in-depth AI breakdown of this game, with a pick or lean. First one $1. ${LINK_IN_BIO}`;
   else cta = links ? "Free full matchup breakdown:" : "Free full matchup breakdown: link in bio.";
-  return draft("data", [...factLines(fact, nickname), "", cta, links ? gameUrl(fact.game, season) : null], { gameId: fact.game.gameId });
+  return draft("data", [...factLines(fact, nickname), "", cta, links ? gameUrl(fact.game, season) : null], { gameId: fact.game.gameId, image: matchupImage(fact.game, season), card: factCard(fact, info) });
 }
 
 /**
- * Posts about Max Evee, the paid AI analyst. The product is the in-depth game
- * breakdown; the pick or lean comes with it. Each line describes something the
- * product does (api/_lib/chat/pick.ts, api/_lib/chat/fantasy.ts). Never add a
- * win rate, a promise of profit, or a claim about who built or trained it that
- * the owner has not backed with specifics.
+ * Posts about Max Evee, the paid AI analyst. Each opens with a real mismatch
+ * from the game, so the post is worth reading even for someone who never buys.
+ * The product is the in-depth game breakdown; the pick or lean comes with it.
+ * Each line describes something the product does (api/_lib/chat/pick.ts,
+ * api/_lib/chat/fantasy.ts). Never add a win rate, a promise of profit, or a
+ * claim about who built or trained it that the owner has not backed with specifics.
  */
 const ASSISTANT_POSTS = [
-  (game) => ["Meet Max Evee, our real-time AI betting assistant.", "", `Order an in-depth breakdown of ${game}. It researches injuries, weather and line moves, then weighs them against our matchup data. You get a pick or lean too.`],
-  (game) => ["Don't just get a pick. Get the reasons.", "", `Every Max Evee breakdown covers the matchup edges, the key stats, how the bet could lose, and the line where you should pass. Try it on ${game}.`],
-  (game) => [`Inside a Max Evee breakdown of ${game}:`, "", "- Each offense vs. the defense across from it", "- EPA, success rate and line play", "- Last 5 games vs. the full season", "- Today's injuries, weather and line moves", "- A pick or lean to finish"],
-  (game) => [`Already like a side in ${game}?`, "", "See the whole game first. Max Evee lays out the matchup edges, key stats and honest risks in one organized breakdown, written fresh when you order."],
-  (game) => ["Real-time research, organized so you can use it.", "", `Max Evee starts from scratch on every game breakdown you order, and finishes with a pick or lean. Next up: ${game}.`],
+  (game, stat) => [`The biggest mismatch in ${game}:`, "", ...stat, "", "Does it hold up? Max Evee checks injuries, weather and the line live, then writes you a full breakdown with a lean."],
+  (game, stat) => [`Betting ${game}? Start here.`, "", ...stat, "", "Max Evee's in-depth breakdown covers every edge, how the bet could lose, and when to pass."],
+  (game, stat) => [`Does this decide ${game}?`, "", ...stat, "", "Max Evee puts it next to recent form, line play and injuries in one clear breakdown, with a pick or lean."],
+  (game, stat) => [`${game}, in two numbers:`, "", ...stat, "", "Max Evee has the rest: every matchup edge, live injury and line research, and a pick or lean."],
 ];
 
-function assistantPost(topic, game, dayNumber, nickname) {
-  const matchup = `${nickname(game.away)} at ${nickname(game.home)}`;
-  const image = "public/og/max-evee.png";
-  if (topic === "fantasy") {
-    return draft("fantasy", ["Stuck on a sit/start call?", "", `Ask Max Evee, our AI assistant, who to start. It checks our weekly projections, the matchup and injury status, and it's free. ${matchup} is on this week's slate.`, "", "Link in bio."], { gameId: game.gameId, image });
-  }
+function assistantPost(mismatch, dayNumber, info) {
+  const { nickname, season } = info;
+  const { game, gaps } = mismatch;
   const copy = ASSISTANT_POSTS[dayNumber % ASSISTANT_POSTS.length];
-  return draft("assistant", [...copy(matchup), "", `First breakdown $1. ${LINK_IN_BIO}`], { gameId: game.gameId, image });
+  return draft("assistant", [...copy(`${nickname(game.away)} at ${nickname(game.home)}`, mismatchLines(gaps[0], nickname)), "", `First breakdown $1. ${LINK_IN_BIO}`], { gameId: game.gameId, image: matchupImage(game, season), card: mismatchCard(mismatch, info) });
+}
+
+const FANTASY_GROUPS = { "wide receivers": "receiver", "tight ends": "tight end", "running backs": "running back" };
+
+/** Free sit/start help, led by the friendliest matchup of the week. */
+function fantasyPost(facts, info) {
+  const fact = facts.find((f) => f.type === "defense" && f.pct > 0 && FANTASY_GROUPS[f.group]);
+  if (!fact) return null;
+  const { nickname, season } = info;
+  const lines = [
+    `Thinking about starting a ${nickname(fact.offense)} ${FANTASY_GROUPS[fact.group]}?`, "",
+    `The ${nickname(fact.defense)} have let ${fact.group} go ${Math.round(fact.pct)}% above their usual ${fact.unit} over the last 5 games.`, "",
+    "Stuck on another sit/start call? Ask Max Evee, our AI analyst. It's free. Link in bio.",
+  ];
+  return draft("fantasy", lines, { gameId: fact.game.gameId, image: matchupImage(fact.game, season), card: factCard(fact, info) });
 }
 
 /** Builds the day's drafts. `notes` says in plain words why anything is missing. */
-export function buildDailyNflPosts({ now, season, teams, matchups, handicaps = {}, market, projections, yardageMarket, injuries, yardsVsAverage, splits, links = true }) {
+export function buildDailyNflPosts({ now, season, teams, matchups, handicaps = {}, market, projections, yardageMarket, injuries, yardsVsAverage, splits, epa, links = true }) {
   const names = new Map(teams.map((t) => [t.abbr, t.shortName]));
   const nickname = (abbr) => {
     const name = names.get(abbr);
     if (!name) throw new Error(`Unknown NFL team: ${abbr}`);
     return name;
   };
+  const colors = new Map(teams.map((t) => [t.abbr, t.primaryColor]));
   const today = etDate(now);
   const dayNumber = Math.floor(Date.parse(today) / (24 * HOUR_MS));
   const upcoming = upcomingGames(matchups, now);
   const todays = upcoming.filter((g) => etDate(g.kickoff) === today);
   const gameDay = todays.length > 0;
+  const info = { season, nickname, color: (abbr) => colors.get(abbr) ?? "#1f3a5f", gameDay, links };
   const posts = [];
   const notes = [];
 
   let pick = null;
   if (gameDay) {
     pick = selectSidePick({ games: todays, handicaps, market, now }) ?? selectPassingPick({ games: todays, projections, yardageMarket, injuries, now });
-    if (pick) posts.push(pickPost(pick, { season, nickname, links }));
+    if (pick) posts.push(pickPost(pick, info));
     else notes.push("No pick today: no published lean or passing-yards edge still holds at the current line.");
   }
 
@@ -224,11 +332,14 @@ export function buildDailyNflPosts({ now, season, teams, matchups, handicaps = {
   const games = otherGames.length ? otherGames : pool;
   const facts = [...splitFacts(games, splits, now).slice(0, 1), ...(isFresh(yardsVsAverage?.generatedAt, now, MAX_STATS_AGE_HOURS) ? defenseFacts(games, yardsVsAverage) : [])].slice(0, ROTATION_SIZE);
   if (facts.length) {
-    posts.push(dataPost(facts[dayNumber % facts.length], { season, nickname, gameDay, links }));
+    posts.push(dataPost(facts[dayNumber % facts.length], info));
   } else notes.push("No data post: no upcoming game has a strong enough stat.");
 
-  const nextGame = upcoming.find((g) => g.gameId !== pick?.game.gameId) ?? upcoming[0];
-  const assistant = (topic) => (nextGame ? assistantPost(topic, nextGame, dayNumber, nickname) : null);
+  const assistant = (topic) => {
+    if (topic === "fantasy") return fantasyPost(facts, info);
+    const options = mismatches(games, epa, now).slice(0, ROTATION_SIZE);
+    return options.length ? assistantPost(options[dayNumber % options.length], dayNumber, info) : null;
+  };
   return { date: today, gameDay, posts, notes, assistant };
 }
 

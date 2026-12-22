@@ -246,6 +246,10 @@ Rules: `scripts/lib/nfl-x-daily-posts.mjs`. Data: `scripts/lib/nfl-x-post-data.m
   (and has not moved more than 2.5 points), then a passing-yards prop at least 15 yards off the line. Totals, rushing and receiving
   props are not used. If nothing qualifies, a Max Evee post goes out instead.
 - `nfl-daily` (from noon ET): a free stat. Tuesday and Friday are Max Evee posts unless there is a game; Saturday is free sit/start.
+- Pictures: `scripts/lib/nfl-x-card.mjs` draws one per post from the same numbers as the text (rank gaps, last 5 games, betting splits, or
+  our lean against our fair number). Team names and colors only, no logos. It uses the Chrome already on GitHub's runners; if drawing fails,
+  the plain matchup share image is attached instead. For local use set `PLAYWRIGHT_CHROMIUM_PATH`.
+- Max Evee posts open with a real offense-vs-defense mismatch (EPA per play ranks at least 10 apart). No such game means a stat post.
 - One post per slot per ET date: a claim is pushed to `automation/mlb-x-state` before X is called. A 4xx from X allows a retry; an
   unknown outcome blocks the slot for the day.
 - Nothing posts when no regular-season game is coming up in the next 8 days.

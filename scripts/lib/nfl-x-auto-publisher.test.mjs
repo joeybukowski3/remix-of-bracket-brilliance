@@ -7,10 +7,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { load } from "js-yaml";
 import { assertSafeToPost, publishNextNflPost } from "./nfl-x-auto-publisher.mjs";
+import { cardHtml } from "./nfl-x-card.mjs";
 import { selectAutoPost } from "./nfl-x-daily-posts.mjs";
 
 const et = (iso) => Date.parse(`${iso}:00-05:00`);
-const teams = [["hou", "Texans"], ["phi", "Eagles"], ["ne", "Patriots"], ["nyj", "Jets"]].map(([abbr, shortName]) => ({ abbr, shortName }));
+const teams = [["hou", "Texans"], ["phi", "Eagles"], ["ne", "Patriots"], ["nyj", "Jets"]].map(([abbr, shortName]) => ({ abbr, shortName, primaryColor: "#004c54" }));
+const ranks = (passOff, rushOff, passDef, rushDef) => ({ metrics: { "off.epaPerPass": [0, passOff], "off.epaPerRush": [0, rushOff], "def.epaPerPassAllowed": [0, passDef], "def.epaPerRushAllowed": [0, rushDef] } });
 const game = (gameId, away, home, kickoff) => ({ gameId, week: 16, away, home, gameSlug: `${away}-at-${home}`, kickoff: new Date(et(kickoff)).toISOString() });
 const data = {
   season: 2026,
@@ -18,7 +20,8 @@ const data = {
   matchups: [game("THU", "hou", "phi", "2026-12-24T20:15"), game("SUN", "ne", "nyj", "2026-12-27T13:00")],
   handicaps: { THU: { handicapV2: { claude: { verdict: "LEAN", preferredSide: "home", preferredTeam: "phi", preferredLine: 7, coverProbabilityPreferred: 57, fairSpread: { team: "hou", line: -4 } } } } },
   market: { _meta: { generatedAt: "2026-12-24T10:00:00Z" }, currentMarket: { THU: { spread: { home: 7, away: -7 } } } },
-  yardsVsAverage: { generatedAt: "2026-12-23T12:00:00Z", rows: [{ team: "phi", samples: { last5: { wrRec: { gamesSampled: 5, deltaPct: 21, rankPct: 28 } } } }, { team: "ne", samples: { last5: { teRec: { gamesSampled: 5, deltaPct: -38, rankPct: 1 } } } }] },
+  epa: { _meta: { generatedAt: "2026-12-23T12:00:00Z" }, windows: { "season-current": { teams: { hou: ranks(10, 15, 12, 21), phi: ranks(24, 29, 27, 16), ne: ranks(8, 9, 10, 11), nyj: ranks(9, 10, 29, 10) } } } },
+  yardsVsAverage: { generatedAt: "2026-12-23T12:00:00Z", rows: [{ team: "phi", samples: { last5: { wrRec: { gamesSampled: 5, deltaPct: 21, rankPct: 28 } } } }, { team: "ne", samples: { last5: { teRec: { gamesSampled: 5, deltaPct: 38, rankPct: 30 } } } }] },
 };
 const due = (when, posted = []) => selectAutoPost({ now: et(when), ...data }, new Set(posted));
 
@@ -40,17 +43,28 @@ describe("what is due when", () => {
     assert.equal(due("2026-12-27T10:50").slot, "nfl-pick");
   });
 
+  it("leads a Max Evee post with a real mismatch, and skips it when the ranks are close or old", () => {
+    const { post } = due("2026-12-22T12:10");
+    assert.match(post.text, /Texans pass offense: 10th in the NFL\nEagles pass defense: 27th/);
+    assert.match(cardHtml(post.card), /The Texans\u2019 passing game has the edge/);
+    const old = { ...data.epa, _meta: { generatedAt: "2026-12-10T12:00:00Z" } };
+    assert.notEqual(selectAutoPost({ now: et("2026-12-22T12:10"), ...data, epa: old })?.post.kind, "assistant");
+  });
+
   it("posts nothing once the schedule has no upcoming games", () => {
     assert.equal(due("2027-02-02T12:10"), null);
   });
 
   it("keeps every post for a full month short, link-free and within the allowed claims", () => {
+    const longest = { ne: "Commanders", nyj: "Buccaneers" };
+    const longNames = teams.map((t) => ({ ...t, shortName: longest[t.abbr] ?? t.shortName }));
+    const freshStats = (now) => ({ generatedAt: new Date(now).toISOString() });
     for (let day = 0; day < 31; day += 1) {
       for (const hour of [10.9, 12.2, 17.7]) {
         const now = et("2026-12-01T00:00") + (day * 24 + hour) * 3_600_000;
         const kickoff = new Date(now + 2 * 3_600_000).toISOString();
         for (const posted of [[], ["nfl-pick"]]) {
-          const post = selectAutoPost({ now, ...data, matchups: [...data.matchups, { ...data.matchups[1], gameId: "X", kickoff }] }, new Set(posted))?.post;
+          const post = selectAutoPost({ now, ...data, teams: longNames, epa: { ...data.epa, _meta: freshStats(now) }, yardsVsAverage: { ...data.yardsVsAverage, ...freshStats(now) }, matchups: [...data.matchups, { ...data.matchups[1], gameId: "X", kickoff }] }, new Set(posted))?.post;
           if (!post) continue;
           assert.ok(post.length <= 280);
           assertSafeToPost(post.text);
@@ -90,6 +104,7 @@ function harness({ tweet, receipts = {}, upload = async () => "m1", syncedRemote
       }),
       expectedUsername: "_joeknowsball_",
       imageExists: () => true,
+      drawCard: async () => Buffer.from("png"),
       ...overrides,
     });
   return { run, calls, receipts };
@@ -121,6 +136,13 @@ describe("publishing", () => {
     const { run, calls } = harness({ upload: async () => { throw new Error("media down"); } });
     await run();
     assert.deepEqual(calls.tweets[0][1], {});
+  });
+
+  it("falls back to the plain matchup image when the picture cannot be drawn", async () => {
+    const uploads = [];
+    const { run } = harness({ upload: async (picture) => { uploads.push(picture); return "m1"; } });
+    assert.equal((await run({ drawCard: async () => { throw new Error("no browser"); } })).outcome, "POSTED");
+    assert.deepEqual(uploads, ["public/og/nfl/matchups/2026/week-16/hou-at-phi.png"]);
   });
 
   it("does not post when dry, on the wrong account, or when receipts cannot be read", async () => {
