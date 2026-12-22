@@ -1,7 +1,9 @@
+import { ArrowDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CANONICAL_BASE, usePageSeo } from "@/hooks/usePageSeo";
 import { getSeoMeta } from "@/lib/seo";
 import SiteShell from "@/components/layout/SiteShell";
+import MaxEveeSection from "@/components/home/MaxEveeSection";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import PickOfTheWeekCard from "@/components/nfl/PickOfTheWeekCard";
 import { useJkbPickOfTheWeek } from "@/hooks/useJkbPickOfTheWeek";
@@ -122,6 +124,13 @@ export default function HomeHeroOnly() {
                   <p className="mx-auto max-w-[640px] text-sm leading-6 text-white/85 sm:text-base">
                     Pro-level models, matchup research and prop data, explained in plain English. Make a more educated bet, or dig as deep into the game as you want.
                   </p>
+                  <a
+                    href="#max-evee"
+                    className="!mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#4ade80] px-5 py-2 text-sm font-bold text-[#0b1220] no-underline hover:bg-[#86efac] focus:outline-none focus-visible:ring-4"
+                  >
+                    Meet Max Evee, our AI betting analyst
+                    <ArrowDown className="h-4 w-4" aria-hidden />
+                  </a>
                 </div>
                 <h2 className="mt-2 text-[20px] font-bold text-white sm:text-[24px]">Select a League</h2>
                 <div className="mx-auto grid w-full max-w-xl grid-cols-3 gap-3">
@@ -162,12 +171,13 @@ export default function HomeHeroOnly() {
                       <p className="mt-1 text-sm leading-6 text-white/80">Upload your DraftKings or FanDuel salary sheet and instantly see which players are undervalued or overpriced against our model rankings.</p>
                     </div>
                   </div>
-                  <p className="mt-4 text-sm text-white/68">Free. No account required. Built by someone who actually bets.</p>
+                  <p className="mt-4 text-sm text-white/85">Free. No account required. Built by someone who actually bets.</p>
                 </section>
               </div>
             </div>
           </div>
         </section>
+        <MaxEveeSection />
       </main>
     </SiteShell>
   );

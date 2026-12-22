@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Send, Sparkles, X } from "lucide-react";
-import { BREAKDOWN_COPY, OPEN_CHAT_EVENT } from "@/lib/chat/analystChat";
+import { BREAKDOWN_COPY, OPEN_CHAT_EVENT, type OpenChatDetail } from "@/lib/chat/analystChat";
 
 // Floating betting-analyst chat.
 // Part A: free intent + confirmation. Part B: email + 21+ check -> Stripe Checkout -> the paid
@@ -361,14 +361,25 @@ export default function ChatWidget() {
     }
   }
 
-  // A page callout opens the chat on its own game. The ref keeps one listener on the latest state.
-  const openForGame = useRef<(gameId: string) => void>(() => {});
-  openForGame.current = (gameId) => {
+  function ask(text: string) {
+    setEntries((prev) => [...prev, entry({ role: "user", text })]);
+    void send({ action: "message", message: text });
+  }
+
+  // A page callout opens the chat on its own game or question. The ref keeps one listener on the latest state.
+  const openFromPage = useRef<(detail: OpenChatDetail) => void>(() => {});
+  openFromPage.current = (detail) => {
     setOpen(true);
-    if (!busy) void send({ action: "select", hint: { gameId, market: "spread", pickMarket: true } });
+    if ("message" in detail) {
+      // Mid-answer, keep the question in the box instead of dropping it.
+      if (busy) setInput(detail.message);
+      else ask(detail.message);
+    } else if (!busy) {
+      void send({ action: "select", hint: { gameId: detail.gameId, market: "spread", pickMarket: true } });
+    }
   };
   useEffect(() => {
-    const onOpen = (event: Event) => openForGame.current((event as CustomEvent<{ gameId: string }>).detail.gameId);
+    const onOpen = (event: Event) => openFromPage.current((event as CustomEvent<OpenChatDetail>).detail);
     window.addEventListener(OPEN_CHAT_EVENT, onOpen);
     return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen);
   }, []);
@@ -382,8 +393,7 @@ export default function ChatWidget() {
     const text = input.trim();
     if (!text || busy) return;
     setInput("");
-    setEntries((prev) => [...prev, entry({ role: "user", text })]);
-    void send({ action: "message", message: text });
+    ask(text);
   }
 
   function onChoice(e: ChatEntry, choice: Choice) {
@@ -417,7 +427,7 @@ export default function ChatWidget() {
           onClick={() => setOpen(true)}
           aria-label="Open the betting analyst chat"
           title="AI Betting Analyst"
-          className="fixed bottom-4 right-4 z-[110] flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#0b1220] to-[#1e293b] text-[#4ade80] shadow-lg ring-2 ring-[#22c55e]/70 transition hover:scale-105 focus:outline-none focus-visible:ring-4"
+          className="fixed bottom-4 right-4 z-[110] [[data-ask-box-visible]_&]:invisible flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#0b1220] to-[#1e293b] text-[#4ade80] shadow-lg ring-2 ring-[#22c55e]/70 transition hover:scale-105 focus:outline-none focus-visible:ring-4"
         >
           <Sparkles className="h-5 w-5" aria-hidden />
         </button>
@@ -425,7 +435,7 @@ export default function ChatWidget() {
 
       {/* Phones: icon only, so it never covers table data. Larger screens: labeled pill. */}
       {!open && !launcherHidden && (
-        <div className="fixed bottom-4 right-4 z-[110]">
+        <div className="fixed bottom-4 right-4 z-[110] [[data-ask-box-visible]_&]:invisible">
           <button
             type="button"
             onClick={() => setOpen(true)}
