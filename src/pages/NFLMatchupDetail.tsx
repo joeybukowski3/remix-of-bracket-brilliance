@@ -81,6 +81,7 @@ import MatchupAvailabilityPanel from "@/components/nfl/matchups/MatchupAvailabil
 import MatchupBookSays from "@/components/nfl/matchups/MatchupBookSays";
 import MatchupComparisonPanel from "@/components/nfl/matchups/MatchupComparisonPanel";
 import MatchupDataControls from "@/components/nfl/matchups/MatchupDataControls";
+import MatchupFreshPickCallout from "@/components/nfl/matchups/MatchupFreshPickCallout";
 import MatchupExplainer from "@/components/nfl/matchups/MatchupExplainer";
 import MatchupIdentityHeader from "@/components/nfl/matchups/MatchupIdentityHeader";
 import MatchupMarketProfile from "@/components/nfl/matchups/MatchupMarketProfile";
@@ -458,6 +459,8 @@ export default function NFLMatchupDetail() {
         totalProjection={totalProjection}
         totalProjectionLoading={totalsLoading}
       />
+
+      <MatchupFreshPickCallout gameId={matchup.gameId} kickoffUtc={matchup.kickoffUtc} />
 
       <MatchupTabRow
         activeTab={navigation.tab}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Send, Sparkles, X } from "lucide-react";
+import { FRESH_PICK_COPY, OPEN_CHAT_EVENT } from "@/lib/chat/analystChat";
 
 // Floating betting-analyst chat.
 // Part A: free intent + confirmation. Part B: email + 21+ check -> Stripe Checkout -> the paid
@@ -39,7 +40,7 @@ type PickResponse = {
 };
 
 const GREETING =
-  "Hey! I can give you an expert betting analysis of any NFL game, side, total or player prop. Fantasy sit/start questions are free. What are you looking at?";
+  "Hey! I can give you an expert betting analysis of any NFL game, side, total or player prop, written fresh when you order it. Fantasy sit/start questions are free. What are you looking at?";
 const VISITOR_KEY = "jkb-chat-visitor";
 const CONVERSATION_KEY = "jkb-chat-conversation";
 const EMAIL_KEY = "jkb-chat-email";
@@ -274,7 +275,7 @@ export default function ChatWidget() {
   async function pollPick(sessionId: string) {
     setEntries((prev) => [
       ...prev,
-      entry({ role: "assistant", text: "Payment received. The Sharp is researching your pick; this usually takes 1–2 minutes.", kind: "info" }),
+      entry({ role: "assistant", text: "Payment received. The Sharp is checking the latest news and writing your pick now; this usually takes 1–2 minutes.", kind: "info" }),
     ]);
     setBusy(true);
     const started = Date.now();
@@ -360,6 +361,18 @@ export default function ChatWidget() {
     }
   }
 
+  // A page callout opens the chat on its own game. The ref keeps one listener on the latest state.
+  const openForGame = useRef<(gameId: string) => void>(() => {});
+  openForGame.current = (gameId) => {
+    setOpen(true);
+    if (!busy) void send({ action: "select", hint: { gameId, market: "spread", pickMarket: true } });
+  };
+  useEffect(() => {
+    const onOpen = (event: Event) => openForGame.current((event as CustomEvent<{ gameId: string }>).detail.gameId);
+    window.addEventListener(OPEN_CHAT_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen);
+  }, []);
+
   function markUsed(id: number) {
     setEntries((prev) => prev.map((e) => (e.id === id ? { ...e, used: true } : e)));
   }
@@ -428,7 +441,7 @@ export default function ChatWidget() {
             </span>
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="text-sm font-bold tracking-wide">AI Betting Analyst</span>
-              <span className="text-xs text-[#86efac]">Ask The Sharp for a pick</span>
+              <span className="text-xs text-[#86efac]">Fresh picks, written when you order</span>
             </span>
           </button>
           <button
@@ -529,6 +542,7 @@ export default function ChatWidget() {
                       >
                         Yes, analyze — $1 first pick / $5 after
                       </button>
+                      <p className="text-xs text-[#444]">{FRESH_PICK_COPY}</p>
                       <button
                         type="button"
                         disabled={e.used || busy}

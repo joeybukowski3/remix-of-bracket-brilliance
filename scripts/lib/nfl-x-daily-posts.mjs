@@ -149,7 +149,7 @@ function factLines(fact, nickname) {
 
 function dataPost(fact, { season, nickname, gameDay }) {
   const cta = gameDay
-    ? "Got a pick of your own? Ask The Sharp, our AI analyst, on the game page. First pick $1 (21+):"
+    ? "The Sharp, our AI analyst, writes your pick fresh when you order. First pick $1 (21+):"
     : "Free full matchup breakdown:";
   return draft("data", [...factLines(fact, nickname), "", cta, gameUrl(fact.game, season)], { gameId: fact.game.gameId });
 }
