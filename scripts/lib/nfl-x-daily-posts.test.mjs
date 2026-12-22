@@ -17,7 +17,7 @@ const handicaps = {
 };
 const market = (away) => ({ _meta: { generatedAt: FRESH }, currentMarket: { G1: { spread: { home: -away, away } } } });
 const last5 = (deltaPct, rankPct) => ({ last5: { wrRec: { gamesSampled: 5, deltaPct, rankPct } } });
-const yardsVsAverage = { rows: [{ team: "kc", samples: last5(-33.6, 1) }, { team: "hou", samples: last5(32.3, 30) }] };
+const yardsVsAverage = { generatedAt: "2026-12-26T13:00:00Z", rows: [{ team: "kc", samples: last5(-33.6, 1) }, { team: "hou", samples: last5(32.3, 30) }] };
 const passing = (point, lastUpdate = FRESH) => ({
   projections: { rows: [{ gameId: "G2", playerId: "gsis:1", playerName: "Patrick Mahomes", team: "kc", market: "passing", status: "projected", projectedYards: 250.4 }] },
   yardageMarket: { canonical: { passingYards: { "gsis:1": { gameId: "G2", point, lastUpdate } } } },

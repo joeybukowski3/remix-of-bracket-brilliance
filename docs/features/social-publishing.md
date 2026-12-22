@@ -230,16 +230,24 @@ Proven by current committed code and workflows:
 6. **Live publishing fails closed unless explicitly enabled** — event gate + `X_ALLOW_LIVE_POST === "true"` + credentials + account verification; unset = no post; K `--source=production` throws rather than posting fixture data.
 7. **Receipts and leases protect duplicate-post behavior** — receipt written before reply, re-read under the lease on the strongly-consistent state branch; races surface, never silently overwrite.
 
-## NFL daily post drafts (preview only)
+## NFL and Max Evee posts
 
-`npm run nfl:x-posts:preview` (`scripts/preview-nfl-x-posts.mjs`, rules in `scripts/lib/nfl-x-daily-posts.mjs`) prints the
-day's drafts for the same X account from committed `public/data/nfl` artifacts. It has no posting code, workflow, or credentials;
-live posting is a later change that needs the owner's approval.
+Rules: `scripts/lib/nfl-x-daily-posts.mjs`. Data: `scripts/lib/nfl-x-post-data.mjs`. Tests:
+`node --test scripts/lib/nfl-x-daily-posts.test.mjs scripts/lib/nfl-x-auto-publisher.test.mjs`.
 
-- No game today (ET): one free data post.
-- Game day: one pick post, plus one data post inviting readers to ask Max Evee ($1 first pick), from a different game when possible.
-- Pick source, in order: the published Claude BET/LEAN whose spread is still as good as when written (and has not moved more than
-  2.5 points), then a passing-yards prop at least 15 yards off the line. Totals, rushing and receiving props are not used. If
-  nothing qualifies there is no pick post.
-- Drafts never state a win rate or record.
-- Test: `node --test scripts/lib/nfl-x-daily-posts.test.mjs`.
+**Drafts to paste by hand** (with links): `npm run nfl:x-posts:preview`. No posting code.
+
+**Automatic posts** (never a link, because X charges about 13 times more for one): `.github/workflows/nfl-x-auto-posts.yml` runs
+`scripts/post-nfl-x-auto.mjs --live` at 10:50 AM, 12:10, 2:20 and 5:40 PM ET. Each run posts at most one thing.
+
+- Switch: repository variable `NFL_X_ALLOW_LIVE_POST`. Only `true` posts; anything else is a dry run. It is separate from the MLB
+  `X_ALLOW_LIVE_POST`.
+- `nfl-pick` (game days, within 3.5 hours of a kickoff): the published Claude BET/LEAN whose spread is still as good as when written
+  (and has not moved more than 2.5 points), then a passing-yards prop at least 15 yards off the line. Totals, rushing and receiving
+  props are not used. If nothing qualifies, a Max Evee post goes out instead.
+- `nfl-daily` (from noon ET): a free stat. Tuesday and Friday are Max Evee posts unless there is a game; Saturday is free sit/start.
+- One post per slot per ET date: a claim is pushed to `automation/mlb-x-state` before X is called. A 4xx from X allows a retry; an
+  unknown outcome blocks the slot for the day.
+- Nothing posts when no regular-season game is coming up in the next 8 days.
+- Wording: no win rate, ROI, guarantees, or claims about who built or trained Max Evee. `assertSafeToPost` enforces this. Adding such a
+  claim needs specifics from the owner.

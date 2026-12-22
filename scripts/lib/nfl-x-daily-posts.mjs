@@ -2,6 +2,9 @@
  * Daily NFL post drafts for the JoeKnowsBall X account. Pure: callers pass the
  * already-parsed public artifacts and a clock. Nothing here can post.
  *
+ * `links: false` is for automatic posting: X charges far more for a post that
+ * contains a URL, so those posts say "link in bio". `image` is the picture an automatic post attaches.
+ *
  * Non-game day: one free data post. Game day: one pick post plus one data post
  * that invites readers to ask Max Evee about their own pick.
  */
@@ -19,6 +22,14 @@ const MAX_FAVORABLE_MOVE = 2.5;
 const MIN_PASSING_GAP_YARDS = 15;
 const MIN_SPLIT_HANDLE_PCT = 75;
 const ROTATION_SIZE = 7;
+/** Defense stats older than this no longer describe "the last 5 games". */
+const MAX_STATS_AGE_HOURS = 96;
+/** Automatic pick posts go out this close to the first kickoff they can cover. */
+const PICK_LEAD_HOURS = 3.5;
+const DAILY_START_HOUR_ET = 12;
+const DAILY_END_HOUR_ET = 21;
+const MAX_WEEKDAYS = { Tue: "assistant", Fri: "assistant", Sat: "fantasy" };
+const LINK_IN_BIO = "Link in bio (21+).";
 
 const DEFENSE_METRICS = [
   ["wrRec", "wide receivers", "receiving yards"],
@@ -51,7 +62,7 @@ function gameUrl(game, season) {
 }
 
 function draft(kind, lines, details = {}) {
-  const text = lines.join("\n");
+  const text = lines.filter((line) => line !== null).join("\n");
   const length = weightedLength(text);
   if (length > X_CHARACTER_LIMIT) throw new Error(`${kind} post is ${length} characters, over the X limit.`);
   return { kind, text, length, ...details };
@@ -96,14 +107,20 @@ export function selectPassingPick({ games, projections, yardageMarket, injuries,
   return picks.sort((a, b) => b.score - a.score)[0] ?? null;
 }
 
-function pickPost(pick, { season, nickname }) {
+/** Repo path of the matchup share image (scripts/generate-nfl-matchup-share-images.ts). */
+function matchupImage(game, season) {
+  return `public/og/nfl/matchups/${season}/week-${game.week}/${game.gameSlug}.png`;
+}
+
+function pickPost(pick, { season, nickname, links }) {
   const { game } = pick;
   const matchup = `${nickname(game.away)} at ${nickname(game.home)}, ${kickoffLabel(game.kickoff)}`;
   const body =
     pick.type === "side"
       ? [`Our lean today: ${nickname(pick.team)} ${formatLine(pick.line)}`, matchup, "", `Our AI's fair line: ${nickname(pick.fairSpread.team)} ${formatLine(pick.fairSpread.line)}`]
       : [`Our lean today: ${pick.player} ${pick.side} ${pick.line} passing yards`, matchup, "", `Our model projects ${pick.projection}.`];
-  return draft("pick", [...body, "", "See the full matchup and our other picks (21+):", gameUrl(game, season)], { gameId: game.gameId });
+  const cta = links ? ["See the full matchup and our other picks (21+):", gameUrl(game, season)] : [`Full matchup and our other picks: ${LINK_IN_BIO.toLowerCase()}`];
+  return draft("pick", [...body, "", ...cta], { gameId: game.gameId, image: matchupImage(game, season) });
 }
 
 /** One strongest fact per game: a defense's last five games vs. what those opponents usually gain. */
@@ -147,15 +164,39 @@ function factLines(fact, nickname) {
   return [`Over their last 5 games, the ${nickname(fact.defense)} ${trend}.`, "", `Next up: the ${nickname(fact.offense)}, ${kickoffLabel(fact.game.kickoff)}.`];
 }
 
-function dataPost(fact, { season, nickname, gameDay }) {
-  const cta = gameDay
-    ? "Max Evee, our AI analyst, writes your pick fresh when you order. First pick $1 (21+):"
-    : "Free full matchup breakdown:";
-  return draft("data", [...factLines(fact, nickname), "", cta, gameUrl(fact.game, season)], { gameId: fact.game.gameId });
+function dataPost(fact, { season, nickname, gameDay, links }) {
+  let cta;
+  if (gameDay) cta = links ? "Max Evee, our AI analyst, writes your pick fresh when you order. First pick $1 (21+):" : `Max Evee, our AI analyst, writes your pick fresh when you order. First pick $1. ${LINK_IN_BIO}`;
+  else cta = links ? "Free full matchup breakdown:" : "Free full matchup breakdown: link in bio.";
+  return draft("data", [...factLines(fact, nickname), "", cta, links ? gameUrl(fact.game, season) : null], { gameId: fact.game.gameId });
+}
+
+/**
+ * Posts about Max Evee, the paid AI analyst. Each line describes something the
+ * product does (api/_lib/chat/pick.ts, api/_lib/chat/fantasy.ts). Never add a
+ * win rate, a promise of profit, or a claim about who built or trained it that
+ * the owner has not backed with specifics.
+ */
+const ASSISTANT_POSTS = [
+  (game) => ["Meet Max Evee, our real-time AI betting assistant.", "", `Ask about ${game}. It researches injuries, weather and line moves when you order, then weighs them against our matchup data.`],
+  (game) => ["A good pick should tell you when to walk away.", "", `Every Max Evee pick includes the best number to take, how it could lose, and the line where you should pass. Try it on ${game}.`],
+  (game) => [`How Max Evee breaks down ${game}:`, "", "- Each offense vs. the defense across from it", "- EPA, success rate and line play", "- Last 5 games vs. the full season", "- Today's injuries, weather and line moves"],
+  (game) => [`Already like a side in ${game}?`, "", "Before you bet, have Max Evee argue it out: the matchup edges, the key stats and the honest risks, written fresh when you order."],
+  (game) => ["Real-time research, not a recycled take.", "", `Max Evee, our AI betting assistant, starts from scratch on every pick you order. Side, total or player prop. Next up: ${game}.`],
+];
+
+function assistantPost(topic, game, dayNumber, nickname) {
+  const matchup = `${nickname(game.away)} at ${nickname(game.home)}`;
+  const image = "public/og/max-evee.png";
+  if (topic === "fantasy") {
+    return draft("fantasy", ["Stuck on a sit/start call?", "", `Ask Max Evee, our AI assistant, who to start. It checks our weekly projections, the matchup and injury status, and it's free. ${matchup} is on this week's slate.`, "", "Link in bio."], { gameId: game.gameId, image });
+  }
+  const copy = ASSISTANT_POSTS[dayNumber % ASSISTANT_POSTS.length];
+  return draft("assistant", [...copy(matchup), "", `First pick $1. ${LINK_IN_BIO}`], { gameId: game.gameId, image });
 }
 
 /** Builds the day's drafts. `notes` says in plain words why anything is missing. */
-export function buildDailyNflPosts({ now, season, teams, matchups, handicaps = {}, market, projections, yardageMarket, injuries, yardsVsAverage, splits }) {
+export function buildDailyNflPosts({ now, season, teams, matchups, handicaps = {}, market, projections, yardageMarket, injuries, yardsVsAverage, splits, links = true }) {
   const names = new Map(teams.map((t) => [t.abbr, t.shortName]));
   const nickname = (abbr) => {
     const name = names.get(abbr);
@@ -163,6 +204,7 @@ export function buildDailyNflPosts({ now, season, teams, matchups, handicaps = {
     return name;
   };
   const today = etDate(now);
+  const dayNumber = Math.floor(Date.parse(today) / (24 * HOUR_MS));
   const upcoming = upcomingGames(matchups, now);
   const todays = upcoming.filter((g) => etDate(g.kickoff) === today);
   const gameDay = todays.length > 0;
@@ -172,18 +214,54 @@ export function buildDailyNflPosts({ now, season, teams, matchups, handicaps = {
   let pick = null;
   if (gameDay) {
     pick = selectSidePick({ games: todays, handicaps, market, now }) ?? selectPassingPick({ games: todays, projections, yardageMarket, injuries, now });
-    if (pick) posts.push(pickPost(pick, { season, nickname }));
+    if (pick) posts.push(pickPost(pick, { season, nickname, links }));
     else notes.push("No pick today: no published lean or passing-yards edge still holds at the current line.");
   }
 
   const pool = gameDay ? todays : upcoming;
   const otherGames = pool.filter((g) => g.gameId !== pick?.game.gameId);
   const games = otherGames.length ? otherGames : pool;
-  const facts = [...splitFacts(games, splits, now).slice(0, 1), ...defenseFacts(games, yardsVsAverage)].slice(0, ROTATION_SIZE);
+  const facts = [...splitFacts(games, splits, now).slice(0, 1), ...(isFresh(yardsVsAverage?.generatedAt, now, MAX_STATS_AGE_HOURS) ? defenseFacts(games, yardsVsAverage) : [])].slice(0, ROTATION_SIZE);
   if (facts.length) {
-    const dayNumber = Math.floor(Date.parse(today) / (24 * HOUR_MS));
-    posts.push(dataPost(facts[dayNumber % facts.length], { season, nickname, gameDay }));
+    posts.push(dataPost(facts[dayNumber % facts.length], { season, nickname, gameDay, links }));
   } else notes.push("No data post: no upcoming game has a strong enough stat.");
 
-  return { date: today, gameDay, posts, notes };
+  const nextGame = upcoming.find((g) => g.gameId !== pick?.game.gameId) ?? upcoming[0];
+  const assistant = (topic) => (nextGame ? assistantPost(topic, nextGame, dayNumber, nickname) : null);
+  return { date: today, gameDay, posts, notes, assistant };
+}
+
+function etClock(now) {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", hourCycle: "h23" }).formatToParts(new Date(now));
+  const get = (type) => parts.find((p) => p.type === type).value;
+  return { weekday: get("weekday"), hour: Number(get("hour")) };
+}
+
+/**
+ * The one automatic post that is due now, or null. `posted` holds the slots
+ * already used today, so a late or repeated run can never post a slot twice.
+ *
+ * nfl-pick:  game days, within PICK_LEAD_HOURS of the next kickoff.
+ * nfl-daily: every day from noon ET. A stat, except Max Evee on MAX_WEEKDAYS. A
+ *            game day keeps its stat (which already invites a pick), so there is
+ *            never a day with two pure ads unless the stats are missing.
+ */
+export function selectAutoPost(input, posted = new Set()) {
+  const { now } = input;
+  const day = buildDailyNflPosts({ ...input, links: false });
+  const { weekday, hour } = etClock(now);
+  const next = upcomingGames(input.matchups, now)[0];
+  const pickDue = day.gameDay && Date.parse(next.kickoff) - now <= PICK_LEAD_HOURS * HOUR_MS;
+
+  if (pickDue && !posted.has("nfl-pick")) {
+    // No qualifying lean: the second game-day post invites a paid pick instead.
+    const post = day.posts.find((p) => p.kind === "pick") ?? day.assistant("assistant");
+    return { slot: "nfl-pick", date: day.date, post };
+  }
+  if (hour >= DAILY_START_HOUR_ET && hour < DAILY_END_HOUR_ET && !posted.has("nfl-daily")) {
+    const topic = day.gameDay && MAX_WEEKDAYS[weekday] === "assistant" ? null : MAX_WEEKDAYS[weekday];
+    const post = (topic && day.assistant(topic)) || day.posts.find((p) => p.kind === "data") || day.assistant("assistant");
+    if (post) return { slot: "nfl-daily", date: day.date, post };
+  }
+  return null;
 }
