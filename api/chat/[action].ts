@@ -41,7 +41,7 @@ export const config = { maxDuration: 300 };
 const MAX_MESSAGE_CHARS = 500;
 const MAX_FLAG_CHARS = 500;
 const GREETING =
-  "I can give you an expert betting analysis of any NFL game, side, total or player prop, or a free fantasy sit/start call. " +
+  "I can write you an in-depth breakdown of any NFL game, side, total or player prop, with a betting lean included, or give you a free fantasy sit/start call. " +
   'Try "What side do you like in the Dallas game?" or "Start CeeDee Lamb or Justin Jefferson?"';
 
 const MARKETS: ChatMarket[] = ["spread", "total", "moneyline", "prop"];
@@ -181,7 +181,7 @@ async function handleMessage(request: Request, body: Record<string, unknown>) {
         action === "confirm" && resolved.kind === "confirm"
           ? {
               kind: "confirmed",
-              text: `Locked in: ${resolved.request.awayTeam} @ ${resolved.request.homeTeam} — ${resolved.request.lineLabel}. Enter your email to check out: $1 for your first pick, $5 after that.`,
+              text: `Locked in: ${resolved.request.awayTeam} @ ${resolved.request.homeTeam} — ${resolved.request.lineLabel}. Enter your email to check out: $1 for your first breakdown, $5 after that.`,
               request: resolved.request,
             }
           : resolved;
@@ -231,7 +231,7 @@ async function handleCheckout(request: Request, body: Record<string, unknown>) {
     paidCount = await countPaidOrders(email);
   } catch (error) {
     console.error("[api/chat/checkout] orders unavailable:", error instanceof Error ? error.message : error);
-    return json({ error: "Paid picks aren't open yet. Please check back soon." }, 503);
+    return json({ error: "Paid breakdowns aren't open yet. Please check back soon." }, 503);
   }
   const priceCents = priceForPaidCount(paidCount);
   const orderId = randomUUID();
@@ -242,8 +242,8 @@ async function handleCheckout(request: Request, body: Record<string, unknown>) {
       orderId,
       email,
       priceCents,
-      productName: `${ANALYST_NAME}: ${frozen.awayTeam} @ ${frozen.homeTeam}`,
-      description: `AI betting analysis — ${frozen.lineLabel}. For entertainment and information only; 21+.`,
+      productName: `${ANALYST_NAME} game breakdown: ${frozen.awayTeam} @ ${frozen.homeTeam}`,
+      description: `In-depth AI betting analysis: matchup edges, key stats, risks and a betting lean. Market: ${frozen.lineLabel}. For entertainment and information only; 21+.`,
       successUrl: `${origin}${returnPath}?jkb_pick={CHECKOUT_SESSION_ID}`,
       cancelUrl: `${origin}${returnPath}?jkb_checkout=cancelled`,
       metadata: {
@@ -358,7 +358,7 @@ async function handlePick(request: Request) {
     });
   } catch (error) {
     console.error("[api/chat/pick]", error instanceof Error ? error.message : error);
-    return json({ error: "Could not load your pick yet. Please refresh in a moment." }, 503);
+    return json({ error: "Could not load your breakdown yet. Please refresh in a moment." }, 503);
   }
 }
 
@@ -371,7 +371,7 @@ async function handleFlag(body: Record<string, unknown>) {
   if (!reason) return json({ error: "Please add a reason." }, 400);
   try {
     const order = await flagOrder(sessionId, reason);
-    if (!order) return json({ error: "This pick was already flagged, or is not ready yet." }, 409);
+    if (!order) return json({ error: "This breakdown was already flagged, or is not ready yet." }, 409);
     await emailAdminFlag(order, reason);
     return json({ ok: true });
   } catch (error) {

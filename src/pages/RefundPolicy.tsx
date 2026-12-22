@@ -21,19 +21,25 @@ export default function RefundPolicy() {
           <div className="space-y-3">
             <h2 className="text-xl font-semibold text-slate-950">What you are buying</h2>
             <p>
-              A paid pick is a one-time AI-written betting analysis of the single game, market or player prop you confirm
-              in the chat before checkout. It is information and entertainment, not financial advice and not a guarantee
-              of any result.
+              You are paying for an in-depth, AI-written breakdown of the single game, market or player prop you confirm
+              in the chat before checkout. It covers the matchup edges, key stats, recent form and risks. A betting pick
+              or lean is included, but the breakdown is the product.
+            </p>
+            <p>
+              Each breakdown is written after you order, using a web search for current news and lines together with our
+              stats, which update on a schedule rather than play by play. For player props, the line shown before
+              checkout is a saved line. It is information and entertainment, not financial advice and not a guarantee of
+              any result.
             </p>
           </div>
 
           <div className="space-y-3">
             <h2 className="text-xl font-semibold text-slate-950">Refunds</h2>
             <ul className="list-disc space-y-1 pl-6">
-              <li>Picks are not refunded because a bet loses.</li>
+              <li>Breakdowns are not refunded because the pick or lean loses.</li>
               <li>
                 If the analysis did not answer the request you confirmed, could not be delivered, or contains a clear
-                factual error, use the <strong>Flag this response</strong> button under your pick and explain why.
+                factual error, use the <strong>Flag this response</strong> button under your breakdown and explain why.
               </li>
               <li>Every flag is reviewed by a person. Refunds are decided case by case and are never automatic.</li>
               <li>Approved refunds go back to the original payment method through Stripe.</li>
@@ -43,7 +49,7 @@ export default function RefundPolicy() {
           <div className="space-y-3">
             <h2 className="text-xl font-semibold text-slate-950">Eligibility</h2>
             <p>
-              You must be 21 or older and located where sports wagering is legal to use paid picks. Joe Knows Ball does
+              You must be 21 or older and located where sports wagering is legal to buy a breakdown. Joe Knows Ball does
               not accept or place bets.
             </p>
           </div>

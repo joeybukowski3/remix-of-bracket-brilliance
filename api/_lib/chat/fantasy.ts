@@ -360,7 +360,7 @@ export async function answerFantasy(
   const game = gameOf(ranked[0], week, data);
   const upsell = game && marketChoices(game, data).length > 0
     ? {
-        label: `Get Max Evee's bet for ${game.awayTeam} ${game.neutralSite ? "vs" : "@"} ${game.homeTeam}`,
+        label: `Get Max Evee's breakdown of ${game.awayTeam} ${game.neutralSite ? "vs" : "@"} ${game.homeTeam}`,
         hint: { gameId: game.gameId, market: "spread" as const, pickMarket: true },
       }
     : undefined;

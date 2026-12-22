@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Send, Sparkles, X } from "lucide-react";
-import { FRESH_PICK_COPY, OPEN_CHAT_EVENT } from "@/lib/chat/analystChat";
+import { BREAKDOWN_COPY, OPEN_CHAT_EVENT } from "@/lib/chat/analystChat";
 
 // Floating betting-analyst chat.
 // Part A: free intent + confirmation. Part B: email + 21+ check -> Stripe Checkout -> the paid
@@ -40,7 +40,7 @@ type PickResponse = {
 };
 
 const GREETING =
-  "Hey! I can give you an expert betting analysis of any NFL game, side, total or player prop, written fresh when you order it. Fantasy sit/start questions are free. What are you looking at?";
+  "Hey! I write in-depth breakdowns of any NFL game, side, total or player prop when you order, with a betting lean included. Fantasy sit/start questions are free. What are you looking at?";
 const VISITOR_KEY = "jkb-chat-visitor";
 const CONVERSATION_KEY = "jkb-chat-conversation";
 const EMAIL_KEY = "jkb-chat-email";
@@ -134,7 +134,7 @@ function CheckoutForm({ hint, seenLine, disabled, onDone, onLineChanged }: {
   return (
     <form onSubmit={submit} className="mt-2 flex flex-col gap-2" aria-label="Checkout">
       <label className="text-xs text-[#444]" htmlFor="jkb-chat-email">
-        Email (decides $1 first pick vs $5 after)
+        Email (decides $1 first breakdown vs $5 after)
       </label>
       <input
         id="jkb-chat-email"
@@ -151,7 +151,7 @@ function CheckoutForm({ hint, seenLine, disabled, onDone, onLineChanged }: {
       </label>
       <label className="flex items-start gap-2 text-xs text-[#333]">
         <input type="checkbox" checked={optIn} onChange={(ev) => setOptIn(ev.target.checked)} className="mt-0.5" />
-        <span>Email me a copy of this pick and future picks and analysis.</span>
+        <span>Email me a copy of this breakdown, plus future breakdowns and picks.</span>
       </label>
       {error && <p className="text-xs text-red-700">{error}</p>}
       <button
@@ -202,7 +202,7 @@ function FlagForm({ sessionId }: { sessionId: string }) {
     }
   }
 
-  if (state === "sent") return <p className="mt-2 text-xs text-[#444]">Thanks. A person will review this pick.</p>;
+  if (state === "sent") return <p className="mt-2 text-xs text-[#444]">Thanks. A person will review this breakdown.</p>;
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)} className="mt-2 text-xs text-[#555] underline">
@@ -213,7 +213,7 @@ function FlagForm({ sessionId }: { sessionId: string }) {
   return (
     <form onSubmit={submit} className="mt-2 flex flex-col gap-1.5">
       <label htmlFor={`jkb-flag-${sessionId}`} className="text-xs text-[#444]">
-        What's wrong with this pick?
+        What's wrong with this breakdown?
       </label>
       <textarea
         id={`jkb-flag-${sessionId}`}
@@ -275,7 +275,7 @@ export default function ChatWidget() {
   async function pollPick(sessionId: string) {
     setEntries((prev) => [
       ...prev,
-      entry({ role: "assistant", text: "Payment received. Max Evee is checking the latest news and writing your pick now; this usually takes 1–2 minutes.", kind: "info" }),
+      entry({ role: "assistant", text: "Payment received. Max Evee is checking the latest news and writing your breakdown now; this usually takes 1–2 minutes.", kind: "info" }),
     ]);
     setBusy(true);
     const started = Date.now();
@@ -292,7 +292,7 @@ export default function ChatWidget() {
             ...prev,
             entry({
               role: "assistant",
-              text: "Something went wrong generating your pick. Joey has been notified and will make it right, including a refund if needed.",
+              text: "Something went wrong writing your breakdown. Joey has been notified and will make it right, including a refund if needed.",
               kind: "info",
             }),
           ]);
@@ -303,7 +303,7 @@ export default function ChatWidget() {
       }
       setEntries((prev) => [
         ...prev,
-        entry({ role: "assistant", text: "Your pick is taking longer than usual. Refresh this page in a minute to see it.", kind: "info" }),
+        entry({ role: "assistant", text: "Your breakdown is taking longer than usual. Refresh this page in a minute to see it.", kind: "info" }),
       ]);
     } finally {
       setBusy(false);
@@ -441,7 +441,7 @@ export default function ChatWidget() {
             </span>
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="text-sm font-bold tracking-wide">AI Betting Analyst</span>
-              <span className="text-xs text-[#86efac]">Fresh picks, written when you order</span>
+              <span className="text-xs text-[#86efac]">In-depth game breakdowns</span>
             </span>
           </button>
           <button
@@ -520,7 +520,7 @@ export default function ChatWidget() {
 
                   {e.upsell && (
                     <div className="mt-2 border-t border-[#dddddd] pt-2">
-                      <p className="text-xs text-[#444]">Betting this game too? First pick is $1.</p>
+                      <p className="text-xs text-[#444]">Want the full breakdown of this game? Your first is $1.</p>
                       <button
                         type="button"
                         disabled={e.used || busy}
@@ -540,9 +540,9 @@ export default function ChatWidget() {
                         onClick={() => onConfirm(e)}
                         className="rounded-lg bg-[#111] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
                       >
-                        Yes, analyze — $1 first pick / $5 after
+                        Yes, analyze — $1 first breakdown / $5 after
                       </button>
-                      <p className="text-xs text-[#444]">{FRESH_PICK_COPY}</p>
+                      <p className="text-xs text-[#444]">{BREAKDOWN_COPY}</p>
                       <button
                         type="button"
                         disabled={e.used || busy}

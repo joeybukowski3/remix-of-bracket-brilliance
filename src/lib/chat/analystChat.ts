@@ -1,9 +1,9 @@
 // Shared by the chat widget and the page callouts that open it.
 
-/** What a paid pick really does at order time (api/_lib/chat/pick.ts). Lines shown before
- *  checkout come from stored files, so never call them "live" or "real-time" here. */
-export const FRESH_PICK_COPY =
-  "Written after you order, not pulled from a list. Max Evee searches the web for the latest injuries, news, weather and line, then gives you the number where you should pass.";
+/** What buyers pay for (api/_lib/chat/pick.ts): the breakdown, with a lean included. Shown for
+ *  props too, whose lines come from saved files, so don't call the data or lines "real-time" here. */
+export const BREAKDOWN_COPY =
+  "An organized breakdown of the matchup: where each team has the edge, key stats with league ranks, recent form and the risks. Max Evee writes it after you order, with a web search for the latest injuries, news, weather and line. A betting lean is included.";
 
 export const OPEN_CHAT_EVENT = "jkb:open-chat";
 
