@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { marketKey, normalizeEmail, priceForPaidCount } from "./orders";
 import { buildPickPrompt, parsePick } from "./pick";
 import { isCheckoutSessionId, toStripeForm, verifyStripeSignature } from "./stripe";
@@ -163,5 +163,27 @@ describe("deeper matchup analysis", () => {
     expect(text).toContain("Matchup edges:");
     expect(text).toContain("KC pass offense vs NE pass defense — edge: NE.");
     expect(text).toContain("The breakdown:\nParagraph one.");
+    expect(text.indexOf("THE LEAN: Patriots +10.5")).toBeGreaterThan(text.indexOf("Risks:"));
+  });
+
+  it("asks the next provider when a pick has no breakdown, and keeps it only as a last resort", async () => {
+    const { generatePick } = await import("./pick");
+    const thin = { bet: "Rams -3.5", bestLine: "-3.5", confidence: "low", summary: "s", keyStats: ["a"], risks: ["r"], passIf: "p" };
+    const full = { ...thin, bet: "Rams -3", matchupEdges: [{ area: "a", edge: "LAR", detail: "d" }], analysis: "Because." };
+    const reply = (pick: object) =>
+      new Response(JSON.stringify({ content: [{ type: "text", text: JSON.stringify(pick) }], stop_reason: "end_turn", model: "m" }));
+    vi.stubEnv("ANTHROPIC_API_KEY", "test");
+    vi.stubEnv("GROK_API_KEY", "");
+    vi.stubEnv("XAI_API_KEY", "");
+    const fetchMock = vi.spyOn(globalThis, "fetch");
+    try {
+      fetchMock.mockResolvedValueOnce(reply(thin)).mockResolvedValueOnce(reply(full));
+      expect((await generatePick("x")).pick.bet).toBe("Rams -3");
+      fetchMock.mockResolvedValueOnce(reply(thin)).mockRejectedValueOnce(new Error("down"));
+      expect((await generatePick("x")).pick.bet).toBe("Rams -3.5");
+    } finally {
+      fetchMock.mockRestore();
+      vi.unstubAllEnvs();
+    }
   });
 });

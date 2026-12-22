@@ -27,7 +27,7 @@ describe("ChatWidget", () => {
     );
 
     fireEvent.click(screen.getByRole("button", { name: /open the betting analyst chat/i }));
-    expect(screen.getByText(/expert betting analysis/i)).toBeInTheDocument();
+    expect(screen.getByText(/in-depth breakdowns of any NFL game/i)).toBeInTheDocument();
     expect(screen.getByText(/1-800-GAMBLER/)).toBeInTheDocument();
 
     fireEvent.change(screen.getByLabelText(/ask about a game/i), { target: { value: "what side do you like here?" } });
@@ -148,7 +148,7 @@ describe("ChatWidget", () => {
       </MemoryRouter>
     );
     const { rerender } = render(page(at(3_600_000)));
-    fireEvent.click(screen.getByRole("button", { name: /Ask Max Evee: first pick/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Get the breakdown: first one/ }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
     expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toMatchObject({
       action: "select",
@@ -157,7 +157,7 @@ describe("ChatWidget", () => {
     expect(await screen.findByRole("button", { name: /Yes, analyze/ })).toBeInTheDocument();
 
     rerender(page(at(-60_000)));
-    expect(screen.queryByRole("button", { name: /Ask Max Evee: first pick/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Get the breakdown: first one/ })).not.toBeInTheDocument();
   });
 
   it("shows a free fantasy answer with its link and opens the paid flow from the nudge", async () => {
@@ -167,7 +167,7 @@ describe("ChatWidget", () => {
         kind: "fantasy",
         text: "Start CeeDee Lamb over Puka Nacua.",
         link: { label: "Compare players side by side", href: "/fantasy-football/start-sit" },
-        upsell: { label: "Get Max Evee's bet for Dallas Cowboys @ LA Rams", hint },
+        upsell: { label: "Get Max Evee's breakdown of Dallas Cowboys @ LA Rams", hint },
       },
     };
     const fetchMock = vi
@@ -185,7 +185,7 @@ describe("ChatWidget", () => {
 
     await waitFor(() => expect(screen.getByText(/Start CeeDee Lamb over/)).toBeInTheDocument());
     expect(screen.getByRole("link", { name: /side by side/i })).toHaveAttribute("href", "/fantasy-football/start-sit");
-    fireEvent.click(screen.getByRole("button", { name: /Get Max Evee's bet/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Get Max Evee's breakdown/ }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({ action: "select", hint, afterFantasy: true });
   });

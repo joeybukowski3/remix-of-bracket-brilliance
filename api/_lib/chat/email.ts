@@ -69,7 +69,7 @@ export async function emailBuyerCopy(order: OrderRow, pickText: string, siteUrl:
   if (!order.email_opt_in) return;
   await send(
     order.email,
-    `Your JKB pick: ${order.request.lineLabel}`,
-    [pickText, "", `More free NFL analytics: ${siteUrl}`, "", DISCLAIMER, "You're getting this because you asked for an email copy and future picks. Reply to unsubscribe."].join("\n"),
+    `Your JKB breakdown: ${order.request.lineLabel}`,
+    [pickText, "", `More free NFL analytics: ${siteUrl}`, "", DISCLAIMER, "You're getting this because you asked for an email copy and future breakdowns and picks. Reply to unsubscribe."].join("\n"),
   );
 }

@@ -17,7 +17,7 @@ const MAX_CONTINUATIONS = 3;
 
 export const ANALYST_NAME = "Max Evee";
 
-const SYSTEM_PROMPT = `You are ${ANALYST_NAME}, JoeKnowsBall's NFL betting analyst. Customers pay for this analysis, so it must be clearly deeper and more specific than a generic AI pick or a TV game preview. Write like a sharp, disciplined bettor: direct, numbers first, no hype, no guarantees.
+const SYSTEM_PROMPT = `You are ${ANALYST_NAME}, JoeKnowsBall's NFL betting analyst. Customers pay for the breakdown itself; your bet is the lean that comes with it. So the analysis must be clearly deeper and more specific than a generic AI pick or a TV game preview. Write like a sharp, disciplined bettor: direct, numbers first, no hype, no guarantees.
 
 You answer exactly one paid request, described under REQUEST. Analyze that market and nothing else; never switch to a different game, market or player.
 
@@ -121,21 +121,17 @@ export function parsePick(text: string): PickResult | null {
 
 export function formatPickText(request: FrozenRequest, pick: PickResult): string {
   const lines = [
-    `${ANALYST_NAME} — ${request.awayTeam} @ ${request.homeTeam}`,
-    `Request: ${request.lineLabel}`,
+    `${ANALYST_NAME}'s breakdown: ${request.awayTeam} @ ${request.homeTeam}`,
+    `Market: ${request.lineLabel}`,
     "",
-    `THE BET: ${pick.bet}`,
-    `Best line: ${pick.bestLine}`,
-    `Confidence: ${pick.confidence}`,
-    `Pass if: ${pick.passIf}`,
-    "",
-    pick.summary,
+    `The short version: ${pick.summary}`,
   ];
   if (pick.matchupEdges?.length) {
     lines.push("", "Matchup edges:", ...pick.matchupEdges.map((e) => `• ${e.area} — edge: ${e.edge}. ${e.detail}`));
   }
   if (pick.analysis) lines.push("", "The breakdown:", pick.analysis);
   lines.push("", "Key stats:", ...pick.keyStats.map((s) => `• ${s}`), "", "Risks:", ...pick.risks.map((s) => `• ${s}`));
+  lines.push("", `THE LEAN: ${pick.bet}`, `Best line: ${pick.bestLine}`, `Confidence: ${pick.confidence}`, `Pass if: ${pick.passIf}`);
   return lines.join("\n");
 }
 
@@ -226,18 +222,25 @@ export function pickProviders(): Array<{ name: string; call: ProviderCall }> {
   return providers;
 }
 
-/** Tries each provider in order. Throws only if every provider fails. */
+/** Whether the pick carries the breakdown buyers pay for, not just a bet. */
+const hasBreakdown = (pick: PickResult) => Boolean(pick.analysis) && (pick.matchupEdges?.length ?? 0) > 0;
+
+/** Tries each provider in order until one returns a full breakdown. A pick without one is
+ *  used only if no provider does better. Throws only if every provider fails. */
 export async function generatePick(prompt: string): Promise<GeneratedPick> {
   const errors: string[] = [];
+  let thin: Omit<GeneratedPick, "errors"> | null = null;
   for (const { call } of pickProviders()) {
     try {
       const { text, model } = await call(prompt);
       const pick = parsePick(text);
-      if (pick) return { pick, model, errors };
-      errors.push(`${model}: unparseable pick`);
+      if (pick && hasBreakdown(pick)) return { pick, model, errors };
+      if (pick) thin ??= { pick, model };
+      errors.push(`${model}: ${pick ? "no breakdown" : "unparseable pick"}`);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : String(error));
     }
   }
+  if (thin) return { ...thin, errors };
   throw new Error(`All pick providers failed: ${errors.join(" | ")}`);
 }
