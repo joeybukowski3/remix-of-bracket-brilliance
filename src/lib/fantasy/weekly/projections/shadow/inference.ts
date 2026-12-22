@@ -3,7 +3,7 @@ import { deploymentFitColumnOrder, scoreDeploymentResidual, type PositionDeploym
 import { featureBlocksForPosition } from "../model/featureSets";
 import { getCurrentFrozenModelAuthority, type FrozenModelAuthoritySpec } from "../model/frozenSpec";
 import { encodeRow } from "../model/scaling";
-import { evaluateResidualActivation, getCurrentInferencePolicy } from "./inferencePolicy";
+import { AUGUST_PROJECTION_GAMES_WEIGHT, evaluateResidualActivation, getCurrentInferencePolicy } from "./inferencePolicy";
 import type { FantasyPosition } from "@/lib/fantasy/rankings";
 import type { FeatureBlockName, FeatureKey } from "../model/types";
 import type { WeeklyFantasyProjectionTrainingRow } from "../contract";
@@ -22,7 +22,7 @@ import type { WeeklyFantasyProjectionShadowRow } from "./artifactContract";
  * `qbGovernance.test.ts`.
  */
 
-export type ShadowBaselineAuthority = "ros-projected-ppg" | "shrinkage-blend-fallback";
+export type ShadowBaselineAuthority = "ros-projected-ppg" | "ros-season-blend" | "shrinkage-blend-fallback";
 
 function featureBlockLookup(position: FantasyPosition): ReadonlyMap<FeatureKey, FeatureBlockName> {
   const map = new Map<FeatureKey, FeatureBlockName>();
@@ -37,7 +37,12 @@ function resolveBaseline(
   rosProjectedPpg: number | null,
   spec: FrozenModelAuthoritySpec,
 ): { value: number; authority: ShadowBaselineAuthority } {
-  if (rosProjectedPpg != null) return { value: rosProjectedPpg, authority: "ros-projected-ppg" };
+  if (rosProjectedPpg != null) {
+    const games = row.gamesPlayedPrior;
+    if (!games || row.seasonPpgPrior == null) return { value: rosProjectedPpg, authority: "ros-projected-ppg" };
+    const value = (row.seasonPpgPrior * games + rosProjectedPpg * AUGUST_PROJECTION_GAMES_WEIGHT) / (games + AUGUST_PROJECTION_GAMES_WEIGHT);
+    return { value, authority: "ros-season-blend" };
+  }
   return { value: shrinkageBlend(row, spec.shrinkageK, spec.rookieFallback.positionMeanPpgFromTraining), authority: "shrinkage-blend-fallback" };
 }
 

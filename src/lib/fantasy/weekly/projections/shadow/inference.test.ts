@@ -30,6 +30,14 @@ describe("computeShadowProjection QB governance", () => {
     expect(result.residualActivationReason).toBe("model-state-baseline-only");
   });
 
+  it("blends the August projection, worth 4 games, with this season's average once games are played", () => {
+    const row = makeRow({ season: 2026, week: 13, playerId: "gsis:qb-4", position: "QB", gamesPlayedPrior: 12, seasonPpgPrior: 6 });
+    const result = computeShadowProjection(row, 14, null);
+    expect(result.baselineFantasyPoints).toBe(8);
+    expect(result.rosProjectedPpg).toBe(14); // the August number itself is still reported unchanged
+    expect(result.confidence.reasons).toContain("baselineAuthority:ros-season-blend");
+  });
+
   it("QB falls back to the frozen shrinkage-blend baseline when rosProjectedPpg is unavailable", () => {
     const row = makeRow({ season: 2026, week: 1, playerId: "gsis:qb-2", position: "QB", gamesPlayedPrior: 0, seasonPpgPrior: null, priorSeasonPpg: 18 });
     const result = computeShadowProjection(row, null, null);
@@ -52,7 +60,7 @@ describe("computeShadowProjection RB/WR/TE reconciliation (activated: at least o
     const result = computeShadowProjection(row, 11.2, bundle);
     const sum = result.components.baseline + result.components.usageAdjustment + result.components.teamContextAdjustment + result.components.opponentAdjustment + result.components.otherAdjustment;
     expect(sum).toBeCloseTo(result.projectedFantasyPoints, 9);
-    expect(result.baselineFantasyPoints).toBe(11.2);
+    expect(result.baselineFantasyPoints).toBeCloseTo(10.96, 9); // (1 game x 10 + 4 x August 11.2) / 5
     expect(result.modelAuthority.state).toBe("READY_FOR_2026_SHADOW");
     expect(Number.isFinite(result.projectedFantasyPoints)).toBe(true);
     expect(result.residualActivated).toBe(true);
@@ -117,6 +125,6 @@ describe("computeShadowProjection Week 1 residual gating (no selected current-se
     const bundle = fitPositionDeploymentBundle("RB", trainingRows("RB", 8), { generatedAt: GENERATED_AT, inputFingerprint: FINGERPRINT });
     const row = makeRow({ season: 2026, week: 1, playerId: "gsis:rb-wk1b", position: "RB", ...week1Nulls });
     const result = computeShadowProjection(row, 6, bundle);
-    expect(result.inferencePolicyVersion).toBe("weekly-fantasy-projection-inference-v1");
+    expect(result.inferencePolicyVersion).toBe("weekly-fantasy-projection-inference-v2");
   });
 });
