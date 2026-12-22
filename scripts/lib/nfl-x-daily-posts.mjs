@@ -166,23 +166,24 @@ function factLines(fact, nickname) {
 
 function dataPost(fact, { season, nickname, gameDay, links }) {
   let cta;
-  if (gameDay) cta = links ? "Max Evee, our AI analyst, writes your pick fresh when you order. First pick $1 (21+):" : `Max Evee, our AI analyst, writes your pick fresh when you order. First pick $1. ${LINK_IN_BIO}`;
+  if (gameDay) cta = links ? "Get Max Evee's in-depth AI breakdown of this game, with a pick or lean. First one $1 (21+):" : `Get Max Evee's in-depth AI breakdown of this game, with a pick or lean. First one $1. ${LINK_IN_BIO}`;
   else cta = links ? "Free full matchup breakdown:" : "Free full matchup breakdown: link in bio.";
   return draft("data", [...factLines(fact, nickname), "", cta, links ? gameUrl(fact.game, season) : null], { gameId: fact.game.gameId });
 }
 
 /**
- * Posts about Max Evee, the paid AI analyst. Each line describes something the
+ * Posts about Max Evee, the paid AI analyst. The product is the in-depth game
+ * breakdown; the pick or lean comes with it. Each line describes something the
  * product does (api/_lib/chat/pick.ts, api/_lib/chat/fantasy.ts). Never add a
  * win rate, a promise of profit, or a claim about who built or trained it that
  * the owner has not backed with specifics.
  */
 const ASSISTANT_POSTS = [
-  (game) => ["Meet Max Evee, our real-time AI betting assistant.", "", `Ask about ${game}. It researches injuries, weather and line moves when you order, then weighs them against our matchup data.`],
-  (game) => ["A good pick should tell you when to walk away.", "", `Every Max Evee pick includes the best number to take, how it could lose, and the line where you should pass. Try it on ${game}.`],
-  (game) => [`How Max Evee breaks down ${game}:`, "", "- Each offense vs. the defense across from it", "- EPA, success rate and line play", "- Last 5 games vs. the full season", "- Today's injuries, weather and line moves"],
-  (game) => [`Already like a side in ${game}?`, "", "Before you bet, have Max Evee argue it out: the matchup edges, the key stats and the honest risks, written fresh when you order."],
-  (game) => ["Real-time research, not a recycled take.", "", `Max Evee, our AI betting assistant, starts from scratch on every pick you order. Side, total or player prop. Next up: ${game}.`],
+  (game) => ["Meet Max Evee, our real-time AI betting assistant.", "", `Order an in-depth breakdown of ${game}. It researches injuries, weather and line moves, then weighs them against our matchup data. You get a pick or lean too.`],
+  (game) => ["Don't just get a pick. Get the reasons.", "", `Every Max Evee breakdown covers the matchup edges, the key stats, how the bet could lose, and the line where you should pass. Try it on ${game}.`],
+  (game) => [`Inside a Max Evee breakdown of ${game}:`, "", "- Each offense vs. the defense across from it", "- EPA, success rate and line play", "- Last 5 games vs. the full season", "- Today's injuries, weather and line moves", "- A pick or lean to finish"],
+  (game) => [`Already like a side in ${game}?`, "", "See the whole game first. Max Evee lays out the matchup edges, key stats and honest risks in one organized breakdown, written fresh when you order."],
+  (game) => ["Real-time research, organized so you can use it.", "", `Max Evee starts from scratch on every game breakdown you order, and finishes with a pick or lean. Next up: ${game}.`],
 ];
 
 function assistantPost(topic, game, dayNumber, nickname) {
@@ -192,7 +193,7 @@ function assistantPost(topic, game, dayNumber, nickname) {
     return draft("fantasy", ["Stuck on a sit/start call?", "", `Ask Max Evee, our AI assistant, who to start. It checks our weekly projections, the matchup and injury status, and it's free. ${matchup} is on this week's slate.`, "", "Link in bio."], { gameId: game.gameId, image });
   }
   const copy = ASSISTANT_POSTS[dayNumber % ASSISTANT_POSTS.length];
-  return draft("assistant", [...copy(matchup), "", `First pick $1. ${LINK_IN_BIO}`], { gameId: game.gameId, image });
+  return draft("assistant", [...copy(matchup), "", `First breakdown $1. ${LINK_IN_BIO}`], { gameId: game.gameId, image });
 }
 
 /** Builds the day's drafts. `notes` says in plain words why anything is missing. */

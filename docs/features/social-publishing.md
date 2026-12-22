@@ -249,5 +249,6 @@ Rules: `scripts/lib/nfl-x-daily-posts.mjs`. Data: `scripts/lib/nfl-x-post-data.m
 - One post per slot per ET date: a claim is pushed to `automation/mlb-x-state` before X is called. A 4xx from X allows a retry; an
   unknown outcome blocks the slot for the day.
 - Nothing posts when no regular-season game is coming up in the next 8 days.
+- Positioning: the paid product is the in-depth game breakdown, and a pick or lean comes with it.
 - Wording: no win rate, ROI, guarantees, or claims about who built or trained Max Evee. `assertSafeToPost` enforces this. Adding such a
   claim needs specifics from the owner.
