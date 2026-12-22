@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Send, Sparkles, X } from "lucide-react";
+import BreakdownText from "@/components/chat/BreakdownText";
 import { BREAKDOWN_COPY, OPEN_CHAT_EVENT, type OpenChatDetail } from "@/lib/chat/analystChat";
 
 // Floating betting-analyst chat.
@@ -505,7 +506,7 @@ export default function ChatWidget() {
                         : "max-w-[90%] rounded-2xl rounded-bl-sm bg-[#f3f3f3] px-3 py-2 text-sm text-[#111]"
                   }
                 >
-                  <p className="whitespace-pre-wrap">{e.text}</p>
+                  {e.kind === "pick" ? <BreakdownText text={e.text} /> : <p className="whitespace-pre-wrap">{e.text}</p>}
 
                   {(e.kind === "choose" || e.kind === "fantasy") && e.choices && (
                     <div className="mt-2 flex flex-col gap-1.5">

@@ -25,9 +25,17 @@ export type PickResult = {
   passIf: string;
   /** Unit-vs-unit matchup edges (added after launch; older delivered picks may not have it). */
   matchupEdges?: MatchupEdge[];
-  /** Full written breakdown (2-4 paragraphs). */
+  /** Full written breakdown: "### subtitle" lines, each followed by its paragraph. */
   analysis?: string;
+  /** Why the lean holds up against the edges on the other side. */
+  whyThisSide?: string;
+  injurySummary?: string;
+  injuries?: Injury[];
+  weather?: string;
 };
+
+/** `confirmed`: the cited page came up in this run's web search and its report is recent. */
+export type Injury = { team: string; player: string; status: string; impact: string; source: string; url: string; reported: string; confirmed: boolean };
 
 export type MatchupEdge = { area: string; edge: string; detail: string };
 

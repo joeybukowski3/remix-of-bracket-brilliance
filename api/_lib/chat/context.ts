@@ -6,6 +6,8 @@
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { fetchKickoffWeather } from "../../../scripts/lib/nfl-weather-nws.js";
+import { describeWeather } from "../../../src/lib/nfl/previewContext.js";
 import { dataAge, playerSection } from "./playerContext.js";
 import type { ChatData, FrozenRequest } from "./types.js";
 
@@ -165,14 +167,20 @@ function trenchMatchup(trench: Raw | null, offense: string, defense: string): st
 
 // ---------- injuries and splits ----------
 
-function injuryLines(injuries: Raw | null, abbr: string): string[] {
+/** Until this week's report is out, the file still holds last week's, whose statuses were for a game already played. */
+function injuryLines(injuries: Raw | null, abbr: string, isThisWeek: boolean): string[] {
   const entries: Raw[] = injuries?.teams?.[abbr]?.entries ?? [];
+  const status = (e: Raw) =>
+    [
+      e.gameStatus && (isThisWeek ? e.gameStatus : `was ${e.gameStatus} for LAST week's game`),
+      e.reserveStatus && "on a reserve list (such as IR)",
+    ].filter(Boolean).join(", ") || "no game status yet";
   return entries
-    .filter((e) => e.gameStatus || e.reserveStatus)
-    .slice(0, 12)
+    .filter((e) => e.gameStatus || e.reserveStatus || (isThisWeek && e.practiceStatus && e.practiceStatus !== "FULL"))
+    .slice(0, 16)
     .map(
       (e) =>
-        `${abbr.toUpperCase()} ${e.position ?? ""} ${e.playerName}: ${e.gameStatus ?? e.reserveStatus}` +
+        `${abbr.toUpperCase()} ${e.position ?? ""} ${e.playerName}: ${status(e)}` +
         `${e.practiceStatus ? `, practice ${e.practiceStatus}` : ""}${e.injuryDescription ? ` (${e.injuryDescription})` : ""}` +
         `${num(e.snaps?.season?.offensePct) ? `, season off snaps ${fmt(e.snaps.season.offensePct, 0)}%` : ""}` +
         `${num(e.snaps?.season?.defensePct) && e.snaps.season.defensePct > 0 ? `, def snaps ${fmt(e.snaps.season.defensePct, 0)}%` : ""}`,
@@ -193,6 +201,28 @@ function splitLines(splits: Raw | null, gameId: string, market: FrozenRequest["m
   return out;
 }
 
+const WEATHER_TIMEOUT_MS = 6000;
+
+/** National Weather Service forecast for kickoff, or why there is none. Never throws. */
+export async function weatherLine(data: Pick<ChatData, "games" | "teams">, gameId: string, now: number, fetchImpl: typeof fetch = fetch): Promise<string> {
+  const game = data.games.find((g) => g.gameId === gameId);
+  if (!game?.dateUtc) return "Weather unavailable from site data; look it up.";
+  const home = data.teams.find((t) => t.abbr === game.homeAbbr);
+  const signal = AbortSignal.timeout(WEATHER_TIMEOUT_MS);
+  const weather = await fetchKickoffWeather({
+    stadium: game.stadium ?? null,
+    neutralSite: game.neutralSite,
+    isDomeFlag: game.isDome ?? null,
+    latitude: home?.latitude ?? null,
+    longitude: home?.longitude ?? null,
+    kickoffUtc: game.dateUtc,
+    now: new Date(now),
+    fetchImpl: (url, init) => fetchImpl(url, { ...init, signal }),
+  });
+  const where = `${game.stadium ?? "stadium unknown"}, roof: ${weather.roof}`;
+  return `${where}. ${describeWeather(weather)}${weather.status === "forecast" ? ` ${weather.note} Source: National Weather Service.` : ""}`;
+}
+
 function unitSection(title: string, lines: string[]): string[] {
   return lines.length ? [title, ...lines.map((l) => `- ${l}`)] : [];
 }
@@ -207,16 +237,17 @@ export async function buildSiteContext(
   homeAbbr: string,
   awayAbbr: string,
   origin: string | null,
-  data: Pick<ChatData, "games" | "yardageProps" | "tdProps"> = { games: [], yardageProps: {}, tdProps: {} },
+  data: Pick<ChatData, "games" | "teams" | "yardageProps" | "tdProps"> = { games: [], teams: [], yardageProps: {}, tdProps: {} },
   now = Date.now(),
 ): Promise<string> {
-  const [epa, success, metrics, trench, injuries, splits] = await Promise.all([
+  const [epa, success, metrics, trench, injuries, splits, weather] = await Promise.all([
     load(FILES.epa, origin),
     load(FILES.success, origin),
     load(FILES.metrics, origin),
     load(FILES.trench, origin),
     load(FILES.injuries, origin),
     load(FILES.splits, origin),
+    weatherLine(data, request.gameId, now),
   ]);
   const isProp = request.market === "prop";
   const [history, usage, yards, tds] = isProp
@@ -249,7 +280,14 @@ export async function buildSiteContext(
   }
   const splitRows = splitLines(splits, request.gameId, request.market);
   if (splitRows.length) lines.push("", ...unitSection("BETTING SPLITS (public money)", splitRows));
-  const injuryRows = [...injuryLines(injuries, awayAbbr), ...injuryLines(injuries, homeAbbr)];
-  if (injuryRows.length) lines.push("", ...unitSection("INJURY REPORT (site data, may be stale; verify with search)", injuryRows));
-  return lines.length > 2 ? lines.join("\n") : "No additional site data available for this game.";
+  const reportWeek = injuries?._meta?.week;
+  const isThisWeek = num(reportWeek) && reportWeek === Number(request.gameId.split("_")[1]);
+  const injuryRows = [...injuryLines(injuries, awayAbbr, isThisWeek), ...injuryLines(injuries, homeAbbr, isThisWeek)];
+  const injuryTitle = isThisWeek
+    ? `INJURY REPORT (week ${reportWeek}, this game; may have changed since, verify with search)`
+    : `LAST WEEK'S INJURY REPORT (week ${reportWeek ?? "?"}, a game already played; only a list of names to look up, never a status for this game)`;
+  if (injuryRows.length) lines.push("", ...unitSection(injuryTitle, injuryRows));
+  const hasStats = lines.length > 2;
+  lines.push("", "WEATHER AT KICKOFF", `- ${weather}`);
+  return hasStats ? lines.join("\n") : "No additional site data available for this game.";
 }

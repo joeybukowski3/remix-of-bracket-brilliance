@@ -96,6 +96,19 @@ describe("ChatWidget", () => {
     expect(await screen.findByText(failedText)).toBeInTheDocument();
   });
 
+  it("shows a delivered breakdown with subtitles, bold text and source links", async () => {
+    const pickText = "# Max Evee's breakdown: Packers @ Bears\n\n## Injuries\n• **Kyler Gordon, CB (CHI): Questionable.** Slot corner. Source: [Bears, Dec 21](https://www.chicagobears.com/news/x)";
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify({ status: "delivered", pickText })));
+    render(
+      <MemoryRouter initialEntries={["/nfl?jkb_pick=cs_test_a1B2c3D4e5F6g7"]}>
+        <ChatWidget />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole("heading", { name: "Injuries" })).toBeInTheDocument();
+    expect(screen.getByText("Kyler Gordon, CB (CHI): Questionable.").tagName).toBe("STRONG");
+    expect(screen.getByRole("link", { name: "Bears, Dec 21" })).toHaveAttribute("href", "https://www.chicagobears.com/news/x");
+  });
+
   it("asks for a new confirmation when the line moved before checkout", async () => {
     const line = { homeSpread: -3.5, awaySpread: 3.5, book: "draftkings", checkedAt: "2026-12-20T15:00:00.000Z" };
     const hint = { gameId: "2026_16_DAL_LA", market: "spread" };
