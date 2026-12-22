@@ -237,7 +237,7 @@ day's drafts for the same X account from committed `public/data/nfl` artifacts. 
 live posting is a later change that needs the owner's approval.
 
 - No game today (ET): one free data post.
-- Game day: one pick post, plus one data post inviting readers to ask The Sharp ($1 first pick), from a different game when possible.
+- Game day: one pick post, plus one data post inviting readers to ask Max Evee ($1 first pick), from a different game when possible.
 - Pick source, in order: the published Claude BET/LEAN whose spread is still as good as when written (and has not moved more than
   2.5 points), then a passing-yards prop at least 15 yards off the line. Totals, rushing and receiving props are not used. If
   nothing qualifies there is no pick post.

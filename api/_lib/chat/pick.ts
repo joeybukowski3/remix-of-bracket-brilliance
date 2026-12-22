@@ -1,4 +1,4 @@
-// Paid pick generation for "The Sharp" (Chat Part B).
+// Paid pick generation for "Max Evee" (Chat Part B).
 // Primary: Claude Opus with live web search. Hidden fallbacks, in order: a cheaper Claude model
 // (also with web search), then Grok on site data only -- Grok is skipped unless its key is set.
 // Every call is a fresh generation.
@@ -15,7 +15,7 @@ const CLAUDE_FALLBACK_TIMEOUT_MS = 100_000;
 const FALLBACK_TIMEOUT_MS = 60_000;
 const MAX_CONTINUATIONS = 3;
 
-export const ANALYST_NAME = "The Sharp";
+export const ANALYST_NAME = "Max Evee";
 
 const SYSTEM_PROMPT = `You are ${ANALYST_NAME}, JoeKnowsBall's NFL betting analyst. Customers pay for this analysis, so it must be clearly deeper and more specific than a generic AI pick or a TV game preview. Write like a sharp, disciplined bettor: direct, numbers first, no hype, no guarantees.
 

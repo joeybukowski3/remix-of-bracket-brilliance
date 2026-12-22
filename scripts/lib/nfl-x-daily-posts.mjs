@@ -3,7 +3,7 @@
  * already-parsed public artifacts and a clock. Nothing here can post.
  *
  * Non-game day: one free data post. Game day: one pick post plus one data post
- * that invites readers to ask The Sharp about their own pick.
+ * that invites readers to ask Max Evee about their own pick.
  */
 import { weightedLength, X_CHARACTER_LIMIT } from "./mlb-x-caption-budget.mjs";
 
@@ -149,7 +149,7 @@ function factLines(fact, nickname) {
 
 function dataPost(fact, { season, nickname, gameDay }) {
   const cta = gameDay
-    ? "The Sharp, our AI analyst, writes your pick fresh when you order. First pick $1 (21+):"
+    ? "Max Evee, our AI analyst, writes your pick fresh when you order. First pick $1 (21+):"
     : "Free full matchup breakdown:";
   return draft("data", [...factLines(fact, nickname), "", cta, gameUrl(fact.game, season)], { gameId: fact.game.gameId });
 }
