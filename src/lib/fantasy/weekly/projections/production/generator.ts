@@ -69,6 +69,8 @@ export type BuildProductionProjectionArtifactInput = {
    * rather than fabricating an implied total.
    */
   currentMarket?: Readonly<Record<string, MarketCurrentGame>> | null;
+  /** The week the candidates' rosters came from, when it is not `week`. */
+  rosterWeek?: number;
 };
 
 /** Throws if any history row is at or after the target week/season -- a defense-in-depth check on top of `buildTrainingRow`'s own filtering. */
@@ -200,7 +202,9 @@ export function buildProductionProjectionArtifact(
     modelVersion: WEEKLY_FANTASY_PROJECTION_MODEL_VERSION,
     inferencePolicyVersion: WEEKLY_FANTASY_PROJECTION_INFERENCE_POLICY_VERSION,
     deploymentFitVersion: WEEKLY_FANTASY_PROJECTION_DEPLOYMENT_FIT_VERSION,
-    generatedAt: input.generatedAt, inputAsOf: input.inputAsOf, status: "production",
+    generatedAt: input.generatedAt, inputAsOf: input.inputAsOf,
+    ...(input.rosterWeek !== undefined && input.rosterWeek !== input.week ? { rosterWeek: input.rosterWeek } : {}),
+    status: "production",
     provenance: input.provenance,
     rows: grouped,
   };

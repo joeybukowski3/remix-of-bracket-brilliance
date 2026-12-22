@@ -144,6 +144,8 @@ export const weeklyFantasyProjectionProductionArtifactSchema = z.object({
   deploymentFitVersion: z.literal(WEEKLY_FANTASY_PROJECTION_DEPLOYMENT_FIT_VERSION),
   generatedAt: z.string(),
   inputAsOf: z.string(),
+  /** Set only when an earlier week's rosters were used (see resolveRosterWeek). */
+  rosterWeek: z.number().int().min(1).max(18).optional(),
   status: z.literal("production"),
   provenance: z.array(provenanceSchema).min(1),
   rows: z.object({

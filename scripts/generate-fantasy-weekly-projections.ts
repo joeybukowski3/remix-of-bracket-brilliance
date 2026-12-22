@@ -41,6 +41,7 @@ import { mapEpaTeamGameRows, priorSeasonTeamHistory } from "./lib/fantasy-team-h
 import type { MarketArtifact } from "../src/lib/nfl/marketData.ts";
 import { parseCsv } from "./lib/nfl-schedules-results-core.mjs";
 import { verifyCacheEntry } from "./lib/nfl-source-cache.mjs";
+import { resolveRosterWeek } from "../src/lib/fantasy/weekly/projections/production/rosterWeek.ts";
 import { assertFantasySlateCoverage } from "../src/lib/fantasy/weekly/projections/production/slateCoverage.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -138,10 +139,12 @@ function main(): void {
   const schedule = JSON.parse(scheduleText) as { _meta: { generatedAt: string }; games: { gameId: string; season: number; week: number; seasonType: string; homeAbbr: string; awayAbbr: string; neutralSite: boolean }[] };
   sourceFreshness.push({ source: schedulePath, inputAsOf: schedule._meta.generatedAt });
 
+  const rosterWeek = resolveRosterWeek(roster.rows as { week: string; game_type: string }[], week);
+  if (rosterWeek !== week) console.warn(`[fantasy:projections] Week ${week} rosters are not posted yet; using Week ${rosterWeek} rosters.`);
   const universe = buildWeek1ShadowUniverse({
     season, week, par,
     players: players.rows.map((r) => ({ gsis_id: r.gsis_id, pfr_id: r.pfr_id, display_name: r.display_name, position: r.position, team_abbr: r.team_abbr, status: r.status })),
-    roster: roster.rows.map((r) => ({ gsis_id: r.gsis_id, pfr_id: r.pfr_id, full_name: r.full_name, position: r.position, team: r.team, status: r.status, week: r.week, game_type: r.game_type })),
+    roster: roster.rows.filter((r) => Number(r.week) === rosterWeek).map((r) => ({ gsis_id: r.gsis_id, pfr_id: r.pfr_id, full_name: r.full_name, position: r.position, team: r.team, status: r.status, week: String(week), game_type: r.game_type })),
     games: schedule.games,
   });
   if (universe.duplicateGsisIds.length > 0) {
@@ -242,7 +245,7 @@ function main(): void {
 
   const artifact = buildProductionProjectionArtifact({
     season, week, generatedAt, inputAsOf, candidates, history, deploymentBundle: deploymentBundle, provenance: artifactProvenance,
-    currentMarket, teamHistory,
+    currentMarket, teamHistory, rosterWeek,
   });
 
   // Fail-closed re-validation before any write (defense in depth on top of buildProductionProjectionArtifact's internal parse).
