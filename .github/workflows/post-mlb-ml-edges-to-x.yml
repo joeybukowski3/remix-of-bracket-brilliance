@@ -33,7 +33,8 @@ permissions:
 
 jobs:
   post-ml-edges-to-x:
-    runs-on: ubuntu-latest
+    # ubuntu-latest moved to 26.04, which this Playwright version cannot install on.
+    runs-on: ubuntu-24.04
     if: >
       github.event_name == 'workflow_dispatch' ||
       (
