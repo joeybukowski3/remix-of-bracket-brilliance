@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import MatchupFreshPickCallout from "@/components/nfl/matchups/MatchupFreshPickCallout";
 import ChatWidget from "./ChatWidget";
 
 const confirmReply = {
@@ -103,6 +104,28 @@ describe("ChatWidget", () => {
       </MemoryRouter>,
     );
     expect(screen.queryByText("AI Betting Analyst")).not.toBeInTheDocument();
+  });
+
+  it("opens on the game's markets from the game page callout, which hides after kickoff", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify(confirmReply)));
+    const at = (ms: number) => new Date(Date.now() + ms).toISOString();
+    const page = (kickoffUtc: string) => (
+      <MemoryRouter initialEntries={["/nfl"]}>
+        <MatchupFreshPickCallout gameId="2026_16_DAL_LA" kickoffUtc={kickoffUtc} />
+        <ChatWidget />
+      </MemoryRouter>
+    );
+    const { rerender } = render(page(at(3_600_000)));
+    fireEvent.click(screen.getByRole("button", { name: /Ask The Sharp: first pick/ }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toMatchObject({
+      action: "select",
+      hint: { gameId: "2026_16_DAL_LA", market: "spread", pickMarket: true },
+    });
+    expect(await screen.findByRole("button", { name: /Yes, analyze/ })).toBeInTheDocument();
+
+    rerender(page(at(-60_000)));
+    expect(screen.queryByRole("button", { name: /Ask The Sharp: first pick/ })).not.toBeInTheDocument();
   });
 
   it("shows a free fantasy answer with its link and opens the paid flow from the nudge", async () => {
