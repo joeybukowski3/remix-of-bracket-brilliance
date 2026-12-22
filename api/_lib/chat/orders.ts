@@ -2,6 +2,7 @@
 // (service role only, RLS deny-all). Unlike chat logging, orders are required: without the
 // table, checkout refuses rather than taking money it cannot deliver against.
 
+import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { supabaseAdminFetch } from "../supabase.js";
 import type { FrozenRequest } from "./types.js";
 
@@ -77,6 +78,28 @@ export function priceForPaidCount(paidCount: number): number {
   return paidCount > 0 ? REPEAT_PICK_CENTS : FIRST_PICK_CENTS;
 }
 
+/** Shorter codes are treated as not set: a guessed code would spend real AI credit. */
+const MIN_PROMO_CODE_CHARS = 10;
+/** Free breakdowns allowed in any 24 hours, across everyone, so a leaked code cannot run up the AI bill. */
+export const FREE_ORDERS_PER_DAY = 10;
+
+/** The code lives only in the CHAT_PROMO_CODE setting in Vercel, never in the repo or the page. */
+export function isValidPromoCode(input: string): boolean {
+  const expected = (process.env.CHAT_PROMO_CODE ?? "").trim().toLowerCase();
+  if (expected.length < MIN_PROMO_CODE_CHARS) return false;
+  const digest = (value: string) => createHash("sha256").update(value).digest();
+  return timingSafeEqual(digest(input.trim().toLowerCase()), digest(expected));
+}
+
+/** Stands in for the Stripe session id on a free order, so the pick page and flags work the same way. */
+export function newPromoSessionId(): string {
+  return `cs_promo${randomUUID().replace(/-/g, "")}`;
+}
+
+export function isFreeOrder(order: Pick<OrderRow, "price_cents">): boolean {
+  return order.price_cents === 0;
+}
+
 /** Stable key for "same bet" in pick memory: market, plus stat and player for props. */
 export function marketKey(request: FrozenRequest): string {
   return request.market === "prop" && request.player
@@ -93,12 +116,20 @@ async function rows<T>(path: string, init?: RequestInit): Promise<T[]> {
   return text ? (JSON.parse(text) as T[]) : [];
 }
 
-/** Paid orders already on record for this email. Failed ones were never charged, so they do not use up the $1 price. */
+/** Paid orders already on record for this email. Failed and promo code orders were never charged, so they do not use up the $1 price. */
 export async function countPaidOrders(email: string): Promise<number> {
   const found = await rows<{ id: string }>(
-    `/rest/v1/chat_orders?select=id&email=eq.${enc(email)}&status=in.(paid,generating,delivered)&limit=1`,
+    `/rest/v1/chat_orders?select=id&email=eq.${enc(email)}&status=in.(paid,generating,delivered)&price_cents=gt.0&limit=1`,
   );
   return found.length;
+}
+
+export async function freeOrderLimitReached(now: number): Promise<boolean> {
+  const since = new Date(now - 24 * 60 * 60 * 1000).toISOString();
+  const found = await rows<{ id: string }>(
+    `/rest/v1/chat_orders?select=id&price_cents=eq.0&created_at=gte.${enc(since)}&limit=${FREE_ORDERS_PER_DAY}`,
+  );
+  return found.length >= FREE_ORDERS_PER_DAY;
 }
 
 export async function insertOrder(order: {
@@ -110,6 +141,8 @@ export async function insertOrder(order: {
   priceCents: number;
   request: FrozenRequest;
   pagePath: string | null;
+  /** Set for a promo code order: there is nothing to pay, so it is ready to generate right away. */
+  promoSessionId?: string;
 }): Promise<void> {
   await rows("/rest/v1/chat_orders", {
     method: "POST",
@@ -125,6 +158,7 @@ export async function insertOrder(order: {
       market_key: marketKey(order.request),
       request: order.request,
       page_path: order.pagePath,
+      ...(order.promoSessionId ? { status: "paid", paid_at: new Date().toISOString(), stripe_session_id: order.promoSessionId } : {}),
     }),
   });
 }

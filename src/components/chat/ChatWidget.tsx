@@ -89,6 +89,8 @@ function CheckoutForm({ hint, seenLine, disabled, onDone, onLineChanged }: {
   const [email, setEmail] = useState(() => readStored(EMAIL_KEY));
   const [age, setAge] = useState(false);
   const [optIn, setOptIn] = useState(true);
+  const [promoOpen, setPromoOpen] = useState(false);
+  const [promoCode, setPromoCode] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -108,7 +110,7 @@ function CheckoutForm({ hint, seenLine, disabled, onDone, onLineChanged }: {
       const response = await fetch("/api/chat/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...ids, hint, seenLine, email, emailOptIn: optIn, ageConfirmed: age, pagePath: location.pathname }),
+        body: JSON.stringify({ ...ids, hint, seenLine, email, emailOptIn: optIn, ageConfirmed: age, promoCode: promoCode.trim() || undefined, pagePath: location.pathname }),
       });
       const payload = (await response.json().catch(() => null)) as { url?: string; error?: string; reply?: ApiReply } | null;
       if (payload?.reply?.kind === "confirm") {
@@ -155,13 +157,34 @@ function CheckoutForm({ hint, seenLine, disabled, onDone, onLineChanged }: {
         <input type="checkbox" checked={optIn} onChange={(ev) => setOptIn(ev.target.checked)} className="mt-0.5" />
         <span>Email me a copy of this breakdown, plus future breakdowns and picks.</span>
       </label>
+      {promoOpen ? (
+        <div className="flex flex-col gap-1">
+          <label className="text-xs text-[#444]" htmlFor="jkb-chat-promo">
+            Promo code
+          </label>
+          <input
+            id="jkb-chat-promo"
+            value={promoCode}
+            onChange={(ev) => setPromoCode(ev.target.value)}
+            maxLength={100}
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            className="rounded-lg border border-[#d4d4d4] bg-white px-3 py-2 text-base sm:text-sm focus:border-[#111] focus:outline-none"
+          />
+        </div>
+      ) : (
+        <button type="button" onClick={() => setPromoOpen(true)} className="self-start text-xs text-[#444] underline">
+          Have a promo code?
+        </button>
+      )}
       {error && <p className="text-xs text-red-700">{error}</p>}
       <button
         type="submit"
         disabled={disabled || submitting}
         className="rounded-lg bg-[#111] px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
       >
-        {submitting ? "Opening checkout…" : "Continue to secure checkout"}
+        {promoCode.trim() ? (submitting ? "Checking your code…" : "Use promo code") : submitting ? "Opening checkout…" : "Continue to secure checkout"}
       </button>
       <p className="text-[11px] text-[#666]">
         You are charged only when your complete breakdown is ready. No guaranteed results. See the{" "}
@@ -275,9 +298,10 @@ export default function ChatWidget() {
   }, [location.search]);
 
   async function pollPick(sessionId: string) {
+    const free = sessionId.startsWith("cs_promo");
     setEntries((prev) => [
       ...prev,
-      entry({ role: "assistant", text: "Checkout complete. Max Evee is checking the latest news and writing your breakdown now; this usually takes 1–2 minutes. Your card is on hold and is charged only when the complete breakdown is ready.", kind: "info" }),
+      entry({ role: "assistant", text: `${free ? "Promo code accepted." : "Checkout complete."} Max Evee is checking the latest news and writing your breakdown now; this usually takes 1–2 minutes. ${free ? "This one is free." : "Your card is on hold and is charged only when the complete breakdown is ready."}`, kind: "info" }),
     ]);
     setBusy(true);
     const started = Date.now();
@@ -305,7 +329,7 @@ export default function ChatWidget() {
       }
       setEntries((prev) => [
         ...prev,
-        entry({ role: "assistant", text: "Your breakdown is taking longer than usual. Refresh this page in a minute to see it. You are charged only when it is ready.", kind: "info" }),
+        entry({ role: "assistant", text: `Your breakdown is taking longer than usual. Refresh this page in a minute to see it.${free ? "" : " You are charged only when it is ready."}`, kind: "info" }),
       ]);
     } finally {
       setBusy(false);

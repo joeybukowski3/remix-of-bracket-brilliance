@@ -2,6 +2,7 @@
 // (Vercel Hobby allows 12 functions and the project is at 12).
 //   POST message   free chat turn: message | select | confirm (Part A)
 //   POST checkout  email + 21+ check -> re-validated, frozen request -> Stripe Checkout hold ($1 first / $5 after)
+//                  (a valid promo code skips Stripe: free order, straight to the pick page)
 //   POST webhook   Stripe checkout.session.completed -> mark paid -> generate the pick -> take the held money
 //                  only if the breakdown is complete; otherwise cancel the hold and tell the buyer why
 //   GET  pick      ?session_id=cs_... -> the buyer's pick (generates it if the webhook has not yet)
@@ -19,10 +20,14 @@ import {
   claimGeneration,
   countPaidOrders,
   flagOrder,
+  freeOrderLimitReached,
   getOrderBySession,
   insertOrder,
+  isFreeOrder,
+  isValidPromoCode,
   marketKey,
   markPaid,
+  newPromoSessionId,
   normalizeEmail,
   priceForPaidCount,
   recentPicks,
@@ -219,6 +224,9 @@ async function handleCheckout(request: Request, body: Record<string, unknown>) {
   if (!email) return json({ error: "Please enter a valid email." }, 400);
   const hint = parseHint(body.hint);
   if (!hint) return json({ error: "Invalid request" }, 400);
+  // A wrong code stops here, so nobody expecting a free breakdown lands on a payment page.
+  const promoCode = typeof body.promoCode === "string" ? body.promoCode.trim() : "";
+  if (promoCode && !isValidPromoCode(promoCode)) return json({ error: "That promo code isn't valid. Check it, or clear it to pay by card." }, 400);
   const emailOptIn = body.emailOptIn === true;
   const returnPath = safeReturnPath(body.pagePath);
   const origin = new URL(request.url).origin;
@@ -234,6 +242,23 @@ async function handleCheckout(request: Request, body: Record<string, unknown>) {
     const lostLive = Boolean((body.seenLine as Record<string, unknown>).checkedAt) && !frozen.line.checkedAt;
     const text = `${lostLive ? "I couldn't re-check the live line just now." : "The line moved before you checked out."} You have not been charged. ${resolved.text}`;
     return json({ error: text, reply: { ...resolved, text } }, 409);
+  }
+
+  if (promoCode) {
+    try {
+      if (await freeOrderLimitReached(now)) return json({ error: "Promo codes have hit their limit for today. Try again tomorrow, or clear the code to pay by card." }, 429);
+      const orderId = randomUUID();
+      const promoSessionId = newPromoSessionId();
+      await insertOrder({ id: orderId, visitorId, conversationId, email, emailOptIn, priceCents: 0, request: frozen, pagePath: returnPath, promoSessionId });
+      await logConversationAndMessages(
+        { id: conversationId, visitorId, pagePath: returnPath, userAgent: request.headers.get("user-agent") },
+        [{ conversationId, visitorId, role: "event", content: "checkout", payload: { orderId, priceCents: 0, request: frozen }, pagePath: returnPath }],
+      );
+      return json({ url: `${origin}${returnPath}?jkb_pick=${promoSessionId}`, priceCents: 0 });
+    } catch (error) {
+      console.error("[api/chat/checkout] promo order failed:", error instanceof Error ? error.message : error);
+      return json({ error: "I couldn't start your free breakdown. You have not been charged. Please try again." }, 503);
+    }
   }
 
   let paidCount: number;
@@ -286,6 +311,7 @@ export function failedText(order: OrderRow, error: string | null, payment: "rele
   if (payment === "charged") {
     return `${opening}. ${why} Your payment had already gone through, so Joey has been notified and will make it right, including a refund if needed.`;
   }
+  if (isFreeOrder(order)) return `${opening}. ${why} This one was free with your promo code, so you have not been charged. You're welcome to ask again.`;
   const price = `$${(order.price_cents / 100).toFixed(0)}`;
   return `${opening}, so you have not been charged. ${why} The ${price} hold on your card has been cancelled, though your bank may take a few days to stop showing it. You're welcome to ask again.`;
 }
@@ -311,10 +337,12 @@ async function generateForOrder(order: OrderRow, origin: string): Promise<void> 
     const pickText = formatPickText(claimed.request, pick);
     if (!(await saveDelivered(claimed.id, pick, pickText, model))) return;
     // Taken only after the breakdown is saved, so nobody is charged for one they can't open.
-    let payment = "charged";
+    let payment = isFreeOrder(claimed) ? "free (promo code)" : "charged";
     try {
-      if (!claimed.stripe_payment_intent) throw new Error("no payment id on the order");
-      await capturePayment(claimed.stripe_payment_intent);
+      if (!isFreeOrder(claimed)) {
+        if (!claimed.stripe_payment_intent) throw new Error("no payment id on the order");
+        await capturePayment(claimed.stripe_payment_intent);
+      }
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       console.error("[api/chat/pick] capture failed:", message);
@@ -329,7 +357,7 @@ async function generateForOrder(order: OrderRow, origin: string): Promise<void> 
     try {
       const outcome = await releaseOrder(claimed);
       await Promise.all([
-        emailAdminResult(claimed, { error: message, payment: outcome === "released" ? "not charged, hold cancelled" : "ALREADY CHARGED, refund decision is yours" }),
+        emailAdminResult(claimed, { error: message, payment: isFreeOrder(claimed) ? "free (promo code)" : outcome === "released" ? "not charged, hold cancelled" : "ALREADY CHARGED, refund decision is yours" }),
         emailBuyerFailed(claimed, failedText(claimed, message, outcome)),
       ]);
     } catch (releaseError) {

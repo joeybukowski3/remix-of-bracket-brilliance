@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { marketKey, normalizeEmail, priceForPaidCount } from "./orders";
+import { isValidPromoCode, marketKey, newPromoSessionId, normalizeEmail, priceForPaidCount } from "./orders";
 import { buildPickPrompt, parsePick } from "./pick";
 import { isCheckoutSessionId, toStripeForm, verifyStripeSignature } from "./stripe";
 import { safeReturnPath } from "../../chat/[action]";
@@ -208,13 +208,14 @@ describe("charging only for complete breakdowns", () => {
   const sessionId = "cs_test_a1B2c3D4e5F6g7";
 
   /** Runs GET pick for a buyer back from checkout, against an in-memory order and Stripe payment. */
-  async function openPick(aiPick: object | null, opts: { payment?: string; cancelFails?: boolean } = {}) {
+  async function openPick(aiPick: object | null, opts: { payment?: string; cancelFails?: boolean; free?: boolean } = {}) {
     vi.resetModules();
     vi.doMock("./data", () => ({ loadChatData: async () => ({ games: [] }) }));
     for (const key of ["STRIPE_SECRET_KEY", "ANTHROPIC_API_KEY", "SUPABASE_SERVICE_ROLE_KEY"]) vi.stubEnv(key, "test");
     for (const key of ["SUPABASE_URL", "VITE_SUPABASE_URL"]) vi.stubEnv(key, "https://db.example.com");
     for (const key of ["GROK_API_KEY", "XAI_API_KEY", "RESEND_API_KEY"]) vi.stubEnv(key, "");
     const order: Record<string, unknown> = { id: orderId, status: "pending", price_cents: 500, request, game_id: request.gameId, market_key: "spread", error: null };
+    if (opts.free) Object.assign(order, { status: "paid", price_cents: 0 });
     const stripe = { payment: opts.payment ?? "requires_capture", calls: [] as string[] };
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     vi.spyOn(console, "warn").mockImplementation(() => undefined);
@@ -280,10 +281,80 @@ describe("charging only for complete breakdowns", () => {
     expect(stuck.status).toBe(503); // the chat keeps checking, which retries the cancel
   });
 
+  it("delivers a promo code order, or explains a failed one, without touching Stripe", async () => {
+    const delivered = await openPick(fullPick, { free: true });
+    expect(delivered.body).toMatchObject({ status: "delivered", failedText: null });
+    expect(delivered.stripe.calls).toEqual([]);
+    vi.restoreAllMocks();
+    const failed = await openPick(thinPick, { free: true });
+    expect(failed.body.failedText).toMatch(/free with your promo code/);
+    expect(failed.body.failedText).not.toMatch(/hold on your card/);
+    expect(failed.stripe.calls).toEqual([]);
+  });
+
   it("does not start a breakdown when no money is held", async () => {
     const { body, stripe } = await openPick(fullPick, { payment: "requires_payment_method" });
     expect(body.status).toBe("pending");
     expect(stripe.calls).toEqual([]);
+  });
+});
+
+describe("promo codes", () => {
+  const visitorId = "22222222-2222-4222-8222-222222222222";
+  const future = { ...request, kickoffUtc: new Date(Date.now() + 86_400_000).toISOString() };
+
+  async function checkout(promoCode: string, freeOrdersToday = 0) {
+    vi.resetModules();
+    vi.doMock("./data", () => ({ loadChatData: async () => ({ games: [] }) }));
+    vi.doMock("./resolve", async (original) => ({ ...(await original<object>()), resolveSelection: () => ({ kind: "confirm", text: "", request: future }) }));
+    vi.doMock("./liveLines", async (original) => ({ ...(await original<object>()), withLiveLines: async () => null }));
+    vi.stubEnv("CHAT_PROMO_CODE", "Joey-Test-Code");
+    vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "test");
+    for (const key of ["SUPABASE_URL", "VITE_SUPABASE_URL"]) vi.stubEnv(key, "https://db.example.com");
+    const calls: { url: string; body: Record<string, unknown> | null }[] = [];
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const url = String(input instanceof Request ? input.url : input);
+      calls.push({ url, body: init?.body ? JSON.parse(String(init.body)) : null });
+      return Response.json(url.includes("price_cents=eq.0") ? Array.from({ length: freeOrdersToday }, () => ({ id: "x" })) : []);
+    });
+    const { POST } = await import("../../chat/[action]");
+    const body = { visitorId, conversationId: visitorId, ageConfirmed: true, email: "fan@example.com", hint: request.hint, pagePath: "/nfl", promoCode };
+    const response = await POST(new Request("https://example.com/api/chat/checkout", { method: "POST", body: JSON.stringify(body) }));
+    const inserted = calls.find((c) => c.url.endsWith("/chat_orders") && c.body)?.body;
+    return { status: response.status, body: await response.json(), inserted, stripe: calls.some((c) => c.url.includes("api.stripe.com")) };
+  }
+
+  afterEach(() => {
+    for (const path of ["./data", "./resolve", "./liveLines"]) vi.doUnmock(path);
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  });
+
+  it("accepts only the configured code, and none when it is unset or too short", () => {
+    vi.stubEnv("CHAT_PROMO_CODE", "Joey-Test-Code");
+    expect(isValidPromoCode(" joey-test-code ")).toBe(true);
+    expect(isValidPromoCode("joey-test")).toBe(false);
+    for (const unusable of ["", "free"]) {
+      vi.stubEnv("CHAT_PROMO_CODE", unusable);
+      expect(isValidPromoCode(unusable)).toBe(false);
+    }
+    expect(isCheckoutSessionId(newPromoSessionId())).toBe(true);
+  });
+
+  it("starts a free order and goes straight to the pick, skipping Stripe", async () => {
+    const { status, body, inserted, stripe } = await checkout("joey-test-code");
+    expect(status).toBe(200);
+    expect(body.url).toMatch(/^https:\/\/example\.com\/nfl\?jkb_pick=cs_promo[a-f0-9]{32}$/);
+    expect(inserted).toMatchObject({ price_cents: 0, status: "paid", stripe_session_id: body.url.split("=")[1] });
+    expect(stripe).toBe(false);
+  });
+
+  it("stops on a wrong code or once the daily limit is used, without opening a payment page", async () => {
+    const wrong = await checkout("nope");
+    expect(wrong).toMatchObject({ status: 400, inserted: undefined, stripe: false });
+    vi.restoreAllMocks();
+    const capped = await checkout("joey-test-code", 10);
+    expect(capped).toMatchObject({ status: 429, inserted: undefined, stripe: false });
   });
 });
 
