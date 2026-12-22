@@ -275,7 +275,7 @@ export default function ChatWidget() {
   async function pollPick(sessionId: string) {
     setEntries((prev) => [
       ...prev,
-      entry({ role: "assistant", text: "Payment received. The Sharp is checking the latest news and writing your pick now; this usually takes 1–2 minutes.", kind: "info" }),
+      entry({ role: "assistant", text: "Payment received. Max Evee is checking the latest news and writing your pick now; this usually takes 1–2 minutes.", kind: "info" }),
     ]);
     setBusy(true);
     const started = Date.now();
@@ -468,7 +468,7 @@ export default function ChatWidget() {
                 <Sparkles className="h-4 w-4" aria-hidden />
               </span>
               <div>
-                <p className="text-sm font-bold">JKB AI Betting Analyst</p>
+                <p className="text-sm font-bold">Max Evee, JKB AI Betting Analyst</p>
                 <p className="text-xs text-[#86efac]">NFL bets, props &amp; fantasy sit/start</p>
               </div>
             </div>

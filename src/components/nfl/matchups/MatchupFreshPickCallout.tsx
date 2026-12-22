@@ -23,7 +23,7 @@ export default function MatchupFreshPickCallout({ gameId, kickoffUtc }: { gameId
         onClick={() => openAnalystChat(gameId)}
         className="min-h-11 shrink-0 rounded-lg bg-[#4ade80] px-4 py-2 text-sm font-bold text-[#0b1220] hover:bg-[#86efac] focus:outline-none focus-visible:ring-4"
       >
-        Ask The Sharp: first pick $1
+        Ask Max Evee: first pick $1
       </button>
     </aside>
   );
