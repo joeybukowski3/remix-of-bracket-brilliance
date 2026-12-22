@@ -160,7 +160,14 @@ jobs:
             exit 0
           fi
           git commit -m "chore: sync PGA sheet data"
-          git push origin HEAD:${TARGET_BRANCH}
+          # Another job can push first. Replay this commit on top and try again.
+          # --autostash: the generators can leave uncommitted files behind.
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${TARGET_BRANCH}"; then exit 0; fi
+            git pull --rebase --autostash origin "${TARGET_BRANCH}"
+          done
+          echo "Unable to push PGA data after three attempts."
+          exit 1
 
   generate-best-bets:
     needs: sync
@@ -214,4 +221,11 @@ jobs:
           fi
           node --input-type=module -e "import fs from 'node:fs'; const field = JSON.parse(fs.readFileSync('public/data/pga/current-field.json', 'utf8')); const bets = JSON.parse(fs.readFileSync('public/data/pga/best-bets.json', 'utf8')); const normalize = (value) => value.normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); if (normalize(field.tournament) !== normalize(bets.tournament)) throw new Error(`Refusing to commit best bets for ${bets.tournament}; official field is ${field.tournament}.`);"
           git commit -m "chore: generate PGA best bets"
-          git push origin HEAD:${TARGET_BRANCH}
+          # Another job can push first. Replay this commit on top and try again.
+          # --autostash: the generators can leave uncommitted files behind.
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${TARGET_BRANCH}"; then exit 0; fi
+            git pull --rebase --autostash origin "${TARGET_BRANCH}"
+          done
+          echo "Unable to push PGA best bets after three attempts."
+          exit 1

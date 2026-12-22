@@ -134,9 +134,9 @@ const SEO_META: Record<SeoPage, SeoMeta> = {
     path: "/fantasy-football/draft-preview",
   },
   "fantasy-points-allowed": {
-    title: "2025 Fantasy Points Allowed by Position | Joe Knows Ball",
+    title: "2026 Fantasy Points Allowed by Position | Joe Knows Ball",
     description:
-      "Fantasy points allowed per game by every NFL defense in the 2025 season, split by QB, RB, WR, TE, K and DST, with the matchup ranks behind our playoff-week shading.",
+      "Fantasy points allowed per game by every NFL defense this season, split by QB, RB, WR and TE, with matchup ranks and the full 2025 table for comparison.",
     path: "/fantasy-football/points-allowed",
   },
   "fantasy-weekly-rankings": {

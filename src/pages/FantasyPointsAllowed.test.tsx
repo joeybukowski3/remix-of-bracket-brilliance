@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ReactNode } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
@@ -14,6 +15,12 @@ vi.mock("@/hooks/usePageSeo", async () => ({
   usePageSeo: vi.fn(),
 }));
 
+const artifact = JSON.parse(readFileSync("public/data/nfl/fantasy-points-allowed.json", "utf8"));
+
+beforeEach(() => {
+  vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => artifact })));
+});
+
 function renderPage() {
   return render(
     <MemoryRouter initialEntries={["/fantasy-football/points-allowed"]}>
@@ -24,18 +31,49 @@ function renderPage() {
   );
 }
 
-afterEach(() => window.history.pushState({}, "", "/"));
+afterEach(() => {
+  vi.unstubAllGlobals();
+  window.history.pushState({}, "", "/");
+});
+
+function renderPage2025() {
+  renderPage();
+  fireEvent.click(screen.getByRole("button", { name: "2025" }));
+}
 
 describe("/fantasy-football/points-allowed", () => {
-  it("defaults to 2025 and renders all 32 defenses", () => {
+  it("defaults to the 2026 season and ranks the most generous defense first", async () => {
     renderPage();
-    expect(screen.getByRole("heading", { level: 1, name: "Points Allowed by Position" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: /^2025/ })).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getAllByRole("row")).toHaveLength(POINTS_ALLOWED_TEAM_COUNT + 2); // + 2 header rows
+    const table = await screen.findByRole("table");
+    expect(screen.getByRole("button", { name: "2026" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("heading", { name: /2026 fantasy points allowed/i })).toBeTruthy();
+    expect(within(table).getAllByRole("row")).toHaveLength(POINTS_ALLOWED_TEAM_COUNT + 2);
+    expect(within(table).queryByText("DST")).toBeNull();
+
+    const perGame = artifact.rows.map((row: { samples: Record<string, { qb: { fantasyPointsAllowedPerGame: number } }> }) =>
+      row.samples["2026"].qb.fantasyPointsAllowedPerGame);
+    const top = within(table).getAllByRole("row")[2].querySelectorAll("td");
+    expect(top[1].textContent).toBe("1");
+    expect(top[2].textContent).toBe(Math.max(...perGame).toFixed(1));
   });
 
-  it("shows every position's rank and points-allowed column", () => {
+  it("says so when the 2026 feed cannot be read, instead of showing 2025", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: false, status: 500 })));
     renderPage();
+    expect(await screen.findByText(/2026 points allowed could not be loaded/i)).toBeTruthy();
+    expect(screen.queryByRole("table")).toBeNull();
+  });
+
+  it("drops a kicker or defense sort when returning to 2026", async () => {
+    renderPage2025();
+    fireEvent.click(screen.getByRole("button", { name: "DST" }));
+    fireEvent.click(screen.getByRole("button", { name: "2026" }));
+    await screen.findByRole("table");
+    expect(screen.getByRole("button", { name: "QB" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("shows every 2025 position's rank and points-allowed column", () => {
+    renderPage2025();
     const table = screen.getByRole("table");
     for (const position of ["QB", "RB", "WR", "TE", "K", "DST"]) {
       expect(within(table).getByText(position)).toBeTruthy();
@@ -45,14 +83,14 @@ describe("/fantasy-football/points-allowed", () => {
   });
 
   it("labels the data as 2025, never as a 2026 projection", () => {
-    renderPage();
+    renderPage2025();
     expect(screen.getByRole("heading", { name: /2025 fantasy points allowed/i })).toBeTruthy();
     expect(screen.getByText(/2025 actual season/i)).toBeTruthy();
     expect(screen.getByText(/not a\s+2026 projection/i)).toBeTruthy();
   });
 
   it("sorts by a position's rank, and by name when sorting by team", () => {
-    renderPage();
+    renderPage2025();
     const firstTeam = () => screen.getAllByRole("row")[2].textContent ?? "";
 
     fireEvent.click(screen.getByRole("button", { name: "QB" }));
@@ -63,28 +101,6 @@ describe("/fantasy-football/points-allowed", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Team" }));
     expect(firstTeam()).toContain("Arizona Cardinals");
-  });
-
-  it("marks 2026 as having no data and renders a placeholder instead of a table", () => {
-    renderPage();
-    const button2026 = screen.getByRole("button", { name: /^2026/ });
-    expect(button2026).toHaveTextContent("(no data)");
-
-    fireEvent.click(button2026);
-
-    expect(button2026).toHaveAttribute("aria-pressed", "true");
-    expect(screen.queryByRole("table")).toBeNull();
-    expect(screen.getByText(/No 2026 points-allowed data yet/i)).toBeTruthy();
-    // The sort control is meaningless without data.
-    expect(screen.queryByRole("group", { name: "Sort by position" })).toBeNull();
-  });
-
-  it("returns to the populated 2025 table after visiting 2026", () => {
-    renderPage();
-    fireEvent.click(screen.getByRole("button", { name: /^2026/ }));
-    fireEvent.click(screen.getByRole("button", { name: /^2025/ }));
-    expect(screen.getByRole("table")).toBeTruthy();
-    expect(screen.queryByText(/No 2026 points-allowed data yet/i)).toBeNull();
   });
 
   it("is reachable through the app route", async () => {

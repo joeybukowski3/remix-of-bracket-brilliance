@@ -96,7 +96,7 @@ export default function FantasyParBoard() {
               to="/fantasy-football/points-allowed"
               className="text-xs font-semibold text-sky-300 underline hover:text-sky-200"
             >
-              2025 Points Allowed by Position →
+              Points Allowed by Position →
             </Link>
           </div>
         </div>

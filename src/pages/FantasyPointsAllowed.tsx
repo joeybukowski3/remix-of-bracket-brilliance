@@ -4,6 +4,7 @@ import NflPageHeader from "@/components/nfl/ui/NflPageHeader";
 import TeamLogo from "@/components/TeamLogo";
 import { DenseTableScroller, frozenDenseColumn, stickyDenseHeader } from "@/components/ui/dense-table";
 import { nflLogoUrl } from "@/data/nflPreseason2026";
+import { useNflFantasyPointsAllowed } from "@/hooks/useNflFantasyPointsAllowed";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import { getSeoMeta } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -14,15 +15,15 @@ import {
   POINTS_ALLOWED_TEAM_COUNT,
   type PointsAllowedPosition,
 } from "@/lib/fantasy/pointsAllowed2025";
+import {
+  buildCurrentPointsAllowed,
+  CURRENT_POINTS_ALLOWED_POSITIONS,
+  type CurrentPointsAllowedTeam,
+} from "@/lib/fantasy/pointsAllowedCurrent";
 
-/** Seasons this reference view can show. Only 2025 has data today. */
-const SEASONS = [2025, 2026] as const;
+/** Seasons this reference view can show: the season in progress first. */
+const SEASONS = [2026, 2025] as const;
 type Season = (typeof SEASONS)[number];
-
-/** The season each dataset actually covers. 2026 is intentionally absent. */
-const SEASON_DATA: Partial<Record<Season, typeof POINTS_ALLOWED_2025>> = {
-  2025: POINTS_ALLOWED_2025,
-};
 
 type SortKey = "team" | PointsAllowedPosition;
 
@@ -40,14 +41,27 @@ export default function FantasyPointsAllowed() {
     noindex: seo.noindex ?? false,
   });
 
-  const [season, setSeason] = useState<Season>(2025);
+  const [season, setSeason] = useState<Season>(2026);
   const [sortKey, setSortKey] = useState<SortKey>("QB");
-  const teams = SEASON_DATA[season];
+  const current = useNflFantasyPointsAllowed();
+  const currentTeams = useMemo(
+    () => (current.artifact ? buildCurrentPointsAllowed(current.artifact) : null),
+    [current.artifact],
+  );
+  const teams: readonly CurrentPointsAllowedTeam[] | null = season === 2025 ? POINTS_ALLOWED_2025 : currentTeams;
+  const positions: readonly PointsAllowedPosition[] = season === 2025 ? POINTS_ALLOWED_POSITIONS : CURRENT_POINTS_ALLOWED_POSITIONS;
+  const throughWeek = current.artifact?.coverage?.dataThroughWeek ?? null;
+
+  /** 2026 has no K or DST column, so leaving 2025 drops a sort on either. */
+  const selectSeason = (next: Season) => {
+    setSeason(next);
+    if (next === 2026 && (sortKey === "K" || sortKey === "DST")) setSortKey("QB");
+  };
 
   const sorted = useMemo(() => {
     if (!teams) return [];
     if (sortKey === "team") return [...teams].sort((a, b) => a.name.localeCompare(b.name));
-    return [...teams].sort((a, b) => a.byPosition[sortKey].rank - b.byPosition[sortKey].rank);
+    return [...teams].sort((a, b) => (a.byPosition[sortKey]?.rank ?? Infinity) - (b.byPosition[sortKey]?.rank ?? Infinity));
   }, [teams, sortKey]);
 
   return (
@@ -55,7 +69,7 @@ export default function FantasyPointsAllowed() {
       <NflPageHeader
         eyebrow="Fantasy Football"
         title="Points Allowed by Position"
-        description="Fantasy points allowed per game by every NFL defense, split by position. The research board uses this to shade playoff-week opponents; this page is the full table behind that shading."
+        description="Fantasy points allowed per game by every NFL defense, split by position. Switch to 2025 for last season's table, which the research board uses to shade playoff-week opponents."
       />
 
       <div className="mt-4 space-y-4">
@@ -70,7 +84,7 @@ export default function FantasyPointsAllowed() {
                   {season} fantasy points allowed
                 </h2>
                 <p className="mt-1 max-w-3xl text-xs leading-5 text-slate-300 sm:text-[13px]">
-                  Average per game, weeks 1-17. Rank 1 allowed the most points to that position, so
+                  Average per game, {season === 2025 ? "weeks 1-17" : throughWeek ? `through week ${throughWeek}` : "season to date"}. Rank 1 allowed the most points to that position, so
                   it is the most favourable matchup.
                 </p>
               </div>
@@ -94,16 +108,13 @@ export default function FantasyPointsAllowed() {
                     key={option}
                     type="button"
                     aria-pressed={season === option}
-                    onClick={() => setSeason(option)}
+                    onClick={() => selectSeason(option)}
                     className={cn(
                       "min-h-8 rounded-md px-2.5 text-[11px] font-semibold tabular-nums",
                       season === option ? "bg-white text-slate-950 shadow-sm" : "text-slate-600",
                     )}
                   >
                     {option}
-                    {!SEASON_DATA[option] && (
-                      <span className="ml-1 font-normal text-slate-400">(no data)</span>
-                    )}
                   </button>
                 ))}
               </div>
@@ -115,7 +126,7 @@ export default function FantasyPointsAllowed() {
                   Sort by
                 </span>
                 <div className="inline-flex flex-wrap gap-1 rounded-lg bg-slate-200 p-1" role="group" aria-label="Sort by position">
-                  {(["team", ...POINTS_ALLOWED_POSITIONS] as const).map((key) => (
+                  {(["team", ...positions] as const).map((key) => (
                     <button
                       key={key}
                       type="button"
@@ -142,7 +153,7 @@ export default function FantasyPointsAllowed() {
                     <th className={frozenDenseColumn({ isHeader: true, surface: "bg-slate-200", className: "min-w-52 border-b border-r border-slate-300 px-3 py-1.5" })}>
                       Team
                     </th>
-                    {POINTS_ALLOWED_POSITIONS.map((position) => (
+                    {positions.map((position) => (
                       <th
                         key={position}
                         colSpan={2}
@@ -158,7 +169,7 @@ export default function FantasyPointsAllowed() {
                         {season} season · pts allowed per game
                       </span>
                     </th>
-                    {POINTS_ALLOWED_POSITIONS.map((position) => (
+                    {positions.map((position) => (
                       <FragmentHeaders key={position} />
                     ))}
                   </tr>
@@ -172,22 +183,22 @@ export default function FantasyPointsAllowed() {
                           <span className="truncate text-[12px] font-bold text-slate-950">{team.name}</span>
                         </div>
                       </td>
-                      {POINTS_ALLOWED_POSITIONS.map((position) => {
+                      {positions.map((position) => {
                         const entry = team.byPosition[position];
-                        const background = getRankGradientColor(entry.rank, POINTS_ALLOWED_TEAM_COUNT);
+                        const background = entry ? getRankGradientColor(entry.rank, POINTS_ALLOWED_TEAM_COUNT) : undefined;
                         return [
                           <td
                             key={`${position}-rk`}
                             style={background ? { backgroundColor: background } : undefined}
                             className="border-b border-slate-100 px-2 py-1.5 text-center text-[11px] font-bold tabular-nums text-slate-800"
                           >
-                            {entry.rank}
+                            {entry?.rank ?? "–"}
                           </td>,
                           <td
                             key={`${position}-pa`}
                             className="border-b border-r border-slate-200 px-2 py-1.5 text-center text-[10px] tabular-nums text-slate-600"
                           >
-                            {entry.pointsAllowed.toFixed(1)}
+                            {entry?.pointsAllowed.toFixed(1) ?? "–"}
                           </td>,
                         ];
                       })}
@@ -197,14 +208,28 @@ export default function FantasyPointsAllowed() {
               </table>
             </DenseTableScroller>
           ) : (
-            <NoSeasonData season={season} />
+            <CurrentSeasonStatus loading={current.loading} />
           )}
         </section>
 
         <section className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs leading-5 text-slate-600 sm:px-5">
-          <strong className="text-slate-900">Source:</strong> FantasyPros fantasy points allowed,
-          2025 actual season (weeks 1-17), averaged per game. This is historical data — it is not a
-          2026 projection, and the research board labels it 2025 wherever it appears.
+          {season === 2025 ? (
+            <>
+              <strong className="text-slate-900">Source:</strong> FantasyPros fantasy points allowed,
+              2025 actual season (weeks 1-17), averaged per game. This is historical data — it is not a
+              2026 projection, and the research board labels it 2025 wherever it appears.
+            </>
+          ) : (
+            <>
+              <strong className="text-slate-900">Source:</strong> nflverse 2026 player stats, scored as
+              full PPR and averaged per game. Kickers and defenses are not covered. For last 5 and last 8
+              game splits, see{" "}
+              <Link to="/nfl/fantasy-points-allowed" className="font-semibold text-sky-700 underline">
+                NFL fantasy points allowed
+              </Link>
+              .
+            </>
+          )}
         </section>
       </div>
     </>
@@ -220,21 +245,11 @@ function FragmentHeaders() {
   );
 }
 
-/**
- * Shown when a season has no dataset. Deliberately explicit rather than an
- * empty table, so the toggle can ship before the data exists.
- */
-function NoSeasonData({ season }: { season: Season }) {
+/** Shown while the 2026 feed loads, or if it cannot be read. Never substitutes 2025. */
+function CurrentSeasonStatus({ loading }: { loading: boolean }) {
   return (
-    <div className="px-4 py-16 text-center">
-      <p className="text-sm font-bold text-slate-900">No {season} points-allowed data yet</p>
-      <p className="mx-auto mt-2 max-w-md text-xs leading-5 text-slate-600">
-        The {season} season has not produced points-allowed results. This view will populate once
-        the {season} data lands; until then the board's matchup shading uses 2025 actuals.
-      </p>
-      <p className="mt-3 text-xs text-slate-500">
-        Showing {season} — switch to 2025 for the full table.
-      </p>
-    </div>
+    <p role="status" className="px-4 py-16 text-center text-sm text-slate-600">
+      {loading ? "Loading 2026 points allowed…" : "2026 points allowed could not be loaded. Try again shortly, or switch to 2025."}
+    </p>
   );
 }
