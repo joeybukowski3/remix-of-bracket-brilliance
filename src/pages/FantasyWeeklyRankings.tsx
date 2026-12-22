@@ -12,6 +12,7 @@ import { useWeeklyFantasyResearchRows } from "@/hooks/useWeeklyFantasyResearchRo
 import type { FantasyPosition } from "@/lib/fantasy/rankings";
 import { POSITION_TAB_TONES } from "@/lib/fantasy/positionTone";
 import type { WeeklyFantasyProjectionProductionRow } from "@/lib/fantasy/weekly/projections/production/artifactContract";
+import { rosterFallbackNote } from "@/lib/fantasy/weekly/projections/production/rosterWeek";
 import { WEEKLY_RANKINGS_SEASON } from "@/lib/fantasy/weeklyRankings";
 import { cn } from "@/lib/utils";
 import { getSeoMeta } from "@/lib/seo";
@@ -42,6 +43,7 @@ export default function FantasyWeeklyRankings() {
   const week = weekSelection.week;
   const selectedWeek = week ?? weeks[0] ?? 1;
   const weekly = useWeeklyFantasyProjectionArtifact(WEEKLY_RANKINGS_SEASON, selectedWeek);
+  const rosterNote = weekly.status === "ready" ? rosterFallbackNote(weekly.artifact) : null;
   const selectedRows = weekly.status === "ready" ? weekly.rows[position] : EMPTY_ROWS;
   const research = useWeeklyFantasyResearchRows(selectedRows, WEEKLY_RANKINGS_SEASON, selectedWeek);
 
@@ -91,6 +93,8 @@ export default function FantasyWeeklyRankings() {
               <span>As of {formatAsOf(weekly.freshness.inputAsOf)}</span>
               {weekly.hiddenCount ? <span>{weekly.hiddenCount} injured, unrostered or backup-QB players hidden</span> : null}
             </section>
+
+            {rosterNote && <p role="status" className="rounded border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">{rosterNote}</p>}
 
             <WeeklyStatsGlossary />
 

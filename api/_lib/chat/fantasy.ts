@@ -11,6 +11,7 @@ import {
   withAvailableRows,
   type FantasyAvailability,
 } from "../../../src/lib/fantasy/playerAvailability.js";
+import { rosterFallbackNote } from "../../../src/lib/fantasy/weekly/projections/production/rosterWeek.js";
 import { loadInjuries } from "./context.js";
 import { DEFAULT_INTENT_MODEL } from "./intent.js";
 import { hasStarted, marketChoices, normalize } from "./resolve.js";
@@ -48,7 +49,7 @@ export type FantasyPlayer = {
   injury: string | null;
 };
 
-export type FantasyData = { week: number; players: FantasyPlayer[] };
+export type FantasyData = { week: number; players: FantasyPlayer[]; rosterNote?: string | null };
 
 type Raw = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -117,7 +118,7 @@ export function buildFantasyData(projection: Raw, research: Raw | null, injuries
         injury: injuryText(injuryById.get(r.playerId)),
       };
     });
-  return { week, players };
+  return { week, players, rosterNote: rosterFallbackNote({ week, rosterWeek: num(projection.rosterWeek) ?? undefined }) };
 }
 
 async function fetchArtifact(url: string, cookie: string | null): Promise<Raw | null> {
@@ -366,7 +367,7 @@ export async function answerFantasy(
     : undefined;
   return {
     kind: "fantasy",
-    text: [verdict, take, `Week ${week}, full PPR:\n${lines}`].filter(Boolean).join("\n\n"),
+    text: [verdict, take, `Week ${week}, full PPR:\n${lines}`, fantasy.rosterNote].filter(Boolean).join("\n\n"),
     link: LINK,
     ...(upsell ? { upsell } : {}),
   };

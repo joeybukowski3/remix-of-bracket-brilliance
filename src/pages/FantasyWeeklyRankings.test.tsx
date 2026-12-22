@@ -92,6 +92,13 @@ describe("Weekly Rankings consumer", () => {
     expect(rows[0]).toHaveTextContent(artifact.rows.QB[0].playerName);
     expect(rows[1]).toHaveTextContent(artifact.rows.QB[1].playerName);
     expect(rows[2]).toHaveTextContent(artifact.rows.QB[2].playerName);
+    expect(screen.queryByText(/^Built from Week/)).not.toBeInTheDocument();
+  });
+
+  it("says when the previous week's rosters were used", () => {
+    mockWeekly.mockReturnValue({ ...ready, artifact: { ...artifact, week: 2, rosterWeek: 1 } });
+    renderPage();
+    expect(screen.getByText(/^Built from Week 1 rosters because Week 2 rosters weren't posted yet/)).toBeInTheDocument();
   });
 
   it("keeps Weekly and Rest-of-Season as distinct modes", () => {

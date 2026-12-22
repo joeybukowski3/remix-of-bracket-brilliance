@@ -116,6 +116,14 @@ describe("answerFantasy", () => {
     expect(r.upsell?.hint).toEqual({ gameId: "2026_15_DAL_LA", market: "spread", pickMarket: true });
   });
 
+  it("says when the previous week's rosters were used", async () => {
+    const intent = { players: ["Lamb", "Nacua"] } as Parameters<typeof answerFantasy>[1];
+    const stale = buildFantasyData({ ...projection, rosterWeek: 14 }, research, injuries);
+    const r = await answerFantasy("q", intent, data, stale, NOW, async () => null);
+    expect(r.text).toContain("Built from Week 14 rosters because Week 15 rosters weren't posted yet.");
+    expect((await ask(intent)).text).not.toContain("Built from Week");
+  });
+
   it("never recommends a player who is out or already playing", async () => {
     const r = await ask({ players: ["Davante Adams", "Josh Allen", "AJ Brown"] });
     expect(r.text).toMatch(/^Start A\.J\. Brown\. WR3/);
