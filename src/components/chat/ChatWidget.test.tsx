@@ -84,6 +84,38 @@ describe("ChatWidget", () => {
     });
   });
 
+  it("asks for a new confirmation when the line moved before checkout", async () => {
+    const line = { homeSpread: -3.5, awaySpread: 3.5, book: "draftkings", checkedAt: "2026-12-20T15:00:00.000Z" };
+    const hint = { gameId: "2026_16_DAL_LA", market: "spread" };
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response(JSON.stringify(confirmReply)))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ reply: { kind: "confirmed", text: "Locked in.", request: { hint, line } } })))
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({ error: "moved", reply: { kind: "confirm", text: "The line moved before you checked out. Rams -4.5.", request: { hint } } }),
+          { status: 409 },
+        ),
+      );
+    render(
+      <MemoryRouter initialEntries={["/nfl"]}>
+        <ChatWidget />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /open the betting analyst chat/i }));
+    fireEvent.change(screen.getByLabelText(/ask about a game/i), { target: { value: "rams spread" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    fireEvent.click(await screen.findByRole("button", { name: /Yes, analyze/ }));
+    fireEvent.change(await screen.findByLabelText(/^Email \(/), { target: { value: "fan@example.com" } });
+    fireEvent.click(screen.getByLabelText(/I am 21 or older/));
+    fireEvent.click(screen.getByRole("button", { name: /Continue to secure checkout/ }));
+
+    expect(await screen.findByText(/The line moved before you checked out/)).toBeInTheDocument();
+    expect(JSON.parse(String(fetchMock.mock.calls[2][1]?.body)).seenLine).toEqual(line);
+    expect(screen.queryByRole("button", { name: /Continue to secure checkout/ })).not.toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /Yes, analyze/ }).slice(-1)[0]).toBeEnabled();
+  });
+
   it("shows a labeled launcher that can be shrunk to an icon and remembers it", () => {
     const { unmount } = render(
       <MemoryRouter initialEntries={["/nfl"]}>

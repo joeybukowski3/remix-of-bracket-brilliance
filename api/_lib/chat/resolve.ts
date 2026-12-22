@@ -231,6 +231,16 @@ export function resolveHint(hint: RequestHint, data: ChatData, now: number): Res
     }
   }
 
+  const live = hint.market === "prop" ? undefined : market?.live?.[hint.market];
+  if (live) {
+    lineLabel = `${lineLabel} (${bookName(live.book)})`;
+    line = { ...line, book: live.book, checkedAt: live.checkedAt };
+  }
+  const savedAt =
+    hint.market !== "prop" ? data.marketAsOf
+    : hint.propStat && hint.propStat !== "anytimeTd" ? data.yardageProps[hint.propStat]?.[hint.playerId ?? ""]?.lastUpdate
+    : null;
+
   const request: FrozenRequest = {
     sport: "nfl",
     hint,
@@ -245,9 +255,16 @@ export function resolveHint(hint: RequestHint, data: ChatData, now: number): Res
   };
   return {
     kind: "confirm",
-    text: `${gameLabel(game)}, ${formatKickoffEt(game.dateUtc)} — ${lineLabel}. Is this right?`,
+    text: `${gameLabel(game)}, ${formatKickoffEt(game.dateUtc)} — ${lineLabel}. ${lineAge(live?.checkedAt, savedAt)}Is this right?`,
     request,
   };
+}
+
+/** Tells the buyer how current the line is. Empty when the time is unknown. */
+function lineAge(checkedAt: string | undefined, savedAt: string | null | undefined): string {
+  if (checkedAt) return `Live line, checked ${formatKickoffEt(checkedAt)}. `;
+  if (savedAt && !Number.isNaN(Date.parse(savedAt))) return `Not a live line: last updated ${formatKickoffEt(savedAt)}, so check your book. `;
+  return "";
 }
 
 function noLine(game: GameRow, market: string): ResolveResult {

@@ -50,6 +50,8 @@ export type MarketRow = {
   spread: { home: number | null; away: number | null } | null;
   moneyline: { home: number | null; away: number | null } | null;
   total: number | null;
+  /** Set for each market whose line was just fetched from a sportsbook feed. */
+  live?: Partial<Record<Exclude<ChatMarket, "prop">, { book: string; checkedAt: string }>>;
 };
 
 export type YardagePropRow = {
@@ -61,6 +63,7 @@ export type YardagePropRow = {
   point: number;
   over: string;
   under: string;
+  lastUpdate?: string;
 };
 
 export type TdPropRow = {
@@ -78,6 +81,8 @@ export type ChatData = {
   market: Record<string, MarketRow>;
   yardageProps: Partial<Record<Exclude<PropStat, "anytimeTd">, Record<string, YardagePropRow>>>;
   tdProps: Record<string, TdPropRow>;
+  /** When the saved game lines were retrieved. */
+  marketAsOf?: string | null;
 };
 
 /** Deterministic handle a choice button or the confirm button sends back. */
