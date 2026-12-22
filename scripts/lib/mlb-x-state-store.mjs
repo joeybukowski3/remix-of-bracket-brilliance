@@ -40,6 +40,8 @@ export const STATE_BRANCH_VERCEL_CONFIG_PATH = "vercel.json";
 export function stateBranchVercelIgnoreConfig(branch = STATE_BRANCH) {
   return {
     $schema: "https://openapi.vercel.sh/vercel.json",
+    // Builds skipped by ignoreCommand still count toward the daily deployment limit; this creates none.
+    git: { deploymentEnabled: false },
     ignoreCommand: `node -e "process.exit((process.env.VERCEL_GIT_COMMIT_REF||'')==='${branch}'?0:1)"`,
   };
 }

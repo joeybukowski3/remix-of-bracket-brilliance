@@ -71,6 +71,10 @@ The ignored-build rule is deliberately narrow:
 - Do not skip: `main`
 - Do not skip: normal feature branches
 
+## Update 2026-12-22: only `main` deploys
+
+Builds skipped by an `ignoreCommand` still count toward Vercel's daily deployment limit. The application `vercel.json` now sets `git.deploymentEnabled` to `false` for every branch except `main`, and the state-branch `vercel.json` sets it to `false`, so those pushes create no deployment. To get a preview for one branch, add that branch as `true` in its own `vercel.json`.
+
 ## Remaining Operational Note
 
 Existing already-failed state commits cannot be retroactively fixed. The next real MLB X state transition after this change lands on `main` will add the state-branch `vercel.json`, and subsequent Vercel Preview attempts for that branch should be skipped before install/build.
