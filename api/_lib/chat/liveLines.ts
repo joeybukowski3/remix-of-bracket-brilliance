@@ -3,8 +3,9 @@
 // are reused for a short time and callers only ask once a buyer is looking at a specific line.
 // Any failure returns null: the caller keeps the saved line and labels it with its age.
 
+import { combineBooks } from "./ev.js";
 import { normalize } from "./resolve.js";
-import type { ChatData, FrozenRequest, GameRow, MarketRow } from "./types.js";
+import type { ChatData, FrozenRequest, GameRow, MarketPrices, MarketRow } from "./types.js";
 
 const ODDS_URL = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds/";
 const BOOKS = ["draftkings", "fanduel", "betmgm", "williamhill_us"];
@@ -73,6 +74,18 @@ function firstBook<T>(event: OddsEvent, marketKey: string, read: (outcomes: Outc
   return null;
 }
 
+/** Prices at every book offering the same number: `first` and `second` pick out each side. */
+function pricesAt(event: OddsEvent, marketKey: string, first: (o: Outcome) => boolean, second: (o: Outcome) => boolean): { prices?: MarketPrices } {
+  const quotes = BOOKS.flatMap((book) => {
+    const outcomes = event.bookmakers?.find((b) => b.key === book)?.markets?.find((m) => m.key === marketKey)?.outcomes ?? [];
+    const a = outcomes.find(first)?.price;
+    const b = outcomes.find(second)?.price;
+    return typeof a === "number" && typeof b === "number" ? [{ book, prices: [a, b] as [number, number] }] : [];
+  });
+  const prices = combineBooks(quotes);
+  return prices ? { prices } : {};
+}
+
 function liveRow(event: OddsEvent, home: string, away: string, saved: MarketRow | undefined, game: GameRow, checkedAt: string): MarketRow {
   const sides = (field: "price" | "point") => (outcomes: Outcome[]) => {
     const h = outcomes.find((o) => normalize(o.name) === home)?.[field];
@@ -85,15 +98,17 @@ function liveRow(event: OddsEvent, home: string, away: string, saved: MarketRow 
     const point = outcomes.find((o) => o.name === "Over")?.point;
     return typeof point === "number" ? point : null;
   });
+  const is = (team: string, point?: number) => (o: Outcome) => normalize(o.name) === team && (point === undefined || o.point === point);
+  const isTotal = (name: string) => (o: Outcome) => o.name === name && o.point === total?.value;
   return {
     gameId: game.gameId,
     spread: spread?.value ?? saved?.spread ?? null,
     moneyline: moneyline?.value ?? saved?.moneyline ?? null,
     total: total?.value ?? saved?.total ?? null,
     live: {
-      ...(spread ? { spread: { book: spread.book, checkedAt } } : {}),
-      ...(moneyline ? { moneyline: { book: moneyline.book, checkedAt } } : {}),
-      ...(total ? { total: { book: total.book, checkedAt } } : {}),
+      ...(spread ? { spread: { book: spread.book, checkedAt, ...pricesAt(event, "spreads", is(away, spread.value.away), is(home, spread.value.home)) } } : {}),
+      ...(moneyline ? { moneyline: { book: moneyline.book, checkedAt, ...pricesAt(event, "h2h", is(away), is(home)) } } : {}),
+      ...(total ? { total: { book: total.book, checkedAt, ...pricesAt(event, "totals", isTotal("Over"), isTotal("Under")) } } : {}),
     },
   };
 }

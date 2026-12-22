@@ -1,11 +1,12 @@
 // The light markup paid breakdowns are written in (api/_lib/chat/pick.ts), shared by the chat and
-// the email: "# " title, "## " section, "### " subtitle, "• " bullets, **bold**, [text](https://...).
+// the email: "# " title, "## " section, "### " subtitle, "• " bullets, "| a | b" table rows (the first is the header), **bold**, [text](https://...).
 // Breakdowns saved before the markup existed are plain text and still read correctly.
 
 export type Inline = { text: string; bold?: boolean; href?: string };
 export type Block =
   | { kind: "title" | "section" | "subtitle"; content: Inline[] }
-  | { kind: "bullets" | "paragraph"; lines: Inline[][] };
+  | { kind: "bullets" | "paragraph"; lines: Inline[][] }
+  | { kind: "table"; rows: Inline[][][] };
 
 const HEADINGS = { "#": "title", "##": "section", "###": "subtitle" } as const;
 
@@ -31,10 +32,17 @@ export function parseBreakdown(text: string): Block[] {
       startNew = true;
       continue;
     }
+    const last = blocks.at(-1);
+    if (line.startsWith("| ")) {
+      const row = line.slice(2).split("|").map((cell) => parseInline(cell.trim()));
+      if (!startNew && last?.kind === "table") last.rows.push(row);
+      else blocks.push({ kind: "table", rows: [row] });
+      startNew = false;
+      continue;
+    }
     const bullet = line.startsWith("• ");
     const kind = bullet ? "bullets" : "paragraph";
     const content = parseInline(bullet ? line.slice(2) : line);
-    const last = blocks.at(-1);
     if (!startNew && last && "lines" in last && last.kind === kind) last.lines.push(content);
     else blocks.push({ kind, lines: [content] });
     startNew = false;
@@ -46,6 +54,7 @@ export function parseBreakdown(text: string): Block[] {
 export function plainBreakdown(text: string): string {
   return text
     .replace(/^#{1,3} /gm, "")
+    .replace(/^\| +(?:\| )?/gm, "")
     .replace(/\*\*(.+?)\*\*/g, "$1")
     .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, "$1: $2");
 }

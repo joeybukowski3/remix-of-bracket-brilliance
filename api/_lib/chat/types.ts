@@ -50,13 +50,23 @@ export type GameRow = {
   isDome?: boolean | null;
 };
 
+export type SidePrice = { price: number; book: string | null };
+
+/** American prices for the two sides of one number (away then home, or over then under). */
+export type MarketPrices = {
+  sides: [SidePrice | null, SidePrice | null];
+  /** First side's chance to win with the book's cut removed, averaged over `books` sportsbooks. */
+  fair: number | null;
+  books: number;
+};
+
 export type MarketRow = {
   gameId: string;
   spread: { home: number | null; away: number | null } | null;
   moneyline: { home: number | null; away: number | null } | null;
   total: number | null;
   /** Set for each market whose line was just fetched from a sportsbook feed. */
-  live?: Partial<Record<Exclude<ChatMarket, "prop">, { book: string; checkedAt: string }>>;
+  live?: Partial<Record<Exclude<ChatMarket, "prop">, { book: string; checkedAt: string; prices?: MarketPrices }>>;
 };
 
 export type YardagePropRow = {
@@ -113,6 +123,8 @@ export type FrozenRequest = {
   /** Human-readable market line, e.g. "Spread: Rams -3.5". */
   lineLabel: string;
   line: Record<string, string | number | null>;
+  /** Both sides' live prices, when the feed had them. Missing on saved lines and older orders. */
+  prices?: MarketPrices;
   player?: { id: string; name: string; stat: PropStat };
 };
 

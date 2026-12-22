@@ -252,6 +252,7 @@ export function resolveHint(hint: RequestHint, data: ChatData, now: number): Res
     market: hint.market,
     lineLabel,
     line,
+    ...(live?.prices ? { prices: live.prices } : {}),
     ...(player ? { player } : {}),
   };
   return {

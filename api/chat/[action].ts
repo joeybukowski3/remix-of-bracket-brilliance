@@ -332,7 +332,7 @@ async function generateForOrder(order: OrderRow, origin: string): Promise<void> 
       : "No additional site data available for this game.";
     const memory = await recentPicks(claimed.game_id, claimed.market_key, now, claimed.id);
     const prompt = buildPickPrompt(claimed.request, siteContext, memory, new Date(now));
-    const { pick, model, errors } = await generatePick(prompt);
+    const { pick, model, errors } = await generatePick(prompt, claimed.request);
     if (errors.length) console.warn("[api/chat/pick] primary failed, used fallback:", errors.join(" | "));
     const pickText = formatPickText(claimed.request, pick);
     if (!(await saveDelivered(claimed.id, pick, pickText, model))) return;

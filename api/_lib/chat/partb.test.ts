@@ -177,12 +177,12 @@ describe("deeper matchup analysis", () => {
     const fetchMock = vi.spyOn(globalThis, "fetch");
     try {
       fetchMock.mockResolvedValueOnce(claudeReply(thinPick)).mockResolvedValueOnce(claudeReply(fullPick));
-      expect((await generatePick("x")).pick.bet).toBe("Rams -3");
+      expect((await generatePick("x", request)).pick.bet).toBe("Rams -3");
       fetchMock.mockResolvedValueOnce(claudeReply(thinPick)).mockRejectedValueOnce(new Error("down"));
-      const incomplete = await generatePick("x").catch((e: Error) => e.message);
+      const incomplete = await generatePick("x", request).catch((e: Error) => e.message);
       expect(failureReason(String(incomplete))).toMatch(/came back incomplete \(missing the full written analysis, the matchup edges, the key stats,/);
       fetchMock.mockRejectedValue(new Error("secret detail"));
-      const down = await generatePick("x").catch((e: Error) => e.message);
+      const down = await generatePick("x", request).catch((e: Error) => e.message);
       expect(failureReason(String(down))).toMatch(/technical problem/);
       expect(failureReason(String(down))).not.toContain("secret detail");
     } finally {
@@ -198,7 +198,7 @@ const REPORT_URL = "https://www.therams.com/news/injury-update";
 const injury = { team: "LAR", player: "A Player, CB", status: "Questionable", impact: "i", source: "Rams", url: REPORT_URL, reported: new Date().toISOString().slice(0, 10) };
 const fullPick = {
   ...thinPick, bet: "Rams -3", keyStats: ["a", "b", "c"], matchupEdges: [edge, edge, edge], analysis: "Because. ".repeat(60),
-  whyThisSide: "w", injurySummary: "s", injuries: [injury], weather: "Indoors.",
+  whyThisSide: "w", winChance: 49, leanSide: 2, evBasis: "b", injurySummary: "s", injuries: [injury], weather: "Indoors.",
 };
 const claudeReply = (pick: object) =>
   new Response(JSON.stringify({ content: [{ type: "web_search_tool_result", content: [{ type: "web_search_result", url: REPORT_URL }] }, { type: "text", text: JSON.stringify(pick) }], stop_reason: "end_turn", model: "m" }));
@@ -393,7 +393,7 @@ describe("injuries are backed by recent reports", () => {
     vi.stubEnv("GROK_API_KEY", "");
     vi.stubEnv("XAI_API_KEY", "");
     vi.spyOn(globalThis, "fetch").mockImplementation(async () => claudeReply({ ...fullPick, injuries: [{ ...injury, url: "https://made-up.com/x" }] }));
-    await expect(generatePick("x")).rejects.toThrow(/missing: injury news from recent reports/);
+    await expect(generatePick("x", request)).rejects.toThrow(/missing: injury news from recent reports/);
     vi.restoreAllMocks();
     vi.unstubAllEnvs();
   });

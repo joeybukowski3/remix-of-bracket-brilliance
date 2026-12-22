@@ -4,6 +4,7 @@
 
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { supabaseAdminFetch } from "../supabase.js";
+import type { EvEstimate } from "./ev.js";
 import type { FrozenRequest } from "./types.js";
 
 export const FIRST_PICK_CENTS = 100;
@@ -30,6 +31,7 @@ export type PickResult = {
   analysis?: string;
   /** Why the lean holds up against the edges on the other side. */
   whyThisSide?: string;
+  ev?: EvEstimate;
   injurySummary?: string;
   injuries?: Injury[];
   weather?: string;
