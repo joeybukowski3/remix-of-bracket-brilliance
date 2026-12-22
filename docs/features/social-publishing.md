@@ -238,7 +238,7 @@ Rules: `scripts/lib/nfl-x-daily-posts.mjs`. Data: `scripts/lib/nfl-x-post-data.m
 **Drafts to paste by hand** (with links): `npm run nfl:x-posts:preview`. No posting code.
 
 **Automatic posts** (never a link, because X charges about 13 times more for one): `.github/workflows/nfl-x-auto-posts.yml` runs
-`scripts/post-nfl-x-auto.mjs --live` at 10:50 AM, 12:10, 2:20 and 5:40 PM ET. Each run posts at most one thing.
+`scripts/post-nfl-x-auto.mjs --live` hourly from 1:23 AM to 8:23 PM ET, because GitHub often starts scheduled runs 4 to 10 hours late. The script goes by the real time, and each run posts at most one thing.
 
 - Switch: repository variable `NFL_X_ALLOW_LIVE_POST`. Only `true` posts; anything else is a dry run. It is separate from the MLB
   `X_ALLOW_LIVE_POST`.
