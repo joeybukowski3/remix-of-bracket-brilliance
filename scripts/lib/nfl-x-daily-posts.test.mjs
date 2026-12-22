@@ -17,7 +17,7 @@ const handicaps = {
 };
 const market = (away) => ({ _meta: { generatedAt: FRESH }, currentMarket: { G1: { spread: { home: -away, away } } } });
 const last5 = (deltaPct, rankPct) => ({ last5: { wrRec: { gamesSampled: 5, deltaPct, rankPct } } });
-const yardsVsAverage = { rows: [{ team: "kc", samples: last5(-33.6, 1) }, { team: "hou", samples: last5(32.3, 30) }] };
+const yardsVsAverage = { generatedAt: "2026-12-26T13:00:00Z", rows: [{ team: "kc", samples: last5(-33.6, 1) }, { team: "hou", samples: last5(32.3, 30) }] };
 const passing = (point, lastUpdate = FRESH) => ({
   projections: { rows: [{ gameId: "G2", playerId: "gsis:1", playerName: "Patrick Mahomes", team: "kc", market: "passing", status: "projected", projectedYards: 250.4 }] },
   yardageMarket: { canonical: { passingYards: { "gsis:1": { gameId: "G2", point, lastUpdate } } } },
@@ -32,7 +32,7 @@ describe("buildDailyNflPosts", () => {
     assert.match(posts[0].text, /Jaguars \+3\.5/);
     assert.match(posts[0].text, /https:\/\/www\.joeknowsball\.com\/nfl\/matchups\/2026\/week-16\/jacksonville-jaguars-at-houston-texans\?utm_source=x/);
     assert.match(posts[1].text, /held opposing wide receivers to 34% below/);
-    assert.match(posts[1].text, /First pick \$1/);
+    assert.match(posts[1].text, /breakdown of this game, with a pick or lean\. First one \$1/);
     for (const post of posts) assert.ok(post.length <= 280);
   });
 

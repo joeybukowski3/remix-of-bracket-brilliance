@@ -1,0 +1,56 @@
+name: NFL X Auto Posts
+
+# Posts at most one NFL or Max Evee post per run to the JoeKnowsBall X account.
+# Content rules: docs/features/social-publishing.md. OFF until the repository
+# variable NFL_X_ALLOW_LIVE_POST is set to "true"; until then every run is a dry
+# run that prints what it would have posted. Setting it back to anything else
+# stops posting. It is separate from the MLB switch (X_ALLOW_LIVE_POST).
+#
+# Each run works out what is due and skips slots already used today, so a late
+# or repeated run cannot post twice. Pick posts go out within 3.5 hours of a
+# kickoff; the daily post goes out from noon ET.
+on:
+  schedule:
+    - cron: "50 10 * 1,9,10,11,12 *"
+      timezone: "America/New_York"
+    - cron: "10 12 * 1,9,10,11,12 *"
+      timezone: "America/New_York"
+    - cron: "20 14 * 1,9,10,11,12 *"
+      timezone: "America/New_York"
+    - cron: "40 17 * 1,9,10,11,12 *"
+      timezone: "America/New_York"
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "Post for real (still needs NFL_X_ALLOW_LIVE_POST=true)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: nfl-x-auto-posts
+  cancel-in-progress: false
+
+permissions:
+  contents: write # receipts on automation/mlb-x-state
+
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - name: Post what is due
+        run: node scripts/post-nfl-x-auto.mjs ${{ (github.event_name == 'schedule' || inputs.live) && '--live' || '' }}
+        env:
+          NFL_X_ALLOW_LIVE_POST: ${{ vars.NFL_X_ALLOW_LIVE_POST }}
+          X_EXPECTED_USERNAME: _joeknowsball_
+          # Separate clone for receipts, as in mlb-x-canonical.yml. Never echo this URL.
+          MLB_X_STATE_REMOTE_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+          JKB_X_API_KEY: ${{ secrets.JKB_X_API_KEY }}
+          JKB_X_API_SECRET: ${{ secrets.JKB_X_API_SECRET }}
+          JKB_X_ACCESS_TOKEN: ${{ secrets.JKB_X_ACCESS_TOKEN }}
+          JKB_X_ACCESS_SECRET: ${{ secrets.JKB_X_ACCESS_SECRET }}

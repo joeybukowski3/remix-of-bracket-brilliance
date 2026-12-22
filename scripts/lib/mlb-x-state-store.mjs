@@ -97,7 +97,7 @@ export function dailyCardReceiptCommitMessage({ slateDate, target, postId }) {
  * canonical-publisher run for the same product/date is ALREADY_POSTED no
  * matter how its rowFingerprint, selected rows, or readiness differ.
  */
-export const CANONICAL_PRODUCTS = Object.freeze(["mlb-k-props", "mlb-hr-props"]);
+export const CANONICAL_PRODUCTS = Object.freeze(["mlb-k-props", "mlb-hr-props", "nfl-pick", "nfl-daily"]);
 
 /** `mlb-x/YYYY-MM-DD/canonical/{product}.json` -- e.g. mlb-x/2026-08-19/canonical/mlb-hr-props.json */
 export function canonicalReceiptPathFor({ slateDate, product }) {
