@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import FantasyRankingModeNav from "@/components/fantasy/FantasyRankingModeNav";
 import FantasyParBoard from "@/components/fantasy/FantasyParBoard";
@@ -42,6 +42,11 @@ function RestOfSeasonRankings() {
       />
 
       <div className="space-y-4">
+        <p role="note" className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900">
+          <strong>Preseason projections.</strong> These numbers were set in August 2026 and do not include this
+          season's games. For current numbers, see{" "}
+          <Link to="/fantasy-football/weekly-rankings" className="font-semibold underline">this week's rankings</Link>.
+        </p>
         <FantasyParBoard />
 
         <MethodologySection />

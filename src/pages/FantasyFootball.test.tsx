@@ -344,9 +344,16 @@ describe("/fantasy-football research board", () => {
     expect(screen.queryByLabelText("Position colour key")).toBeNull();
   });
 
-  it("links to the 2025 points-allowed reference page", () => {
+  it("says the projections are from the preseason and links to the weekly rankings", () => {
     renderPage();
-    const link = screen.getByRole("link", { name: /2025 Points Allowed by Position/i });
+    const note = screen.getByRole("note");
+    expect(note).toHaveTextContent(/set in August 2026/i);
+    expect(within(note).getByRole("link", { name: "this week's rankings" })).toHaveAttribute("href", "/fantasy-football/weekly-rankings");
+  });
+
+  it("links to the points-allowed reference page", () => {
+    renderPage();
+    const link = screen.getByRole("link", { name: /Points Allowed by Position/i });
     expect(link).toHaveAttribute("href", "/fantasy-football/points-allowed");
   });
 
