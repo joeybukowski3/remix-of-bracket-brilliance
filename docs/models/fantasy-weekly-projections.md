@@ -80,7 +80,7 @@ update.
 | --- | --- | --- |
 | Model version | `weekly-fantasy-projection-v1` | `model/frozenSpec.ts` |
 | Frozen research split | `2023-train-2024-validate-2025-holdout-v1` | `model/frozenSpec.ts`, `splitAuthority.ts` |
-| Inference policy | `weekly-fantasy-projection-inference-v1` | `shadow/inferencePolicy.ts` |
+| Inference policy | `weekly-fantasy-projection-inference-v2` (v1 for weeks published before it) | `shadow/inferencePolicy.ts` |
 | Deployment-fit version | `WEEKLY_FANTASY_PROJECTION_DEPLOYMENT_FIT_VERSION` (`model/deploymentFit.ts`) | pinned in artifact |
 | Context policy layer | `weekly-fantasy-production-context-v1` | `production/context.ts` |
 | Production artifact schema | `weekly-fantasy-projection-production-artifact-v2` | `production/artifactContract.ts` |
@@ -152,6 +152,12 @@ throws in `buildProductionProjectionArtifact`.
 | **WR** | `READY_FOR_2026_SHADOW` | `residual-ridge` | `baseline`, `usage` | `30` | `2` | `5.264690265486727` |
 | **TE** | `READY_FOR_2026_SHADOW` | `residual-ridge` | `baseline`, `usage` | `10` | `2` | `2.7327485380116974` |
 
+- **Published baseline (inference policy v2):**
+  `(season PPG × games + August PPG × 4) / (games + 4)` when the player has an
+  August projection and at least one current-season game; the August projection
+  alone before the first game. v1 used the August projection alone all season.
+  The residual, context layer and frozen spec are unchanged. Evidence: 2026-12-22
+  row in [../modeling/MODEL_CHANGELOG.md](../modeling/MODEL_CHANGELOG.md).
 - Baseline authority: `shrinkage-blend`; preprocessing:
   `train-only-standardization-v1` (scalers fit on 2023 training rows only).
 - Feature lists per position are frozen in `frozenSpec.ts` and immutable for

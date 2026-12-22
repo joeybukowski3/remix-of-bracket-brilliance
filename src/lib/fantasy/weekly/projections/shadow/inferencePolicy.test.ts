@@ -9,7 +9,7 @@ import {
 import { WEEKLY_FANTASY_PROJECTION_MODEL_VERSION } from "../model/frozenSpec";
 
 describe("inference-policy version authority", () => {
-  it("exposes the approved contract for weekly-fantasy-projection-inference-v1", () => {
+  it("exposes the approved contract for weekly-fantasy-projection-inference-v2", () => {
     const policy = getCurrentInferencePolicy();
     expect(policy.inferencePolicyVersion).toBe(WEEKLY_FANTASY_PROJECTION_INFERENCE_POLICY_VERSION);
     expect(policy.modelVersion).toBe(WEEKLY_FANTASY_PROJECTION_MODEL_VERSION);
@@ -19,7 +19,7 @@ describe("inference-policy version authority", () => {
   });
 
   it("fails closed for an unknown inference-policy version instead of falling back", () => {
-    expect(() => getInferencePolicy("weekly-fantasy-projection-inference-v2")).toThrow();
+    expect(() => getInferencePolicy("weekly-fantasy-projection-inference-v99")).toThrow();
     expect(() => getInferencePolicy("")).toThrow();
   });
 });

@@ -3,7 +3,7 @@ import { FANTASY_SCORING_VERSION } from "@/lib/fantasy/weekly/scoring";
 import { WEEKLY_FANTASY_PROJECTION_MODEL_VERSION } from "../model/frozenSpec";
 import { WEEKLY_FANTASY_PROJECTION_DEPLOYMENT_FIT_VERSION } from "../model/deploymentFit";
 import { WEEKLY_FANTASY_PROJECTION_TRAINING_ROW_SCHEMA_VERSION } from "../contract";
-import { WEEKLY_FANTASY_PROJECTION_INFERENCE_POLICY_VERSION } from "./inferencePolicy";
+import { PUBLISHED_INFERENCE_POLICY_VERSIONS } from "./inferencePolicy";
 
 /**
  * Phase 3 SHADOW output contract. Distinct schema/location from the
@@ -59,7 +59,7 @@ export const weeklyFantasyProjectionShadowRowSchema = z.object({
 
   modelAuthority: modelAuthoritySchema,
   components: componentsSchema,
-  inferencePolicyVersion: z.literal(WEEKLY_FANTASY_PROJECTION_INFERENCE_POLICY_VERSION),
+  inferencePolicyVersion: z.enum(PUBLISHED_INFERENCE_POLICY_VERSIONS),
   residualActivated: z.boolean(),
   residualActivationReason: z.enum([
     "model-state-baseline-only",

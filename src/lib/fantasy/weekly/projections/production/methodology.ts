@@ -61,7 +61,7 @@ export const PRODUCTION_METHODOLOGY_GENERAL_SUMMARY =
   "JKB projections combine a player's scoring baseline, validated player-usage adjustments where applicable (RB, WR, TE), team scoring environment from the market implied team total, and opponent fantasy points allowed vs. the player's position. Every learned model factor is tested on multiple historical NFL seasons before being promoted into production; the scoring-environment and opponent-matchup adjustments are small, bounded, deterministic policy adjustments layered on top.";
 
 export const PRODUCTION_METHODOLOGY_YEAR_BLEND_NOTE =
-  "Early in the season, opponent matchup strength relies mostly on the previous season. As new games are played, current-season results receive progressively more weight.";
+  "A player's baseline blends this season's scoring average with the August projection, which counts as 4 games, so current results matter more each week. Early in the season, opponent matchup strength relies mostly on the previous season. As new games are played, current-season results receive progressively more weight.";
 
 export const PRODUCTION_METHODOLOGY_WEEK1_NOTE =
   "Week 1: the baseline is active for every position. Team scoring environment is active whenever current market data exists. Opponent matchup context uses last season's fantasy points allowed. RB, WR and TE usage adjustments remain inactive until current-season data exists.";

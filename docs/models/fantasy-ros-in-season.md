@@ -53,4 +53,5 @@ with the committed file. The page shows the last week included.
 
 - The season average treats every game alike: a recent role change shows in the
   Last 5 column but not in the projection.
-- The weekly projections do not use this blend, so the two pages can disagree.
+- Weekly projections use the same blend from inference policy v2 on, plus usage and
+  betting-market adjustments this board leaves out, so small differences are expected.

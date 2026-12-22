@@ -2,7 +2,7 @@ import { z } from "zod";
 import { FANTASY_SCORING_VERSION } from "@/lib/fantasy/weekly/scoring";
 import { WEEKLY_FANTASY_PROJECTION_MODEL_VERSION } from "../model/frozenSpec";
 import { WEEKLY_FANTASY_PROJECTION_DEPLOYMENT_FIT_VERSION } from "../model/deploymentFit";
-import { WEEKLY_FANTASY_PROJECTION_INFERENCE_POLICY_VERSION } from "../shadow/inferencePolicy";
+import { PUBLISHED_INFERENCE_POLICY_VERSIONS } from "../shadow/inferencePolicy";
 import { WEEKLY_FANTASY_PRODUCTION_CONTEXT_POLICY_VERSION } from "./context";
 
 /**
@@ -119,7 +119,7 @@ export const weeklyFantasyProjectionProductionRowSchema = z.object({
   priorGames: z.number().int().nonnegative(),
 
   modelAuthority: modelAuthoritySchema,
-  inferenceAuthority: z.literal(WEEKLY_FANTASY_PROJECTION_INFERENCE_POLICY_VERSION),
+  inferenceAuthority: z.enum(PUBLISHED_INFERENCE_POLICY_VERSIONS),
   components: componentsSchema,
   context: productionContextSchema,
   residualActivated: z.boolean(),
@@ -140,7 +140,7 @@ export const weeklyFantasyProjectionProductionArtifactSchema = z.object({
   week: z.number().int().min(1).max(18),
   scoringVersion: z.literal(FANTASY_SCORING_VERSION),
   modelVersion: z.literal(WEEKLY_FANTASY_PROJECTION_MODEL_VERSION),
-  inferencePolicyVersion: z.literal(WEEKLY_FANTASY_PROJECTION_INFERENCE_POLICY_VERSION),
+  inferencePolicyVersion: z.enum(PUBLISHED_INFERENCE_POLICY_VERSIONS),
   deploymentFitVersion: z.literal(WEEKLY_FANTASY_PROJECTION_DEPLOYMENT_FIT_VERSION),
   generatedAt: z.string(),
   inputAsOf: z.string(),

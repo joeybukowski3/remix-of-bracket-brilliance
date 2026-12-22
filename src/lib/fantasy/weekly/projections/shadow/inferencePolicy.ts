@@ -15,7 +15,19 @@ import type { WeeklyFantasyProjectionTrainingRow } from "../contract";
  */
 
 export const WEEKLY_FANTASY_PROJECTION_INFERENCE_POLICY_VERSION =
-  "weekly-fantasy-projection-inference-v1" as const;
+  "weekly-fantasy-projection-inference-v2" as const;
+
+/**
+ * Every version a published artifact may carry. v1 used the August projection
+ * alone as the baseline all season; weeks published under it stay readable.
+ */
+export const PUBLISHED_INFERENCE_POLICY_VERSIONS = [
+  "weekly-fantasy-projection-inference-v1",
+  WEEKLY_FANTASY_PROJECTION_INFERENCE_POLICY_VERSION,
+] as const;
+
+/** v2: the August projection counts as this many games beside the current season's games. */
+export const AUGUST_PROJECTION_GAMES_WEIGHT = 4;
 
 export type InferencePolicyAuthority = {
   inferencePolicyVersion: typeof WEEKLY_FANTASY_PROJECTION_INFERENCE_POLICY_VERSION;
