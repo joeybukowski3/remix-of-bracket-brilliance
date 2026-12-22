@@ -31,6 +31,9 @@ export type TeamRow = {
   /** e.g. "New York Jets" where name is "NY Jets". */
   fullName?: string;
   shortName: string;
+  /** Home stadium, for the kickoff forecast. */
+  latitude?: number | null;
+  longitude?: number | null;
 };
 
 export type GameRow = {
@@ -43,6 +46,8 @@ export type GameRow = {
   awayAbbr: string;
   status: string;
   neutralSite: boolean;
+  stadium?: string | null;
+  isDome?: boolean | null;
 };
 
 export type MarketRow = {

@@ -151,8 +151,9 @@ describe("deeper matchup analysis", () => {
       bestLine: "+10.5 (-110)",
       confidence: "low",
       summary: "Wind and a slow KC offense.",
-      matchupEdges: [{ area: "KC pass offense vs NE pass defense", edge: "NE", detail: "NE #4 pass success allowed vs KC #18." }, { bad: true }],
-      analysis: "Paragraph one.\n\nParagraph two.",
+      matchupEdges: [{ area: "KC pass offense vs NE pass defense", edge: "Patriots", detail: "#4 pass success allowed vs [KC](https://x.co) #18." }, { bad: true }],
+      whyThisSide: "The Chiefs win more matchups, but 10.5 is too many.",
+      analysis: [{ title: "Wind slows it down", text: "Paragraph one." }, { title: "Trend", text: "Paragraph two." }],
       keyStats: ["a", "b", "c", "d"],
       risks: ["r1", "r2"],
       passIf: "Pass if +9.5",
@@ -160,10 +161,12 @@ describe("deeper matchup analysis", () => {
     const pick = parsePick(JSON.stringify(raw));
     expect(pick?.matchupEdges).toHaveLength(1);
     const text = formatPickText(request, pick!);
-    expect(text).toContain("Matchup edges:");
-    expect(text).toContain("KC pass offense vs NE pass defense — edge: NE.");
-    expect(text).toContain("The breakdown:\nParagraph one.");
-    expect(text.indexOf("THE LEAN: Patriots +10.5")).toBeGreaterThan(text.indexOf("Risks:"));
+    expect(text).toContain("## Matchup edges\n### Edge: Patriots (1)\n• **KC pass offense vs NE pass defense:** #4 pass success allowed vs KC #18.");
+    expect(text).toContain("## Why I'm on this side\nThe Chiefs win more matchups");
+    expect(text).toContain("## The full breakdown\n### Wind slows it down\nParagraph one.\n\n### Trend");
+    expect(text).toContain("**Pass if:** +9.5");
+    expect(text).toContain("#1 is always the best");
+    expect(text.indexOf("## The lean: Patriots +10.5")).toBeGreaterThan(text.indexOf("## How this loses"));
   });
 
   it("asks the next provider when a breakdown is incomplete, and fails with the reason when none is complete", async () => {
@@ -177,7 +180,7 @@ describe("deeper matchup analysis", () => {
       expect((await generatePick("x")).pick.bet).toBe("Rams -3");
       fetchMock.mockResolvedValueOnce(claudeReply(thinPick)).mockRejectedValueOnce(new Error("down"));
       const incomplete = await generatePick("x").catch((e: Error) => e.message);
-      expect(failureReason(String(incomplete))).toMatch(/came back incomplete \(missing the full written analysis, the matchup edges, the key stats\)/);
+      expect(failureReason(String(incomplete))).toMatch(/came back incomplete \(missing the full written analysis, the matchup edges, the key stats,/);
       fetchMock.mockRejectedValue(new Error("secret detail"));
       const down = await generatePick("x").catch((e: Error) => e.message);
       expect(failureReason(String(down))).toMatch(/technical problem/);
@@ -191,9 +194,14 @@ describe("deeper matchup analysis", () => {
 
 const thinPick = { bet: "Rams -3.5", bestLine: "-3.5", confidence: "low", summary: "s", keyStats: ["a"], risks: ["r"], passIf: "p" };
 const edge = { area: "a", edge: "LAR", detail: "d" };
-const fullPick = { ...thinPick, bet: "Rams -3", keyStats: ["a", "b", "c"], matchupEdges: [edge, edge, edge], analysis: "Because. ".repeat(60) };
+const REPORT_URL = "https://www.therams.com/news/injury-update";
+const injury = { team: "LAR", player: "A Player, CB", status: "Questionable", impact: "i", source: "Rams", url: REPORT_URL, reported: new Date().toISOString().slice(0, 10) };
+const fullPick = {
+  ...thinPick, bet: "Rams -3", keyStats: ["a", "b", "c"], matchupEdges: [edge, edge, edge], analysis: "Because. ".repeat(60),
+  whyThisSide: "w", injurySummary: "s", injuries: [injury], weather: "Indoors.",
+};
 const claudeReply = (pick: object) =>
-  new Response(JSON.stringify({ content: [{ type: "text", text: JSON.stringify(pick) }], stop_reason: "end_turn", model: "m" }));
+  new Response(JSON.stringify({ content: [{ type: "web_search_tool_result", content: [{ type: "web_search_result", url: REPORT_URL }] }, { type: "text", text: JSON.stringify(pick) }], stop_reason: "end_turn", model: "m" }));
 
 describe("charging only for complete breakdowns", () => {
   const orderId = "11111111-1111-4111-8111-111111111111";
@@ -276,5 +284,81 @@ describe("charging only for complete breakdowns", () => {
     const { body, stripe } = await openPick(fullPick, { payment: "requires_payment_method" });
     expect(body.status).toBe("pending");
     expect(stripe.calls).toEqual([]);
+  });
+});
+
+describe("injuries are backed by recent reports", () => {
+  const now = Date.parse("2026-12-22T15:00:00Z");
+  const url = "https://www.chicagobears.com/news/week-16-practice-report";
+  const base = { team: "CHI", player: "Kyler Gordon, CB", status: "Questionable", impact: "Slot corner.", source: "Bears", url, reported: "2026-12-21", confirmed: true };
+
+  it("confirms only a recent report on a page the search really returned", async () => {
+    const { checkInjuries } = await import("./pick");
+    const check = (change: object, pageAge: string | null = null, page = url) =>
+      checkInjuries([{ ...base, ...change }], new Map([[page.replace("https://www.", ""), pageAge]]), now)[0].confirmed;
+    expect(check({})).toBe(true);
+    expect(check({ url: `${url}/?utm=x` }, "December 21, 2026")).toBe(true);
+    expect(check({ url: "https://made-up.com/report" })).toBe(false);
+    expect(check({ reported: "2026-12-10" })).toBe(false);
+    expect(check({ reported: "yesterday" })).toBe(false);
+    expect(check({}, "December 1, 2026")).toBe(false);
+    const standing = "https://www.nfl.com/injuries";
+    expect(check({ url: standing }, "September 1, 2026", standing)).toBe(true);
+    expect(checkInjuries([base], null, now)[0].confirmed).toBe(false);
+  });
+
+  it("links the source, and warns when a status is not confirmed", async () => {
+    const { formatPickText } = await import("./pick");
+    const pick = parsePick(JSON.stringify(fullPick))!;
+    const text = formatPickText(request, { ...pick, injuries: [base, { ...base, player: "B, S", confirmed: false }] }, now);
+    expect(text).toContain("**Written:** Tue, Dec 22, 10:00 AM ET");
+    expect(text).toContain(`• **Kyler Gordon, CB (CHI): Questionable.** Slot corner. Source: [Bears (chicagobears.com), Dec 21](${url})`);
+    expect(text).toMatch(/\*\*B, S \(CHI\): Questionable\.\*\* Slot corner\. I couldn't confirm this/);
+  });
+
+  it("does not deliver a breakdown whose injuries have no recent report behind them", async () => {
+    const { generatePick } = await import("./pick");
+    vi.stubEnv("ANTHROPIC_API_KEY", "test");
+    vi.stubEnv("GROK_API_KEY", "");
+    vi.stubEnv("XAI_API_KEY", "");
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => claudeReply({ ...fullPick, injuries: [{ ...injury, url: "https://made-up.com/x" }] }));
+    await expect(generatePick("x")).rejects.toThrow(/missing: injury news from recent reports/);
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  });
+
+  it("never presents last week's report as this week's status", async () => {
+    const { buildSiteContext } = await import("./context");
+    const { default: file } = await import("../../../public/data/nfl/matchup-injuries.json");
+    const inWeek = (week: number) => buildSiteContext({ ...request, gameId: `2026_${week}_GB_CHI` }, "chi", "gb", null);
+    const { week } = file._meta;
+    expect(await inWeek(week + 1)).toMatch(/LAST WEEK'S INJURY REPORT/);
+    expect(await inWeek(week + 1)).not.toMatch(/^- (GB|CHI) .*: OUT/m);
+    expect(await inWeek(week)).toContain(`INJURY REPORT (week ${week}, this game`);
+  });
+
+  it("gives the kickoff forecast for an outdoor game and skips the lookup for a dome", async () => {
+    const { weatherLine } = await import("./context");
+    const game = { gameId: "g", week: 16, dateUtc: "2026-12-25T18:00:00Z", homeTeam: "Bears", awayTeam: "Packers", homeAbbr: "chi", awayAbbr: "gb", status: "scheduled", neutralSite: false };
+    const teams = [{ abbr: "chi", nflverseAbbr: "CHI", slug: "", name: "", shortName: "", latitude: 41.86, longitude: -87.62 }];
+    const period = { startTime: "2026-12-25T18:00:00Z", endTime: "2026-12-25T19:00:00Z", temperature: 21, windSpeed: "18 mph", windDirection: "NW" };
+    const fetchMock = vi.fn(async (url: unknown) =>
+      Response.json({ properties: String(url).includes("/points/") ? { forecastHourly: "https://api.weather.gov/hourly" } : { periods: [period] } }));
+    const line = await weatherLine({ games: [{ ...game, stadium: "Soldier Field" }], teams }, "g", now, fetchMock as typeof fetch);
+    expect(line).toMatch(/Soldier Field, roof: open\. Kickoff forecast: 21°F, wind NW 18 mph/);
+    fetchMock.mockClear();
+    expect(await weatherLine({ games: [{ ...game, stadium: "Ford Field" }], teams }, "g", now, fetchMock as typeof fetch)).toContain("fixed roof");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("breakdown email", () => {
+  it("styles titles, bold text and source links, and escapes everything else", async () => {
+    const { emailHtml } = await import("./email");
+    const html = emailHtml("## Injuries\n• **A (CHI): Out.** <b>x</b> Source: [Bears, Dec 21](https://a.com/?b=1&c=2)\n\nPlain [bad](javascript:alert)");
+    expect(html).toMatch(/<h2 [^>]*>Injuries<\/h2><ul/);
+    expect(html).toContain("<strong>A (CHI): Out.</strong> &lt;b&gt;x&lt;/b&gt;");
+    expect(html).toContain('href="https://a.com/?b=1&amp;c=2"');
+    expect(html).not.toContain('href="javascript');
   });
 });
