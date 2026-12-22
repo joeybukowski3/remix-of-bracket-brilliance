@@ -32,7 +32,7 @@ describe("buildDailyNflPosts", () => {
     assert.match(posts[0].text, /Jaguars \+3\.5/);
     assert.match(posts[0].text, /https:\/\/www\.joeknowsball\.com\/nfl\/matchups\/2026\/week-16\/jacksonville-jaguars-at-houston-texans\?utm_source=x/);
     assert.match(posts[1].text, /Wide receivers have gone quiet against the Chiefs\.\n\nLast 5 games: 34% below their usual receiving yards/);
-    assert.match(posts[1].text, /breakdown of this game, with a pick or lean\. First one \$1/);
+    assert.match(posts[1].text, /expert-level AI breakdown uses advanced analytics and live lines\. First one \$1/);
     for (const post of posts) assert.ok(post.length <= 280);
   });
 

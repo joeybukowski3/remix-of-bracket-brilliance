@@ -285,7 +285,7 @@ function factCard(fact, info) {
 function dataPost(fact, info) {
   const { season, nickname, gameDay, links } = info;
   let cta;
-  if (gameDay) cta = links ? "Get Max Evee's in-depth AI breakdown of this game, with a pick or lean. First one $1 (21+):" : `Get Max Evee's in-depth AI breakdown of this game, with a pick or lean. First one $1. ${LINK_IN_BIO}`;
+  if (gameDay) cta = links ? "Want the pick? Max Evee's expert-level AI breakdown uses advanced analytics and live lines. First one $1 (21+):" : `Want the pick? Max Evee's expert-level AI breakdown uses advanced analytics and live lines. First one $1. ${LINK_IN_BIO}`;
   else cta = links ? "Free full matchup breakdown:" : "Free full matchup breakdown: link in bio.";
   return draft("data", [...factLines(fact, nickname), "", cta, links ? gameUrl(fact.game, season) : null], { gameId: fact.game.gameId, image: matchupImage(fact.game, season), card: factCard(fact, info) });
 }
@@ -294,22 +294,24 @@ function dataPost(fact, info) {
  * Posts about Max Evee, the paid AI analyst. Each opens with a real mismatch
  * from the game, so the post is worth reading even for someone who never buys.
  * The product is the in-depth game breakdown; the pick or lean comes with it.
- * Each line describes something the product does (api/_lib/chat/pick.ts,
+ * "Expert-level" describes the read; the copy always says Max is an AI, so it never
+ * passes for a human expert's pick. "Live" is only for lines and news: the stats
+ * update on a schedule. Each line describes something the product does (api/_lib/chat/pick.ts,
  * api/_lib/chat/fantasy.ts). Never add a win rate, a promise of profit, or a
  * claim about who built or trained it that the owner has not backed with specifics.
  */
 const ASSISTANT_POSTS = [
-  (game, stat) => [`Biggest mismatch in ${game}:`, "", ...stat, "", "Max Evee checks it against live injuries, weather and lines, then writes a full breakdown and lean."],
-  (game, stat) => [`Betting ${game}? Start here.`, "", ...stat, "", "Max Evee's in-depth breakdown covers every edge, how the bet could lose, and when to pass."],
-  (game, stat) => [`Does this decide ${game}?`, "", ...stat, "", "Max Evee weighs it with recent form, line play and injuries in one clear breakdown, plus a lean."],
-  (game, stat) => [`${game}, in two numbers:`, "", ...stat, "", "Max Evee has the rest: every matchup edge, live injury and line research, and a pick or lean."],
+  (game, stat) => [`Biggest mismatch in ${game}:`, "", ...stat, "", "Max Evee, our AI, makes an expert-level call on it using advanced analytics, live lines and injury news."],
+  (game, stat) => [`Betting ${game}? Start here.`, "", ...stat, "", "Get an expert-level pick or lean from Max Evee, our AI: advanced analytics, live lines and injury news."],
+  (game, stat) => [`Does this decide ${game}?`, "", ...stat, "", "Max Evee, our AI, turns advanced analytics, live lines and injury news into an expert-level pick or lean."],
+  (game, stat) => [`${game}, in two numbers:`, "", ...stat, "", "Want the pick? Max Evee, our AI, makes an expert-level call from advanced analytics, live lines and injury news."],
 ];
 
 function assistantPost(mismatch, dayNumber, info) {
   const { nickname, season } = info;
   const { game, gaps } = mismatch;
   const copy = ASSISTANT_POSTS[dayNumber % ASSISTANT_POSTS.length];
-  return draft("assistant", [...copy(`${nickname(game.away)} at ${nickname(game.home)}`, mismatchLines(gaps[0], nickname)), "", `First breakdown $1. ${LINK_IN_BIO}`], { gameId: game.gameId, image: matchupImage(game, season), card: compareCard(mismatch, info) });
+  return draft("assistant", [...copy(`${nickname(game.away)} at ${nickname(game.home)}`, mismatchLines(gaps[0], nickname)), "", `First one $1. ${LINK_IN_BIO}`], { gameId: game.gameId, image: matchupImage(game, season), card: compareCard(mismatch, info) });
 }
 
 const FANTASY_GROUPS = { "wide receivers": "receiver", "tight ends": "tight end", "running backs": "running back" };
