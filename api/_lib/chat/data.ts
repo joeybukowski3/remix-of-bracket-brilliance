@@ -45,6 +45,7 @@ export function buildChatData(raw: { teams: unknown; games: unknown; market: unk
   const teamsRaw = (raw.teams as Raw)?.teams;
   const gamesRaw = (raw.games as Raw)?.games;
   const marketRaw = (raw.market as Raw)?.currentMarket;
+  const marketAsOf = ((raw.market as Raw)?.provenance as Raw | undefined)?.retrievedAt;
   const yardageRaw = (raw.yardage as Raw)?.canonical;
   const tdRaw = (raw.td as Raw)?.canonical;
   return {
@@ -56,6 +57,7 @@ export function buildChatData(raw: { teams: unknown; games: unknown; market: unk
         ? (yardageRaw as ChatData["yardageProps"])
         : {},
     tdProps: tdRaw && typeof tdRaw === "object" && !Array.isArray(tdRaw) ? (tdRaw as Record<string, TdPropRow>) : {},
+    marketAsOf: typeof marketAsOf === "string" ? marketAsOf : null,
   };
 }
 

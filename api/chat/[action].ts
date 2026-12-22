@@ -10,7 +10,8 @@ import { randomUUID } from "node:crypto";
 import { detectMarket, extractIntent } from "../_lib/chat/intent.js";
 import { loadChatData } from "../_lib/chat/data.js";
 import { answerFantasy, lineupWeek, loadFantasyData, scanFantasyMentions } from "../_lib/chat/fantasy.js";
-import { normalize, resolveIntent, resolveSelection } from "../_lib/chat/resolve.js";
+import { CHAT_LINE_MAX_AGE_MS, CHECKOUT_LINE_MAX_AGE_MS, lineChanged, withLiveLines } from "../_lib/chat/liveLines.js";
+import { normalize, resolveHint, resolveIntent, resolveSelection } from "../_lib/chat/resolve.js";
 import { isRateLimited, isUuid, logConversationAndMessages, type LoggedMessage } from "../_lib/chat/store.js";
 import {
   attachStripeSession,
@@ -133,6 +134,13 @@ async function fantasyReply(
   return answerFantasy(message, { ...intent, players: named }, data, fantasy, now);
 }
 
+/** Swaps the saved line for the current one once a buyer is looking at a specific game line. */
+async function withLiveLine(result: ResolveResult, data: ChatData, now: number, maxAgeMs: number): Promise<ResolveResult> {
+  if (result.kind !== "confirm" || result.request.market === "prop") return result;
+  const live = await withLiveLines(data, result.request.gameId, now, maxAgeMs);
+  return live ? resolveHint(result.request.hint, live, now) : result;
+}
+
 async function handleMessage(request: Request, body: Record<string, unknown>) {
   const { visitorId, conversationId } = body;
   if (!isUuid(visitorId) || !isUuid(conversationId)) return json({ error: "Missing visitor or conversation id" }, 400);
@@ -161,13 +169,14 @@ async function handleMessage(request: Request, body: Record<string, unknown>) {
       const { intent, source } = await extractIntent(message, data);
       reply =
         (await fantasyReply(request, message, intent, data, body.afterFantasy === true, now)) ??
-        (intent.offTopic ? { kind: "info", text: GREETING } : resolveIntent(intent, data, { pagePath, now }));
+        (intent.offTopic ? { kind: "info", text: GREETING } : await withLiveLine(resolveIntent(intent, data, { pagePath, now }), data, now, CHAT_LINE_MAX_AGE_MS));
       logged.push({ conversationId, visitorId, role: "assistant", content: reply.text, payload: { reply, intent, intentSource: source }, pagePath });
     } else {
       const hint = parseHint(body.hint);
       if (!hint) return json({ error: "Invalid selection" }, 400);
       logged.push({ conversationId, visitorId, role: "event", content: action, payload: { hint }, pagePath });
-      const resolved = resolveSelection(hint, data, now);
+      const maxAge = action === "confirm" ? CHECKOUT_LINE_MAX_AGE_MS : CHAT_LINE_MAX_AGE_MS;
+      const resolved = await withLiveLine(resolveSelection(hint, data, now), data, now, maxAge);
       reply =
         action === "confirm" && resolved.kind === "confirm"
           ? {
@@ -207,9 +216,15 @@ async function handleCheckout(request: Request, body: Record<string, unknown>) {
 
   // Re-validate on the server: the game must still be upcoming with a live line.
   const data = await loadChatData(origin, now);
-  const resolved = resolveSelection(hint, data, now);
+  const resolved = await withLiveLine(resolveSelection(hint, data, now), data, now, CHECKOUT_LINE_MAX_AGE_MS);
   if (resolved.kind !== "confirm") return json({ error: resolved.text }, 409);
   const frozen = resolved.request;
+  // Never charge for a line the buyer has not seen: ask them to confirm the new one first.
+  if (lineChanged(body.seenLine, frozen)) {
+    const lostLive = Boolean((body.seenLine as Record<string, unknown>).checkedAt) && !frozen.line.checkedAt;
+    const text = `${lostLive ? "I couldn't re-check the live line just now." : "The line moved before you checked out."} You have not been charged. ${resolved.text}`;
+    return json({ error: text, reply: { ...resolved, text } }, 409);
+  }
 
   let paidCount: number;
   try {

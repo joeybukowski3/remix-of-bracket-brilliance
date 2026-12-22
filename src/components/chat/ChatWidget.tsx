@@ -10,7 +10,7 @@ type Hint = { gameId: string; market: string; playerId?: string; propStat?: stri
 type Choice = { label: string; hint?: Hint; message?: string };
 type PageLink = { label: string; href: string };
 type ReplyKind = "confirm" | "choose" | "refuse" | "clarify" | "info" | "confirmed" | "fantasy";
-type ApiReply = { kind: ReplyKind; text: string; choices?: Choice[]; request?: { hint: Hint }; link?: PageLink; upsell?: Choice };
+type ApiReply = { kind: ReplyKind; text: string; choices?: Choice[]; request?: { hint: Hint; line?: Record<string, string | number | null> }; link?: PageLink; upsell?: Choice };
 type EntryKind = ReplyKind | "pick";
 
 type ChatEntry = {
@@ -21,6 +21,8 @@ type ChatEntry = {
   choices?: Choice[];
   confirmHint?: Hint;
   checkoutHint?: Hint;
+  /** The line shown to the buyer, so checkout can tell if it has moved since. */
+  seenLine?: Record<string, string | number | null>;
   pickSessionId?: string;
   link?: PageLink;
   upsell?: Choice;
@@ -73,7 +75,13 @@ function readStored(key: string): string {
 let entrySeq = 0;
 const entry = (e: Omit<ChatEntry, "id">): ChatEntry => ({ ...e, id: ++entrySeq });
 
-function CheckoutForm({ hint, disabled, onDone }: { hint: Hint; disabled: boolean; onDone: (error?: string) => void }) {
+function CheckoutForm({ hint, seenLine, disabled, onDone, onLineChanged }: {
+  hint: Hint;
+  seenLine: ChatEntry["seenLine"];
+  disabled: boolean;
+  onDone: (error?: string) => void;
+  onLineChanged: (reply: ApiReply) => void;
+}) {
   const location = useLocation();
   const [email, setEmail] = useState(() => readStored(EMAIL_KEY));
   const [age, setAge] = useState(false);
@@ -97,9 +105,13 @@ function CheckoutForm({ hint, disabled, onDone }: { hint: Hint; disabled: boolea
       const response = await fetch("/api/chat/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...ids, hint, email, emailOptIn: optIn, ageConfirmed: age, pagePath: location.pathname }),
+        body: JSON.stringify({ ...ids, hint, seenLine, email, emailOptIn: optIn, ageConfirmed: age, pagePath: location.pathname }),
       });
-      const payload = (await response.json().catch(() => null)) as { url?: string; error?: string } | null;
+      const payload = (await response.json().catch(() => null)) as { url?: string; error?: string; reply?: ApiReply } | null;
+      if (payload?.reply?.kind === "confirm") {
+        onLineChanged(payload.reply);
+        return;
+      }
       if (!response.ok || !payload?.url) {
         setError(payload?.error ?? "Checkout is unavailable right now. You have not been charged.");
         return;
@@ -338,6 +350,7 @@ export default function ChatWidget() {
           upsell: reply.kind === "fantasy" ? reply.upsell : undefined,
           confirmHint: reply.kind === "confirm" ? reply.request?.hint : undefined,
           checkoutHint: reply.kind === "confirmed" ? reply.request?.hint : undefined,
+          seenLine: reply.kind === "confirmed" ? reply.request?.line : undefined,
         }),
       ]);
     } catch {
@@ -528,7 +541,19 @@ export default function ChatWidget() {
                   )}
 
                   {e.kind === "confirmed" && e.checkoutHint && !e.used && (
-                    <CheckoutForm hint={e.checkoutHint} disabled={busy} onDone={() => markUsed(e.id)} />
+                    <CheckoutForm
+                      hint={e.checkoutHint}
+                      seenLine={e.seenLine}
+                      disabled={busy}
+                      onDone={() => markUsed(e.id)}
+                      onLineChanged={(reply) => {
+                        markUsed(e.id);
+                        setEntries((prev) => [
+                          ...prev,
+                          entry({ role: "assistant", text: reply.text, kind: "confirm", confirmHint: reply.request?.hint }),
+                        ]);
+                      }}
+                    />
                   )}
 
                   {e.kind === "pick" && e.pickSessionId && (
