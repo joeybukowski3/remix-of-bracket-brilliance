@@ -17,7 +17,7 @@ not a betting output.
 ## Status / version
 
 - **Status:** current, in production on the Rest-of-Season research board
-  (`/fantasy-football`, default `?view=ros`).
+  (`/fantasy-football?view=ros&board=preseason`; the default ROS board is [fantasy-ros-in-season.md](fantasy-ros-in-season.md)).
 - **Source artifact:** `data/fantasy/2026-par-consensus.json`
   (`sourceVersion` string `2026-par-consensus`; `PAR_INPUT_AS_OF`
   `2026-08-16T16:13:26.000Z`).

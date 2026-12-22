@@ -16,7 +16,7 @@ vi.mock("@/pages/FantasyWeeklyRankings", () => ({
   default: () => <h1>Weekly Fantasy Rankings</h1>,
 }));
 
-function renderPage(entry = "/fantasy-football?view=ros") {
+function renderPage(entry = "/fantasy-football?view=ros&board=preseason") {
   return render(
     <MemoryRouter initialEntries={[entry]}>
       <Routes><Route path="/fantasy-football" element={<FantasyFootball />} /></Routes>
@@ -52,7 +52,7 @@ describe("/fantasy-football research board", () => {
 
   it("renders the full JKB board and PAR methodology", () => {
     renderPage();
-    expect(screen.getByRole("heading", { level: 1, name: "2026 Rest-of-Season Rankings" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "2026 Preseason Rankings" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Rest of Season" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Weekly Rankings" })).toHaveAttribute(
       "href",
@@ -344,11 +344,11 @@ describe("/fantasy-football research board", () => {
     expect(screen.queryByLabelText("Position colour key")).toBeNull();
   });
 
-  it("says the projections are from the preseason and links to the weekly rankings", () => {
+  it("says the projections are from the preseason and links to the current rankings", () => {
     renderPage();
     const note = screen.getByRole("note");
     expect(note).toHaveTextContent(/set in August 2026/i);
-    expect(within(note).getByRole("link", { name: "this week's rankings" })).toHaveAttribute("href", "/fantasy-football/weekly-rankings");
+    expect(within(note).getByRole("link", { name: "rest-of-season rankings" })).toHaveAttribute("href", "/fantasy-football?view=ros");
   });
 
   it("links to the points-allowed reference page", () => {
