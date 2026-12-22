@@ -35,6 +35,23 @@ export default function BreakdownText({ text }: { text: string }) {
             );
           case "subtitle":
             return <h4 key={i} className="!mt-3 text-sm font-bold"><InlineText content={block.content} /></h4>;
+          case "table":
+            return (
+              <table key={i} className="w-full border-collapse text-[13px] leading-snug">
+                <thead>
+                  <tr>
+                    {block.rows[0].map((cell, k) => <th key={k} scope="col" className="border-b border-[#bbbbbb] py-1.5 pr-2 text-left align-bottom font-bold"><InlineText content={cell} /></th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {block.rows.slice(1).map((row, j) => (
+                    <tr key={j}>
+                      {row.map((cell, k) => <td key={k} className={`border-b border-[#eeeeee] py-1.5 pr-2 align-top ${k === 0 ? "text-[#444]" : "tabular-nums"}`}><InlineText content={cell} /></td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            );
           case "bullets":
             return (
               <ul key={i} className="list-disc space-y-1.5 pl-4">

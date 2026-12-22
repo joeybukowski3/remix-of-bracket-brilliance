@@ -28,6 +28,11 @@ export function emailHtml(text: string): string {
         return `<h2 style="font-size:18px;color:#166534;border-top:1px solid #dddddd;margin:24px 0 8px;padding-top:16px">${inlineHtml(block.content)}</h2>`;
       case "subtitle":
         return `<h3 style="font-size:16px;margin:16px 0 6px">${inlineHtml(block.content)}</h3>`;
+      case "table": {
+        const row = (cells: Inline[][], tag: "th" | "td") =>
+          `<tr>${cells.map((c) => `<${tag} style="text-align:left;vertical-align:top;padding:6px 12px 6px 0;border-bottom:1px solid #dddddd">${inlineHtml(c)}</${tag}>`).join("")}</tr>`;
+        return `<table style="border-collapse:collapse;width:100%;font-size:14px;margin:0 0 12px">${block.rows.map((r, i) => row(r, i ? "td" : "th")).join("")}</table>`;
+      }
       case "bullets":
         return `<ul style="margin:0 0 12px;padding-left:20px">${block.lines.map((l) => `<li style="margin-bottom:8px">${inlineHtml(l)}</li>`).join("")}</ul>`;
       default:

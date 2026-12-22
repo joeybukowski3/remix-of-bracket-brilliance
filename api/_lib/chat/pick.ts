@@ -3,6 +3,7 @@
 // (also with web search), then Grok on site data only -- Grok is skipped unless its key is set.
 // Every call is a fresh generation.
 
+import { evProblem, evSection, hasValue, pricesForPrompt, type EvEstimate } from "./ev.js";
 import type { Injury, MemoryPick, PickResult } from "./orders.js";
 import type { FrozenRequest } from "./types.js";
 
@@ -43,6 +44,8 @@ Injury rules (buyers bet on these, so a wrong status is the worst mistake you ca
 
 Decision rules:
 - Give a definite position on that market (the side, over or under, or yes/no on a touchdown). If the edge is thin, still name the lean and set confidence to low.
+- EV check: PRICES lists both sides of the bet, what each must win to break even, and the market's fair chance. Estimate the chance that Side 1 wins (leave out pushes). Start from the market's fair chance and move only for specific evidence the market may be underrating; news everyone has is already in the price. On a spread, total or moneyline, 1 to 3 points away is normal, more than 5 needs exceptional evidence, and 8 is the limit (12 for a player prop). An estimate equal to the market is a fine answer: most bets have no edge, and saying so is what makes you worth paying.
+- Lean to the side with the better EV: compare your chance with the breakeven on each side. If neither side beats its breakeven, still name the lean, set confidence to low, and say in the summary that it is not a bet at these odds. The code works out the EV and shows it in a table, so never write EV figures yourself, and never call something a value bet unless your chance beats its breakeven.
 - Most matchup edges can favor the other side. When they do, "whyThisSide" must say so plainly and explain why the number still makes your side the better bet. If you can't explain it, change the lean.
 - "Best line" is the best number for your side at any book you found, with its price, the book, and when you saw it. For an underdog more points is better (+4.5 beats +3.5); for a favorite fewer. If you name only one number it must be the best one. If you found none, use the frozen line and say so. "passIf" must fit with it.
 - "Pass if" is the specific number or news where the bet no longer has value (for example "Pass if the line moves to -4.5").
@@ -60,6 +63,9 @@ Finish with a single JSON object and nothing after it, with exactly these keys:
  "summary": string (2-3 sentences: the bet and the main reason),
  "matchupEdges": [{"area": string (e.g. "NE pass offense vs KC pass defense"), "edge": string (the team's nickname, always spelled the same, or "Even"; for a player prop "Over", "Under" or "Even", or "Yes"/"No" for a touchdown), "detail": string (1-2 sentences citing the numbers and ranks)}] (4 to 8 items, covering both sides of the ball and the trenches; for a player prop, at least half about the player: his volume, his recent form against the line, and this defense against his position),
  "whyThisSide": string (2-3 sentences: the strongest case against your lean, and why you are still on it),
+ "winChance": number (your estimated chance, in percent, that Side 1 in PRICES wins, e.g. 51.5),
+ "leanSide": 1 | 2 (the side in PRICES that "bet" is on),
+ "evBasis": string (1-2 sentences: the evidence that puts your number above, below or level with the market's),
  "injurySummary": string (1-2 sentences: the overall injury picture for this market, and what isn't settled yet and when it will be),
  "injuries": [{"team": string (abbreviation), "player": string (with position, e.g. "Kyler Gordon, CB"), "status": string (exact status), "impact": string (1-2 sentences of context), "source": string (who reported it, e.g. "Bears injury report" or "Matt LaFleur via ESPN"), "url": string (the exact address of the search result you took it from), "reported": string (date of that report, YYYY-MM-DD)}] (up to 8, only players who matter to this market; [] if none do),
  "weather": string (1-2 sentences: the kickoff conditions and what they mean for this market; for a dome, say it is indoors),
@@ -77,6 +83,9 @@ export function buildPickPrompt(request: FrozenRequest, siteContext: string, mem
     `Market: ${request.market}${request.player ? ` (${request.player.name}, ${request.player.stat})` : ""}`,
     `Frozen line when the customer paid: ${request.lineLabel}`,
     `Line detail: ${JSON.stringify(request.line)}`,
+    "",
+    "PRICES (both sides of this bet)",
+    ...pricesForPrompt(request),
     "",
     `SITE DATA (${request.player ? "player log and usage, " : ""}unit-vs-unit matchup analytics, betting splits, injuries, weather)`,
     siteContext,
@@ -110,6 +119,12 @@ function analysisText(raw: unknown): string {
     .filter((s) => s.text)
     .map((s) => (s.title ? `### ${s.title}\n${s.text}` : s.text))
     .join("\n\n");
+}
+
+function evEstimate(o: Record<string, unknown>): EvEstimate | undefined {
+  const { winChance, leanSide } = o;
+  if (typeof winChance !== "number" || !(winChance > 1 && winChance < 99) || (leanSide !== 1 && leanSide !== 2)) return undefined;
+  return { chance: winChance / 100, leanSide: leanSide === 1 ? 0 : 1, basis: clean(o.evBasis) };
 }
 
 /** Extracts and validates the trailing JSON object from model text. */
@@ -155,6 +170,7 @@ export function parsePick(text: string): PickResult | null {
           matchupEdges: edges,
           analysis: analysisText(o.analysis),
           whyThisSide: clean(o.whyThisSide),
+          ev: evEstimate(o),
           injurySummary: clean(o.injurySummary),
           injuries,
           weather: clean(o.weather),
@@ -211,6 +227,8 @@ function injuryLine(injury: Injury): string {
 /** Explained at the end when the breakdown uses them. */
 const TERMS: Array<[RegExp, string]> = [
   [/\bEPA\b/, "**EPA (expected points added):** how much a play helps or hurts a team's expected score. Higher is better for an offense, lower for a defense."],
+  [/\bEV\b/, "**EV (expected value):** the average profit or loss if you made the same bet many times. Positive means the odds pay more than the risk."],
+  [/breakeven/i, "**Breakeven:** how often a bet must win at its odds just to avoid losing money."],
   [/success rate/i, "**Success rate:** how often a play gains enough yards to keep the offense on schedule."],
   [/win rate/i, "**Win rate:** how often blockers hold their block, or rushers beat it, within about 2.5 seconds."],
   [/#\d/, "**#1 to #32:** league rank. #1 is always the best, for offenses and defenses."],
@@ -244,6 +262,7 @@ export function formatPickText(request: FrozenRequest, pick: PickResult, now = D
     if (even) lines.push(`### No clear edge (${even.rows.length})`, ...even.rows);
   }
   if (pick.whyThisSide) section("Why I'm on this side", pick.whyThisSide);
+  if (pick.ev) section("EV analysis", ...evSection(request, pick.ev));
   if (pick.injurySummary) {
     section("Injuries", pick.injurySummary, ...(pick.injuries ?? []).map(injuryLine), "", "Statuses can change until kickoff.");
   }
@@ -252,7 +271,7 @@ export function formatPickText(request: FrozenRequest, pick: PickResult, now = D
   section("Key stats", ...pick.keyStats.map((s) => `• ${s}`));
   section("How this loses", ...pick.risks.map((s) => `• ${s}`));
   section(
-    `The lean: ${pick.bet.replace(/\*/g, "")}`,
+    `The lean: ${pick.bet.replace(/\*/g, "")}${pick.ev && !hasValue(request, pick.ev) ? " (no bet at these odds)" : ""}`,
     `**Best line:** ${pick.bestLine}`,
     `**Confidence:** ${pick.confidence[0].toUpperCase()}${pick.confidence.slice(1)}`,
     `**Pass if:** ${pick.passIf.replace(/^pass if /i, "")}`,
@@ -386,7 +405,7 @@ export function failureReason(error: string | null): string {
 
 /** Tries each provider in order until one returns a complete breakdown. Throws if none does,
  *  so an incomplete breakdown is never delivered or charged for. */
-export async function generatePick(prompt: string, now = Date.now()): Promise<GeneratedPick> {
+export async function generatePick(prompt: string, request: FrozenRequest, now = Date.now()): Promise<GeneratedPick> {
   const errors: string[] = [];
   let missing: string[] | null = null;
   for (const { call } of pickProviders()) {
@@ -394,6 +413,11 @@ export async function generatePick(prompt: string, now = Date.now()): Promise<Ge
       const { text, model, sources } = await call(prompt);
       const pick = parsePick(text);
       const gaps = pick ? missingParts(pick) : [];
+      if (pick) {
+        const problem = evProblem(request, pick.ev, pick.bet);
+        if (problem) gaps.push(problem);
+        if (pick.ev && !hasValue(request, pick.ev)) pick.confidence = "low";
+      }
       if (pick?.injuries) {
         pick.injuries = checkInjuries(pick.injuries, sources, now);
         // A run that could search must have found recent injury news. Grok can't search, and says so.

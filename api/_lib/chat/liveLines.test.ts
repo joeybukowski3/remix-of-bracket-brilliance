@@ -62,6 +62,8 @@ describe("withLiveLines", () => {
     const spread = resolveHint(hint("spread"), live as ChatData, NOW);
     expect(spread).toMatchObject({ kind: "confirm", request: { lineLabel: "Spread: Rams -4.5 (DraftKings)", line: { homeSpread: -4.5, awaySpread: 4.5 } } });
     expect(spread.text).toContain("Live line, checked Thu 10:00 AM ET");
+    // Only DraftKings has 4.5, so FanDuel's price at 5 must not be mixed in. Away side first.
+    expect(spread).toMatchObject({ request: { prices: { sides: [{ price: -110, book: "draftkings" }, { price: -110, book: "draftkings" }], fair: 0.5, books: 1 } } });
     expect(resolveHint(hint("total"), live as ChatData, NOW)).toMatchObject({ request: { lineLabel: "Total: 47 (FanDuel)" } });
   });
 
