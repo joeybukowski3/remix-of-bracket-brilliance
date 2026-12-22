@@ -36,10 +36,14 @@ export default function RefundPolicy() {
           <div className="space-y-3">
             <h2 className="text-xl font-semibold text-slate-950">Refunds</h2>
             <ul className="list-disc space-y-1 pl-6">
+              <li>
+                Checkout places a hold on your card. You are charged only when your complete breakdown is ready. If it
+                can&apos;t be completed, the hold is cancelled, you are not charged, and the chat tells you why. Your bank
+                may take a few days to stop showing the hold.
+              </li>
               <li>Breakdowns are not refunded because the pick or lean loses.</li>
               <li>
-                If the analysis did not answer the request you confirmed, could not be delivered, or contains a clear
-                factual error, use the <strong>Flag this response</strong> button under your breakdown and explain why.
+                If the analysis did not answer the request you confirmed, or contains a clear factual error, use the <strong>Flag this response</strong> button under your breakdown and explain why.
               </li>
               <li>Every flag is reviewed by a person. Refunds are decided case by case and are never automatic.</li>
               <li>Approved refunds go back to the original payment method through Stripe.</li>

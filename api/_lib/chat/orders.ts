@@ -7,11 +7,12 @@ import type { FrozenRequest } from "./types.js";
 
 export const FIRST_PICK_CENTS = 100;
 export const REPEAT_PICK_CENTS = 500;
-/** A "generating" claim older than this is treated as dead and can be re-claimed. */
-export const STALE_GENERATION_MS = 4 * 60 * 1000;
+/** A "generating" claim older than this is treated as dead and can be re-claimed. Longer than the 300 s function limit. */
+export const STALE_GENERATION_MS = 5.5 * 60 * 1000;
 /** How far back the AI's short-term pick memory looks. */
 export const MEMORY_WINDOW_MS = 72 * 60 * 60 * 1000;
 
+/** "paid" means the money is held; it is only taken after "delivered". "failed" orders are not charged. */
 export type OrderStatus = "pending" | "paid" | "generating" | "delivered" | "failed";
 
 export type PickResult = {
@@ -84,10 +85,10 @@ async function rows<T>(path: string, init?: RequestInit): Promise<T[]> {
   return text ? (JSON.parse(text) as T[]) : [];
 }
 
-/** Paid orders already on record for this email (any state after payment). */
+/** Paid orders already on record for this email. Failed ones were never charged, so they do not use up the $1 price. */
 export async function countPaidOrders(email: string): Promise<number> {
   const found = await rows<{ id: string }>(
-    `/rest/v1/chat_orders?select=id&email=eq.${enc(email)}&status=in.(paid,generating,delivered,failed)&limit=1`,
+    `/rest/v1/chat_orders?select=id&email=eq.${enc(email)}&status=in.(paid,generating,delivered)&limit=1`,
   );
   return found.length;
 }
@@ -162,8 +163,9 @@ export async function claimGeneration(orderId: string, now: number): Promise<Ord
   return updated[0] ?? null;
 }
 
-export async function saveDelivered(orderId: string, pick: PickResult, pickText: string, model: string): Promise<void> {
-  await patch(`id=eq.${enc(orderId)}`, {
+/** generating -> delivered. False when another run already finished this order. */
+export async function saveDelivered(orderId: string, pick: PickResult, pickText: string, model: string): Promise<boolean> {
+  const updated = await patch(`id=eq.${enc(orderId)}&status=eq.generating`, {
     status: "delivered",
     delivered_at: new Date().toISOString(),
     pick,
@@ -171,10 +173,13 @@ export async function saveDelivered(orderId: string, pick: PickResult, pickText:
     model,
     error: null,
   });
+  return updated.length > 0;
 }
 
-export async function saveFailed(orderId: string, error: string): Promise<void> {
-  await patch(`id=eq.${enc(orderId)}`, { status: "failed", error: error.slice(0, 1000) });
+/** generating -> failed. False when another run already finished this order. */
+export async function saveFailed(orderId: string, error: string): Promise<boolean> {
+  const updated = await patch(`id=eq.${enc(orderId)}&status=eq.generating`, { status: "failed", error: error.slice(0, 1000) });
+  return updated.length > 0;
 }
 
 export async function flagOrder(sessionId: string, reason: string): Promise<OrderRow | null> {

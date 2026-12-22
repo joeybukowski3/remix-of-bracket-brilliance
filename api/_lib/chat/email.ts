@@ -40,7 +40,7 @@ export function stripePaymentLink(order: Pick<OrderRow, "stripe_payment_intent" 
 function orderSummary(order: OrderRow): string {
   return [
     `Buyer: ${order.email} (opt-in: ${order.email_opt_in ? "yes" : "no"})`,
-    `Paid: $${(order.price_cents / 100).toFixed(2)}`,
+    `Price: $${(order.price_cents / 100).toFixed(2)}`,
     `Request: ${order.request.awayTeam} @ ${order.request.homeTeam} — ${order.request.lineLabel}`,
     `Page: ${order.page_path ?? "-"}`,
     `Order: ${order.id}`,
@@ -48,12 +48,12 @@ function orderSummary(order: OrderRow): string {
   ].join("\n");
 }
 
-export async function emailAdminResult(order: OrderRow, result: { pickText?: string; model?: string; error?: string }): Promise<void> {
+export async function emailAdminResult(order: OrderRow, result: { pickText?: string; model?: string; error?: string; payment: string }): Promise<void> {
   const status = result.error ? "FAILED" : "Delivered";
   await send(
     process.env.ADMIN_EMAIL ?? "",
     `[JKB pick] ${status}: ${order.request.lineLabel} ($${(order.price_cents / 100).toFixed(0)})`,
-    [orderSummary(order), `Model: ${result.model ?? "-"}`, "", result.error ? `Error: ${result.error}` : result.pickText ?? ""].join("\n"),
+    [orderSummary(order), `Payment: ${result.payment}`, `Model: ${result.model ?? "-"}`, "", result.error ? `Error: ${result.error}` : result.pickText ?? ""].join("\n"),
   );
 }
 
@@ -63,6 +63,12 @@ export async function emailAdminFlag(order: OrderRow, reason: string): Promise<v
     `[JKB pick] FLAGGED: ${order.request.lineLabel}`,
     [`Reason: ${reason}`, "", orderSummary(order), "", "Refund decision is yours (no automatic refunds).", "", order.pick_text ?? ""].join("\n"),
   );
+}
+
+/** Tells an opted-in buyer who may have closed the page why there is no breakdown. */
+export async function emailBuyerFailed(order: OrderRow, text: string): Promise<void> {
+  if (!order.email_opt_in) return;
+  await send(order.email, `About your JKB breakdown: ${order.request.lineLabel}`, [text, "", DISCLAIMER].join("\n"));
 }
 
 export async function emailBuyerCopy(order: OrderRow, pickText: string, siteUrl: string): Promise<void> {

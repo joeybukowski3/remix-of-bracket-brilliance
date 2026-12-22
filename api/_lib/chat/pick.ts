@@ -9,10 +9,11 @@ import type { FrozenRequest } from "./types.js";
 const DEFAULT_PICK_MODEL = "claude-opus-5-5";
 const DEFAULT_CLAUDE_FALLBACK_MODEL = "claude-sonnet-5-5";
 const DEFAULT_FALLBACK_MODEL = "grok-4-1-fast-non-reasoning";
-// Primary + Claude fallback must fit inside the function's 300 s limit with room to save.
+// All three together must fit inside the function's 300 s limit with room to save, so a buyer
+// always gets either the breakdown or the reason there isn't one.
 const CLAUDE_TIMEOUT_MS = 150_000;
 const CLAUDE_FALLBACK_TIMEOUT_MS = 100_000;
-const FALLBACK_TIMEOUT_MS = 60_000;
+const FALLBACK_TIMEOUT_MS = 35_000;
 const MAX_CONTINUATIONS = 3;
 
 export const ANALYST_NAME = "Max Evee";
@@ -224,25 +225,46 @@ export function pickProviders(): Array<{ name: string; call: ProviderCall }> {
   return providers;
 }
 
-/** Whether the pick carries the breakdown buyers pay for, not just a bet. */
-const hasBreakdown = (pick: PickResult) => Boolean(pick.analysis) && (pick.matchupEdges?.length ?? 0) > 0;
+const MIN_ANALYSIS_CHARS = 400;
 
-/** Tries each provider in order until one returns a full breakdown. A pick without one is
- *  used only if no provider does better. Throws only if every provider fails. */
+/** Parts of the breakdown buyers pay for that are absent or too thin, in buyer-friendly words. */
+export function missingParts(pick: PickResult): string[] {
+  const missing: string[] = [];
+  if ((pick.analysis?.length ?? 0) < MIN_ANALYSIS_CHARS) missing.push("the full written analysis");
+  if ((pick.matchupEdges?.length ?? 0) < 3) missing.push("the matchup edges");
+  if (pick.keyStats.filter((s) => s.trim()).length < 3) missing.push("the key stats");
+  if (!pick.risks.some((s) => s.trim())) missing.push("the risks");
+  if (!pick.bestLine || !pick.passIf) missing.push("the best line and when to pass");
+  return missing;
+}
+
+const INCOMPLETE_PREFIX = "Incomplete breakdown, missing: ";
+
+/** Why a failed order has no breakdown, in words for the buyer. Reads the order's saved error. */
+export function failureReason(error: string | null): string {
+  const firstLine = (error ?? "").split("\n")[0];
+  return firstLine.startsWith(INCOMPLETE_PREFIX)
+    ? `the breakdown came back incomplete (missing ${firstLine.slice(INCOMPLETE_PREFIX.length)})`
+    : "a technical problem stopped the breakdown from being finished";
+}
+
+/** Tries each provider in order until one returns a complete breakdown. Throws if none does,
+ *  so an incomplete breakdown is never delivered or charged for. */
 export async function generatePick(prompt: string): Promise<GeneratedPick> {
   const errors: string[] = [];
-  let thin: Omit<GeneratedPick, "errors"> | null = null;
+  let missing: string[] | null = null;
   for (const { call } of pickProviders()) {
     try {
       const { text, model } = await call(prompt);
       const pick = parsePick(text);
-      if (pick && hasBreakdown(pick)) return { pick, model, errors };
-      if (pick) thin ??= { pick, model };
-      errors.push(`${model}: ${pick ? "no breakdown" : "unparseable pick"}`);
+      const gaps = pick ? missingParts(pick) : [];
+      if (pick && gaps.length === 0) return { pick, model, errors };
+      if (pick) missing ??= gaps;
+      errors.push(`${model}: ${pick ? `missing ${gaps.join(", ")}` : "unparseable pick"}`);
     } catch (error) {
       errors.push(error instanceof Error ? error.message : String(error));
     }
   }
-  if (thin) return { ...thin, errors };
-  throw new Error(`All pick providers failed: ${errors.join(" | ")}`);
+  const summary = missing ? `${INCOMPLETE_PREFIX}${missing.join(", ")}` : "All pick providers failed";
+  throw new Error(`${summary}\n${errors.join(" | ")}`);
 }
