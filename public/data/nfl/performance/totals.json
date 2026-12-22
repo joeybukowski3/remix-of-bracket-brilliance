@@ -1,7 +1,7 @@
 {
   "_meta": {
     "schemaVersion": "nfl-v0.1",
-    "generatedAt": "2026-12-21T20:15:17.470Z",
+    "generatedAt": "2026-12-22T18:00:59.071Z",
     "source": "generated (data/nfl/predictions/**/nfl-total-ridge.jsonl + prediction-outcome resolver + data/market/betting-lines/history)",
     "season": null,
     "week": null,
@@ -16,39 +16,39 @@
   "schemaVersion": "nfl-totals-performance-v1",
   "performanceMeta": {
     "schemaVersion": "nfl-totals-performance-v1",
-    "generatedAt": "2026-12-21T20:15:17.470Z",
+    "generatedAt": "2026-12-22T18:00:59.071Z",
     "seasons": [
       2026
     ],
     "modelVersions": [
       "jkb-nfl-total-ridge-v1.0.0"
     ],
-    "gradedGames": 222,
-    "latestPredictionTimestamp": "2026-12-20T18:42:58.003Z",
-    "latestOutcomeTimestamp": "2026-12-20T18:42:58.003Z",
-    "marketCoverageCount": 222,
+    "gradedGames": 223,
+    "latestPredictionTimestamp": "2026-12-21T22:10:31.750Z",
+    "latestOutcomeTimestamp": "2026-12-21T22:10:31.750Z",
+    "marketCoverageCount": 223,
     "contextCoverage": {
-      "trenches": 222,
-      "ypp": 222,
-      "epa": 222,
+      "trenches": 223,
+      "ypp": 223,
+      "epa": 223,
       "coaching": 0
     }
   },
   "summary": {
-    "graded_games": 222,
-    "game_total_mae": 11.363085842711197,
-    "game_total_rmse": 14.205770747073514,
-    "game_total_median_absolute_error": 9.880983664992506,
-    "mean_signed_error": -0.9384008525280557,
-    "correlation_projected_actual": 0.19038381044589875,
-    "team_score_mae": 7.770144628982917,
-    "team_score_rmse": 9.505942739964215,
-    "directional_wins": 106,
+    "graded_games": 223,
+    "game_total_mae": 11.331725920656256,
+    "game_total_rmse": 14.176903808233027,
+    "game_total_median_absolute_error": 9.846643717232894,
+    "mean_signed_error": -0.9145971571155559,
+    "correlation_projected_actual": 0.18963113792595485,
+    "team_score_mae": 7.749741434578236,
+    "team_score_rmse": 9.488184309387337,
+    "directional_wins": 107,
     "directional_losses": 116,
     "directional_pushes": 0,
     "directional_neutral": 0,
-    "directional_hit_rate": 0.4774774774774775,
-    "average_abs_jkb_market_difference": 2.9234428745132144
+    "directional_hit_rate": 0.4798206278026906,
+    "average_abs_jkb_market_difference": 2.95907686711387
   },
   "buckets": {
     "by_week": [
@@ -194,13 +194,13 @@
       },
       {
         "key": "15",
-        "n": 15,
-        "mae": 9.089306458121397,
-        "bias": 0.1999445008749542,
-        "directional_wins": 6,
+        "n": 16,
+        "mae": 8.79433875601752,
+        "bias": 0.46056192109898175,
+        "directional_wins": 7,
         "directional_losses": 9,
         "directional_pushes": 0,
-        "hit_rate": 0.4
+        "hit_rate": 0.4375
       }
     ],
     "by_projected_total_bucket": [
@@ -216,13 +216,13 @@
       },
       {
         "key": "45-50",
-        "n": 96,
-        "mae": 11.125092282874917,
-        "bias": -0.42360904086690204,
-        "directional_wins": 48,
+        "n": 97,
+        "mae": 11.055450333819087,
+        "bias": -0.37419221338931136,
+        "directional_wins": 49,
         "directional_losses": 48,
         "directional_pushes": 0,
-        "hit_rate": 0.5
+        "hit_rate": 0.5051546391752577
       },
       {
         "key": "<40",
@@ -258,13 +258,13 @@
       },
       {
         "key": "4+",
-        "n": 60,
-        "mae": 13.24776965199948,
-        "bias": 1.8335091823583864,
-        "directional_wins": 21,
+        "n": 61,
+        "mae": 13.102229546629971,
+        "bias": 1.8750881010813538,
+        "directional_wins": 22,
         "directional_losses": 39,
         "directional_pushes": 0,
-        "hit_rate": 0.35
+        "hit_rate": 0.36065573770491804
       },
       {
         "key": "<1",
@@ -21884,6 +21884,105 @@
     {
       "season": 2026,
       "week": 15,
+      "game_id": "2026_15_NE_KC",
+      "kickoff_time": "2026-12-22T01:15:00.000Z",
+      "away_team": "ne",
+      "home_team": "kc",
+      "away_expected_points": 21.964679335490544,
+      "home_expected_points": 25.405143888968848,
+      "projected_game_total": 47.369823224459395,
+      "model_version": "jkb-nfl-total-ridge-v1.0.0",
+      "fitted_model_hash": "7e35e3fe3e188932e1b147bd2a639ac5d55fb0a11833f33c91a8012c97ac5602",
+      "prediction_timestamp": "2026-12-21T22:10:31.750Z",
+      "actual_away_points": 23,
+      "actual_home_points": 20,
+      "actual_game_total": 43,
+      "game_completion_status": "final",
+      "resolution_status": "resolved",
+      "signed_total_error": 4.369823224459395,
+      "absolute_total_error": 4.369823224459395,
+      "squared_total_error": 19.095355013024708,
+      "away_team_signed_error": -1.035320664509456,
+      "home_team_signed_error": 5.405143888968848,
+      "away_team_absolute_error": 1.035320664509456,
+      "home_team_absolute_error": 5.405143888968848,
+      "market_total": 36.5,
+      "market_timestamp": "2026-12-21T19:43:41.880Z",
+      "market_provider": "the-odds-api/draftkings",
+      "market_snapshot_ref": "de0b3666627c3da88cbd4bfe4d85b3e62e5934234e5c1875d4f8b353f655008d",
+      "jkb_minus_market": 10.869823224459395,
+      "jkb_market_direction": "JKB_OVER",
+      "market_outcome": "OVER",
+      "directional_result": "WIN",
+      "projected_total_bucket": "45-50",
+      "jkb_market_difference_bucket": "4+",
+      "context": {
+        "epa": {
+          "metric": "off.epaPerPlay",
+          "window": "prior-season-full",
+          "home_epa_value": 0.042063837417081126,
+          "away_epa_value": 0.15452775837885968,
+          "epa_advantage_team": "away",
+          "epa_differential": -0.11246392096177855,
+          "source_season": 2025,
+          "source_timestamp": "2026-01-04T21:25:00.000Z",
+          "provenance_status": "available"
+        },
+        "ypp": {
+          "metric": "off.yardsPerPlay",
+          "window": "prior-season-full",
+          "home_ypp": 5.43,
+          "away_ypp": 6.37,
+          "ypp_advantage_team": "away",
+          "ypp_differential": -0.9400000000000004,
+          "source_season": 2025,
+          "source_timestamp": "2026-01-04T21:25:00.000Z",
+          "provenance_status": "available"
+        },
+        "trenches": {
+          "metric": "espn_trench_composite",
+          "window": "prior_season_through_week_18",
+          "home_trenches_value": {
+            "off_pass_block_win_rate": 71,
+            "off_run_block_win_rate": 70,
+            "def_pass_rush_win_rate": 40,
+            "def_run_stop_win_rate": 28
+          },
+          "away_trenches_value": {
+            "off_pass_block_win_rate": 64,
+            "off_run_block_win_rate": 72,
+            "def_pass_rush_win_rate": 35,
+            "def_run_stop_win_rate": 31
+          },
+          "trenches_advantage_team": "home",
+          "trenches_differential": 5,
+          "source_season": 2025,
+          "source_timestamp": "2026-01-06T15:51:59Z",
+          "provenance_status": "available"
+        },
+        "coaching": {
+          "home_coach": null,
+          "away_coach": null,
+          "home_coaching_rating": null,
+          "away_coaching_rating": null,
+          "coaching_differential": null,
+          "coaching_advantage_team": null,
+          "home_coach_context": null,
+          "away_coach_context": null,
+          "rating_version": null,
+          "source_timestamp": null,
+          "pregame_cutoff": null,
+          "coaching_context_status": "SOURCE_UNAVAILABLE"
+        }
+      },
+      "provenance": {
+        "home_prediction_id_ref": "pred_a712f629dceb34ee20e9b974998f1b44fb5ab52fcf3e1f6f049b51f37e562354",
+        "away_prediction_id_ref": "pred_13d21df8a6badbfef119540ba68e29dd7a124edffe5419ee908e413ec11b9804"
+      }
+    },
+    {
+      "season": 2026,
+      "week": 15,
       "game_id": "2026_15_NO_TB",
       "kickoff_time": "2026-12-20T18:00:00.000Z",
       "away_team": "no",
@@ -22283,6 +22382,6 @@
     "missing_away": 0,
     "model_version_mismatch": 0,
     "fitted_hash_mismatch": 0,
-    "not_resolved": 1
+    "not_resolved": 0
   }
 }
