@@ -16,6 +16,10 @@ export default function MatchupFreshPickCallout({ gameId, kickoffUtc }: { gameId
       <div>
         <p className="text-sm font-bold">Get the in-depth, real-time breakdown of this game</p>
         <p className="mt-1 text-xs leading-5 text-[#e2e8f0]">{BREAKDOWN_COPY}</p>
+        {/* Spread, total and moneyline only (api/_lib/chat/liveLines.ts): props use saved lines, so this isn't in BREAKDOWN_COPY. */}
+        <p className="mt-1 text-xs font-semibold leading-5 text-[#86efac]">
+          Spread, total or moneyline: we check the live line before you pay. If a line isn't live, Max Evee tells you.
+        </p>
         <p className="mt-1 text-[11px] text-[#cbd5e1]">21+. No guaranteed results. Gambling problem? Call 1-800-GAMBLER.</p>
       </div>
       <button
