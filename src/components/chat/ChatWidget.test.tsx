@@ -75,6 +75,14 @@ describe("ChatWidget", () => {
     fireEvent.click(screen.getByLabelText(/I am 21 or older/));
     fireEvent.click(screen.getByRole("button", { name: /Continue to secure checkout/ }));
     await waitFor(() => expect(screen.getByText(/Paid picks aren't open yet/)).toBeInTheDocument());
+    expect(JSON.parse(String(fetchMock.mock.calls[2][1]?.body))).not.toHaveProperty("promoCode");
+
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: "That promo code isn't valid." }), { status: 400 }));
+    fireEvent.click(screen.getByRole("button", { name: "Have a promo code?" }));
+    fireEvent.change(screen.getByLabelText("Promo code"), { target: { value: " my-code " } });
+    fireEvent.click(screen.getByRole("button", { name: "Use promo code" }));
+    expect(await screen.findByText(/promo code isn't valid/)).toBeInTheDocument();
+    expect(JSON.parse(String(fetchMock.mock.calls[3][1]?.body)).promoCode).toBe("my-code");
     expect(fetchMock.mock.calls[2][0]).toBe("/api/chat/checkout");
     expect(JSON.parse(String(fetchMock.mock.calls[2][1]?.body))).toMatchObject({
       email: "fan@example.com",

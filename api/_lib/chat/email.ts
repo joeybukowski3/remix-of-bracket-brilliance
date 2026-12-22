@@ -2,7 +2,7 @@
 // buyer's opt-in copy. Best-effort: a failed email never blocks delivering the pick on the page.
 
 import { parseBreakdown, plainBreakdown, type Inline } from "../../../src/lib/chat/breakdownText.js";
-import type { OrderRow } from "./orders.js";
+import { isFreeOrder, type OrderRow } from "./orders.js";
 
 const DEFAULT_FROM = "JoeKnowsBall <picks@joeknowsball.com>";
 const DISCLAIMER =
@@ -71,7 +71,7 @@ function orderSummary(order: OrderRow): string {
     `Request: ${order.request.awayTeam} @ ${order.request.homeTeam} — ${order.request.lineLabel}`,
     `Page: ${order.page_path ?? "-"}`,
     `Order: ${order.id}`,
-    `Stripe: ${stripePaymentLink(order)}`,
+    isFreeOrder(order) ? "Stripe: none (promo code)" : `Stripe: ${stripePaymentLink(order)}`,
   ].join("\n");
 }
 
