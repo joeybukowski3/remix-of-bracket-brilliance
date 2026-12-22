@@ -20,7 +20,7 @@ export function loadNflXPostData() {
     yardageMarket: read("nfl-yardage-market.json"),
     injuries: read("matchup-injuries.json"),
     yardsVsAverage: read("yards-vs-average-by-position.json"),
-    epa: read("matchup-epa.json"),
+    teamStats: read("matchup-metrics.json"),
     splits: read("betting-splits/current.json"),
   };
 }

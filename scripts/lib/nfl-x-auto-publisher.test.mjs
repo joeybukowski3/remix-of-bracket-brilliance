@@ -12,7 +12,11 @@ import { selectAutoPost } from "./nfl-x-daily-posts.mjs";
 
 const et = (iso) => Date.parse(`${iso}:00-05:00`);
 const teams = [["hou", "Texans"], ["phi", "Eagles"], ["ne", "Patriots"], ["nyj", "Jets"]].map(([abbr, shortName]) => ({ abbr, shortName, primaryColor: "#004c54" }));
-const ranks = (passOff, rushOff, passDef, rushDef) => ({ metrics: { "off.epaPerPass": [0, passOff], "off.epaPerRush": [0, rushOff], "def.epaPerPassAllowed": [0, passDef], "def.epaPerRushAllowed": [0, rushDef] } });
+const team = (passOff, rushOff, passDef, rushDef) => ({ metrics: {
+  "off.pointsPerGame": [24.1, passOff], "def.pointsAllowedPerGame": [20.2, passDef],
+  "off.passYardsPerGame": [267.6, passOff], "def.opponentPassYardsPerGame": [243.9, passDef],
+  "off.rushYardsPerGame": [101.3, rushOff], "def.opponentRushYardsPerGame": [132.2, rushDef],
+} });
 const game = (gameId, away, home, kickoff) => ({ gameId, week: 16, away, home, gameSlug: `${away}-at-${home}`, kickoff: new Date(et(kickoff)).toISOString() });
 const data = {
   season: 2026,
@@ -20,7 +24,7 @@ const data = {
   matchups: [game("THU", "hou", "phi", "2026-12-24T20:15"), game("SUN", "ne", "nyj", "2026-12-27T13:00")],
   handicaps: { THU: { handicapV2: { claude: { verdict: "LEAN", preferredSide: "home", preferredTeam: "phi", preferredLine: 7, coverProbabilityPreferred: 57, fairSpread: { team: "hou", line: -4 } } } } },
   market: { _meta: { generatedAt: "2026-12-24T10:00:00Z" }, currentMarket: { THU: { spread: { home: 7, away: -7 } } } },
-  epa: { _meta: { generatedAt: "2026-12-23T12:00:00Z" }, windows: { "season-current": { teams: { hou: ranks(10, 15, 12, 21), phi: ranks(24, 29, 27, 16), ne: ranks(8, 9, 10, 11), nyj: ranks(9, 10, 29, 10) } } } },
+  teamStats: { _meta: { generatedAt: "2026-12-23T12:00:00Z" }, windows: { "season-current": { teams: { hou: team(10, 15, 12, 21), phi: team(24, 29, 27, 16), ne: team(8, 9, 10, 11), nyj: team(9, 10, 29, 10) } } } },
   yardsVsAverage: { generatedAt: "2026-12-23T12:00:00Z", rows: [{ team: "phi", samples: { last5: { wrRec: { gamesSampled: 5, deltaPct: 21, rankPct: 28 } } } }, { team: "ne", samples: { last5: { teRec: { gamesSampled: 5, deltaPct: 38, rankPct: 30 } } } }] },
 };
 const due = (when, posted = []) => selectAutoPost({ now: et(when), ...data }, new Set(posted));
@@ -45,10 +49,10 @@ describe("what is due when", () => {
 
   it("leads a Max Evee post with a real mismatch, and skips it when the ranks are close or old", () => {
     const { post } = due("2026-12-22T12:10");
-    assert.match(post.text, /Texans pass offense: 10th in the NFL\nEagles pass defense: 27th/);
-    assert.match(cardHtml(post.card), /The Texans\u2019 passing game has the edge/);
-    const old = { ...data.epa, _meta: { generatedAt: "2026-12-10T12:00:00Z" } };
-    assert.notEqual(selectAutoPost({ now: et("2026-12-22T12:10"), ...data, epa: old })?.post.kind, "assistant");
+    assert.match(post.text, /Texans offense: 268 pass yards a game \(10th\)\nEagles defense: 244 allowed \(27th\)/);
+    assert.match(cardHtml(post.card), /Texans rank higher in 5 of 6/);
+    const old = { ...data.teamStats, _meta: { generatedAt: "2026-12-10T12:00:00Z" } };
+    assert.notEqual(selectAutoPost({ now: et("2026-12-22T12:10"), ...data, teamStats: old })?.post.kind, "assistant");
   });
 
   it("posts nothing once the schedule has no upcoming games", () => {
@@ -64,7 +68,7 @@ describe("what is due when", () => {
         const now = et("2026-12-01T00:00") + (day * 24 + hour) * 3_600_000;
         const kickoff = new Date(now + 2 * 3_600_000).toISOString();
         for (const posted of [[], ["nfl-pick"]]) {
-          const post = selectAutoPost({ now, ...data, teams: longNames, epa: { ...data.epa, _meta: freshStats(now) }, yardsVsAverage: { ...data.yardsVsAverage, ...freshStats(now) }, matchups: [...data.matchups, { ...data.matchups[1], gameId: "X", kickoff }] }, new Set(posted))?.post;
+          const post = selectAutoPost({ now, ...data, teams: longNames, teamStats: { ...data.teamStats, _meta: freshStats(now) }, yardsVsAverage: { ...data.yardsVsAverage, ...freshStats(now) }, matchups: [...data.matchups, { ...data.matchups[1], gameId: "X", kickoff }] }, new Set(posted))?.post;
           if (!post) continue;
           assert.ok(post.length <= 280);
           assertSafeToPost(post.text);
