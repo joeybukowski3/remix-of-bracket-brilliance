@@ -220,7 +220,7 @@ export function resolveHint(hint: RequestHint, data: ChatData, now: number): Res
         return propNotOffered(stat);
       }
       lineLabel = `${row.playerName} anytime TD ${oddsText(row.anytimeTdOdds)} (${bookName(row.anytimeTdBook)})`;
-      line = { odds: String(row.anytimeTdOdds), book: row.anytimeTdBook };
+      line = { odds: String(row.anytimeTdOdds), book: row.anytimeTdBook, savedAt: row.oddsUpdatedAt ?? null };
       player = { id: row.playerId, name: row.playerName, stat };
     } else {
       const row = data.yardageProps[stat]?.[hint.playerId];
@@ -238,7 +238,8 @@ export function resolveHint(hint: RequestHint, data: ChatData, now: number): Res
   }
   const savedAt =
     hint.market !== "prop" ? data.marketAsOf
-    : hint.propStat && hint.propStat !== "anytimeTd" ? data.yardageProps[hint.propStat]?.[hint.playerId ?? ""]?.lastUpdate
+    : hint.propStat === "anytimeTd" ? data.tdProps[hint.playerId ?? ""]?.oddsUpdatedAt
+    : hint.propStat ? data.yardageProps[hint.propStat]?.[hint.playerId ?? ""]?.lastUpdate
     : null;
 
   const request: FrozenRequest = {
