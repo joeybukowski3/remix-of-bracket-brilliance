@@ -12,6 +12,7 @@ import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { TwitterApi } from "twitter-api-v2";
 import { loadNflXPostData } from "./lib/nfl-x-post-data.mjs";
+import { renderCard } from "./lib/nfl-x-card.mjs";
 import { publishNextNflPost } from "./lib/nfl-x-auto-publisher.mjs";
 import { createGitStateStore } from "./lib/mlb-x-state-store.mjs";
 import { assertLivePostAllowed, createXClientFromEnv, normalizeAllowLivePostFlag, sanitizeLogValue, secretsFromEnv } from "./lib/mlb-x-post-client.mjs";
@@ -55,11 +56,12 @@ async function main() {
     createClient: () => createXClientFromEnv(env, TwitterApi),
     expectedUsername: env.X_EXPECTED_USERNAME,
     imageExists: existsSync,
+    drawCard: renderCard,
     log: console.log,
   });
 
   const lines = [`Result: ${result.outcome}${result.outcome === "DRY_RUN" ? " (automatic posting is off, nothing was posted)" : ""}`];
-  if (result.slot) lines.push(`Slot: ${result.slot}`, `Image: ${result.post.image ?? "none"}`, "", result.post.text);
+  if (result.slot) lines.push(`Slot: ${result.slot}`, `Picture: ${result.post.card?.layout ?? result.post.image ?? "none"}`, "", result.post.text);
   if (result.postId) lines.push("", `Post ID: ${result.postId}`);
   console.log(lines.join("\n"));
   if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, `### NFL X posts\n\n\`\`\`\n${lines.join("\n")}\n\`\`\`\n`);

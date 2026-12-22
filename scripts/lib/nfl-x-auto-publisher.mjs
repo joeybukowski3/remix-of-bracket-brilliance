@@ -21,7 +21,7 @@ export function assertSafeToPost(text) {
   }
 }
 
-export async function publishNextNflPost({ data, now, live, store, createClient, expectedUsername, imageExists, log = () => {} }) {
+export async function publishNextNflPost({ data, now, live, store, createClient, expectedUsername, imageExists, drawCard, log = () => {} }) {
   const slateDate = etDate(now);
   const synced = store.sync();
   if (live && !synced?.syncedRemote) throw new Error("Could not read earlier receipts, so nothing was posted.");
@@ -43,13 +43,23 @@ export async function publishNextNflPost({ data, now, live, store, createClient,
   const write = (fields) =>
     store.writeCanonicalReceipt({ slateDate, product: slot, receipt: { product: slot, slateDate, kind: post.kind, text: post.text, ...fields } });
 
+  // Drawn before the claim, so a slow or broken browser cannot leave a slot stuck.
+  let picture = post.image && imageExists(post.image) ? post.image : null;
+  if (post.card) {
+    try {
+      picture = await drawCard(post.card);
+    } catch (error) {
+      log(`Could not draw the picture, using the plain matchup image: ${error?.message ?? error}`);
+    }
+  }
+
   const claim = write({ status: "posting", claimedAt: new Date(now).toISOString() });
   if (!claim.pushed) throw new Error(`Could not record the ${slot} claim, so nothing was posted.`);
 
   let mediaIds = [];
-  if (post.image && imageExists(post.image)) {
+  if (picture) {
     try {
-      mediaIds = [String(await client.v1.uploadMedia(post.image, { mimeType: "image/png" }))];
+      mediaIds = [String(await client.v1.uploadMedia(picture, { mimeType: "image/png" }))];
     } catch (error) {
       log(`Image upload failed, posting text only: ${error?.message ?? error}`);
     }
