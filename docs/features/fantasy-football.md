@@ -20,7 +20,7 @@ Subject to the authority hierarchy in [../DECISIONS.md](../DECISIONS.md)
 
 | Route | Page component | Surface |
 | --- | --- | --- |
-| `/fantasy-football` | `src/pages/FantasyFootball.tsx` | Fantasy landing. `?view=` selects the mode: `weekly` (default, via `getDefaultFantasyRankingMode()`) renders `FantasyWeeklyRankings`; `ros` renders the Rest-of-Season research board (PAR-tiered). Any other/absent value falls back to the default (`weekly`). |
+| `/fantasy-football` | `src/pages/FantasyFootball.tsx` | Fantasy landing. `?view=` selects the mode: `weekly` (default, via `getDefaultFantasyRankingMode()`) renders `FantasyWeeklyRankings`; `ros` renders the in-season Rest-of-Season board ([../models/fantasy-ros-in-season.md](../models/fantasy-ros-in-season.md)); adding `board=preseason` renders the August PAR-tiered research board. Any other/absent value falls back to the default (`weekly`). |
 | `/fantasy-football/weekly-rankings` | `src/pages/FantasyWeeklyRankings.tsx` | User-facing weekly rankings surface. Also rendered in-place by the landing page when `view=weekly`. See [fantasy-weekly-rankings.md](fantasy-weekly-rankings.md). |
 | `/fantasy-football/draft-preview` | `src/pages/FantasyDraftPreview.tsx` | Sleeper draft board compared against JKB authorities, plus snake-draft / roster / my-draft tooling. See [fantasy-draft-preview.md](fantasy-draft-preview.md). |
 | `/fantasy-football/points-allowed` | `src/pages/FantasyPointsAllowed.tsx` | 2025 fantasy points allowed by defense/position (reference table; 2025 actuals). |
@@ -107,7 +107,8 @@ Registry: [../DATA_SOURCES.md](../DATA_SOURCES.md) — "Fantasy — weekly proje
 
 **Current (in production):**
 
-- ROS PAR research board at `/fantasy-football?view=ros`.
+- In-season Rest-of-Season board at `/fantasy-football?view=ros`.
+- August PAR research board at `/fantasy-football?view=ros&board=preseason`.
 - Weekly Rankings at `/fantasy-football` (default) and `/fantasy-football/weekly-rankings`, consuming the production **projection** artifact.
 - Draft Preview at `/fantasy-football/draft-preview`.
 - Points Allowed reference at `/fantasy-football/points-allowed`.

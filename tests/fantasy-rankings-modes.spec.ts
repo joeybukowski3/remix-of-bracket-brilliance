@@ -34,11 +34,11 @@ test("Fantasy defaults to the mobile Rank View board without overflow or a metri
   await page.screenshot({ path: testInfo.outputPath("weekly-mobile.png"), fullPage: true });
 });
 
-test("rest-of-season Legacy mobile is compact and retains expanded detail", async ({ page }, testInfo) => {
+test("preseason Legacy mobile is compact and retains expanded detail", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${BASE_URL}/fantasy-football?view=ros`);
+  await page.goto(`${BASE_URL}/fantasy-football?view=ros&board=preseason`);
 
-  await expect(page.getByRole("heading", { level: 1, name: "2026 Rest-of-Season Rankings" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "2026 Preseason Rankings" })).toBeVisible();
   await page.getByRole("button", { name: "RB 85" }).click();
   await page.getByRole("button", { name: "Legacy board" }).click();
   await expect(page.getByRole("columnheader", { name: "Proj" })).toBeVisible();

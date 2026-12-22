@@ -124,7 +124,7 @@ const SEO_META: Record<SeoPage, SeoMeta> = {
   "fantasy-football": {
     title: "2026 Rest-of-Season Fantasy Rankings | Joe Knows Ball",
     description:
-      "Joe Knows Ball rest-of-season fantasy football rankings, season projections, position filters and PAR-based draft research.",
+      "Full PPR rest-of-season fantasy football rankings from this season's games, with projected points and matchups for each week left.",
     path: "/fantasy-football",
   },
   "fantasy-draft-preview": {

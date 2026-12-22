@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import FantasyRankingModeNav from "@/components/fantasy/FantasyRankingModeNav";
 import FantasyParBoard from "@/components/fantasy/FantasyParBoard";
+import RosCurrentBoard from "@/components/fantasy/RosCurrentBoard";
 import NflPageHeader from "@/components/nfl/ui/NflPageHeader";
 import { usePageSeo } from "@/hooks/usePageSeo";
 import { getSeoMeta } from "@/lib/seo";
@@ -19,11 +20,11 @@ export default function FantasyFootball() {
     : getDefaultFantasyRankingMode();
 
   if (mode === "weekly") return <FantasyWeeklyRankings />;
+  if (searchParams.get("board") === "preseason") return <PreseasonRankings />;
   return <RestOfSeasonRankings />;
 }
 
-/** 2026 JKB rest-of-season research board with PAR-derived position tiers. */
-function RestOfSeasonRankings() {
+function useRosSeo() {
   const seo = getSeoMeta("fantasy-football");
   usePageSeo({
     title: seo.title,
@@ -31,21 +32,49 @@ function RestOfSeasonRankings() {
     path: seo.path,
     noindex: seo.noindex ?? false,
   });
+}
+
+/** Current rest-of-season rankings, built from this season's games. */
+function RestOfSeasonRankings() {
+  useRosSeo();
+
+  return (
+    <>
+      <FantasyRankingModeNav mode="ros" />
+      <NflPageHeader
+        eyebrow="Fantasy Football · Full PPR"
+        title="2026 Rest-of-Season Rankings"
+        description="Projected points for the fantasy weeks that are left, based on this season's games."
+      />
+      <div className="space-y-4">
+        <RosCurrentBoard />
+        <p className="text-xs text-slate-600">
+          Looking for draft-day numbers?{" "}
+          <Link to="/fantasy-football?view=ros&board=preseason" className="font-semibold text-sky-700 underline">See the August preseason board</Link>.
+        </p>
+      </div>
+    </>
+  );
+}
+
+/** August research board with PAR-derived position tiers, kept for reference. */
+function PreseasonRankings() {
+  useRosSeo();
 
   return (
     <>
       <FantasyRankingModeNav mode="ros" />
       <NflPageHeader
         eyebrow="Fantasy Football"
-        title="2026 Rest-of-Season Rankings"
+        title="2026 Preseason Rankings"
         description="Season Projection and Projected PPG for the full Joe Knows Ball research board. Approved PAR/G drives the long-term position order and draft-pool tiers; this is not a weekly matchup ranking."
       />
 
       <div className="space-y-4">
         <p role="note" className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900">
           <strong>Preseason projections.</strong> These numbers were set in August 2026 and do not include this
-          season's games. For current numbers, see{" "}
-          <Link to="/fantasy-football/weekly-rankings" className="font-semibold underline">this week's rankings</Link>.
+          season's games. For current numbers, see the{" "}
+          <Link to="/fantasy-football?view=ros" className="font-semibold underline">rest-of-season rankings</Link>.
         </p>
         <FantasyParBoard />
 
