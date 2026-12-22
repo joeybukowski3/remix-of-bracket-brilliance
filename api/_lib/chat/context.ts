@@ -6,7 +6,8 @@
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import type { FrozenRequest } from "./types.js";
+import { dataAge, playerSection } from "./playerContext.js";
+import type { ChatData, FrozenRequest } from "./types.js";
 
 const EPA_PATH = path.join(process.cwd(), "public/data/nfl/matchup-epa.json");
 const SUCCESS_PATH = path.join(process.cwd(), "public/data/nfl/matchup-success-rates.json");
@@ -14,6 +15,11 @@ const METRICS_PATH = path.join(process.cwd(), "public/data/nfl/matchup-metrics.j
 const TRENCH_PATH = path.join(process.cwd(), "public/data/nfl/matchup-trench-metrics.json");
 const INJURIES_PATH = path.join(process.cwd(), "public/data/nfl/matchup-injuries.json");
 const SPLITS_PATH = path.join(process.cwd(), "public/data/nfl/betting-splits/current.json");
+// Player props only.
+const HISTORY_PATH = path.join(process.cwd(), "public/data/nfl/2026/yardage-history.json");
+const USAGE_PATH = path.join(process.cwd(), "public/data/nfl/2026/touchdown-preview.json");
+const YARDS_ALLOWED_PATH = path.join(process.cwd(), "public/data/nfl/yards-vs-average-by-position.json");
+const TDS_ALLOWED_PATH = path.join(process.cwd(), "public/data/nfl/tds-allowed-by-position.json");
 
 const FILES = {
   epa: { url: "data/nfl/matchup-epa.json", disk: EPA_PATH },
@@ -22,6 +28,10 @@ const FILES = {
   trench: { url: "data/nfl/matchup-trench-metrics.json", disk: TRENCH_PATH },
   injuries: { url: "data/nfl/matchup-injuries.json", disk: INJURIES_PATH },
   splits: { url: "data/nfl/betting-splits/current.json", disk: SPLITS_PATH },
+  history: { url: "data/nfl/2026/yardage-history.json", disk: HISTORY_PATH },
+  usage: { url: "data/nfl/2026/touchdown-preview.json", disk: USAGE_PATH },
+  yardsAllowed: { url: "data/nfl/yards-vs-average-by-position.json", disk: YARDS_ALLOWED_PATH },
+  tdsAllowed: { url: "data/nfl/tds-allowed-by-position.json", disk: TDS_ALLOWED_PATH },
 } as const;
 
 type Raw = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -192,7 +202,14 @@ function unitSection(title: string, lines: string[]): string[] {
  * "<offense> offense vs <defense> defense", each line "offense value #rank vs defense value #rank"
  * (rank 1 = best in the league for that side of the ball).
  */
-export async function buildSiteContext(request: FrozenRequest, homeAbbr: string, awayAbbr: string, origin: string | null): Promise<string> {
+export async function buildSiteContext(
+  request: FrozenRequest,
+  homeAbbr: string,
+  awayAbbr: string,
+  origin: string | null,
+  data: Pick<ChatData, "games" | "yardageProps" | "tdProps"> = { games: [], yardageProps: {}, tdProps: {} },
+  now = Date.now(),
+): Promise<string> {
   const [epa, success, metrics, trench, injuries, splits] = await Promise.all([
     load(FILES.epa, origin),
     load(FILES.success, origin),
@@ -201,9 +218,24 @@ export async function buildSiteContext(request: FrozenRequest, homeAbbr: string,
     load(FILES.injuries, origin),
     load(FILES.splits, origin),
   ]);
+  const isProp = request.market === "prop";
+  const [history, usage, yards, tds] = isProp
+    ? await Promise.all([load(FILES.history, origin), load(FILES.usage, origin), load(FILES.yardsAllowed, origin), load(FILES.tdsAllowed, origin)])
+    : [null, null, null, null];
+  const player = playerSection(request, { history, usage, yards, tds }, data, homeAbbr, awayAbbr, now);
   const lines: string[] = [
     "Format: offense value #rank vs defense value #rank. Rank 1 = best in the league for that side of the ball (for defenses, #1 allows the least).",
   ];
+  const ages = [
+    ["EPA", epa?._meta?.generatedAt],
+    ["success rate", success?._meta?.generatedAt],
+    ["efficiency", metrics?._meta?.generatedAt],
+    ["trenches", trench?.generatedAt],
+    ["betting splits", splits?._meta?.generatedAt],
+    ["injuries", injuries?._meta?.generatedAt],
+  ].filter(([, at]) => at);
+  if (ages.length) lines.push(`Updated: ${ages.map(([name, at]) => `${name} ${dataAge(at, now)}`).join("; ")}.`);
+  if (player.length) lines.push("", ...player);
   for (const [offense, defense] of [[awayAbbr, homeAbbr], [homeAbbr, awayAbbr]] as const) {
     lines.push(
       "",
@@ -219,5 +251,5 @@ export async function buildSiteContext(request: FrozenRequest, homeAbbr: string,
   if (splitRows.length) lines.push("", ...unitSection("BETTING SPLITS (public money)", splitRows));
   const injuryRows = [...injuryLines(injuries, awayAbbr), ...injuryLines(injuries, homeAbbr)];
   if (injuryRows.length) lines.push("", ...unitSection("INJURY REPORT (site data, may be stale; verify with search)", injuryRows));
-  return lines.length > 1 ? lines.join("\n") : "No additional site data available for this game.";
+  return lines.length > 2 ? lines.join("\n") : "No additional site data available for this game.";
 }

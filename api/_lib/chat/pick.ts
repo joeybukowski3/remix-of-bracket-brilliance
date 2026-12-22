@@ -26,6 +26,8 @@ How to build the case:
 - Identify where each team has a real advantage or disadvantage, and how big it is (for example "#4 pass offense vs #27 pass defense"). Compare the last 5 games with the full season to show which way each unit is trending.
 - Connect the matchup edges to the market: explain why the line is too high, too low or about right, and what game script the edges point to.
 - Add live web research: injuries and practice reports, weather, lineup and coaching news, the current line across books and line movement. Prefer facts from the last 72 hours. If research contradicts site data, trust the newer source and say so.
+- For a player prop, the PLAYER section of SITE DATA is the core of the case and the team matchups are support. Cover his role and volume (targets, carries or attempts, share of the team's work) and whether it is rising or falling, his recent results against the number, how this defense handles his position, and the game script. Judge volume before yards: one long play is not a trend. A hit rate over a few games is weak evidence on its own; say when the sample is small. Search for his current injury and practice status, and for teammates in or out who change his share.
+- Each block of SITE DATA says when it was updated. Give older data less weight, look up any game it is missing, and never present an old number as current. If the PLAYER section is thin or absent, research his recent games and say that the pick rests on that.
 - Do not use or cite any JoeKnowsBall model projection, power rating, "JKB spread" or model pick as evidence; their accuracy is unproven. Base the pick on the matchup data, the market and the research.
 
 Decision rules:
@@ -39,7 +41,7 @@ Finish with a single JSON object and nothing after it, with exactly these keys:
  "bestLine": string,
  "confidence": "low" | "medium" | "high",
  "summary": string (2-3 sentences: the bet and the main reason),
- "matchupEdges": [{"area": string (e.g. "NE pass offense vs KC pass defense"), "edge": string (team name, or "even"), "detail": string (1-2 sentences citing the numbers and ranks)}] (4 to 8 items, covering both sides of the ball and the trenches),
+ "matchupEdges": [{"area": string (e.g. "NE pass offense vs KC pass defense"), "edge": string (team name, or "even"), "detail": string (1-2 sentences citing the numbers and ranks)}] (4 to 8 items, covering both sides of the ball and the trenches; for a player prop, at least half about the player: his volume, his recent form against the line, and this defense against his position),
  "analysis": string (2-4 short paragraphs separated by blank lines: how the matchups shape the game, recent trend vs season, what the market is missing, and how the research changes the picture),
  "keyStats": string[] (4 to 6 short, concrete numbers that drive the pick),
  "risks": string[] (2 to 4 honest ways it loses),
@@ -55,7 +57,7 @@ export function buildPickPrompt(request: FrozenRequest, siteContext: string, mem
     `Frozen line when the customer paid: ${request.lineLabel}`,
     `Line detail: ${JSON.stringify(request.line)}`,
     "",
-    "SITE DATA (unit-vs-unit matchup analytics, betting splits, injuries)",
+    `SITE DATA (${request.player ? "player log and usage, " : ""}unit-vs-unit matchup analytics, betting splits, injuries)`,
     siteContext,
   ];
   if (memory.length) {
