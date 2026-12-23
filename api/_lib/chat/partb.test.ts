@@ -133,10 +133,21 @@ describe("deeper matchup analysis", () => {
     const text = await buildSiteContext({ ...request, gameId: "2026_15_NE_KC" }, "kc", "ne", null);
     expect(text).toContain("NE OFFENSE vs KC DEFENSE");
     expect(text).toContain("KC OFFENSE vs NE DEFENSE");
-    expect(text).toMatch(/EPA\/play \(season\): overall -?\d\.\d{3} #\d+ vs allowed/);
+    expect(text).toMatch(/EPA\/play \(season\): overall NE offense -?\d\.\d{3} #\d+ vs KC defense -?\d/);
     expect(text).toMatch(/Success rate \(season\)/);
     expect(text).toMatch(/Trenches \(ESPN/);
     expect(text).not.toMatch(/JKB|projection|Power Number/i);
+  });
+
+  it("uses every game this season for season numbers, and names the team on each", async () => {
+    const { buildSiteContext } = await import("./context");
+    const { default: file } = await import("../../../public/data/nfl/matchup-metrics.json");
+    const text = await buildSiteContext({ ...request, gameId: "2026_16_TEN_LV" }, "lv", "ten", null);
+    const season = file.windows["season-current"].teams;
+    const cell = ([value, rank]: Array<number | null>, digits: number) => `${value!.toFixed(digits)} #${rank}`;
+    const line = text.split("\n").find((l) => l.startsWith("- Efficiency (season): Yards/play: TEN offense"));
+    expect(line).toContain(`Points/game: TEN offense ${cell(season.ten.metrics["off.pointsPerGame"], 1)} vs LV defense ${cell(season.lv.metrics["def.pointsAllowedPerGame"], 1)}`);
+    expect(line).toContain(`LV defense ${cell(season.lv.metrics["def.takeawaysPerGame"], 2)}`);
   });
 
   it("tells the model not to use JKB projections as evidence", () => {
