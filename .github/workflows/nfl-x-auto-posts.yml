@@ -1,14 +1,16 @@
 name: NFL X Auto Posts
 
-# Posts at most one NFL or Max Evee post per run to the JoeKnowsBall X account.
+# Posts to the JoeKnowsBall X account: up to four hand-written posts a day from the
+# claude/nfl-x-queue branch, or the automatic posts on a day with no queue.
 # Content rules: docs/features/social-publishing.md. OFF until the repository
 # variable NFL_X_ALLOW_LIVE_POST is set to "true"; until then every run is a dry
 # run that prints what it would have posted. Setting it back to anything else
 # stops posting. It is separate from the MLB switch (X_ALLOW_LIVE_POST).
 #
-# Each run works out what is due and skips slots already used today, so a late
-# or repeated run cannot post twice. Pick posts go out within 3.5 hours of a
-# kickoff; the daily post goes out from noon ET.
+# A live run stays on through the day, posts at the queued times, and starts the
+# next run before the 6-hour job limit. Slots already used today are skipped, so a
+# late or repeated run cannot post twice. To stop at once: turn the variable off
+# and cancel the running job.
 on:
   schedule:
     # Hourly, because GitHub has been starting this repository's scheduled runs
@@ -28,18 +30,20 @@ concurrency:
 
 permissions:
   contents: write # receipts on automation/mlb-x-state
+  actions: write # start the next run of this workflow
 
 jobs:
   post:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 345
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm }
       - run: npm ci
       - name: Post what is due
+        id: post
         run: node scripts/post-nfl-x-auto.mjs ${{ (github.event_name == 'schedule' || inputs.live) && '--live' || '' }}
         env:
           NFL_X_ALLOW_LIVE_POST: ${{ vars.NFL_X_ALLOW_LIVE_POST }}
@@ -50,3 +54,9 @@ jobs:
           JKB_X_API_SECRET: ${{ secrets.JKB_X_API_SECRET }}
           JKB_X_ACCESS_TOKEN: ${{ secrets.JKB_X_ACCESS_TOKEN }}
           JKB_X_ACCESS_SECRET: ${{ secrets.JKB_X_ACCESS_SECRET }}
+      - name: Start the next run
+        if: always() && steps.post.outputs.handoff == 'true'
+        run: gh workflow run nfl-x-auto-posts.yml --ref main -f live=true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

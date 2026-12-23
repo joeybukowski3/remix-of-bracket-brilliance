@@ -8,6 +8,7 @@
  * the slot: a missed post is better than a duplicate.
  */
 import { etDate, selectAutoPost } from "./nfl-x-daily-posts.mjs";
+import { QUEUE_SLOTS, selectQueuedPost, validateQueue } from "./nfl-x-queue.mjs";
 import { verifyExpectedXAccount } from "./mlb-x-post-client.mjs";
 
 export const NFL_X_SLOTS = Object.freeze(["nfl-pick", "nfl-daily"]);
@@ -21,16 +22,17 @@ export function assertSafeToPost(text) {
   }
 }
 
-export async function publishNextNflPost({ data, now, live, store, createClient, expectedUsername, imageExists, drawCard, log = () => {} }) {
+export async function publishNextNflPost({ data, queue = null, now, live, store, createClient, expectedUsername, imageExists, drawCard, log = () => {} }) {
   const slateDate = etDate(now);
   const synced = store.sync();
   if (live && !synced?.syncedRemote) throw new Error("Could not read earlier receipts, so nothing was posted.");
-  const posted = new Set(NFL_X_SLOTS.filter((product) => {
-    const receipt = store.readCanonicalReceipt({ slateDate, product });
-    return receipt && receipt.status !== "failed";
-  }));
+  // A day with a hand-written queue uses only the queue; otherwise the automatic posts run.
+  const receipts = Object.fromEntries((queue ? QUEUE_SLOTS : NFL_X_SLOTS).map((product) => [product, store.readCanonicalReceipt({ slateDate, product })]));
+  const posted = new Set(Object.keys(receipts).filter((product) => receipts[product] && receipts[product].status !== "failed"));
 
-  const due = selectAutoPost({ now, ...data }, posted);
+  const due = queue
+    ? selectQueuedPost({ posts: validateQueue(queue, slateDate), receipts, now, matchups: data.matchups, market: data.market, log })
+    : selectAutoPost({ now, ...data }, posted);
   if (!due?.post) return { outcome: "NOTHING_DUE", posted: [...posted] };
   const { slot, post } = due;
   assertSafeToPost(post.text);
@@ -49,7 +51,7 @@ export async function publishNextNflPost({ data, now, live, store, createClient,
     try {
       picture = await drawCard(post.card);
     } catch (error) {
-      log(`Could not draw the picture, using the plain matchup image: ${error?.message ?? error}`);
+      log(`Could not draw the picture, using the plain matchup image if there is one: ${error?.message ?? error}`);
     }
   }
 

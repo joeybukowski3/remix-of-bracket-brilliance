@@ -1,9 +1,13 @@
 /**
- * Automatic NFL posts for the JoeKnowsBall X account: at most one per run.
+ * Automatic NFL posts for the JoeKnowsBall X account.
  *
  *   npm run nfl:x-posts:auto                 dry run: shows what is due now
  *   npm run nfl:x-posts:auto -- --now=...    dry run at another time
  *   npm run nfl:x-posts:auto -- --live       posts (GitHub Actions only)
+ *
+ * A live run stays on through the day and posts at the queued times (nfl-x-queue.mjs),
+ * because GitHub starts scheduled runs hours late. Before the 6-hour job limit it
+ * sets handoff=true and the workflow starts the next run.
  *
  * Live needs --live, a GitHub Actions run, the NFL_X_ALLOW_LIVE_POST=true
  * repository variable and the JKB_X_* secrets. Anything missing means no post.
@@ -14,11 +18,39 @@ import { TwitterApi } from "twitter-api-v2";
 import { loadNflXPostData } from "./lib/nfl-x-post-data.mjs";
 import { renderCard } from "./lib/nfl-x-card.mjs";
 import { publishNextNflPost } from "./lib/nfl-x-auto-publisher.mjs";
+import { etDate } from "./lib/nfl-x-daily-posts.mjs";
+import { QUEUE_BRANCH, queuePathFor } from "./lib/nfl-x-queue.mjs";
 import { createGitStateStore } from "./lib/mlb-x-state-store.mjs";
 import { assertLivePostAllowed, createXClientFromEnv, normalizeAllowLivePostFlag, sanitizeLogValue, secretsFromEnv } from "./lib/mlb-x-post-client.mjs";
 
 const STATE_DIR = ".nfl-x-state-work";
 const env = process.env;
+const MINUTE = 60_000;
+const CHECK_EVERY = 5 * MINUTE;
+const MAX_RUN = 320 * MINUTE;
+const MAX_ERRORS = 3;
+const DAY_START_ET = 8;
+const DAY_END_ET = 22;
+
+const git = (...args) => spawnSync("git", args, { encoding: "utf8" });
+const etHour = (now) => Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(now));
+
+/** Null when there is no queue for that day. Throws if the branch exists but cannot be read. */
+function readQueue(date) {
+  const listed = git("ls-remote", "origin", `refs/heads/${QUEUE_BRANCH}`);
+  if (listed.status !== 0) throw new Error("Could not check for the post queue.");
+  if (!listed.stdout.trim()) return null;
+  if (git("fetch", "--quiet", "--depth=1", "origin", QUEUE_BRANCH).status !== 0) throw new Error("Could not read the post queue.");
+  const file = git("show", `FETCH_HEAD:${queuePathFor(date)}`);
+  return file.status === 0 ? JSON.parse(file.stdout) : null;
+}
+
+/** Brings in lines and stats published since this run started. */
+function refreshData() {
+  if (git("fetch", "--quiet", "--depth=1", "origin", "main").status !== 0 || git("checkout", "FETCH_HEAD", "--", "public/data/nfl").status !== 0) {
+    throw new Error("Could not refresh the NFL data.");
+  }
+}
 
 function openStore() {
   mkdirSync(STATE_DIR, { recursive: true });
@@ -48,26 +80,61 @@ async function main() {
     if (!env.MLB_X_STATE_REMOTE_URL) throw new Error("MLB_X_STATE_REMOTE_URL is required for live posting.");
   }
 
-  const result = await publishNextNflPost({
-    data: loadNflXPostData(),
-    now,
-    live,
-    store: env.MLB_X_STATE_REMOTE_URL ? openStore() : { sync() {}, readCanonicalReceipt: () => null },
-    createClient: () => createXClientFromEnv(env, TwitterApi),
-    expectedUsername: env.X_EXPECTED_USERNAME,
-    imageExists: existsSync,
-    drawCard: renderCard,
-    log: console.log,
-  });
+  const store = env.MLB_X_STATE_REMOTE_URL ? openStore() : { sync() {}, readCanonicalReceipt: () => null };
+  const postDue = async (at, queue) => {
+    const result = await publishNextNflPost({
+      data: loadNflXPostData(),
+      queue,
+      now: at,
+      live,
+      store,
+      createClient: () => createXClientFromEnv(env, TwitterApi),
+      expectedUsername: env.X_EXPECTED_USERNAME,
+      imageExists: existsSync,
+      drawCard: renderCard,
+      log: console.log,
+    });
+    if (result.outcome !== "NOTHING_DUE" || !live) report(result);
+  };
 
-  const lines = [`Result: ${result.outcome}${result.outcome === "DRY_RUN" ? " (automatic posting is off, nothing was posted)" : ""}`];
+  if (!live) return postDue(now, readQueue(etDate(now)));
+
+  const startedAt = Date.now();
+  let errors = 0;
+  for (;;) {
+    const at = Date.now();
+    let queue = null;
+    try {
+      refreshData();
+      queue = readQueue(etDate(at));
+      await postDue(at, queue);
+      errors = 0;
+    } catch (error) {
+      logError(error);
+      if (++errors >= MAX_ERRORS) return;
+    }
+    const hour = etHour(at);
+    const over = queue && queue.posts.every((post) => Date.parse(post.until) <= at);
+    if (over || hour < DAY_START_ET || hour >= DAY_END_ET) return;
+    if (at - startedAt > MAX_RUN) {
+      if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, "handoff=true\n");
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, CHECK_EVERY));
+  }
+}
+
+function report(result) {
+  const lines = [`Result: ${result.outcome}${result.outcome === "DRY_RUN" ? " (dry run, nothing was posted)" : ""}`];
   if (result.slot) lines.push(`Slot: ${result.slot}`, `Picture: ${result.post.card?.layout ?? result.post.image ?? "none"}`, "", result.post.text);
   if (result.postId) lines.push("", `Post ID: ${result.postId}`);
   console.log(lines.join("\n"));
   if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, `### NFL X posts\n\n\`\`\`\n${lines.join("\n")}\n\`\`\`\n`);
 }
 
-main().catch((error) => {
+function logError(error) {
   console.error(sanitizeLogValue(error?.message ?? error, [...secretsFromEnv(env), env.MLB_X_STATE_REMOTE_URL]));
   process.exitCode = 1;
-});
+}
+
+main().catch(logError);

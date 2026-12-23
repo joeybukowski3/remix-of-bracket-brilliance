@@ -162,7 +162,7 @@ describe("publishing", () => {
 describe("workflow", () => {
   it("is off unless the NFL switch variable is set, and never hardcodes it", () => {
     const raw = readFileSync(new URL("../../.github/workflows/nfl-x-auto-posts.yml", import.meta.url), "utf8");
-    const step = load(raw).jobs.post.steps.at(-1);
+    const step = load(raw).jobs.post.steps.find((s) => s.id === "post");
     assert.equal(step.env.NFL_X_ALLOW_LIVE_POST, "${{ vars.NFL_X_ALLOW_LIVE_POST }}");
     assert.doesNotMatch(raw, /ALLOW_LIVE_POST:\s*["']?true/);
   });

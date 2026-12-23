@@ -237,8 +237,15 @@ Rules: `scripts/lib/nfl-x-daily-posts.mjs`. Data: `scripts/lib/nfl-x-post-data.m
 
 **Drafts to paste by hand** (with links): `npm run nfl:x-posts:preview`. No posting code.
 
-**Automatic posts** (never a link, because X charges about 13 times more for one): `.github/workflows/nfl-x-auto-posts.yml` runs
-`scripts/post-nfl-x-auto.mjs --live` hourly from 1:23 AM to 8:23 PM ET, because GitHub often starts scheduled runs 4 to 10 hours late. The script goes by the real time, and each run posts at most one thing.
+**Hand-written queue** (preferred): up to four posts a day in `nfl-x-queue/YYYY-MM-DD.json` on the `claude/nfl-x-queue` branch. Format and
+checks: `scripts/lib/nfl-x-queue.mjs`. Each post has its own time and an expiry. It is dropped if it is late, its game has kicked off, or a line it
+quotes has changed on the site. Posts stay at least 75 minutes apart. An empty `posts` list means no posts that day. On a day with a queue file, the automatic
+posts below do not run. That branch needs its own `vercel.json` with `deploymentEnabled: false`, like the state branch.
+
+`.github/workflows/nfl-x-auto-posts.yml` starts hourly, but GitHub often starts it 4 to 10 hours late, so a live run stays on from when it starts until the day is
+done, checks every 5 minutes, and starts its own replacement before the 6-hour job limit. To stop at once, turn the switch off and cancel the running job.
+
+**Automatic posts** (days with no queue). Neither kind ever has a link, because X charges about 13 times more for one:
 
 - Switch: repository variable `NFL_X_ALLOW_LIVE_POST`. Only `true` posts; anything else is a dry run. It is separate from the MLB
   `X_ALLOW_LIVE_POST`.
