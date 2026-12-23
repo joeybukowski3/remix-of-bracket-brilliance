@@ -7,6 +7,7 @@ const HIDDEN_NAV_LABELS = new Set(["College Football", "NBA"]);
 
 const allNavItems = [
   { to: "/", label: "Home" },
+  { to: "/max-evee", label: "Max Evee" },
   { to: "/nfl", label: "NFL" },
   { to: "/mlb", label: "MLB" },
   { to: "/pga", label: "PGA" },
