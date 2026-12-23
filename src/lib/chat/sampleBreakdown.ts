@@ -66,7 +66,7 @@ Both defenses rank #29 to #31 in EPA allowed, and the total sits around 51.5. In
 ### Opposite trend lines
 The Titans offense has climbed from #21 in EPA for the season to #9 over the last 5. The Raiders have slid from #18 to #26. Las Vegas has gained a first down on just 24.4% of plays over the last 5 (#30), and its run game ranks #30 in EPA for the season against a Titans run defense that is #8 at beating blocks.
 ### What the market prices
-The line opened at -2.5 and hasn't moved, and bets are split 50/50 with 53% of the money on the Raiders. The market sees two eliminated teams and calls it a near coin flip with home field. That's fair, but it doesn't fully credit how far the Raiders offense has fallen over the last month.
+The line is Raiders -2.5, and bets are split 50/50 with 53% of the money on the Raiders. The market sees two eliminated teams and calls it a near coin flip with home field. That's fair, but it doesn't fully credit how far the Raiders offense has fallen over the last month.
 ### Tate is the swing factor
 Tate's three straight 100-yard games came during the Titans' surge, so the last-5 passing numbers overstate what this offense looks like without him. On the other side, Crosby's shoulder could leave the Raiders pass rush even thinner. Both are unsettled until Friday, which is why confidence stays low.
 
@@ -74,7 +74,7 @@ Tate's three straight 100-yard games came during the Titans' surge, so the last-
 • Titans: 0.20 turnovers per game over the last 5 (#1)
 • Raiders defense: 54.1% third-down conversions allowed over the last 5 (#32)
 • Raiders: 5.80 sacks allowed per game over the last 5 (#32), despite the #1 pass block win rate
-• Raiders blew a six-point lead with under four minutes left in their 31-30 loss to Denver
+• Raiders gave up the winning touchdown with 40 seconds left in their 31-30 loss to Denver
 
 ## How this loses
 • Tate sits and the Titans passing game falls back toward its season level (#23 in EPA).
@@ -83,9 +83,9 @@ Tate's three straight 100-yard games came during the Titans' surge, so the last-
 • A Raiders win by exactly 3 beats +2.5, and a key number like that lands often.
 
 ## The lean: Titans +2.5 (+101, DraftKings)
-**Best line:** Titans +3 (-115) at BetMGM, from an SI preview seen 2026-12-23, but BetMGM's own page showed +2.5 (-102) the same day, so check before betting. Confirmed: Titans +2.5 (+101) at DraftKings, 2026-12-23 12:36 UTC.
+**Best line:** Titans +2.5 (+101) at DraftKings, 2026-12-23 12:36 UTC.
 **Confidence:** Low
-**Pass if:** Tate is ruled out and Crosby is cleared to play, or if the line falls to Titans +2 or shorter. A +3 at -115 or better is worth taking.
+**Pass if:** Tate is ruled out and Crosby is cleared to play, or if the line falls to Titans +2 or shorter.
 
 ## Terms used
 • **EPA (expected points added):** how much a play helps or hurts a team's expected score. Higher is better for an offense, lower for a defense.
