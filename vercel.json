@@ -1,4 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  },
   "ignoreCommand": "node -e \"process.exit((process.env.VERCEL_GIT_COMMIT_REF||'')==='automation/mlb-x-state'?0:1)\""
 }
