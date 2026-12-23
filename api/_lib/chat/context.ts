@@ -61,6 +61,14 @@ const num = (n: unknown): n is number => typeof n === "number" && Number.isFinit
 const fmt = (n: unknown, d = 2) => (num(n) ? n.toFixed(d) : "n/a");
 const rk = (r: unknown) => (num(r) ? `#${r}` : "#?");
 
+/** "season-blend" is not the season: it is each team's last 8 games. */
+const GAME_WINDOWS = [["season-current", "season"], ["last5-current", "last 5"]] as const;
+
+/** Names the team on every value, so a number can't be credited to the wrong side. */
+function versus(offense: string, o: string, defense: string, d: string): string {
+  return `${offense.toUpperCase()} offense ${o} vs ${defense.toUpperCase()} defense ${d}`;
+}
+
 // ---------- EPA (ranks computed across all teams; offense higher is better, defense lower is better) ----------
 
 type EpaRow = { off: number | null; pass: number | null; rush: number | null; dOff: number | null; dPass: number | null; dRush: number | null };
@@ -89,15 +97,15 @@ function rankOf(rows: Record<string, EpaRow>, abbr: string, key: keyof EpaRow, h
 
 function epaMatchup(epa: Raw | null, offense: string, defense: string): string[] {
   const lines: string[] = [];
-  for (const [window, label] of [["season-blend", "season"], ["last5-current", "last 5"]] as const) {
+  for (const [window, label] of GAME_WINDOWS) {
     const rows = epaRows(epa, window);
     if (!rows[offense] || !rows[defense]) continue;
     const o = rows[offense];
     const d = rows[defense];
+    const pair = (ok: keyof EpaRow, dk: keyof EpaRow) =>
+      versus(offense, `${fmt(o[ok], 3)} ${rk(rankOf(rows, offense, ok, true))}`, defense, `${fmt(d[dk], 3)} ${rk(rankOf(rows, defense, dk, false))}`);
     lines.push(
-      `EPA/play (${label}): overall ${fmt(o.off, 3)} ${rk(rankOf(rows, offense, "off", true))} vs allowed ${fmt(d.dOff, 3)} ${rk(rankOf(rows, defense, "dOff", false))}; ` +
-        `pass ${fmt(o.pass, 3)} ${rk(rankOf(rows, offense, "pass", true))} vs ${fmt(d.dPass, 3)} ${rk(rankOf(rows, defense, "dPass", false))}; ` +
-        `rush ${fmt(o.rush, 3)} ${rk(rankOf(rows, offense, "rush", true))} vs ${fmt(d.dRush, 3)} ${rk(rankOf(rows, defense, "dRush", false))}`,
+      `EPA/play (${label}): overall ${pair("off", "dOff")}; pass ${pair("pass", "dPass")}; rush ${pair("rush", "dRush")}`,
     );
   }
   return lines;
@@ -112,7 +120,8 @@ function successMatchup(success: Raw | null, offense: string, defense: string): 
     const o = success?.periods?.[period]?.[offense]?.metrics;
     const d = success?.periods?.[period]?.[defense]?.metrics;
     if (!o || !d) continue;
-    const pair = (ok: string, dk: string) => `${fmt(o[ok]?.pct, 1)}% ${rk(o[ok]?.rank)} vs ${fmt(d[dk]?.pct, 1)}% ${rk(d[dk]?.rank)}`;
+    const pair = (ok: string, dk: string) =>
+      versus(offense, `${fmt(o[ok]?.pct, 1)}% ${rk(o[ok]?.rank)}`, defense, `${fmt(d[dk]?.pct, 1)}% ${rk(d[dk]?.rank)}`);
     lines.push(
       `Success rate (${label}): overall ${pair("off.successRate", "def.successRateAllowed")}; ` +
         `pass ${pair("off.passSuccessRate", "def.passSuccessRateAllowed")}; rush ${pair("off.rushSuccessRate", "def.rushSuccessRateAllowed")}`,
@@ -130,18 +139,19 @@ const METRIC_PAIRS: Array<[string, string, string, number]> = [
   ["3rd-down conv %", "off.thirdDownConversion", "def.thirdDownConversionAllowed", 1],
   ["First downs/play %", "off.firstDownsPerPlay", "def.firstDownsPerPlayAllowed", 1],
   ["Points/game", "off.pointsPerGame", "def.pointsAllowedPerGame", 1],
-  ["Sacks (allowed vs made)/game", "off.sacksAllowedPerGame", "def.sacksPerGame", 2],
-  ["Turnovers vs takeaways/game", "off.turnoversPerGame", "def.takeawaysPerGame", 2],
+  ["Sacks/game (offense allows, defense makes)", "off.sacksAllowedPerGame", "def.sacksPerGame", 2],
+  ["Turnovers/game (offense loses, defense takes away)", "off.turnoversPerGame", "def.takeawaysPerGame", 2],
 ];
 
 function metricsMatchup(metrics: Raw | null, offense: string, defense: string): string[] {
   const lines: string[] = [];
-  for (const [window, label] of [["season-blend", "season"], ["last5-current", "last 5"]] as const) {
+  for (const [window, label] of GAME_WINDOWS) {
     const o = metrics?.windows?.[window]?.teams?.[offense]?.metrics;
     const d = metrics?.windows?.[window]?.teams?.[defense]?.metrics;
     if (!o || !d) continue;
     const parts = METRIC_PAIRS.filter(([, ok, dk]) => Array.isArray(o[ok]) && Array.isArray(d[dk])).map(
-      ([name, ok, dk, digits]) => `${name} ${fmt(o[ok][0], digits)} ${rk(o[ok][1])} vs ${fmt(d[dk][0], digits)} ${rk(d[dk][1])}`,
+      ([name, ok, dk, digits]) =>
+        `${name}: ${versus(offense, `${fmt(o[ok][0], digits)} ${rk(o[ok][1])}`, defense, `${fmt(d[dk][0], digits)} ${rk(d[dk][1])}`)}`,
     );
     const pace = Array.isArray(o["off.passPlayRate"]) ? `; ${offense.toUpperCase()} pass rate ${fmt(o["off.passPlayRate"][0], 1)}%` : "";
     if (parts.length) lines.push(`Efficiency (${label}): ${parts.join("; ")}${pace}`);
@@ -158,7 +168,8 @@ function trenchMatchup(trench: Raw | null, offense: string, defense: string): st
   const o = s?.teams?.[offense]?.metrics;
   const d = s?.teams?.[defense]?.metrics;
   if (!o || !d) return [];
-  const pair = (ok: string, dk: string) => `${fmt(o[ok]?.valuePct, 0)}% ${rk(o[ok]?.espnRank)} vs ${fmt(d[dk]?.valuePct, 0)}% ${rk(d[dk]?.espnRank)}`;
+  const pair = (ok: string, dk: string) =>
+    versus(offense, `${fmt(o[ok]?.valuePct, 0)}% ${rk(o[ok]?.espnRank)}`, defense, `${fmt(d[dk]?.valuePct, 0)}% ${rk(d[dk]?.espnRank)}`);
   return [
     `Trenches (ESPN ${latest}, through week ${s.throughWeek ?? "?"}): pass block win rate ${pair("off.passBlockWinRate", "def.passRushWinRate")} pass rush win rate; ` +
       `run block win rate ${pair("off.runBlockWinRate", "def.runStopWinRate")} run stop win rate`,
@@ -255,7 +266,7 @@ export async function buildSiteContext(
     : [null, null, null, null];
   const player = playerSection(request, { history, usage, yards, tds }, data, homeAbbr, awayAbbr, now);
   const lines: string[] = [
-    "Format: offense value #rank vs defense value #rank. Rank 1 = best in the league for that side of the ball (for defenses, #1 allows the least).",
+    "Format: TEAM offense value #rank vs TEAM defense value #rank. \"Season\" is every game this season. Rank 1 = best in the league for that side of the ball (for defenses, #1 allows the least).",
   ];
   const ages = [
     ["EPA", epa?._meta?.generatedAt],
