@@ -7,22 +7,12 @@ export const BREAKDOWN_COPY =
 
 export const OPEN_CHAT_EVENT = "jkb:open-chat";
 
-/** Set on <html> while a page's own ask box is on screen; ChatWidget hides its floating button then. */
-export const ASK_BOX_VISIBLE_ATTR = "data-ask-box-visible";
+/** The full-page chat (src/pages/MaxEvee.tsx). */
+export const MAX_EVEE_PATH = "/max-evee";
 
-/** Open on a game's market choices, or with the visitor's own question already sent. */
-export type OpenChatDetail = { gameId: string } | { message: string };
-
-function openChat(detail: OpenChatDetail): void {
-  window.dispatchEvent(new CustomEvent<OpenChatDetail>(OPEN_CHAT_EVENT, { detail }));
-}
+export type OpenChatDetail = { gameId: string };
 
 /** Opens the chat on a game's market choices. */
 export function openAnalystChat(gameId: string): void {
-  openChat({ gameId });
-}
-
-/** Opens the chat and sends this question. */
-export function askAnalystChat(message: string): void {
-  openChat({ message });
+  window.dispatchEvent(new CustomEvent<OpenChatDetail>(OPEN_CHAT_EVENT, { detail: { gameId } }));
 }

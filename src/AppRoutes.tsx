@@ -21,6 +21,7 @@ import BettingEdge from "./pages/BettingEdge";
 import Donate from "./pages/Donate";
 import Support from "./pages/Support";
 import RefundPolicy from "./pages/RefundPolicy";
+import MaxEvee from "./pages/MaxEvee";
 import NflPickOfTheWeek from "./pages/NflPickOfTheWeek";
 import ResearchStudies from "./pages/ResearchStudies";
 import TeamPage from "./pages/TeamPage";
@@ -160,6 +161,7 @@ export default function AppRoutes() {
           <Route path="/donate" element={<Donate />} />
           <Route path="/support" element={<Support />} />
           <Route path="/refund-policy" element={<RefundPolicy />} />
+          <Route path="/max-evee" element={<MaxEvee />} />
           <Route path="/nfl/pick-of-the-week" element={<NflPickOfTheWeek />} />
           <Route path="/research-studies" element={<ResearchStudies />} />
           <Route path="/research-studies/:studySlug" element={<ResearchStudies />} />

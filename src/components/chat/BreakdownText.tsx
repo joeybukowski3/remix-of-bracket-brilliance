@@ -19,25 +19,25 @@ function InlineText({ content }: { content: Inline[] }) {
   );
 }
 
-/** A paid breakdown with its titles, subtitles, bold text and source links. */
-export default function BreakdownText({ text }: { text: string }) {
+/** A paid breakdown with its titles, subtitles, bold text and source links. `large` is for the full-size chat. */
+export default function BreakdownText({ text, large = false }: { text: string; large?: boolean }) {
   return (
-    <div className="space-y-2 break-words leading-relaxed">
+    <div className={`break-words leading-relaxed ${large ? "space-y-3" : "space-y-2"}`}>
       {parseBreakdown(text).map((block, i) => {
         switch (block.kind) {
           case "title":
-            return <h2 key={i} className="text-base font-bold leading-snug"><InlineText content={block.content} /></h2>;
+            return <h2 key={i} className={`font-bold leading-snug ${large ? "text-xl sm:text-2xl" : "text-base"}`}><InlineText content={block.content} /></h2>;
           case "section":
             return (
-              <h3 key={i} className="!mt-4 border-t border-[#dddddd] pt-3 text-[15px] font-bold text-[#166534]">
+              <h3 key={i} className={`border-t border-[#dddddd] font-bold text-[#166534] ${large ? "!mt-6 pt-5 text-lg" : "!mt-4 pt-3 text-[15px]"}`}>
                 <InlineText content={block.content} />
               </h3>
             );
           case "subtitle":
-            return <h4 key={i} className="!mt-3 text-sm font-bold"><InlineText content={block.content} /></h4>;
+            return <h4 key={i} className={`!mt-3 font-bold ${large ? "text-base" : "text-sm"}`}><InlineText content={block.content} /></h4>;
           case "table":
             return (
-              <table key={i} className="w-full border-collapse text-[13px] leading-snug">
+              <table key={i} className={`w-full border-collapse leading-snug ${large ? "text-sm sm:text-[15px]" : "text-[13px]"}`}>
                 <thead>
                   <tr>
                     {block.rows[0].map((cell, k) => <th key={k} scope="col" className="border-b border-[#bbbbbb] py-1.5 pr-2 text-left align-bottom font-bold"><InlineText content={cell} /></th>)}
