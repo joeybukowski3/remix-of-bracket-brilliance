@@ -1,10 +1,14 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Send, Sparkles, X } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent, type ReactElement } from "react";
+import { createPortal } from "react-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Maximize2, Send, Sparkles, X } from "lucide-react";
 import BreakdownText from "@/components/chat/BreakdownText";
-import { BREAKDOWN_COPY, OPEN_CHAT_EVENT, type OpenChatDetail } from "@/lib/chat/analystChat";
+import ChatStarters from "@/components/chat/ChatStarters";
+import { BREAKDOWN_COPY, MAX_EVEE_PATH, OPEN_CHAT_EVENT, type OpenChatDetail } from "@/lib/chat/analystChat";
+import { useChatSlot } from "@/lib/chat/chatSlot";
 
-// Floating betting-analyst chat.
+// Betting-analyst chat: a floating popup, or full size on pages that give it a slot (home, /max-evee).
+// Orders continue on /max-evee, so checkout returns there and the breakdown is read full page.
 // Part A: free intent + confirmation. Part B: email + 21+ check -> Stripe Checkout -> the paid
 // pick shows here on return (?jkb_pick=<session id>), with a "Flag this response" button.
 
@@ -293,6 +297,8 @@ function SampleNotice({ kickoffUtc }: { kickoffUtc: string }) {
 
 export default function ChatWidget() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const slot = useChatSlot();
   const [open, setOpen] = useState(false);
   // The full launcher pill can be shrunk to a small icon; remembered across visits.
   const [launcherHidden, setLauncherHidden] = useState(() => readStored(LAUNCHER_HIDDEN_KEY) === "1");
@@ -306,11 +312,18 @@ export default function ChatWidget() {
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
+    if (entries.length === 1) return;
     list.scrollTop = list.scrollHeight;
-    // The preview is long, so start the reader at its top.
-    const sample = list.querySelector<HTMLElement>("[data-sample]");
-    if (sample && entries.at(-1)?.kind === "sample") list.scrollTop += sample.getBoundingClientRect().top - list.getBoundingClientRect().top - 12;
-  }, [entries, open]);
+    // Breakdowns are long, so start the reader at the top of one.
+    const breakdown = [...list.querySelectorAll<HTMLElement>("[data-breakdown]")].at(-1);
+    const lastKind = entries.at(-1)?.kind;
+    if (breakdown && (lastKind === "sample" || lastKind === "pick")) list.scrollTop += breakdown.getBoundingClientRect().top - list.getBoundingClientRect().top - 12;
+  }, [entries, open, slot]);
+
+  // The popup stays closed after leaving a page that shows the chat full size.
+  useEffect(() => {
+    if (slot && open) setOpen(false);
+  }, [slot, open]);
 
   // Returning from Stripe: ?jkb_pick=<session id> or ?jkb_checkout=cancelled.
   useEffect(() => {
@@ -318,7 +331,8 @@ export default function ChatWidget() {
     const sessionId = params.get("jkb_pick");
     const cancelled = params.get("jkb_checkout") === "cancelled";
     if (!sessionId && !cancelled) return;
-    params.delete("jkb_pick");
+    // The full page keeps the order in its address, so refreshing shows the breakdown again.
+    if (location.pathname !== MAX_EVEE_PATH) params.delete("jkb_pick");
     params.delete("jkb_checkout");
     const rest = params.toString();
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
@@ -331,7 +345,7 @@ export default function ChatWidget() {
       pollingRef.current = sessionId;
       void pollPick(sessionId);
     }
-  }, [location.search]);
+  }, [location.pathname, location.search]);
 
   async function pollPick(sessionId: string) {
     const free = sessionId.startsWith("cs_promo");
@@ -416,6 +430,7 @@ export default function ChatWidget() {
           seenLine: reply.kind === "confirmed" ? reply.request?.line : undefined,
         }),
       ]);
+      if (reply.kind === "confirmed" && location.pathname !== MAX_EVEE_PATH) navigate(MAX_EVEE_PATH);
     } catch {
       setEntries((prev) => [...prev, entry({ role: "assistant", text: "I couldn't reach the server. Please try again.", kind: "info" })]);
     } finally {
@@ -428,17 +443,11 @@ export default function ChatWidget() {
     void send({ action: "message", message: text });
   }
 
-  // A page callout opens the chat on its own game or question. The ref keeps one listener on the latest state.
+  // A page callout opens the chat on its own game. The ref keeps one listener on the latest state.
   const openFromPage = useRef<(detail: OpenChatDetail) => void>(() => {});
   openFromPage.current = (detail) => {
     setOpen(true);
-    if ("message" in detail) {
-      // Mid-answer, keep the question in the box instead of dropping it.
-      if (busy) setInput(detail.message);
-      else ask(detail.message);
-    } else if (!busy) {
-      void send({ action: "select", hint: { gameId: detail.gameId, market: "spread", pickMarket: true } });
-    }
+    if (!busy) void send({ action: "select", hint: { gameId: detail.gameId, market: "spread", pickMarket: true } });
   };
   useEffect(() => {
     const onOpen = (event: Event) => openFromPage.current((event as CustomEvent<OpenChatDetail>).detail);
@@ -494,23 +503,25 @@ export default function ChatWidget() {
     ]);
   }
 
+  const place = (panel: ReactElement) => (slot ? createPortal(panel, slot) : panel);
+
   return (
     <>
-      {!open && launcherHidden && (
+      {!slot && !open && launcherHidden && (
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open the betting analyst chat"
           title="AI Betting Analyst"
-          className="fixed bottom-4 right-4 z-[110] [[data-ask-box-visible]_&]:invisible flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#0b1220] to-[#1e293b] text-[#4ade80] shadow-lg ring-2 ring-[#22c55e]/70 transition hover:scale-105 focus:outline-none focus-visible:ring-4"
+          className="fixed bottom-4 right-4 z-[110] flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#0b1220] to-[#1e293b] text-[#4ade80] shadow-lg ring-2 ring-[#22c55e]/70 transition hover:scale-105 focus:outline-none focus-visible:ring-4"
         >
           <Sparkles className="h-5 w-5" aria-hidden />
         </button>
       )}
 
       {/* Phones: icon only, so it never covers table data. Larger screens: labeled pill. */}
-      {!open && !launcherHidden && (
-        <div className="fixed bottom-4 right-4 z-[110] [[data-ask-box-visible]_&]:invisible">
+      {!slot && !open && !launcherHidden && (
+        <div className="fixed bottom-4 right-4 z-[110]">
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -541,11 +552,11 @@ export default function ChatWidget() {
         </div>
       )}
 
-      {open && (
+      {(slot || open) && place(
         <section
-          role="dialog"
+          role={slot ? "region" : "dialog"}
           aria-label="Betting analyst chat"
-          className="fixed inset-0 z-[110] flex flex-col bg-white sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[640px] sm:max-h-[calc(100vh-2rem)] sm:w-[400px] sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#e5e5e5] sm:shadow-2xl lg:h-[760px] lg:w-[460px]"
+          className={slot ? "flex h-full flex-col bg-white text-[#111]" : "fixed inset-0 z-[110] flex flex-col bg-white sm:inset-auto sm:bottom-4 sm:right-4 sm:h-[640px] sm:max-h-[calc(100vh-2rem)] sm:w-[400px] sm:overflow-hidden sm:rounded-2xl sm:border sm:border-[#e5e5e5] sm:shadow-2xl lg:h-[760px] lg:w-[460px]"}
         >
           <header className="flex items-center justify-between bg-gradient-to-r from-[#0b1220] to-[#1e293b] px-4 py-3 text-white">
             <div className="flex items-center gap-3">
@@ -554,33 +565,41 @@ export default function ChatWidget() {
               </span>
               <div>
                 <p className="text-sm font-bold">Max Evee, JKB AI Betting Analyst</p>
-                <p className="text-xs text-[#86efac]">NFL bets, props &amp; fantasy sit/start</p>
+                <p className="text-xs text-[#86efac]">{slot ? "Asking is free. You see the price before you order." : "NFL bets, props & fantasy sit/start"}</p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close chat"
-              className="rounded-full p-2 text-white/80 hover:bg-white/10 hover:text-white"
-            >
-              <X className="h-5 w-5" aria-hidden />
-            </button>
+            {!slot && (
+              <div className="flex items-center">
+                <Link to={MAX_EVEE_PATH} aria-label="Open full page" title="Open full page" className="rounded-full p-2 text-white/80 hover:bg-white/10 hover:text-white">
+                  <Maximize2 className="h-4 w-4" aria-hidden />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close chat"
+                  className="rounded-full p-2 text-white/80 hover:bg-white/10 hover:text-white"
+                >
+                  <X className="h-5 w-5" aria-hidden />
+                </button>
+              </div>
+            )}
           </header>
 
-          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-3" aria-live="polite">
+          <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto px-4 py-3" aria-live="polite">
+            <div className={slot ? "mx-auto max-w-[860px] space-y-4 py-2 sm:py-4" : "space-y-3"}>
             {entries.map((e) => (
-              <div key={e.id} data-sample={e.kind === "sample" || undefined} className={e.role === "user" ? "flex justify-end" : "flex justify-start"}>
+              <div key={e.id} data-breakdown={e.kind === "sample" || e.kind === "pick" || undefined} className={e.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <div
-                  className={
+                  className={`rounded-2xl ${slot ? "px-4 py-3 text-base" : "px-3 py-2 text-sm"} ${
                     e.role === "user"
-                      ? "max-w-[85%] rounded-2xl rounded-br-sm bg-[#111] px-3 py-2 text-sm text-white"
+                      ? "max-w-[85%] rounded-br-sm bg-[#111] text-white"
                       : e.kind === "pick" || e.kind === "sample"
-                        ? "max-w-[95%] rounded-2xl rounded-bl-sm border border-[#111] bg-white px-3 py-2 text-sm text-[#111]"
-                        : "max-w-[90%] rounded-2xl rounded-bl-sm bg-[#f3f3f3] px-3 py-2 text-sm text-[#111]"
-                  }
+                        ? `rounded-bl-sm border border-[#111] bg-white text-[#111] ${slot ? "w-full sm:px-8 sm:py-6" : "max-w-[95%]"}`
+                        : `rounded-bl-sm bg-[#f3f3f3] text-[#111] ${slot ? "max-w-[95%] sm:max-w-[640px]" : "max-w-[90%]"}`
+                  }`}
                 >
                   {e.kind === "sample" && e.sampleKickoffUtc && <SampleNotice kickoffUtc={e.sampleKickoffUtc} />}
-                  {e.kind === "pick" || e.kind === "sample" ? <BreakdownText text={e.text} /> : <p className="whitespace-pre-wrap">{e.text}</p>}
+                  {e.kind === "pick" || e.kind === "sample" ? <BreakdownText text={e.text} large={Boolean(slot)} /> : <p className="whitespace-pre-wrap">{e.text}</p>}
 
                   {e.offerSample && <SampleButton onClick={() => void showSample()} />}
 
@@ -678,10 +697,12 @@ export default function ChatWidget() {
                 </div>
               </div>
             ))}
+            {slot && entries.length === 1 && <ChatStarters disabled={busy} onAsk={ask} />}
             {busy && <p className="text-xs text-[#888]">Checking the board…</p>}
+            </div>
           </div>
 
-          <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-[#eeeeee] px-3 py-2">
+          <form onSubmit={onSubmit} className={`flex items-center gap-2 border-t border-[#eeeeee] ${slot ? "px-4 py-3 sm:justify-center" : "px-3 py-2"}`}>
             <label htmlFor="jkb-chat-input" className="sr-only">
               Ask about a game, side, total or prop
             </label>
@@ -691,18 +712,18 @@ export default function ChatWidget() {
               onChange={(ev) => setInput(ev.target.value)}
               maxLength={500}
               placeholder="e.g. What side do you like in the Dallas game?"
-              className="min-w-0 flex-1 rounded-full border border-[#d4d4d4] px-3 py-2 text-base sm:text-sm focus:border-[#111] focus:outline-none"
+              className={`min-w-0 flex-1 rounded-full border focus:border-[#111] focus:outline-none ${slot ? "min-h-12 max-w-[800px] border-[#8a8a8a] px-5 text-base focus:ring-2 focus:ring-[#15803d]/40" : "border-[#d4d4d4] px-3 py-2 text-base sm:text-sm"}`}
             />
             <button
               type="submit"
               disabled={busy || !input.trim()}
               aria-label="Send"
-              className="rounded-full bg-[#111] p-2 text-white disabled:opacity-40"
+              className={`rounded-full bg-[#111] text-white disabled:opacity-40 ${slot ? "flex h-12 w-12 shrink-0 items-center justify-center" : "p-2"}`}
             >
               <Send className="h-4 w-4" aria-hidden />
             </button>
           </form>
-          <p className="px-4 pb-3 text-[11px] leading-snug text-[#777]">
+          <p className={`px-4 pb-3 leading-snug ${slot ? "text-xs text-[#555] sm:text-center" : "text-[11px] text-[#777]"}`}>
             21+. For entertainment and information only; no guaranteed results. Gambling problem? Call 1-800-GAMBLER.{" "}
             <Link to="/refund-policy" className="underline">
               Refund policy

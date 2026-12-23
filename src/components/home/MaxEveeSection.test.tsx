@@ -38,26 +38,29 @@ describe("buildStarters", () => {
 });
 
 describe("MaxEveeSection", () => {
-  it("opens the chat with a typed question or a tapped starter already sent", async () => {
+  it("shows the working chat on the page itself, with no popup or floating button", async () => {
     const fetchMock = vi
       .spyOn(globalThis, "fetch")
       .mockImplementation(async (url) => new Response(JSON.stringify(String(url).includes("games.json") ? { games: [] } : { reply: { kind: "info", text: "Got it." } })));
     const chatBodies = () => fetchMock.mock.calls.filter(([url]) => url === "/api/chat/message").map(([, init]) => JSON.parse(String(init?.body)));
-    render(
+    const { container } = render(
       <MemoryRouter>
         <MaxEveeSection />
         <ChatWidget />
       </MemoryRouter>,
     );
-
-    fireEvent.change(screen.getByLabelText("Your question for Max Evee"), { target: { value: " Bills spread " } });
-    fireEvent.click(screen.getByRole("button", { name: "Ask Max Evee" }));
-    expect(await screen.findByText("Got it.")).toBeInTheDocument();
-    expect(screen.getByRole("dialog", { name: "Betting analyst chat" })).toHaveTextContent("Bills spread");
-    expect(chatBodies()).toMatchObject([{ action: "message", message: "Bills spread" }]);
+    const chat = await screen.findByRole("region", { name: "Betting analyst chat" });
+    expect(container.querySelector("#max-evee")).toContainElement(chat);
+    expect(screen.queryByRole("button", { name: /open the betting analyst chat/i })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /Start CeeDee Lamb/ }));
+    expect(await screen.findByText("Got it.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Start CeeDee Lamb/ })).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/ask about a game/i), { target: { value: " Bills spread " } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
     await waitFor(() => expect(chatBodies()).toHaveLength(2));
-    expect(chatBodies()[1]).toMatchObject({ action: "message", message: "Start CeeDee Lamb or Justin Jefferson?" });
+    expect(chatBodies()).toMatchObject([{ message: "Start CeeDee Lamb or Justin Jefferson?" }, { action: "message", message: "Bills spread" }]);
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });

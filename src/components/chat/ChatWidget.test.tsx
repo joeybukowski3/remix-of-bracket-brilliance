@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { Link, MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import MatchupFreshPickCallout from "@/components/nfl/matchups/MatchupFreshPickCallout";
+import MaxEvee from "@/pages/MaxEvee";
 import ChatWidget from "./ChatWidget";
 
 vi.mock("@/lib/chat/sampleBreakdown", () => ({
@@ -93,8 +94,38 @@ describe("ChatWidget", () => {
       ageConfirmed: true,
       emailOptIn: true,
       hint: { gameId: "2026_16_DAL_LA", market: "spread" },
-      pagePath: "/nfl",
+      // Ordering moves the chat to its full page, so checkout returns there.
+      pagePath: "/max-evee",
     });
+  });
+
+  it("carries an order from the popup to the full page, and stays closed after leaving it", async () => {
+    vi.spyOn(window, "scrollTo").mockImplementation(() => undefined);
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(new Response(JSON.stringify(confirmReply)))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ reply: { kind: "confirmed", text: "Locked in.", request: confirmReply.reply.request } })));
+    render(
+      <MemoryRouter initialEntries={["/nfl"]}>
+        <Routes>
+          <Route path="/nfl" element={<p>NFL page</p>} />
+          <Route path="/max-evee" element={<><MaxEvee /><Link to="/nfl">Leave</Link></>} />
+        </Routes>
+        <ChatWidget />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /open the betting analyst chat/i }));
+    fireEvent.change(screen.getByLabelText(/ask about a game/i), { target: { value: "rams spread" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    fireEvent.click(await screen.findByRole("button", { name: /Yes, analyze/ }));
+
+    const chat = await screen.findByRole("region", { name: "Betting analyst chat" });
+    expect(chat).toHaveTextContent("rams spread");
+    expect(chat).toContainElement(screen.getByLabelText(/^Email \(/));
+
+    fireEvent.click(screen.getByRole("link", { name: "Leave" }));
+    expect(await screen.findByText("NFL page")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /open the betting analyst chat/i })).toBeInTheDocument();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("tells a returning buyer why there is no breakdown and that they were not charged", async () => {
