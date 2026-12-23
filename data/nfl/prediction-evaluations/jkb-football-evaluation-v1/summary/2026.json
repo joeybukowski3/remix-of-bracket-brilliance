@@ -2,21 +2,21 @@
   "coverage": {
     "evaluable_by_type": {
       "passing": 1904,
-      "receiving": 17105,
-      "rushing": 7452,
+      "receiving": 17098,
+      "rushing": 7445,
       "spread": 10586,
       "team_opportunity": 2038,
       "team_total": 1942
     },
     "ledger_by_status": {
       "identity_unresolved": 3,
-      "inactive": 2473,
-      "not_applicable": 407,
-      "pending_game": 3408,
-      "resolved": 41027
+      "inactive": 2480,
+      "not_applicable": 414,
+      "pending_game": 3979,
+      "resolved": 41013
     },
     "non_production_skipped": 0,
-    "predictions_loaded": 47318
+    "predictions_loaded": 47889
   },
   "evaluation_mode": "production",
   "filters": {
@@ -1539,17 +1539,17 @@
             }
           },
           "4": {
-            "bias": 0.7255603786269648,
+            "bias": 0.7130219305174482,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.3059544683903803,
-              "yards_mae": 12.238092435716322,
+              "targets_mae": 1.3071189969278862,
+              "yards_mae": 12.255116615779816,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.7228481243528744
             },
-            "correlation": 0.296869983604795,
+            "correlation": 0.2959141410426019,
             "correlation_insufficient_sample": false,
-            "mae": 12.238092435716322,
+            "mae": 12.255116615779816,
             "market_direction": {
               "graded_n": 308,
               "insufficient_sample": false,
@@ -1558,16 +1558,16 @@
               "push": 0,
               "under": 158
             },
-            "median_absolute_error": 9.162228659648404,
-            "n": 2733,
-            "rmse": 17.27533583224559,
+            "median_absolute_error": 9.166103076849563,
+            "n": 2726,
+            "rmse": 17.29516708739623,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 1330,
               "non_zero_volume_yards_mae": 15.94812163458608,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1403,
-              "zero_volume_yards_mae": 8.721101106780566
+              "zero_volume_n": 1396,
+              "zero_volume_yards_mae": 8.736709255455734
             }
           },
           "5": {
@@ -1669,17 +1669,17 @@
         },
         "candidate__limited_history": {
           "false": {
-            "bias": -0.5939991103306947,
+            "bias": -0.5965795992441714,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.7883053996881413,
-              "yards_mae": 18.13885838823237,
+              "targets_mae": 1.7886947584585615,
+              "yards_mae": 18.144071658753663,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.32504488590738684
             },
-            "correlation": 0.6020657574935702,
+            "correlation": 0.6019277619406546,
             "correlation_insufficient_sample": false,
-            "mae": 18.13885838823237,
+            "mae": 18.144071658753663,
             "market_direction": {
               "graded_n": 6809,
               "insufficient_sample": false,
@@ -1688,32 +1688,32 @@
               "push": 0,
               "under": 3233
             },
-            "median_absolute_error": 12.22071831223978,
-            "n": 16832,
-            "rmse": 25.72748139790388,
+            "median_absolute_error": 12.22176220316757,
+            "n": 16825,
+            "rmse": 25.73257849295331,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 13069,
               "non_zero_volume_yards_mae": 20.325415329921007,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 3763,
-              "zero_volume_yards_mae": 10.544887441931458
+              "zero_volume_n": 3756,
+              "zero_volume_yards_mae": 10.554087516451315
             }
           }
         },
         "candidate__no_history": {
           "false": {
-            "bias": -0.8433112624397264,
+            "bias": -0.8465805480220351,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.831283693295121,
-              "yards_mae": 18.739040161078268,
+              "targets_mae": 1.831779698027101,
+              "yards_mae": 18.745693885483263,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.25345657631919516
             },
-            "correlation": 0.6063487552038007,
+            "correlation": 0.6061662838876346,
             "correlation_insufficient_sample": false,
-            "mae": 18.739040161078268,
+            "mae": 18.745693885483263,
             "market_direction": {
               "graded_n": 6072,
               "insufficient_sample": false,
@@ -1722,16 +1722,16 @@
               "push": 0,
               "under": 2893
             },
-            "median_absolute_error": 12.620010372264222,
-            "n": 13821,
-            "rmse": 26.41342578880116,
+            "median_absolute_error": 12.65223866368149,
+            "n": 13814,
+            "rmse": 26.41981556536363,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 11187,
               "non_zero_volume_yards_mae": 20.535800145975877,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 2634,
-              "zero_volume_yards_mae": 11.107926284445643
+              "zero_volume_n": 2627,
+              "zero_volume_yards_mae": 11.12258054854697
             }
           },
           "true": {
@@ -1801,17 +1801,17 @@
             }
           },
           "true": {
-            "bias": -0.6064100769391976,
+            "bias": -0.6089972671108006,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.7880819194668942,
-              "yards_mae": 18.13758334927728,
+              "targets_mae": 1.7884714167580495,
+              "yards_mae": 18.14279918937529,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.32767737623751386
             },
-            "correlation": 0.6022443205926743,
+            "correlation": 0.6021063031283956,
             "correlation_insufficient_sample": false,
-            "mae": 18.13758334927728,
+            "mae": 18.14279918937529,
             "market_direction": {
               "graded_n": 6806,
               "insufficient_sample": false,
@@ -1820,32 +1820,32 @@
               "push": 0,
               "under": 3230
             },
-            "median_absolute_error": 12.215403772231982,
-            "n": 16822,
-            "rmse": 25.72867653721635,
+            "median_absolute_error": 12.22176220316757,
+            "n": 16815,
+            "rmse": 25.73377692380208,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 13060,
               "non_zero_volume_yards_mae": 20.327432089760887,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 3762,
-              "zero_volume_yards_mae": 10.53539713164902
+              "zero_volume_n": 3755,
+              "zero_volume_yards_mae": 10.544581964598317
             }
           }
         },
         "candidate__starter_flag": {
           "false": {
-            "bias": -0.3392620110588621,
+            "bias": -0.3428601068392047,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.5444036240830195,
-              "yards_mae": 15.365019744620586,
+              "targets_mae": 1.5448222265273275,
+              "yards_mae": 15.370922121771686,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.3357305426270654
             },
-            "correlation": 0.5284012240790398,
+            "correlation": 0.5282133144161012,
             "correlation_insufficient_sample": false,
-            "mae": 15.365019744620586,
+            "mae": 15.370922121771686,
             "market_direction": {
               "graded_n": 3263,
               "insufficient_sample": false,
@@ -1854,16 +1854,16 @@
               "push": 0,
               "under": 1510
             },
-            "median_absolute_error": 10.207427784016897,
-            "n": 11578,
-            "rmse": 22.062184959105267,
+            "median_absolute_error": 10.215864575220408,
+            "n": 11571,
+            "rmse": 22.068426205782302,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 7969,
               "non_zero_volume_yards_mae": 17.92611804568943,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 3609,
-              "zero_volume_yards_mae": 9.709881933255113
+              "zero_volume_n": 3602,
+              "zero_volume_yards_mae": 9.717852627684834
             }
           },
           "true": {
@@ -1933,17 +1933,17 @@
             }
           },
           "true": {
-            "bias": 3.0266411500264554,
+            "bias": 3.0204307568488797,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.6722659340974957,
-              "yards_mae": 16.30000948402384,
+              "targets_mae": 1.6742379908168052,
+              "yards_mae": 16.32572815556722,
               "ypr_error_mean": null,
               "ypt_error_mean": 0.5384743278460169
             },
-            "correlation": 0.5380671583485004,
+            "correlation": 0.5371760480339056,
             "correlation_insufficient_sample": false,
-            "mae": 16.30000948402384,
+            "mae": 16.32572815556722,
             "market_direction": {
               "graded_n": 968,
               "insufficient_sample": false,
@@ -1952,32 +1952,32 @@
               "push": 0,
               "under": 529
             },
-            "median_absolute_error": 11.29902514396555,
-            "n": 2917,
-            "rmse": 21.875623870541713,
+            "median_absolute_error": 11.314782245067825,
+            "n": 2910,
+            "rmse": 21.90019157351059,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 2168,
               "non_zero_volume_yards_mae": 18.2324647319694,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 749,
-              "zero_volume_yards_mae": 10.706467457927761
+              "zero_volume_n": 742,
+              "zero_volume_yards_mae": 10.754562525324747
             }
           }
         },
         "division_game": {
           "false": {
-            "bias": -1.2975040061780712,
+            "bias": -1.301637504274709,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.831714124861225,
-              "yards_mae": 18.416830594153733,
+              "targets_mae": 1.832300257600732,
+              "yards_mae": 18.424497039811033,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.530639058410211
             },
-            "correlation": 0.6066375952349378,
+            "correlation": 0.6064388296405265,
             "correlation_insufficient_sample": false,
-            "mae": 18.416830594153733,
+            "mae": 18.424497039811033,
             "market_direction": {
               "graded_n": 4893,
               "insufficient_sample": false,
@@ -1986,16 +1986,16 @@
               "push": 0,
               "under": 2298
             },
-            "median_absolute_error": 12.353146561680177,
-            "n": 11702,
-            "rmse": 26.202661306565673,
+            "median_absolute_error": 12.35886465939999,
+            "n": 11695,
+            "rmse": 26.210142739497652,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 9086,
               "non_zero_volume_yards_mae": 20.73096908930901,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 2616,
-              "zero_volume_yards_mae": 10.379268527264662
+              "zero_volume_n": 2609,
+              "zero_volume_yards_mae": 10.392068890428295
             }
           },
           "true": {
@@ -2773,17 +2773,17 @@
             }
           },
           "home": {
-            "bias": -0.18673426696481052,
+            "bias": -0.1915151593709018,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.793286911359839,
-              "yards_mae": 18.04015193661966,
+              "targets_mae": 1.7940630848299661,
+              "yards_mae": 18.050407956815228,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.24032402460111485
             },
-            "correlation": 0.6078086971760188,
+            "correlation": 0.6075375663653066,
             "correlation_insufficient_sample": false,
-            "mae": 18.04015193661966,
+            "mae": 18.050407956815228,
             "market_direction": {
               "graded_n": 3359,
               "insufficient_sample": false,
@@ -2792,32 +2792,32 @@
               "push": 0,
               "under": 1603
             },
-            "median_absolute_error": 12.34926956020333,
-            "n": 8492,
-            "rmse": 25.517635708790937,
+            "median_absolute_error": 12.353146561680177,
+            "n": 8485,
+            "rmse": 25.527651123440815,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 6588,
               "non_zero_volume_yards_mae": 20.047331812549753,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1904,
-              "zero_volume_yards_mae": 11.095140895323889
+              "zero_volume_n": 1897,
+              "zero_volume_yards_mae": 11.115387207432656
             }
           }
         },
         "market_input_available": {
           "false": {
-            "bias": 1.7397828987195496,
+            "bias": 1.7371378262536492,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.5008561735095503,
-              "yards_mae": 14.673804564150712,
+              "targets_mae": 1.5012995039187196,
+              "yards_mae": 14.680002835273205,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.06383998294254234
             },
-            "correlation": 0.5816125546964681,
+            "correlation": 0.5814504071061133,
             "correlation_insufficient_sample": false,
-            "mae": 14.673804564150712,
+            "mae": 14.680002835273205,
             "market_direction": {
               "graded_n": 0,
               "insufficient_sample": true,
@@ -2826,16 +2826,16 @@
               "push": 0,
               "under": 0
             },
-            "median_absolute_error": 9.98691846136837,
-            "n": 10245,
-            "rmse": 20.476848431533373,
+            "median_absolute_error": 9.997033337951427,
+            "n": 10238,
+            "rmse": 20.483322566748917,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 6712,
               "non_zero_volume_yards_mae": 17.337316998042393,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 3533,
-              "zero_volume_yards_mae": 9.613658666533592
+              "zero_volume_n": 3526,
+              "zero_volume_yards_mae": 9.621610135186115
             }
           },
           "true": {
@@ -2873,17 +2873,17 @@
         },
         "neutral_site": {
           "false": {
-            "bias": -0.6682309644458106,
+            "bias": -0.6708957114708016,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.8006556241332334,
-              "yards_mae": 18.218300988313676,
+              "targets_mae": 1.8010581843517826,
+              "yards_mae": 18.22365454088047,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.3385665053630105
             },
-            "correlation": 0.6012188381206034,
+            "correlation": 0.6010779257881966,
             "correlation_insufficient_sample": false,
-            "mae": 18.218300988313676,
+            "mae": 18.22365454088047,
             "market_direction": {
               "graded_n": 6660,
               "insufficient_sample": false,
@@ -2892,16 +2892,16 @@
               "push": 0,
               "under": 3148
             },
-            "median_absolute_error": 12.24542044302759,
-            "n": 16495,
-            "rmse": 25.844757613620846,
+            "median_absolute_error": 12.249086296901009,
+            "n": 16488,
+            "rmse": 25.849984947874187,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 12790,
               "non_zero_volume_yards_mae": 20.44019315115729,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 3705,
-              "zero_volume_yards_mae": 10.548125343841086
+              "zero_volume_n": 3698,
+              "zero_volume_yards_mae": 10.557475842816194
             }
           },
           "true": {
@@ -2971,17 +2971,17 @@
             }
           },
           "TE": {
-            "bias": 0.9983588523508203,
+            "bias": 0.9935112903513498,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.383877987730945,
-              "yards_mae": 13.16889574904059,
+              "targets_mae": 1.3844367934134785,
+              "yards_mae": 13.176845807332064,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.03163180367164621
             },
-            "correlation": 0.6262221843473206,
+            "correlation": 0.6259951573115307,
             "correlation_insufficient_sample": false,
-            "mae": 13.16889574904059,
+            "mae": 13.176845807332064,
             "market_direction": {
               "graded_n": 1803,
               "insufficient_sample": false,
@@ -2990,16 +2990,16 @@
               "push": 0,
               "under": 860
             },
-            "median_absolute_error": 8.029728014226611,
-            "n": 6664,
-            "rmse": 18.581202150557232,
+            "median_absolute_error": 8.033733579865705,
+            "n": 6657,
+            "rmse": 18.59007931877468,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 4238,
               "non_zero_volume_yards_mae": 16.21992243868794,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 2426,
-              "zero_volume_yards_mae": 7.839031317578997
+              "zero_volume_n": 2419,
+              "zero_volume_yards_mae": 7.845486252273548
             }
           },
           "WR": {
@@ -3037,17 +3037,17 @@
         },
         "projected_volume_bucket": {
           "0-2": {
-            "bias": 1.0178379851746238,
+            "bias": 1.0126391716653682,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.1212035837931829,
-              "yards_mae": 10.129866550819823,
+              "targets_mae": 1.1215079437027542,
+              "yards_mae": 10.134987135459655,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.1584445629636983
             },
-            "correlation": 0.3183060827418577,
+            "correlation": 0.31790004644960584,
             "correlation_insufficient_sample": false,
-            "mae": 10.129866550819823,
+            "mae": 10.134987135459655,
             "market_direction": {
               "graded_n": 630,
               "insufficient_sample": false,
@@ -3056,16 +3056,16 @@
               "push": 0,
               "under": 275
             },
-            "median_absolute_error": 7.599558251894292,
-            "n": 6188,
-            "rmse": 14.551501468102746,
+            "median_absolute_error": 7.604039405312287,
+            "n": 6181,
+            "rmse": 14.558515590900077,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 3073,
               "non_zero_volume_yards_mae": 12.314587568526695,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 3115,
-              "zero_volume_yards_mae": 7.974602445711234
+              "zero_volume_n": 3108,
+              "zero_volume_yards_mae": 7.97993175231453
             }
           },
           "10-12": {
@@ -3263,17 +3263,17 @@
             }
           },
           "projected": {
-            "bias": -0.8202562667714871,
+            "bias": -0.8234602914111692,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.8303333753143018,
-              "yards_mae": 18.72455306821039,
+              "targets_mae": 1.8308207485532986,
+              "yards_mae": 18.73109013757888,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.2510576336625641
             },
-            "correlation": 0.6062979113722723,
+            "correlation": 0.6061182312646111,
             "correlation_insufficient_sample": false,
-            "mae": 18.72455306821039,
+            "mae": 18.73109013757888,
             "market_direction": {
               "graded_n": 6121,
               "insufficient_sample": false,
@@ -3282,16 +3282,16 @@
               "push": 0,
               "under": 2914
             },
-            "median_absolute_error": 12.61969578737568,
-            "n": 14052,
-            "rmse": 26.395548693600322,
+            "median_absolute_error": 12.629321450881589,
+            "n": 14045,
+            "rmse": 26.401828733811076,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 11378,
               "non_zero_volume_yards_mae": 20.51452277594569,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 2674,
-              "zero_volume_yards_mae": 11.108144940082829
+              "zero_volume_n": 2667,
+              "zero_volume_yards_mae": 11.122579991595257
             }
           }
         },
@@ -3361,17 +3361,17 @@
             }
           },
           "15-18+": {
-            "bias": -0.1024137299379402,
+            "bias": -0.1306850370853924,
             "component": {
               "receptions_mae": null,
-              "targets_mae": 1.8523741434651972,
-              "yards_mae": 18.37555672718937,
+              "targets_mae": 1.857324244256403,
+              "yards_mae": 18.438760521314826,
               "ypr_error_mean": null,
               "ypt_error_mean": -0.5475058457021533
             },
-            "correlation": 0.5598077194314363,
+            "correlation": 0.5578127025247503,
             "correlation_insufficient_sample": false,
-            "mae": 18.37555672718937,
+            "mae": 18.438760521314826,
             "market_direction": {
               "graded_n": 767,
               "insufficient_sample": false,
@@ -3380,16 +3380,16 @@
               "push": 0,
               "under": 336
             },
-            "median_absolute_error": 12.085073440559338,
-            "n": 1421,
-            "rmse": 25.30425811761832,
+            "median_absolute_error": 12.132296133774563,
+            "n": 1414,
+            "rmse": 25.363745667740105,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 1118,
               "non_zero_volume_yards_mae": 20.71827767783537,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 303,
-              "zero_volume_yards_mae": 9.73145764196768
+              "zero_volume_n": 296,
+              "zero_volume_yards_mae": 9.828962612565117
             }
           },
           "5-9": {
@@ -3489,15 +3489,15 @@
             }
           },
           "3": {
-            "bias": 5.709070344062007,
+            "bias": 5.619368191410063,
             "component": {
-              "carries_mae": 2.9292390046991095,
-              "yards_mae": 12.98129447066483,
+              "carries_mae": 2.9154522887312124,
+              "yards_mae": 12.923628547645489,
               "ypc_error_mean": 0.7876583833328492
             },
-            "correlation": 0.2554544810962756,
+            "correlation": 0.25834155852739804,
             "correlation_insufficient_sample": false,
-            "mae": 12.98129447066483,
+            "mae": 12.923628547645489,
             "market_direction": {
               "graded_n": 130,
               "insufficient_sample": false,
@@ -3506,16 +3506,16 @@
               "push": 0,
               "under": 60
             },
-            "median_absolute_error": 10.214637549804754,
-            "n": 1596,
-            "rmse": 18.44544734420472,
+            "median_absolute_error": 10.162367231073247,
+            "n": 1589,
+            "rmse": 18.404863289941026,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 711,
               "non_zero_volume_yards_mae": 15.614553748362324,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 885,
-              "zero_volume_yards_mae": 10.865760745870565
+              "zero_volume_n": 878,
+              "zero_volume_yards_mae": 10.744530805379357
             }
           },
           "4": {
@@ -3581,15 +3581,15 @@
         },
         "candidate__limited_history": {
           "false": {
-            "bias": -0.21537103656042633,
+            "bias": -0.24049155672811198,
             "component": {
-              "carries_mae": 3.699098534476179,
-              "yards_mae": 19.709321680538913,
+              "carries_mae": 3.6968435071772636,
+              "yards_mae": 19.70324182235345,
               "ypc_error_mean": 0.30117133217622954
             },
-            "correlation": 0.5918765166024001,
+            "correlation": 0.5919951645674205,
             "correlation_insufficient_sample": false,
-            "mae": 19.709321680538913,
+            "mae": 19.70324182235345,
             "market_direction": {
               "graded_n": 3488,
               "insufficient_sample": false,
@@ -3598,30 +3598,30 @@
               "push": 0,
               "under": 1853
             },
-            "median_absolute_error": 13.913630186996699,
-            "n": 7332,
-            "rmse": 28.044694931418817,
+            "median_absolute_error": 13.89670621631829,
+            "n": 7325,
+            "rmse": 28.04651421980967,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 5696,
               "non_zero_volume_yards_mae": 21.901021003690587,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1636,
-              "zero_volume_yards_mae": 12.078564134895121
+              "zero_volume_n": 1629,
+              "zero_volume_yards_mae": 12.018435059371411
             }
           }
         },
         "candidate__no_history": {
           "false": {
-            "bias": -0.04891377575792019,
+            "bias": -0.07656692297550632,
             "component": {
-              "carries_mae": 3.6426618467870022,
-              "yards_mae": 19.836206996876733,
+              "carries_mae": 3.640103901871942,
+              "yards_mae": 19.829605852896965,
               "ypc_error_mean": 0.29382163757198665
             },
-            "correlation": 0.6033624393936412,
+            "correlation": 0.6034678140023568,
             "correlation_insufficient_sample": false,
-            "mae": 19.836206996876733,
+            "mae": 19.829605852896965,
             "market_direction": {
               "graded_n": 3238,
               "insufficient_sample": false,
@@ -3630,16 +3630,16 @@
               "push": 0,
               "under": 1732
             },
-            "median_absolute_error": 13.313927775186592,
-            "n": 6619,
-            "rmse": 28.411735057770173,
+            "median_absolute_error": 13.306713592002666,
+            "n": 6612,
+            "rmse": 28.41411052442551,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 5193,
               "non_zero_volume_yards_mae": 22.22841353206318,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1426,
-              "zero_volume_yards_mae": 11.124616157308894
+              "zero_volume_n": 1419,
+              "zero_volume_yards_mae": 11.05088261264983
             }
           },
           "true": {
@@ -3705,15 +3705,15 @@
             }
           },
           "true": {
-            "bias": -0.1801631638843258,
+            "bias": -0.21447900984502902,
             "component": {
-              "carries_mae": 3.6623669557198344,
-              "yards_mae": 20.348537218226593,
+              "carries_mae": 3.6592343327476873,
+              "yards_mae": 20.341056274726164,
               "ypc_error_mean": 0.23732317221187885
             },
-            "correlation": 0.6155273129356522,
+            "correlation": 0.6155933379933862,
             "correlation_insufficient_sample": false,
-            "mae": 20.348537218226593,
+            "mae": 20.341056274726164,
             "market_direction": {
               "graded_n": 2921,
               "insufficient_sample": false,
@@ -3722,16 +3722,16 @@
               "push": 0,
               "under": 1584
             },
-            "median_absolute_error": 13.705233972057023,
-            "n": 5362,
-            "rmse": 28.98517163070193,
+            "median_absolute_error": 13.597387717721801,
+            "n": 5355,
+            "rmse": 28.98878874258574,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 4378,
               "non_zero_volume_yards_mae": 22.51853741217181,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 984,
-              "zero_volume_yards_mae": 10.693800582970258
+              "zero_volume_n": 977,
+              "zero_volume_yards_mae": 10.583622887073039
             }
           }
         },
@@ -3767,15 +3767,15 @@
             }
           },
           "true": {
-            "bias": -0.22741715061793463,
+            "bias": -0.25262489168690627,
             "component": {
-              "carries_mae": 3.706758171359094,
-              "yards_mae": 19.747334585505044,
+              "carries_mae": 3.7045036927193054,
+              "yards_mae": 19.74127284774334,
               "ypc_error_mean": 0.3018216514526664
             },
-            "correlation": 0.5911809970520691,
+            "correlation": 0.5912986306686072,
             "correlation_insufficient_sample": false,
-            "mae": 19.747334585505044,
+            "mae": 19.74127284774334,
             "market_direction": {
               "graded_n": 3485,
               "insufficient_sample": false,
@@ -3785,29 +3785,29 @@
               "under": 1851
             },
             "median_absolute_error": 13.931141429715318,
-            "n": 7310,
-            "rmse": 28.081075960426517,
+            "n": 7303,
+            "rmse": 28.082933211924722,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 5687,
               "non_zero_volume_yards_mae": 21.92201924029643,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1623,
-              "zero_volume_yards_mae": 12.127228835782368
+              "zero_volume_n": 1616,
+              "zero_volume_yards_mae": 12.066826848701979
             }
           }
         },
         "candidate__starter_flag": {
           "false": {
-            "bias": 2.9416772018450263,
+            "bias": 2.9010782869605074,
             "component": {
-              "carries_mae": 3.4550180046290673,
-              "yards_mae": 16.704202961105672,
+              "carries_mae": 3.450447633848354,
+              "yards_mae": 16.687760936972115,
               "ypc_error_mean": 0.5077217199797915
             },
-            "correlation": 0.3378554403244819,
+            "correlation": 0.33863909258088676,
             "correlation_insufficient_sample": false,
-            "mae": 16.704202961105672,
+            "mae": 16.687760936972115,
             "market_direction": {
               "graded_n": 1030,
               "insufficient_sample": false,
@@ -3816,16 +3816,16 @@
               "push": 0,
               "under": 507
             },
-            "median_absolute_error": 12.313927775186592,
-            "n": 3995,
-            "rmse": 23.63381893726087,
+            "median_absolute_error": 12.309408647449459,
+            "n": 3988,
+            "rmse": 23.629319145445,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 2489,
               "non_zero_volume_yards_mae": 19.740819456830188,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1506,
-              "zero_volume_yards_mae": 11.685518726139929
+              "zero_volume_n": 1499,
+              "zero_volume_yards_mae": 11.618339552097632
             }
           },
           "true": {
@@ -3861,15 +3861,15 @@
         },
         "candidate__team_changed": {
           "false": {
-            "bias": -0.6280854993373156,
+            "bias": -0.6595284353177555,
             "component": {
-              "carries_mae": 3.6596080123901444,
-              "yards_mae": 19.64060337079376,
+              "carries_mae": 3.6567825567005148,
+              "yards_mae": 19.633030021302368,
               "ypc_error_mean": 0.21988544641483015
             },
-            "correlation": 0.6052397842605203,
+            "correlation": 0.6053718438380662,
             "correlation_insufficient_sample": false,
-            "mae": 19.64060337079376,
+            "mae": 19.633030021302368,
             "market_direction": {
               "graded_n": 2985,
               "insufficient_sample": false,
@@ -3878,16 +3878,16 @@
               "push": 0,
               "under": 1571
             },
-            "median_absolute_error": 13.768285308756369,
-            "n": 5951,
-            "rmse": 28.03505977410585,
+            "median_absolute_error": 13.764713786692525,
+            "n": 5944,
+            "rmse": 28.037291152697104,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 4712,
               "non_zero_volume_yards_mae": 21.914381655852647,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1239,
-              "zero_volume_yards_mae": 10.993272233426648
+              "zero_volume_n": 1232,
+              "zero_volume_yards_mae": 10.907600717729903
             }
           },
           "true": {
@@ -3923,15 +3923,15 @@
         },
         "division_game": {
           "false": {
-            "bias": 0.1748000555475562,
+            "bias": 0.13931823668211454,
             "component": {
-              "carries_mae": 3.6436071061266038,
-              "yards_mae": 19.110220479945443,
+              "carries_mae": 3.6402979428925066,
+              "yards_mae": 19.100682670273734,
               "ypc_error_mean": 0.32201712388555187
             },
-            "correlation": 0.6121887548720738,
+            "correlation": 0.6123764153387887,
             "correlation_insufficient_sample": false,
-            "mae": 19.110220479945443,
+            "mae": 19.100682670273734,
             "market_direction": {
               "graded_n": 2521,
               "insufficient_sample": false,
@@ -3940,16 +3940,16 @@
               "push": 0,
               "under": 1345
             },
-            "median_absolute_error": 13.546077846809922,
-            "n": 5116,
-            "rmse": 26.770007136430443,
+            "median_absolute_error": 13.45660645051884,
+            "n": 5109,
+            "rmse": 26.770951734801734,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 3968,
               "non_zero_volume_yards_mae": 21.26242319449113,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1148,
-              "zero_volume_yards_mae": 11.671248031062472
+              "zero_volume_n": 1141,
+              "zero_volume_yards_mae": 11.582903178516514
             }
           },
           "true": {
@@ -4559,15 +4559,15 @@
         },
         "home_away": {
           "away": {
-            "bias": 0.5699989974446903,
+            "bias": 0.5221153547434412,
             "component": {
-              "carries_mae": 3.685936016933396,
-              "yards_mae": 19.413470813248153,
+              "carries_mae": 3.6814804878058864,
+              "yards_mae": 19.400969225995027,
               "ypc_error_mean": 0.4194546427518148
             },
-            "correlation": 0.6044856751247593,
+            "correlation": 0.6047253429479014,
             "correlation_insufficient_sample": false,
-            "mae": 19.413470813248153,
+            "mae": 19.400969225995027,
             "market_direction": {
               "graded_n": 1740,
               "insufficient_sample": false,
@@ -4576,16 +4576,16 @@
               "push": 0,
               "under": 934
             },
-            "median_absolute_error": 14.313927775186592,
-            "n": 3735,
-            "rmse": 26.935230523485856,
+            "median_absolute_error": 14.293856896809658,
+            "n": 3728,
+            "rmse": 26.936826359069386,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 2892,
               "non_zero_volume_yards_mae": 21.63990817039316,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 843,
-              "zero_volume_yards_mae": 11.775443723255831
+              "zero_volume_n": 836,
+              "zero_volume_yards_mae": 11.65574024609126
             }
           },
           "home": {
@@ -4621,15 +4621,15 @@
         },
         "market_input_available": {
           "false": {
-            "bias": 2.820927736078214,
+            "bias": 2.7795145760731685,
             "component": {
-              "carries_mae": 3.289686047854596,
-              "yards_mae": 16.095109868723526,
+              "carries_mae": 3.2847537419078003,
+              "yards_mae": 16.077340290125225,
               "ypc_error_mean": 0.49923006816493154
             },
-            "correlation": 0.5802055112466687,
+            "correlation": 0.580804758655037,
             "correlation_insufficient_sample": false,
-            "mae": 16.095109868723526,
+            "mae": 16.077340290125225,
             "market_direction": {
               "graded_n": 0,
               "insufficient_sample": true,
@@ -4638,16 +4638,16 @@
               "push": 0,
               "under": 0
             },
-            "median_absolute_error": 12.10614230655925,
-            "n": 3937,
-            "rmse": 23.01581250906846,
+            "median_absolute_error": 11.935156236498441,
+            "n": 3930,
+            "rmse": 23.01000786021418,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 2432,
               "non_zero_volume_yards_mae": 18.80151496990512,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1505,
-              "zero_volume_yards_mae": 11.721703087279105
+              "zero_volume_n": 1498,
+              "zero_volume_yards_mae": 11.654648153125944
             }
           },
           "true": {
@@ -4683,15 +4683,15 @@
         },
         "neutral_site": {
           "false": {
-            "bias": -0.2047916198547002,
+            "bias": -0.23042341393376337,
             "component": {
-              "carries_mae": 3.727787200574443,
-              "yards_mae": 19.831927558866226,
+              "carries_mae": 3.725513335705175,
+              "yards_mae": 19.82584105941525,
               "ypc_error_mean": 0.326114081716614
             },
-            "correlation": 0.5885395992994483,
+            "correlation": 0.5886570098256046,
             "correlation_insufficient_sample": false,
-            "mae": 19.831927558866226,
+            "mae": 19.82584105941525,
             "market_direction": {
               "graded_n": 3388,
               "insufficient_sample": false,
@@ -4700,16 +4700,16 @@
               "push": 0,
               "under": 1798
             },
-            "median_absolute_error": 14,
-            "n": 7183,
-            "rmse": 28.248122499304465,
+            "median_absolute_error": 13.931141429715318,
+            "n": 7176,
+            "rmse": 28.250163898996078,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 5571,
               "non_zero_volume_yards_mae": 22.026202368868464,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1612,
-              "zero_volume_yards_mae": 12.248611822809478
+              "zero_volume_n": 1605,
+              "zero_volume_yards_mae": 12.188325261929279
             }
           },
           "true": {
@@ -4745,15 +4745,15 @@
         },
         "position": {
           "QB": {
-            "bias": 2.9170562310785155,
+            "bias": 2.8368182016949386,
             "component": {
-              "carries_mae": 2.126860850390985,
-              "yards_mae": 13.118865220656446,
+              "carries_mae": 2.1132352371468537,
+              "yards_mae": 13.073979994702093,
               "ypc_error_mean": 0.08967901501417755
             },
-            "correlation": 0.37819049888093015,
+            "correlation": 0.3828209620189974,
             "correlation_insufficient_sample": false,
-            "mae": 13.118865220656446,
+            "mae": 13.073979994702093,
             "market_direction": {
               "graded_n": 1085,
               "insufficient_sample": false,
@@ -4762,16 +4762,16 @@
               "push": 0,
               "under": 633
             },
-            "median_absolute_error": 10.014337769072526,
-            "n": 2027,
-            "rmse": 17.063765541733595,
+            "median_absolute_error": 9.987314123502546,
+            "n": 2020,
+            "rmse": 17.02426615009806,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 1493,
               "non_zero_volume_yards_mae": 13.268588082577944,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 534,
-              "zero_volume_yards_mae": 12.70025804303713
+              "zero_volume_n": 527,
+              "zero_volume_yards_mae": 12.522651958272206
             }
           },
           "RB": {
@@ -4897,15 +4897,15 @@
             }
           },
           "4-8": {
-            "bias": -1.2062150085705885,
+            "bias": -1.2908531814572777,
             "component": {
-              "carries_mae": 4.128317591075535,
-              "yards_mae": 21.143567155572875,
+              "carries_mae": 4.122327546054099,
+              "yards_mae": 21.12827671103237,
               "ypc_error_mean": 0.3624860419650335
             },
-            "correlation": 0.01666836863287574,
+            "correlation": 0.018832193781684253,
             "correlation_insufficient_sample": false,
-            "mae": 21.143567155572875,
+            "mae": 21.12827671103237,
             "market_direction": {
               "graded_n": 1017,
               "insufficient_sample": false,
@@ -4915,15 +4915,15 @@
               "under": 549
             },
             "median_absolute_error": 18.556325163647436,
-            "n": 2263,
-            "rmse": 27.673893496636488,
+            "n": 2256,
+            "rmse": 27.678721215888032,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 1838,
               "non_zero_volume_yards_mae": 20.892305286287108,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 425,
-              "zero_volume_yards_mae": 22.23020083968391
+              "zero_volume_n": 418,
+              "zero_volume_yards_mae": 22.165873549983942
             }
           },
           "8-12": {
@@ -4989,15 +4989,15 @@
             }
           },
           "projected": {
-            "bias": -0.05079512485535306,
+            "bias": -0.07799771022374963,
             "component": {
-              "carries_mae": 3.641817865674115,
-              "yards_mae": 19.81114132187757,
+              "carries_mae": 3.6393009005378207,
+              "yards_mae": 19.80462209787887,
               "ypc_error_mean": 0.29311470205935636
             },
-            "correlation": 0.6048446275805355,
+            "correlation": 0.6049484239814201,
             "correlation_insufficient_sample": false,
-            "mae": 19.81114132187757,
+            "mae": 19.80462209787887,
             "market_direction": {
               "graded_n": 3264,
               "insufficient_sample": false,
@@ -5007,15 +5007,15 @@
               "under": 1744
             },
             "median_absolute_error": 13.306713592002666,
-            "n": 6729,
-            "rmse": 28.364876564607346,
+            "n": 6722,
+            "rmse": 28.367168187292034,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 5280,
               "non_zero_volume_yards_mae": 22.19130784489347,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 1449,
-              "zero_volume_yards_mae": 11.138070761819213
+              "zero_volume_n": 1442,
+              "zero_volume_yards_mae": 11.065578585924872
             }
           }
         },
@@ -5081,15 +5081,15 @@
             }
           },
           "15-18+": {
-            "bias": -1.06249221891148,
+            "bias": -1.3838757358399993,
             "component": {
-              "carries_mae": 3.8620088785529223,
-              "yards_mae": 21.422648874772126,
+              "carries_mae": 3.835989077273715,
+              "yards_mae": 21.367586825958305,
               "ypc_error_mean": 0.5125510182636629
             },
-            "correlation": 0.5601165445103495,
+            "correlation": 0.5613949276679501,
             "correlation_insufficient_sample": false,
-            "mae": 21.422648874772126,
+            "mae": 21.367586825958305,
             "market_direction": {
               "graded_n": 345,
               "insufficient_sample": false,
@@ -5099,15 +5099,15 @@
               "under": 163
             },
             "median_absolute_error": 16.556325163647436,
-            "n": 598,
-            "rmse": 29.161147594307604,
+            "n": 591,
+            "rmse": 29.19578364469,
             "small_sample": false,
             "volume_decomposition": {
               "non_zero_volume_n": 471,
               "non_zero_volume_yards_mae": 23.617131332173717,
               "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-              "zero_volume_n": 127,
-              "zero_volume_yards_mae": 13.284056454015131
+              "zero_volume_n": 120,
+              "zero_volume_yards_mae": 12.538124639062893
             }
           },
           "5-9": {
@@ -6161,21 +6161,21 @@
       "team_opportunity": {
         "division_game": {
           "false": {
-            "bias": -0.3848002949923506,
+            "bias": -0.3798145400065956,
             "component": {
-              "designed_rush_attempts_bias": 0.00006892909434750143,
-              "designed_rush_attempts_mae": 5.466536987926201,
-              "dropback_rate_bias": -0.0011448950862600993,
-              "dropback_rate_mae": 0.07936819971494449,
+              "designed_rush_attempts_bias": 0.005054684080102487,
+              "designed_rush_attempts_mae": 5.4615512329404465,
+              "dropback_rate_bias": -0.0011832470476889842,
+              "dropback_rate_mae": 0.0793298477535156,
               "dropbacks_bias": -0.38486922408669644,
               "dropbacks_mae": 6.982392470855666
             },
-            "correlation": 0.24462736267468005,
+            "correlation": 0.24407876616858318,
             "correlation_insufficient_sample": false,
-            "mae": 6.863342225688557,
+            "mae": 6.858698878681542,
             "median_absolute_error": 6.099411165839257,
             "n": 1404,
-            "rmse": 8.580375895419957,
+            "rmse": 8.580096344506055,
             "small_sample": false
           },
           "true": {
@@ -6199,21 +6199,21 @@
         },
         "favorite_underdog": {
           "favorite": {
-            "bias": -0.08419380161878856,
+            "bias": -0.07732432173655107,
             "component": {
-              "designed_rush_attempts_bias": -0.6552265240981344,
-              "designed_rush_attempts_mae": 5.586464821053334,
-              "dropback_rate_bias": 0.010775862926983393,
-              "dropback_rate_mae": 0.0830731518416853,
+              "designed_rush_attempts_bias": -0.6483570442158969,
+              "designed_rush_attempts_mae": 5.579595341171096,
+              "dropback_rate_bias": 0.0107230207740431,
+              "dropback_rate_mae": 0.083020309688745,
               "dropbacks_bias": 0.5710327224793431,
               "dropbacks_mae": 6.986747831309983
             },
-            "correlation": 0.078134782381598,
+            "correlation": 0.0775928724122343,
             "correlation_insufficient_sample": false,
-            "mae": 6.651978116315033,
+            "mae": 6.645580413471208,
             "median_absolute_error": 5.987086445850153,
             "n": 1019,
-            "rmse": 8.1421885594954,
+            "rmse": 8.141782656039275,
             "small_sample": false
           },
           "underdog": {
@@ -6255,61 +6255,61 @@
             "small_sample": false
           },
           "home": {
-            "bias": -0.04636092777587212,
+            "bias": -0.03949144789363463,
             "component": {
-              "designed_rush_attempts_bias": -0.41631571459233485,
-              "designed_rush_attempts_mae": 5.683935836872758,
-              "dropback_rate_bias": 0.007153927427178131,
-              "dropback_rate_mae": 0.0850678522222417,
+              "designed_rush_attempts_bias": -0.40944623471009733,
+              "designed_rush_attempts_mae": 5.67706635699052,
+              "dropback_rate_bias": 0.0071010852742378425,
+              "dropback_rate_mae": 0.0850150100693014,
               "dropbacks_bias": 0.3699547868164621,
               "dropbacks_mae": 7.2293815928993395
             },
-            "correlation": 0.09281362529672935,
+            "correlation": 0.09224687700284014,
             "correlation_insufficient_sample": false,
-            "mae": 6.438752867486541,
+            "mae": 6.432355164642716,
             "median_absolute_error": 5.522540201692095,
             "n": 1019,
-            "rmse": 8.12043645519742,
+            "rmse": 8.120029464398725,
             "small_sample": false
           }
         },
         "model_version": {
           "nfl-team-opportunity-ridge-market-v1.0.0": {
-            "bias": -0.13759726644630832,
+            "bias": -0.13416252650518956,
             "component": {
-              "designed_rush_attempts_bias": -0.013911256052234604,
-              "designed_rush_attempts_mae": 5.422000260405044,
-              "dropback_rate_bias": 0.0006131641861550392,
-              "dropback_rate_mae": 0.07963778618581566,
+              "designed_rush_attempts_bias": -0.01047651611111586,
+              "designed_rush_attempts_mae": 5.418565520463925,
+              "dropback_rate_bias": 0.0005867431096848951,
+              "dropback_rate_mae": 0.07961136510934551,
               "dropbacks_bias": -0.12368601039407118,
               "dropbacks_mae": 6.978795964023301
             },
-            "correlation": 0.18103412980990882,
+            "correlation": 0.18063971450232466,
             "correlation_insufficient_sample": false,
-            "mae": 6.70044736545927,
+            "mae": 6.697248514037362,
             "median_absolute_error": 5.8803202425941805,
             "n": 2038,
-            "rmse": 8.4053785848341,
+            "rmse": 8.405181990551414,
             "small_sample": false
           }
         },
         "neutral_site": {
           "false": {
-            "bias": -0.20330232121491099,
+            "bias": -0.19974179222203203,
             "component": {
-              "designed_rush_attempts_bias": -0.0036847660007464696,
-              "designed_rush_attempts_mae": 5.48530914246558,
-              "dropback_rate_bias": 0.00007453387512408863,
-              "dropback_rate_mae": 0.0805561348177349,
+              "designed_rush_attempts_bias": -0.00012423700786752407,
+              "designed_rush_attempts_mae": 5.481748613472701,
+              "dropback_rate_bias": 0.0000471451905634816,
+              "dropback_rate_mae": 0.08052874613317428,
               "dropbacks_bias": -0.1996175552141627,
               "dropbacks_mae": 7.053763509072451
             },
-            "correlation": 0.1889395239675754,
+            "correlation": 0.18853221529060213,
             "correlation_insufficient_sample": false,
-            "mae": 6.795409109030085,
+            "mae": 6.792093107403509,
             "median_absolute_error": 6.007163392767296,
             "n": 1966,
-            "rmse": 8.4904948391825,
+            "rmse": 8.490293088084208,
             "small_sample": false
           },
           "true": {
@@ -6387,41 +6387,41 @@
             "small_sample": false
           },
           "4+": {
-            "bias": 0.19420030562022944,
+            "bias": 0.20134316276308659,
             "component": {
-              "designed_rush_attempts_bias": -0.32216699176655467,
-              "designed_rush_attempts_mae": 5.030558063231819,
-              "dropback_rate_bias": 0.008237382472235079,
-              "dropback_rate_mae": 0.07617002415858594,
+              "designed_rush_attempts_bias": -0.31502413462369755,
+              "designed_rush_attempts_mae": 5.023415206088962,
+              "dropback_rate_bias": 0.008182437417290024,
+              "dropback_rate_mae": 0.07611507910364088,
               "dropbacks_bias": 0.516367297386784,
               "dropbacks_mae": 6.925705228078035
             },
-            "correlation": 0.1822698292738882,
+            "correlation": 0.18155970030223326,
             "correlation_insufficient_sample": false,
-            "mae": 6.689036433684434,
+            "mae": 6.682384128380498,
             "median_absolute_error": 6.146651710463871,
             "n": 980,
-            "rmse": 8.32633519877859,
+            "rmse": 8.32592247635889,
             "small_sample": false
           }
         },
         "total_bucket": {
           "37-44": {
-            "bias": 0.34310188544980597,
+            "bias": 0.3486574410053615,
             "component": {
-              "designed_rush_attempts_bias": -0.1904598569961249,
-              "designed_rush_attempts_mae": 5.60862310047721,
-              "dropback_rate_bias": 0.005989340816067552,
-              "dropback_rate_mae": 0.08248730451127957,
+              "designed_rush_attempts_bias": -0.18490430144056935,
+              "designed_rush_attempts_mae": 5.603067544921655,
+              "dropback_rate_bias": 0.005946605773332509,
+              "dropback_rate_mae": 0.08244456946854455,
               "dropbacks_bias": 0.5335617424459305,
               "dropbacks_mae": 7.235534304601786
             },
-            "correlation": 0.14720119277353752,
+            "correlation": 0.1462876502229336,
             "correlation_insufficient_sample": false,
-            "mae": 6.789279864969911,
+            "mae": 6.784258465861181,
             "median_absolute_error": 5.55534757267835,
             "n": 900,
-            "rmse": 8.813036425721645,
+            "rmse": 8.812751536381123,
             "small_sample": false
           },
           "44-51": {
@@ -6461,21 +6461,21 @@
             "small_sample": false
           },
           "<37": {
-            "bias": 0.306778734809563,
+            "bias": 0.35941031375693144,
             "component": {
-              "designed_rush_attempts_bias": -2.556468300426658,
-              "designed_rush_attempts_mae": 8.514298644717009,
-              "dropback_rate_bias": 0.03931171012342962,
-              "dropback_rate_mae": 0.12006246976312344,
+              "designed_rush_attempts_bias": -2.50383672147929,
+              "designed_rush_attempts_mae": 8.46166706576964,
+              "dropback_rate_bias": 0.03890685182383448,
+              "dropback_rate_mae": 0.11965761146352831,
               "dropbacks_bias": 2.86324703523622,
               "dropbacks_mae": 7.3041876186154475
             },
-            "correlation": 0.6772139699326474,
+            "correlation": 0.6711885108047739,
             "correlation_insufficient_sample": false,
-            "mae": 8.091711345442894,
+            "mae": 8.039079766495524,
             "median_absolute_error": 8.151166428830322,
             "n": 38,
-            "rmse": 8.764489826208523,
+            "rmse": 8.761162304288716,
             "small_sample": false
           }
         },
@@ -6517,21 +6517,21 @@
             "small_sample": false
           },
           "15-18+": {
-            "bias": -0.3681973808079658,
+            "bias": -0.32653071414129925,
             "component": {
-              "designed_rush_attempts_bias": -1.3782649214896994,
-              "designed_rush_attempts_mae": 6.144421224223852,
-              "dropback_rate_bias": 0.018561479244388196,
-              "dropback_rate_mae": 0.07937462433290357,
+              "designed_rush_attempts_bias": -1.3365982548230333,
+              "designed_rush_attempts_mae": 6.102754557557186,
+              "dropback_rate_bias": 0.018240966423875377,
+              "dropback_rate_mae": 0.07905411151239074,
               "dropbacks_bias": 1.0100675406817339,
               "dropbacks_mae": 6.287385879740824
             },
-            "correlation": 0.14034844069873087,
+            "correlation": 0.1349630077206091,
             "correlation_insufficient_sample": false,
-            "mae": 6.0838915016494965,
+            "mae": 6.04508638737655,
             "median_absolute_error": 5.034187449013068,
             "n": 168,
-            "rmse": 7.6936133724036395,
+            "rmse": 7.69100745179425,
             "small_sample": false
           },
           "5-9": {
@@ -6947,17 +6947,17 @@
       {
         "fitted_model_hash": "8451d69f40e5f920b1f7c588f1a4a720e862834f5bcd6da8ce5a57cd98593413",
         "metrics": {
-          "bias": -0.574226405555671,
+          "bias": -0.5767575973345819,
           "component": {
             "receptions_mae": null,
-            "targets_mae": 1.7865476504475901,
-            "yards_mae": 18.12310587772648,
+            "targets_mae": 1.7869300727816433,
+            "yards_mae": 18.128229459955232,
             "ypr_error_mean": null,
             "ypt_error_mean": -0.32540868832291714
           },
-          "correlation": 0.6022697969131241,
+          "correlation": 0.6021340130825387,
           "correlation_insufficient_sample": false,
-          "mae": 18.12310587772648,
+          "mae": 18.128229459955232,
           "market_direction": {
             "graded_n": 6860,
             "insufficient_sample": false,
@@ -6966,16 +6966,16 @@
             "push": 0,
             "under": 3254
           },
-          "median_absolute_error": 12.20943310609426,
-          "n": 17105,
-          "rmse": 25.705485298098175,
+          "median_absolute_error": 12.221304755300071,
+          "n": 17098,
+          "rmse": 25.710496300581696,
           "small_sample": false,
           "volume_decomposition": {
             "non_zero_volume_n": 13280,
             "non_zero_volume_yards_mae": 20.30549114648433,
             "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-            "zero_volume_n": 3825,
-            "zero_volume_yards_mae": 10.546092447895019
+            "zero_volume_n": 3818,
+            "zero_volume_yards_mae": 10.555145332897201
           }
         },
         "model_name": "nfl-receiving-targets-x-shrunk-ypt",
@@ -6985,15 +6985,15 @@
       {
         "fitted_model_hash": "bf98f3949e344d12a9e14f684db82cb0772bc431d785b055a95e049006678988",
         "metrics": {
-          "bias": -0.22283646025691978,
+          "bias": -0.24755910205600276,
           "component": {
-            "carries_mae": 3.6989806909577663,
-            "yards_mae": 19.68747482612697,
+            "carries_mae": 3.696761899840347,
+            "yards_mae": 19.681472423280844,
             "ypc_error_mean": 0.3005857684319924
           },
-          "correlation": 0.5933234742651633,
+          "correlation": 0.5934403658346972,
           "correlation_insufficient_sample": false,
-          "mae": 19.68747482612697,
+          "mae": 19.681472423280844,
           "market_direction": {
             "graded_n": 3515,
             "insufficient_sample": false,
@@ -7002,16 +7002,16 @@
             "push": 0,
             "under": 1865
           },
-          "median_absolute_error": 13.913630186996699,
-          "n": 7452,
-          "rmse": 28.000929761297304,
+          "median_absolute_error": 13.89670621631829,
+          "n": 7445,
+          "rmse": 28.002681345683744,
           "small_sample": false,
           "volume_decomposition": {
             "non_zero_volume_n": 5790,
             "non_zero_volume_yards_mae": 21.868652955192402,
             "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-            "zero_volume_n": 1662,
-            "zero_volume_yards_mae": 12.088785676132927
+            "zero_volume_n": 1655,
+            "zero_volume_yards_mae": 12.029644459674042
           }
         },
         "model_name": "nfl-rushing-carries-x-shrunk-ypc",
@@ -7135,21 +7135,21 @@
       {
         "fitted_model_hash": "5c3f74c4289273e5c242e5127b81cf9fa9e0d554824b7191edd031121fc09883",
         "metrics": {
-          "bias": -0.13759726644630832,
+          "bias": -0.13416252650518956,
           "component": {
-            "designed_rush_attempts_bias": -0.013911256052234604,
-            "designed_rush_attempts_mae": 5.422000260405044,
-            "dropback_rate_bias": 0.0006131641861550392,
-            "dropback_rate_mae": 0.07963778618581566,
+            "designed_rush_attempts_bias": -0.01047651611111586,
+            "designed_rush_attempts_mae": 5.418565520463925,
+            "dropback_rate_bias": 0.0005867431096848951,
+            "dropback_rate_mae": 0.07961136510934551,
             "dropbacks_bias": -0.12368601039407118,
             "dropbacks_mae": 6.978795964023301
           },
-          "correlation": 0.18103412980990882,
+          "correlation": 0.18063971450232466,
           "correlation_insufficient_sample": false,
-          "mae": 6.70044736545927,
+          "mae": 6.697248514037362,
           "median_absolute_error": 5.8803202425941805,
           "n": 2038,
-          "rmse": 8.4053785848341,
+          "rmse": 8.405181990551414,
           "small_sample": false
         },
         "model_name": "nfl-team-opportunity",
@@ -7249,17 +7249,17 @@
       },
       {
         "metrics": {
-          "bias": -0.574226405555671,
+          "bias": -0.5767575973345819,
           "component": {
             "receptions_mae": null,
-            "targets_mae": 1.7865476504475901,
-            "yards_mae": 18.12310587772648,
+            "targets_mae": 1.7869300727816433,
+            "yards_mae": 18.128229459955232,
             "ypr_error_mean": null,
             "ypt_error_mean": -0.32540868832291714
           },
-          "correlation": 0.6022697969131241,
+          "correlation": 0.6021340130825387,
           "correlation_insufficient_sample": false,
-          "mae": 18.12310587772648,
+          "mae": 18.128229459955232,
           "market_direction": {
             "graded_n": 6860,
             "insufficient_sample": false,
@@ -7268,16 +7268,16 @@
             "push": 0,
             "under": 3254
           },
-          "median_absolute_error": 12.20943310609426,
-          "n": 17105,
-          "rmse": 25.705485298098175,
+          "median_absolute_error": 12.221304755300071,
+          "n": 17098,
+          "rmse": 25.710496300581696,
           "small_sample": false,
           "volume_decomposition": {
             "non_zero_volume_n": 13280,
             "non_zero_volume_yards_mae": 20.30549114648433,
             "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-            "zero_volume_n": 3825,
-            "zero_volume_yards_mae": 10.546092447895019
+            "zero_volume_n": 3818,
+            "zero_volume_yards_mae": 10.555145332897201
           }
         },
         "model_name": "nfl-receiving-targets-x-shrunk-ypt",
@@ -7286,15 +7286,15 @@
       },
       {
         "metrics": {
-          "bias": -0.22283646025691978,
+          "bias": -0.24755910205600276,
           "component": {
-            "carries_mae": 3.6989806909577663,
-            "yards_mae": 19.68747482612697,
+            "carries_mae": 3.696761899840347,
+            "yards_mae": 19.681472423280844,
             "ypc_error_mean": 0.3005857684319924
           },
-          "correlation": 0.5933234742651633,
+          "correlation": 0.5934403658346972,
           "correlation_insufficient_sample": false,
-          "mae": 19.68747482612697,
+          "mae": 19.681472423280844,
           "market_direction": {
             "graded_n": 3515,
             "insufficient_sample": false,
@@ -7303,16 +7303,16 @@
             "push": 0,
             "under": 1865
           },
-          "median_absolute_error": 13.913630186996699,
-          "n": 7452,
-          "rmse": 28.000929761297304,
+          "median_absolute_error": 13.89670621631829,
+          "n": 7445,
+          "rmse": 28.002681345683744,
           "small_sample": false,
           "volume_decomposition": {
             "non_zero_volume_n": 5790,
             "non_zero_volume_yards_mae": 21.868652955192402,
             "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-            "zero_volume_n": 1662,
-            "zero_volume_yards_mae": 12.088785676132927
+            "zero_volume_n": 1655,
+            "zero_volume_yards_mae": 12.029644459674042
           }
         },
         "model_name": "nfl-rushing-carries-x-shrunk-ypc",
@@ -7432,21 +7432,21 @@
       },
       {
         "metrics": {
-          "bias": -0.13759726644630832,
+          "bias": -0.13416252650518956,
           "component": {
-            "designed_rush_attempts_bias": -0.013911256052234604,
-            "designed_rush_attempts_mae": 5.422000260405044,
-            "dropback_rate_bias": 0.0006131641861550392,
-            "dropback_rate_mae": 0.07963778618581566,
+            "designed_rush_attempts_bias": -0.01047651611111586,
+            "designed_rush_attempts_mae": 5.418565520463925,
+            "dropback_rate_bias": 0.0005867431096848951,
+            "dropback_rate_mae": 0.07961136510934551,
             "dropbacks_bias": -0.12368601039407118,
             "dropbacks_mae": 6.978795964023301
           },
-          "correlation": 0.18103412980990882,
+          "correlation": 0.18063971450232466,
           "correlation_insufficient_sample": false,
-          "mae": 6.70044736545927,
+          "mae": 6.697248514037362,
           "median_absolute_error": 5.8803202425941805,
           "n": 2038,
-          "rmse": 8.4053785848341,
+          "rmse": 8.405181990551414,
           "small_sample": false
         },
         "model_name": "nfl-team-opportunity",
@@ -7512,17 +7512,17 @@
         }
       },
       "receiving": {
-        "bias": -0.574226405555671,
+        "bias": -0.5767575973345819,
         "component": {
           "receptions_mae": null,
-          "targets_mae": 1.7865476504475901,
-          "yards_mae": 18.12310587772648,
+          "targets_mae": 1.7869300727816433,
+          "yards_mae": 18.128229459955232,
           "ypr_error_mean": null,
           "ypt_error_mean": -0.32540868832291714
         },
-        "correlation": 0.6022697969131241,
+        "correlation": 0.6021340130825387,
         "correlation_insufficient_sample": false,
-        "mae": 18.12310587772648,
+        "mae": 18.128229459955232,
         "market_direction": {
           "graded_n": 6860,
           "insufficient_sample": false,
@@ -7531,28 +7531,28 @@
           "push": 0,
           "under": 3254
         },
-        "median_absolute_error": 12.20943310609426,
-        "n": 17105,
-        "rmse": 25.705485298098175,
+        "median_absolute_error": 12.221304755300071,
+        "n": 17098,
+        "rmse": 25.710496300581696,
         "small_sample": false,
         "volume_decomposition": {
           "non_zero_volume_n": 13280,
           "non_zero_volume_yards_mae": 20.30549114648433,
           "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-          "zero_volume_n": 3825,
-          "zero_volume_yards_mae": 10.546092447895019
+          "zero_volume_n": 3818,
+          "zero_volume_yards_mae": 10.555145332897201
         }
       },
       "rushing": {
-        "bias": -0.22283646025691978,
+        "bias": -0.24755910205600276,
         "component": {
-          "carries_mae": 3.6989806909577663,
-          "yards_mae": 19.68747482612697,
+          "carries_mae": 3.696761899840347,
+          "yards_mae": 19.681472423280844,
           "ypc_error_mean": 0.3005857684319924
         },
-        "correlation": 0.5933234742651633,
+        "correlation": 0.5934403658346972,
         "correlation_insufficient_sample": false,
-        "mae": 19.68747482612697,
+        "mae": 19.681472423280844,
         "market_direction": {
           "graded_n": 3515,
           "insufficient_sample": false,
@@ -7561,16 +7561,16 @@
           "push": 0,
           "under": 1865
         },
-        "median_absolute_error": 13.913630186996699,
-        "n": 7452,
-        "rmse": 28.000929761297304,
+        "median_absolute_error": 13.89670621631829,
+        "n": 7445,
+        "rmse": 28.002681345683744,
         "small_sample": false,
         "volume_decomposition": {
           "non_zero_volume_n": 5790,
           "non_zero_volume_yards_mae": 21.868652955192402,
           "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-          "zero_volume_n": 1662,
-          "zero_volume_yards_mae": 12.088785676132927
+          "zero_volume_n": 1655,
+          "zero_volume_yards_mae": 12.029644459674042
         }
       },
       "spread": {
@@ -7606,21 +7606,21 @@
         }
       },
       "team_opportunity": {
-        "bias": -0.13759726644630832,
+        "bias": -0.13416252650518956,
         "component": {
-          "designed_rush_attempts_bias": -0.013911256052234604,
-          "designed_rush_attempts_mae": 5.422000260405044,
-          "dropback_rate_bias": 0.0006131641861550392,
-          "dropback_rate_mae": 0.07963778618581566,
+          "designed_rush_attempts_bias": -0.01047651611111586,
+          "designed_rush_attempts_mae": 5.418565520463925,
+          "dropback_rate_bias": 0.0005867431096848951,
+          "dropback_rate_mae": 0.07961136510934551,
           "dropbacks_bias": -0.12368601039407118,
           "dropbacks_mae": 6.978795964023301
         },
-        "correlation": 0.18103412980990882,
+        "correlation": 0.18063971450232466,
         "correlation_insufficient_sample": false,
-        "mae": 6.70044736545927,
+        "mae": 6.697248514037362,
         "median_absolute_error": 5.8803202425941805,
         "n": 2038,
-        "rmse": 8.4053785848341,
+        "rmse": 8.405181990551414,
         "small_sample": false
       },
       "team_total": {
@@ -7682,17 +7682,17 @@
       },
       {
         "metrics": {
-          "bias": -0.574226405555671,
+          "bias": -0.5767575973345819,
           "component": {
             "receptions_mae": null,
-            "targets_mae": 1.7865476504475901,
-            "yards_mae": 18.12310587772648,
+            "targets_mae": 1.7869300727816433,
+            "yards_mae": 18.128229459955232,
             "ypr_error_mean": null,
             "ypt_error_mean": -0.32540868832291714
           },
-          "correlation": 0.6022697969131241,
+          "correlation": 0.6021340130825387,
           "correlation_insufficient_sample": false,
-          "mae": 18.12310587772648,
+          "mae": 18.128229459955232,
           "market_direction": {
             "graded_n": 6860,
             "insufficient_sample": false,
@@ -7701,16 +7701,16 @@
             "push": 0,
             "under": 3254
           },
-          "median_absolute_error": 12.20943310609426,
-          "n": 17105,
-          "rmse": 25.705485298098175,
+          "median_absolute_error": 12.221304755300071,
+          "n": 17098,
+          "rmse": 25.710496300581696,
           "small_sample": false,
           "volume_decomposition": {
             "non_zero_volume_n": 13280,
             "non_zero_volume_yards_mae": 20.30549114648433,
             "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-            "zero_volume_n": 3825,
-            "zero_volume_yards_mae": 10.546092447895019
+            "zero_volume_n": 3818,
+            "zero_volume_yards_mae": 10.555145332897201
           }
         },
         "prediction_type": "receiving",
@@ -7718,15 +7718,15 @@
       },
       {
         "metrics": {
-          "bias": -0.22283646025691978,
+          "bias": -0.24755910205600276,
           "component": {
-            "carries_mae": 3.6989806909577663,
-            "yards_mae": 19.68747482612697,
+            "carries_mae": 3.696761899840347,
+            "yards_mae": 19.681472423280844,
             "ypc_error_mean": 0.3005857684319924
           },
-          "correlation": 0.5933234742651633,
+          "correlation": 0.5934403658346972,
           "correlation_insufficient_sample": false,
-          "mae": 19.68747482612697,
+          "mae": 19.681472423280844,
           "market_direction": {
             "graded_n": 3515,
             "insufficient_sample": false,
@@ -7735,16 +7735,16 @@
             "push": 0,
             "under": 1865
           },
-          "median_absolute_error": 13.913630186996699,
-          "n": 7452,
-          "rmse": 28.000929761297304,
+          "median_absolute_error": 13.89670621631829,
+          "n": 7445,
+          "rmse": 28.002681345683744,
           "small_sample": false,
           "volume_decomposition": {
             "non_zero_volume_n": 5790,
             "non_zero_volume_yards_mae": 21.868652955192402,
             "note": "Zero-volume rows are recorded/ACT-confirmed zeros; aggregate MAE must be read with this decomposition (EVALUATION_STANDARDS).",
-            "zero_volume_n": 1662,
-            "zero_volume_yards_mae": 12.088785676132927
+            "zero_volume_n": 1655,
+            "zero_volume_yards_mae": 12.029644459674042
           }
         },
         "prediction_type": "rushing",
@@ -7788,21 +7788,21 @@
       },
       {
         "metrics": {
-          "bias": -0.13759726644630832,
+          "bias": -0.13416252650518956,
           "component": {
-            "designed_rush_attempts_bias": -0.013911256052234604,
-            "designed_rush_attempts_mae": 5.422000260405044,
-            "dropback_rate_bias": 0.0006131641861550392,
-            "dropback_rate_mae": 0.07963778618581566,
+            "designed_rush_attempts_bias": -0.01047651611111586,
+            "designed_rush_attempts_mae": 5.418565520463925,
+            "dropback_rate_bias": 0.0005867431096848951,
+            "dropback_rate_mae": 0.07961136510934551,
             "dropbacks_bias": -0.12368601039407118,
             "dropbacks_mae": 6.978795964023301
           },
-          "correlation": 0.18103412980990882,
+          "correlation": 0.18063971450232466,
           "correlation_insufficient_sample": false,
-          "mae": 6.70044736545927,
+          "mae": 6.697248514037362,
           "median_absolute_error": 5.8803202425941805,
           "n": 2038,
-          "rmse": 8.4053785848341,
+          "rmse": 8.405181990551414,
           "small_sample": false
         },
         "prediction_type": "team_opportunity",
