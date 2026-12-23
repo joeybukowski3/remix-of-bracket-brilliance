@@ -348,7 +348,7 @@ async function generateForOrder(order: OrderRow, origin: string): Promise<void> 
       console.error("[api/chat/pick] capture failed:", message);
       payment = `NOT CHARGED, capture failed (${message}). To collect it, press Capture on the Stripe payment before the hold ends.`;
     }
-    await Promise.all([emailAdminResult(claimed, { pickText, model, payment }), emailBuyerCopy(claimed, pickText, origin)]);
+    await Promise.all([emailAdminResult(claimed, { pickText, payment }), emailBuyerCopy(claimed, pickText, origin)]);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error("[api/chat/pick] generation failed:", message);
