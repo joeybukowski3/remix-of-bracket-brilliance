@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { isValidPromoCode, marketKey, newPromoSessionId, normalizeEmail, priceForPaidCount } from "./orders";
+import { isValidPromoCode, marketKey, newPromoSessionId, normalizeEmail, priceForPaidCount, type OrderRow } from "./orders";
 import { buildPickPrompt, parsePick } from "./pick";
 import { isCheckoutSessionId, toStripeForm, verifyStripeSignature } from "./stripe";
 import { safeReturnPath } from "../../chat/[action]";
@@ -435,6 +435,27 @@ describe("injuries are backed by recent reports", () => {
 });
 
 describe("breakdown email", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it("never names the AI model in the owner's notices", async () => {
+    vi.stubEnv("RESEND_API_KEY", "k");
+    vi.stubEnv("ADMIN_EMAIL", "owner@example.com");
+    const fetchMock = vi.fn(async (_url: string, _init: RequestInit) => new Response("{}"));
+    vi.stubGlobal("fetch", fetchMock);
+    const { emailAdminResult } = await import("./email");
+    const order = { id: "o1", email: "a@b.com", email_opt_in: true, price_cents: 100, request, page_path: "/", stripe_session_id: "cs_1", stripe_payment_intent: "pi_1" } as unknown as OrderRow;
+    await emailAdminResult(order, { pickText: "The lean", payment: "charged" });
+    await emailAdminResult(order, { error: "Incomplete breakdown: missing weather\nclaude-opus-5-5: missing weather", payment: "not charged" });
+    const bodies = fetchMock.mock.calls.map(([, init]) => String(init.body));
+    expect(bodies).toHaveLength(2);
+    expect(bodies[0]).toContain("The lean");
+    expect(bodies[1]).toContain("missing weather");
+    for (const body of bodies) expect(body).not.toMatch(/model|claude|grok/i);
+  });
+
   it("styles titles, bold text and source links, and escapes everything else", async () => {
     const { emailHtml } = await import("./email");
     const html = emailHtml("## Injuries\n• **A (CHI): Out.** <b>x</b> Source: [Bears, Dec 21](https://a.com/?b=1&c=2)\n\nPlain [bad](javascript:alert)");

@@ -80,12 +80,13 @@ function orderSummary(order: OrderRow): string {
   ].join("\n");
 }
 
-export async function emailAdminResult(order: OrderRow, result: { pickText?: string; model?: string; error?: string; payment: string }): Promise<void> {
+/** Never names the AI model: it, and the per-model error details, stay on the order record and in the logs. */
+export async function emailAdminResult(order: OrderRow, result: { pickText?: string; error?: string; payment: string }): Promise<void> {
   const status = result.error ? "FAILED" : "Delivered";
   await send(
     process.env.ADMIN_EMAIL ?? "",
     `[JKB pick] ${status}: ${order.request.lineLabel} ($${(order.price_cents / 100).toFixed(0)})`,
-    [orderSummary(order), `Payment: ${result.payment}`, `Model: ${result.model ?? "-"}`, "", result.error ? `Error: ${result.error}` : result.pickText ?? ""].join("\n"),
+    [orderSummary(order), `Payment: ${result.payment}`, "", result.error ? `Error: ${result.error.split("\n")[0]}` : result.pickText ?? ""].join("\n"),
   );
 }
 
