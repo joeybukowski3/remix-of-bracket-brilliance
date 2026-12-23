@@ -13,7 +13,7 @@ type Choice = { label: string; hint?: Hint; message?: string };
 type PageLink = { label: string; href: string };
 type ReplyKind = "confirm" | "choose" | "refuse" | "clarify" | "info" | "confirmed" | "fantasy";
 type ApiReply = { kind: ReplyKind; text: string; choices?: Choice[]; request?: { hint: Hint; line?: Record<string, string | number | null> }; link?: PageLink; upsell?: Choice };
-type EntryKind = ReplyKind | "pick";
+type EntryKind = ReplyKind | "pick" | "sample";
 
 type ChatEntry = {
   id: number;
@@ -26,6 +26,10 @@ type ChatEntry = {
   /** The line shown to the buyer, so checkout can tell if it has moved since. */
   seenLine?: Record<string, string | number | null>;
   pickSessionId?: string;
+  /** Free Game Preview only: when the sample's game starts. */
+  sampleKickoffUtc?: string;
+  /** Offers the Free Game Preview under this message. */
+  offerSample?: boolean;
   link?: PageLink;
   upsell?: Choice;
   used?: boolean;
@@ -260,6 +264,33 @@ function FlagForm({ sessionId }: { sessionId: string }) {
   );
 }
 
+function SampleButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="mt-2 w-full rounded-lg border border-[#16a34a] bg-white px-3 py-2 text-left text-sm hover:bg-[#f0fdf4]"
+    >
+      <span className="block font-semibold text-[#166534]">Free Game Preview</span>
+      <span className="block text-xs text-[#444]">See a full breakdown before you order one.</span>
+    </button>
+  );
+}
+
+function SampleNotice({ kickoffUtc }: { kickoffUtc: string }) {
+  const started = Date.now() >= Date.parse(kickoffUtc);
+  return (
+    <div className="mb-3 rounded-lg bg-[#f0fdf4] px-3 py-2 text-xs text-[#14532d]">
+      <p className="font-bold">Free Game Preview</p>
+      <p>
+        {started
+          ? "This game has already started, so this is an example only, not a current lean."
+          : "This is a real breakdown, free to read. Its odds and injuries are from when it was written, so check them before you bet."}
+      </p>
+    </div>
+  );
+}
+
 export default function ChatWidget() {
   const location = useLocation();
   const [open, setOpen] = useState(false);
@@ -267,13 +298,18 @@ export default function ChatWidget() {
   const [launcherHidden, setLauncherHidden] = useState(() => readStored(LAUNCHER_HIDDEN_KEY) === "1");
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
-  const [entries, setEntries] = useState<ChatEntry[]>(() => [entry({ role: "assistant", text: GREETING, kind: "info" })]);
+  const [entries, setEntries] = useState<ChatEntry[]>(() => [entry({ role: "assistant", text: GREETING, kind: "info", offerSample: true })]);
   const ids = useRef<{ visitorId: string; conversationId: string } | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const pollingRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (listRef.current) listRef.current.scrollTop = listRef.current.scrollHeight;
+    const list = listRef.current;
+    if (!list) return;
+    list.scrollTop = list.scrollHeight;
+    // The preview is long, so start the reader at its top.
+    const sample = list.querySelector<HTMLElement>("[data-sample]");
+    if (sample && entries.at(-1)?.kind === "sample") list.scrollTop += sample.getBoundingClientRect().top - list.getBoundingClientRect().top - 12;
   }, [entries, open]);
 
   // Returning from Stripe: ?jkb_pick=<session id> or ?jkb_checkout=cancelled.
@@ -356,7 +392,7 @@ export default function ChatWidget() {
   }
 
   async function send(body: { action: "message" | "select" | "confirm"; message?: string; hint?: Hint }) {
-    const afterFantasy = entries.filter((e) => e.role === "assistant").slice(-1)[0]?.kind === "fantasy";
+    const afterFantasy = entries.filter((e) => e.role === "assistant" && e.kind !== "sample").slice(-1)[0]?.kind === "fantasy";
     setBusy(true);
     try {
       const response = await fetch("/api/chat/message", {
@@ -409,6 +445,19 @@ export default function ChatWidget() {
     window.addEventListener(OPEN_CHAT_EVENT, onOpen);
     return () => window.removeEventListener(OPEN_CHAT_EVENT, onOpen);
   }, []);
+
+  async function showSample() {
+    try {
+      const { SAMPLE_BREAKDOWN } = await import("@/lib/chat/sampleBreakdown");
+      // Opening it again moves it to the end instead of repeating it.
+      setEntries((prev) => [
+        ...prev.filter((e) => e.kind !== "sample"),
+        entry({ role: "assistant", text: SAMPLE_BREAKDOWN.text, kind: "sample", sampleKickoffUtc: SAMPLE_BREAKDOWN.kickoffUtc }),
+      ]);
+    } catch {
+      setEntries((prev) => [...prev, entry({ role: "assistant", text: "I couldn't load the preview. Refresh the page and try again.", kind: "info" })]);
+    }
+  }
 
   function markUsed(id: number) {
     setEntries((prev) => prev.map((e) => (e.id === id ? { ...e, used: true } : e)));
@@ -520,17 +569,20 @@ export default function ChatWidget() {
 
           <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-3" aria-live="polite">
             {entries.map((e) => (
-              <div key={e.id} className={e.role === "user" ? "flex justify-end" : "flex justify-start"}>
+              <div key={e.id} data-sample={e.kind === "sample" || undefined} className={e.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <div
                   className={
                     e.role === "user"
                       ? "max-w-[85%] rounded-2xl rounded-br-sm bg-[#111] px-3 py-2 text-sm text-white"
-                      : e.kind === "pick"
+                      : e.kind === "pick" || e.kind === "sample"
                         ? "max-w-[95%] rounded-2xl rounded-bl-sm border border-[#111] bg-white px-3 py-2 text-sm text-[#111]"
                         : "max-w-[90%] rounded-2xl rounded-bl-sm bg-[#f3f3f3] px-3 py-2 text-sm text-[#111]"
                   }
                 >
-                  {e.kind === "pick" ? <BreakdownText text={e.text} /> : <p className="whitespace-pre-wrap">{e.text}</p>}
+                  {e.kind === "sample" && e.sampleKickoffUtc && <SampleNotice kickoffUtc={e.sampleKickoffUtc} />}
+                  {e.kind === "pick" || e.kind === "sample" ? <BreakdownText text={e.text} /> : <p className="whitespace-pre-wrap">{e.text}</p>}
+
+                  {e.offerSample && <SampleButton onClick={() => void showSample()} />}
 
                   {(e.kind === "choose" || e.kind === "fantasy") && e.choices && (
                     <div className="mt-2 flex flex-col gap-1.5">
@@ -587,6 +639,9 @@ export default function ChatWidget() {
                       >
                         Not quite
                       </button>
+                      <button type="button" onClick={() => void showSample()} className="self-start text-xs text-[#166534] underline">
+                        See a Free Game Preview first
+                      </button>
                     </div>
                   )}
 
@@ -604,6 +659,12 @@ export default function ChatWidget() {
                         ]);
                       }}
                     />
+                  )}
+
+                  {e.kind === "sample" && (
+                    <p className="mt-3 border-t border-[#dddddd] pt-3 text-sm font-semibold">
+                      Want one for your game? Type any NFL game, total or player prop below. Your first is $1, then $5.
+                    </p>
                   )}
 
                   {e.kind === "pick" && e.pickSessionId && (

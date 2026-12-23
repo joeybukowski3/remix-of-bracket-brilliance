@@ -4,6 +4,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import MatchupFreshPickCallout from "@/components/nfl/matchups/MatchupFreshPickCallout";
 import ChatWidget from "./ChatWidget";
 
+vi.mock("@/lib/chat/sampleBreakdown", () => ({
+  SAMPLE_BREAKDOWN: { kickoffUtc: "2026-12-27T21:05:00Z", text: "# Max Evee's breakdown: Away @ Home\n\n## The short version\nSmall lean on Away." },
+}));
+
 const confirmReply = {
   reply: {
     kind: "confirm",
@@ -220,5 +224,26 @@ describe("ChatWidget", () => {
     fireEvent.click(screen.getByRole("button", { name: /Get Max Evee's breakdown/ }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     expect(JSON.parse(String(fetchMock.mock.calls[1][1]?.body))).toMatchObject({ action: "select", hint, afterFantasy: true });
+  });
+
+  it("shows the free game preview without calling the server, once, and as an example after kickoff", async () => {
+    const fetchMock = vi.spyOn(globalThis, "fetch");
+    const now = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-27T21:04:00Z"));
+    render(
+      <MemoryRouter initialEntries={["/nfl"]}>
+        <ChatWidget />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /open the betting analyst chat/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Free Game Preview/ }));
+    expect(await screen.findByRole("heading", { name: "The short version" })).toBeInTheDocument();
+    expect(screen.getByText(/real breakdown, free to read/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Flag this response" })).not.toBeInTheDocument();
+
+    now.mockReturnValue(Date.parse("2026-12-27T21:06:00Z"));
+    fireEvent.click(screen.getByRole("button", { name: /Free Game Preview/ }));
+    expect(await screen.findByText(/example only, not a current lean/)).toBeInTheDocument();
+    expect(screen.getAllByRole("heading", { name: "The short version" })).toHaveLength(1);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });
