@@ -265,7 +265,7 @@ describe("charging only for complete breakdowns", () => {
 
   it("takes the held money once a complete breakdown is delivered", async () => {
     const { body, stripe } = await openPick(fullPick);
-    expect(body).toMatchObject({ status: "delivered", failedText: null });
+    expect(body).toMatchObject({ status: "delivered", failedText: null, orderId, priceCents: 500, repeatOrder: true });
     expect(stripe.calls).toEqual(["/capture"]);
   });
 
