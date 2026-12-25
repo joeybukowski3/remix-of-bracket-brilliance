@@ -1,9 +1,9 @@
 {
   "schemaVersion": "nfl-dk-betting-splits-v1",
   "_meta": {
-    "generatedAt": "2026-12-25T02:46:29.884Z",
-    "sourceCapturedAt": "2026-12-25T02:46:26.788Z",
-    "captureEndAt": "2026-12-25T02:46:29.801Z",
+    "generatedAt": "2026-12-25T19:27:30.173Z",
+    "sourceCapturedAt": "2026-12-25T19:27:26.884Z",
+    "captureEndAt": "2026-12-25T19:27:30.126Z",
     "season": 2026,
     "week": 16,
     "source": "DraftKings Network / DraftKings Sportsbook",
@@ -16,93 +16,49 @@
       "pagesFetched": 6,
       "rowsSeen": 45,
       "sidesSeen": 90,
-      "matchedGames": 15,
-      "adjacentWeekGames": 0,
-      "selectedWeekGamesSeen": 15,
+      "matchedGames": 14,
+      "adjacentWeekGames": 1,
+      "selectedWeekGamesSeen": 14,
       "unmatchedRows": 0,
       "duplicateRows": 0,
       "missingMarkets": 0,
-      "adjacentWeekRows": 0,
+      "adjacentWeekRows": 3,
       "malformedRows": 0,
-      "issues": [],
+      "issues": [
+        {
+          "code": "adjacent_week",
+          "market": "spread",
+          "page": 2,
+          "sourceText": "BAL Ravens @ CIN Bengals",
+          "gameId": "2026_17_BAL_CIN",
+          "week": 17
+        },
+        {
+          "code": "adjacent_week",
+          "market": "moneyline",
+          "page": 2,
+          "sourceText": "BAL Ravens @ CIN Bengals",
+          "gameId": "2026_17_BAL_CIN",
+          "week": 17
+        },
+        {
+          "code": "adjacent_week",
+          "market": "total",
+          "page": 2,
+          "sourceText": "BAL Ravens @ CIN Bengals",
+          "gameId": "2026_17_BAL_CIN",
+          "week": 17
+        }
+      ],
       "canonicalWeekGames": 16,
-      "alreadyStartedGames": 1,
-      "eligiblePregameGames": 15,
-      "matchedEligibleGames": 15,
+      "alreadyStartedGames": 2,
+      "eligiblePregameGames": 14,
+      "matchedEligibleGames": 14,
       "missingEligibleGameIds": [],
       "missingEligibleGames": 0
     }
   },
   "games": [
-    {
-      "gameId": "2026_16_GB_CHI",
-      "season": 2026,
-      "seasonType": "REG",
-      "week": 16,
-      "kickoffUtc": "2026-12-25T18:00:00.000Z",
-      "away": "gb",
-      "home": "chi",
-      "markets": {
-        "spread": [
-          {
-            "side": "home",
-            "team": "chi",
-            "line": -3,
-            "odds": -118,
-            "handlePct": 60,
-            "betsPct": 64,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
-          },
-          {
-            "side": "away",
-            "team": "gb",
-            "line": 3,
-            "odds": -101,
-            "handlePct": 40,
-            "betsPct": 36,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
-          }
-        ],
-        "moneyline": [
-          {
-            "side": "home",
-            "team": "chi",
-            "line": null,
-            "odds": -173,
-            "handlePct": 83,
-            "betsPct": 76,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
-          },
-          {
-            "side": "away",
-            "team": "gb",
-            "line": null,
-            "odds": 146,
-            "handlePct": 17,
-            "betsPct": 24,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
-          }
-        ],
-        "total": [
-          {
-            "side": "over",
-            "line": 48.5,
-            "odds": -107,
-            "handlePct": 78,
-            "betsPct": 76,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
-          },
-          {
-            "side": "under",
-            "line": 48.5,
-            "odds": -113,
-            "handlePct": 22,
-            "betsPct": 24,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
-          }
-        ]
-      }
-    },
     {
       "gameId": "2026_16_BUF_DEN",
       "season": 2026,
@@ -117,19 +73,19 @@
             "side": "away",
             "team": "buf",
             "line": -3,
-            "odds": -115,
-            "handlePct": 77,
+            "odds": -112,
+            "handlePct": 76,
             "betsPct": 70,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           },
           {
             "side": "home",
             "team": "den",
             "line": 3,
-            "odds": -104,
-            "handlePct": 23,
+            "odds": -107,
+            "handlePct": 24,
             "betsPct": 30,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           }
         ],
         "moneyline": [
@@ -137,37 +93,37 @@
             "side": "home",
             "team": "den",
             "line": null,
-            "odds": 149,
-            "handlePct": 19,
-            "betsPct": 27,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "odds": 142,
+            "handlePct": 31,
+            "betsPct": 34,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           },
           {
             "side": "away",
             "team": "buf",
             "line": null,
-            "odds": -177,
-            "handlePct": 81,
-            "betsPct": 73,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "odds": -168,
+            "handlePct": 69,
+            "betsPct": 66,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           }
         ],
         "total": [
           {
             "side": "over",
-            "line": 52.5,
-            "odds": -108,
-            "handlePct": 55,
-            "betsPct": 52,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "line": 53.5,
+            "odds": -105,
+            "handlePct": 66,
+            "betsPct": 55,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           },
           {
             "side": "under",
-            "line": 52.5,
-            "odds": -111,
-            "handlePct": 45,
-            "betsPct": 48,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "line": 53.5,
+            "odds": -114,
+            "handlePct": 34,
+            "betsPct": 45,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           }
         ]
       }
@@ -187,18 +143,18 @@
             "team": "sea",
             "line": -3.5,
             "odds": -110,
-            "handlePct": 53,
-            "betsPct": 50,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "handlePct": 54,
+            "betsPct": 54,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           },
           {
             "side": "away",
             "team": "lar",
             "line": 3.5,
             "odds": -109,
-            "handlePct": 47,
-            "betsPct": 50,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "handlePct": 46,
+            "betsPct": 46,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           }
         ],
         "moneyline": [
@@ -206,37 +162,37 @@
             "side": "home",
             "team": "sea",
             "line": null,
-            "odds": -207,
-            "handlePct": 51,
-            "betsPct": 72,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "odds": -196,
+            "handlePct": 59,
+            "betsPct": 74,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           },
           {
             "side": "away",
             "team": "lar",
             "line": null,
-            "odds": 173,
-            "handlePct": 49,
-            "betsPct": 28,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "odds": 164,
+            "handlePct": 41,
+            "betsPct": 26,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           }
         ],
         "total": [
           {
             "side": "over",
-            "line": 38.5,
-            "odds": -114,
-            "handlePct": 80,
+            "line": 37.5,
+            "odds": -115,
+            "handlePct": 57,
             "betsPct": 80,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           },
           {
             "side": "under",
-            "line": 38.5,
-            "odds": -105,
-            "handlePct": 20,
+            "line": 37.5,
+            "odds": -104,
+            "handlePct": 43,
             "betsPct": 20,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           }
         ]
       }
@@ -254,20 +210,20 @@
           {
             "side": "away",
             "team": "cin",
-            "line": -7.5,
-            "odds": -115,
-            "handlePct": 91,
-            "betsPct": 85,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "line": -8.5,
+            "odds": -105,
+            "handlePct": 89,
+            "betsPct": 80,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           },
           {
             "side": "home",
             "team": "ind",
-            "line": 7.5,
-            "odds": -104,
-            "handlePct": 9,
-            "betsPct": 15,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "line": 8.5,
+            "odds": -114,
+            "handlePct": 11,
+            "betsPct": 20,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           }
         ],
         "moneyline": [
@@ -275,19 +231,19 @@
             "side": "home",
             "team": "ind",
             "line": null,
-            "odds": 314,
-            "handlePct": 9,
-            "betsPct": 5,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "odds": 319,
+            "handlePct": 10,
+            "betsPct": 6,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           },
           {
             "side": "away",
             "team": "cin",
             "line": null,
-            "odds": -397,
-            "handlePct": 91,
-            "betsPct": 95,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "odds": -405,
+            "handlePct": 90,
+            "betsPct": 94,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           }
         ],
         "total": [
@@ -295,17 +251,17 @@
             "side": "over",
             "line": 53.5,
             "odds": -115,
-            "handlePct": 93,
-            "betsPct": 58,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "handlePct": 92,
+            "betsPct": 55,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           },
           {
             "side": "under",
             "line": 53.5,
             "odds": -104,
-            "handlePct": 7,
-            "betsPct": 42,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "handlePct": 8,
+            "betsPct": 45,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           }
         ]
       }
@@ -325,18 +281,18 @@
             "team": "min",
             "line": -7,
             "odds": -112,
-            "handlePct": 88,
-            "betsPct": 73,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "handlePct": 87,
+            "betsPct": 72,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           },
           {
             "side": "away",
             "team": "wsh",
             "line": 7,
             "odds": -107,
-            "handlePct": 12,
-            "betsPct": 27,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "handlePct": 13,
+            "betsPct": 28,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           }
         ],
         "moneyline": [
@@ -345,18 +301,18 @@
             "team": "min",
             "line": null,
             "odds": -328,
-            "handlePct": 81,
-            "betsPct": 93,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "handlePct": 82,
+            "betsPct": 94,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           },
           {
             "side": "away",
             "team": "wsh",
             "line": null,
             "odds": 265,
-            "handlePct": 19,
-            "betsPct": 7,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "handlePct": 18,
+            "betsPct": 6,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           }
         ],
         "total": [
@@ -364,17 +320,17 @@
             "side": "over",
             "line": 42.5,
             "odds": -117,
-            "handlePct": 8,
-            "betsPct": 55,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "handlePct": 13,
+            "betsPct": 56,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           },
           {
             "side": "under",
             "line": 42.5,
             "odds": -103,
-            "handlePct": 92,
-            "betsPct": 45,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "handlePct": 87,
+            "betsPct": 44,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           }
         ]
       }
@@ -394,18 +350,18 @@
             "team": "no",
             "line": -6.5,
             "odds": -107,
-            "handlePct": 49,
-            "betsPct": 55,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "handlePct": 51,
+            "betsPct": 58,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           },
           {
             "side": "away",
             "team": "ari",
             "line": 6.5,
             "odds": -112,
-            "handlePct": 51,
-            "betsPct": 45,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "handlePct": 49,
+            "betsPct": 42,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           }
         ],
         "moneyline": [
@@ -413,19 +369,19 @@
             "side": "home",
             "team": "no",
             "line": null,
-            "odds": -285,
-            "handlePct": 59,
+            "odds": -286,
+            "handlePct": 54,
             "betsPct": 83,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           },
           {
             "side": "away",
             "team": "ari",
             "line": null,
-            "odds": 233,
-            "handlePct": 41,
+            "odds": 234,
+            "handlePct": 46,
             "betsPct": 17,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           }
         ],
         "total": [
@@ -433,17 +389,17 @@
             "side": "over",
             "line": 44.5,
             "odds": -110,
-            "handlePct": 99,
-            "betsPct": 79,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "handlePct": 98,
+            "betsPct": 67,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           },
           {
             "side": "under",
             "line": 44.5,
             "odds": -110,
-            "handlePct": 1,
-            "betsPct": 21,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "handlePct": 2,
+            "betsPct": 33,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           }
         ]
       }
@@ -464,8 +420,8 @@
             "line": -3,
             "odds": -101,
             "handlePct": 85,
-            "betsPct": 80,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "betsPct": 79,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           },
           {
             "side": "home",
@@ -473,8 +429,8 @@
             "line": 3,
             "odds": -118,
             "handlePct": 15,
-            "betsPct": 20,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "betsPct": 21,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           }
         ],
         "moneyline": [
@@ -482,19 +438,19 @@
             "side": "home",
             "team": "pit",
             "line": null,
-            "odds": 126,
-            "handlePct": 6,
-            "betsPct": 19,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "odds": 127,
+            "handlePct": 9,
+            "betsPct": 18,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           },
           {
             "side": "away",
             "team": "car",
             "line": null,
             "odds": -150,
-            "handlePct": 94,
-            "betsPct": 81,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "handlePct": 91,
+            "betsPct": 82,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           }
         ],
         "total": [
@@ -502,17 +458,17 @@
             "side": "over",
             "line": 42.5,
             "odds": -119,
-            "handlePct": 95,
-            "betsPct": 74,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "handlePct": 93,
+            "betsPct": 72,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           },
           {
             "side": "under",
             "line": 42.5,
             "odds": -101,
-            "handlePct": 5,
-            "betsPct": 26,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "handlePct": 7,
+            "betsPct": 28,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           }
         ]
       }
@@ -532,18 +488,18 @@
             "team": "bal",
             "line": -3,
             "odds": -115,
-            "handlePct": 19,
-            "betsPct": 13,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "handlePct": 18,
+            "betsPct": 12,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           },
           {
             "side": "away",
             "team": "cle",
             "line": 3,
             "odds": -104,
-            "handlePct": 81,
-            "betsPct": 87,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "handlePct": 82,
+            "betsPct": 88,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           }
         ],
         "moneyline": [
@@ -551,19 +507,19 @@
             "side": "home",
             "team": "bal",
             "line": null,
-            "odds": -160,
-            "handlePct": 21,
+            "odds": -162,
+            "handlePct": 19,
             "betsPct": 24,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           },
           {
             "side": "away",
             "team": "cle",
             "line": null,
-            "odds": 135,
-            "handlePct": 79,
+            "odds": 137,
+            "handlePct": 81,
             "betsPct": 76,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           }
         ],
         "total": [
@@ -571,17 +527,17 @@
             "side": "over",
             "line": 41.5,
             "odds": -103,
-            "handlePct": 68,
-            "betsPct": 73,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "handlePct": 63,
+            "betsPct": 66,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           },
           {
             "side": "under",
             "line": 41.5,
             "odds": -116,
-            "handlePct": 32,
-            "betsPct": 27,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "handlePct": 37,
+            "betsPct": 34,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           }
         ]
       }
@@ -601,18 +557,18 @@
             "team": "lac",
             "line": -4.5,
             "odds": -105,
-            "handlePct": 88,
-            "betsPct": 58,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "handlePct": 86,
+            "betsPct": 60,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           },
           {
             "side": "home",
             "team": "mia",
             "line": 4.5,
             "odds": -114,
-            "handlePct": 12,
-            "betsPct": 42,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "handlePct": 14,
+            "betsPct": 40,
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           }
         ],
         "moneyline": [
@@ -620,19 +576,19 @@
             "side": "home",
             "team": "mia",
             "line": null,
-            "odds": 175,
-            "handlePct": 2,
-            "betsPct": 20,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "odds": 174,
+            "handlePct": 3,
+            "betsPct": 22,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           },
           {
             "side": "away",
             "team": "lac",
             "line": null,
             "odds": -209,
-            "handlePct": 98,
-            "betsPct": 80,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "handlePct": 97,
+            "betsPct": 78,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           }
         ],
         "total": [
@@ -640,17 +596,17 @@
             "side": "over",
             "line": 42.5,
             "odds": -105,
-            "handlePct": 57,
-            "betsPct": 60,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "handlePct": 62,
+            "betsPct": 52,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           },
           {
             "side": "under",
             "line": 42.5,
             "odds": -114,
-            "handlePct": 43,
-            "betsPct": 40,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "handlePct": 38,
+            "betsPct": 48,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           }
         ]
       }
@@ -672,7 +628,7 @@
             "odds": -105,
             "handlePct": 1,
             "betsPct": 5,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           },
           {
             "side": "away",
@@ -681,7 +637,7 @@
             "odds": -114,
             "handlePct": 99,
             "betsPct": 95,
-            "capturedAt": "2026-12-25T02:46:26.788Z"
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           }
         ],
         "moneyline": [
@@ -689,19 +645,19 @@
             "side": "home",
             "team": "nyj",
             "line": null,
-            "odds": -149,
-            "handlePct": 3,
+            "odds": -152,
+            "handlePct": 4,
             "betsPct": 4,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           },
           {
             "side": "away",
             "team": "ne",
             "line": null,
-            "odds": 126,
-            "handlePct": 97,
+            "odds": 128,
+            "handlePct": 96,
             "betsPct": 96,
-            "capturedAt": "2026-12-25T02:46:27.869Z"
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           }
         ],
         "total": [
@@ -709,17 +665,17 @@
             "side": "over",
             "line": 41.5,
             "odds": -103,
-            "handlePct": 26,
+            "handlePct": 27,
             "betsPct": 72,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           },
           {
             "side": "under",
             "line": 41.5,
             "odds": -117,
-            "handlePct": 74,
+            "handlePct": 73,
             "betsPct": 28,
-            "capturedAt": "2026-12-25T02:46:29.159Z"
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           }
         ]
       }
@@ -739,18 +695,18 @@
             "team": "tb",
             "line": -3,
             "odds": -101,
-            "handlePct": 80,
+            "handlePct": 72,
             "betsPct": 46,
-            "capturedAt": "2026-12-25T02:46:27.485Z"
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           },
           {
             "side": "home",
             "team": "atl",
             "line": 3,
             "odds": -118,
-            "handlePct": 20,
+            "handlePct": 28,
             "betsPct": 54,
-            "capturedAt": "2026-12-25T02:46:27.485Z"
+            "capturedAt": "2026-12-25T19:27:26.884Z"
           }
         ],
         "moneyline": [
@@ -758,19 +714,19 @@
             "side": "home",
             "team": "atl",
             "line": null,
-            "odds": 129,
-            "handlePct": 47,
-            "betsPct": 35,
-            "capturedAt": "2026-12-25T02:46:28.581Z"
+            "odds": 130,
+            "handlePct": 49,
+            "betsPct": 34,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           },
           {
             "side": "away",
             "team": "tb",
             "line": null,
-            "odds": -152,
-            "handlePct": 53,
-            "betsPct": 65,
-            "capturedAt": "2026-12-25T02:46:28.581Z"
+            "odds": -153,
+            "handlePct": 51,
+            "betsPct": 66,
+            "capturedAt": "2026-12-25T19:27:28.163Z"
           }
         ],
         "total": [
@@ -778,17 +734,17 @@
             "side": "over",
             "line": 42.5,
             "odds": -115,
-            "handlePct": 65,
-            "betsPct": 74,
-            "capturedAt": "2026-12-25T02:46:29.801Z"
+            "handlePct": 63,
+            "betsPct": 64,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           },
           {
             "side": "under",
             "line": 42.5,
             "odds": -104,
-            "handlePct": 35,
-            "betsPct": 26,
-            "capturedAt": "2026-12-25T02:46:29.801Z"
+            "handlePct": 37,
+            "betsPct": 36,
+            "capturedAt": "2026-12-25T19:27:29.541Z"
           }
         ]
       }
@@ -808,18 +764,18 @@
             "team": "lv",
             "line": -3,
             "odds": -104,
-            "handlePct": 73,
-            "betsPct": 65,
-            "capturedAt": "2026-12-25T02:46:27.485Z"
+            "handlePct": 71,
+            "betsPct": 64,
+            "capturedAt": "2026-12-25T19:27:27.640Z"
           },
           {
             "side": "away",
             "team": "ten",
             "line": 3,
             "odds": -115,
-            "handlePct": 27,
-            "betsPct": 35,
-            "capturedAt": "2026-12-25T02:46:27.485Z"
+            "handlePct": 29,
+            "betsPct": 36,
+            "capturedAt": "2026-12-25T19:27:27.640Z"
           }
         ],
         "moneyline": [
@@ -827,19 +783,19 @@
             "side": "home",
             "team": "lv",
             "line": null,
-            "odds": -154,
-            "handlePct": 71,
+            "odds": -153,
+            "handlePct": 65,
             "betsPct": 69,
-            "capturedAt": "2026-12-25T02:46:28.581Z"
+            "capturedAt": "2026-12-25T19:27:28.916Z"
           },
           {
             "side": "away",
             "team": "ten",
             "line": null,
-            "odds": 130,
-            "handlePct": 29,
+            "odds": 129,
+            "handlePct": 35,
             "betsPct": 31,
-            "capturedAt": "2026-12-25T02:46:28.581Z"
+            "capturedAt": "2026-12-25T19:27:28.916Z"
           }
         ],
         "total": [
@@ -847,17 +803,17 @@
             "side": "over",
             "line": 51.5,
             "odds": -118,
-            "handlePct": 98,
-            "betsPct": 82,
-            "capturedAt": "2026-12-25T02:46:29.801Z"
+            "handlePct": 89,
+            "betsPct": 69,
+            "capturedAt": "2026-12-25T19:27:30.126Z"
           },
           {
             "side": "under",
             "line": 51.5,
             "odds": -102,
-            "handlePct": 2,
-            "betsPct": 18,
-            "capturedAt": "2026-12-25T02:46:29.801Z"
+            "handlePct": 11,
+            "betsPct": 31,
+            "capturedAt": "2026-12-25T19:27:30.126Z"
           }
         ]
       }
@@ -878,8 +834,8 @@
             "line": -3,
             "odds": -114,
             "handlePct": 86,
-            "betsPct": 80,
-            "capturedAt": "2026-12-25T02:46:27.485Z"
+            "betsPct": 81,
+            "capturedAt": "2026-12-25T19:27:27.640Z"
           },
           {
             "side": "home",
@@ -887,8 +843,8 @@
             "line": 3,
             "odds": -105,
             "handlePct": 14,
-            "betsPct": 20,
-            "capturedAt": "2026-12-25T02:46:27.485Z"
+            "betsPct": 19,
+            "capturedAt": "2026-12-25T19:27:27.640Z"
           }
         ],
         "moneyline": [
@@ -897,18 +853,18 @@
             "team": "kc",
             "line": null,
             "odds": 149,
-            "handlePct": 32,
-            "betsPct": 16,
-            "capturedAt": "2026-12-25T02:46:28.581Z"
+            "handlePct": 37,
+            "betsPct": 17,
+            "capturedAt": "2026-12-25T19:27:28.916Z"
           },
           {
             "side": "away",
             "team": "sf",
             "line": null,
             "odds": -177,
-            "handlePct": 68,
-            "betsPct": 84,
-            "capturedAt": "2026-12-25T02:46:28.581Z"
+            "handlePct": 63,
+            "betsPct": 83,
+            "capturedAt": "2026-12-25T19:27:28.916Z"
           }
         ],
         "total": [
@@ -916,17 +872,17 @@
             "side": "over",
             "line": 47.5,
             "odds": -101,
-            "handlePct": 89,
-            "betsPct": 80,
-            "capturedAt": "2026-12-25T02:46:29.801Z"
+            "handlePct": 90,
+            "betsPct": 82,
+            "capturedAt": "2026-12-25T19:27:30.126Z"
           },
           {
             "side": "under",
             "line": 47.5,
             "odds": -119,
-            "handlePct": 11,
-            "betsPct": 20,
-            "capturedAt": "2026-12-25T02:46:29.801Z"
+            "handlePct": 10,
+            "betsPct": 18,
+            "capturedAt": "2026-12-25T19:27:30.126Z"
           }
         ]
       }
@@ -948,7 +904,7 @@
             "odds": -114,
             "handlePct": 81,
             "betsPct": 73,
-            "capturedAt": "2026-12-25T02:46:27.485Z"
+            "capturedAt": "2026-12-25T19:27:27.640Z"
           },
           {
             "side": "home",
@@ -957,7 +913,7 @@
             "odds": -105,
             "handlePct": 19,
             "betsPct": 27,
-            "capturedAt": "2026-12-25T02:46:27.485Z"
+            "capturedAt": "2026-12-25T19:27:27.640Z"
           }
         ],
         "moneyline": [
@@ -965,37 +921,37 @@
             "side": "home",
             "team": "dal",
             "line": null,
-            "odds": 171,
-            "handlePct": 21,
+            "odds": 172,
+            "handlePct": 24,
             "betsPct": 17,
-            "capturedAt": "2026-12-25T02:46:28.581Z"
+            "capturedAt": "2026-12-25T19:27:28.916Z"
           },
           {
             "side": "away",
             "team": "jax",
             "line": null,
-            "odds": -204,
-            "handlePct": 79,
+            "odds": -206,
+            "handlePct": 76,
             "betsPct": 83,
-            "capturedAt": "2026-12-25T02:46:28.581Z"
+            "capturedAt": "2026-12-25T19:27:28.916Z"
           }
         ],
         "total": [
           {
             "side": "over",
-            "line": 54.5,
-            "odds": -116,
+            "line": 55.5,
+            "odds": -102,
             "handlePct": 88,
-            "betsPct": 76,
-            "capturedAt": "2026-12-25T02:46:29.801Z"
+            "betsPct": 71,
+            "capturedAt": "2026-12-25T19:27:30.126Z"
           },
           {
             "side": "under",
-            "line": 54.5,
-            "odds": -104,
+            "line": 55.5,
+            "odds": -118,
             "handlePct": 12,
-            "betsPct": 24,
-            "capturedAt": "2026-12-25T02:46:29.801Z"
+            "betsPct": 29,
+            "capturedAt": "2026-12-25T19:27:30.126Z"
           }
         ]
       }
@@ -1016,8 +972,8 @@
             "line": -6,
             "odds": -110,
             "handlePct": 88,
-            "betsPct": 81,
-            "capturedAt": "2026-12-25T02:46:27.485Z"
+            "betsPct": 80,
+            "capturedAt": "2026-12-25T19:27:27.640Z"
           },
           {
             "side": "away",
@@ -1025,8 +981,8 @@
             "line": 6,
             "odds": -109,
             "handlePct": 12,
-            "betsPct": 19,
-            "capturedAt": "2026-12-25T02:46:27.485Z"
+            "betsPct": 20,
+            "capturedAt": "2026-12-25T19:27:27.640Z"
           }
         ],
         "moneyline": [
@@ -1036,17 +992,17 @@
             "line": null,
             "odds": -274,
             "handlePct": 56,
-            "betsPct": 90,
-            "capturedAt": "2026-12-25T02:46:28.581Z"
+            "betsPct": 91,
+            "capturedAt": "2026-12-25T19:27:28.916Z"
           },
           {
             "side": "away",
             "team": "nyg",
             "line": null,
-            "odds": 224,
+            "odds": 225,
             "handlePct": 44,
-            "betsPct": 10,
-            "capturedAt": "2026-12-25T02:46:28.581Z"
+            "betsPct": 9,
+            "capturedAt": "2026-12-25T19:27:28.916Z"
           }
         ],
         "total": [
@@ -1054,17 +1010,17 @@
             "side": "over",
             "line": 50.5,
             "odds": -104,
-            "handlePct": 100,
-            "betsPct": 94,
-            "capturedAt": "2026-12-25T02:46:29.801Z"
+            "handlePct": 94,
+            "betsPct": 71,
+            "capturedAt": "2026-12-25T19:27:30.126Z"
           },
           {
             "side": "under",
             "line": 50.5,
             "odds": -116,
-            "handlePct": 0,
-            "betsPct": 6,
-            "capturedAt": "2026-12-25T02:46:29.801Z"
+            "handlePct": 6,
+            "betsPct": 29,
+            "capturedAt": "2026-12-25T19:27:30.126Z"
           }
         ]
       }
