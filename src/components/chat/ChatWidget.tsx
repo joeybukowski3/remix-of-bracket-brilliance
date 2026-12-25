@@ -6,6 +6,7 @@ import BreakdownText from "@/components/chat/BreakdownText";
 import ChatStarters from "@/components/chat/ChatStarters";
 import { BREAKDOWN_COPY, MAX_EVEE_PATH, OPEN_CHAT_EVENT, type OpenChatDetail } from "@/lib/chat/analystChat";
 import { useChatSlot } from "@/lib/chat/chatSlot";
+import { trackChatOpen, trackCheckoutStart, trackPaidOrder } from "@/lib/chat/track";
 
 // Betting-analyst chat: a floating popup, or full size on pages that give it a slot (home, /max-evee).
 // Orders continue on /max-evee, so checkout returns there and the breakdown is read full page.
@@ -46,6 +47,9 @@ type PickResponse = {
   pickText?: string | null;
   failedText?: string | null;
   flagged?: boolean;
+  orderId?: string;
+  priceCents?: number;
+  repeatOrder?: boolean;
   error?: string;
 };
 
@@ -120,7 +124,7 @@ function CheckoutForm({ hint, seenLine, disabled, onDone, onLineChanged }: {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...ids, hint, seenLine, email, emailOptIn: optIn, ageConfirmed: age, promoCode: promoCode.trim() || undefined, pagePath: location.pathname }),
       });
-      const payload = (await response.json().catch(() => null)) as { url?: string; error?: string; reply?: ApiReply } | null;
+      const payload = (await response.json().catch(() => null)) as { url?: string; priceCents?: number; error?: string; reply?: ApiReply } | null;
       if (payload?.reply?.kind === "confirm") {
         onLineChanged(payload.reply);
         return;
@@ -134,6 +138,7 @@ function CheckoutForm({ hint, seenLine, disabled, onDone, onLineChanged }: {
       } catch {
         // storage unavailable; ignore
       }
+      trackCheckoutStart(payload.priceCents);
       onDone();
       window.location.assign(payload.url);
     } catch {
@@ -320,6 +325,11 @@ export default function ChatWidget() {
     if (breakdown && (lastKind === "sample" || lastKind === "pick")) list.scrollTop += breakdown.getBoundingClientRect().top - list.getBoundingClientRect().top - 12;
   }, [entries, open, slot]);
 
+  // On the home page the chat is always showing, so there it counts from the first tap (send, showSample).
+  useEffect(() => {
+    if (open || location.pathname === MAX_EVEE_PATH) trackChatOpen();
+  }, [open, location.pathname]);
+
   // The popup stays closed after leaving a page that shows the chat full size.
   useEffect(() => {
     if (slot && open) setOpen(false);
@@ -360,6 +370,7 @@ export default function ChatWidget() {
         const response = await fetch(`/api/chat/pick?session_id=${encodeURIComponent(sessionId)}`).catch(() => null);
         const payload = (response ? await response.json().catch(() => null) : null) as PickResponse | null;
         if (payload?.status === "delivered" && payload.pickText) {
+          trackPaidOrder(payload.orderId, payload.priceCents, payload.repeatOrder === true);
           setEntries((prev) => [...prev, entry({ role: "assistant", text: payload.pickText as string, kind: "pick", pickSessionId: sessionId })]);
           return;
         }
@@ -408,6 +419,7 @@ export default function ChatWidget() {
   async function send(body: { action: "message" | "select" | "confirm"; message?: string; hint?: Hint }) {
     const afterFantasy = entries.filter((e) => e.role === "assistant" && e.kind !== "sample").slice(-1)[0]?.kind === "fantasy";
     setBusy(true);
+    trackChatOpen();
     try {
       const response = await fetch("/api/chat/message", {
         method: "POST",
@@ -456,6 +468,7 @@ export default function ChatWidget() {
   }, []);
 
   async function showSample() {
+    trackChatOpen();
     try {
       const { SAMPLE_BREAKDOWN } = await import("@/lib/chat/sampleBreakdown");
       // Opening it again moves it to the end instead of repeating it.
