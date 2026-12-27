@@ -128,9 +128,10 @@ export default function HomeHeroOnly() {
                     href="#max-evee"
                     className="!mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#4ade80] px-5 py-2 text-sm font-bold text-[#0b1220] no-underline hover:bg-[#86efac] focus:outline-none focus-visible:ring-4"
                   >
-                    Meet Max Evee, our AI betting analyst
+                    Get an NFL game breakdown for $1
                     <ArrowDown className="h-4 w-4" aria-hidden />
                   </a>
+                  <p className="text-sm text-white">By our analyst, Max Evee. First one $1, then $5 each. Free sample included.</p>
                 </div>
                 <h2 className="mt-2 text-[20px] font-bold text-white sm:text-[24px]">Select a League</h2>
                 <div className="mx-auto grid w-full max-w-xl grid-cols-3 gap-3">

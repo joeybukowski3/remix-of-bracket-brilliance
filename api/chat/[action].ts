@@ -31,6 +31,7 @@ import {
   normalizeEmail,
   priceForPaidCount,
   recentPicks,
+  REPEAT_PICK_CENTS,
   saveDelivered,
   saveFailed,
   type OrderRow,
@@ -430,6 +431,10 @@ async function handlePick(request: Request) {
       // Also cancels a hold that could not be cancelled when the breakdown failed.
       failedText: order.status === "failed" ? failedText(order, order.error, await releaseOrder(order)) : null,
       flagged: Boolean(order.flagged_at),
+      // For counting sales (src/lib/chat/track.ts).
+      orderId: order.id,
+      priceCents: order.price_cents,
+      repeatOrder: order.price_cents >= REPEAT_PICK_CENTS,
     });
   } catch (error) {
     console.error("[api/chat/pick]", error instanceof Error ? error.message : error);

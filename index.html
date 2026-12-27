@@ -46,7 +46,8 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-MK1FLEYNYM');
+      // Buyers coming back from Stripe keep their original source (X, Google...) instead of counting as Stripe traffic.
+      gtag('config', 'G-MK1FLEYNYM', /[?&]jkb_(pick|checkout)=/.test(location.search) ? { ignore_referrer: 'true' } : {});
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5946778263750869" crossorigin="anonymous"></script>
     <script>

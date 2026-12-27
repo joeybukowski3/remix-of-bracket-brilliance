@@ -152,6 +152,23 @@ describe("ChatWidget", () => {
     expect(screen.getByRole("link", { name: "Bears, Dec 21" })).toHaveAttribute("href", "https://www.chicagobears.com/news/x");
   });
 
+  it("reports the chat open and the paid order to analytics", async () => {
+    const gtag = vi.fn();
+    vi.stubGlobal("gtag", gtag);
+    window.sessionStorage.clear();
+    window.localStorage.setItem("jkb-chat-awaiting-order", "1");
+    const paid = { status: "delivered", pickText: "## Injuries\nNone.", orderId: "order-1", priceCents: 100, repeatOrder: false };
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(JSON.stringify(paid)));
+    render(
+      <MemoryRouter initialEntries={["/max-evee?jkb_pick=cs_test_a1B2c3D4e5F6g7"]}>
+        <ChatWidget />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole("heading", { name: "Injuries" })).toBeInTheDocument();
+    expect(gtag.mock.calls.map((call) => call[1])).toEqual(["chat_open", "purchase"]);
+    vi.unstubAllGlobals();
+  });
+
   it("asks for a new confirmation when the line moved before checkout", async () => {
     const line = { homeSpread: -3.5, awaySpread: 3.5, book: "draftkings", checkedAt: "2026-12-20T15:00:00.000Z" };
     const hint = { gameId: "2026_16_DAL_LA", market: "spread" };
