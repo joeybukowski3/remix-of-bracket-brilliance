@@ -2,9 +2,9 @@
   "schemaVersion": "nfl-performance-v1",
   "_meta": {
     "season": 2026,
-    "generatedAt": "2026-12-26T17:56:08.903Z",
+    "generatedAt": "2026-12-27T18:21:05.717Z",
     "throughWeek": 16,
-    "includedGameCount": 228,
+    "includedGameCount": 230,
     "coverage": {
       "teamGames": [
         "2026_01_ARI_LAC|ari",
@@ -457,18 +457,22 @@
         "2026_15_SF_LAC|sf",
         "2026_16_BUF_DEN|buf",
         "2026_16_BUF_DEN|den",
+        "2026_16_CIN_IND|cin",
+        "2026_16_CIN_IND|ind",
         "2026_16_GB_CHI|chi",
         "2026_16_GB_CHI|gb",
         "2026_16_HOU_PHI|hou",
         "2026_16_HOU_PHI|phi",
         "2026_16_LA_SEA|lar",
-        "2026_16_LA_SEA|sea"
+        "2026_16_LA_SEA|sea",
+        "2026_16_WAS_MIN|min",
+        "2026_16_WAS_MIN|wsh"
       ],
-      "sha256": "380d88983108f00f1156387808d198f72b8f9ed7ea133c9a11032759e845f0ff",
-      "resultsSha256": "d0f9de257cb9282f6beae21caad947d4a22d5dc5b8b886951e8227281b859f95",
-      "cacheSha256": "b97d1529de3262d67703faf0d256249d0e440dd831c28a29f81bc91e7764c835",
-      "sourceRetrievedAt": "2026-12-26T17:56:08.425Z",
-      "gameDataCutoffAt": "2026-12-26T16:52:11.335Z"
+      "sha256": "f05293c766ca861b27f473a826b40655437abc7d9bbd53d7c1126ee45281c94b",
+      "resultsSha256": "1859c45509fe7ac7b0699c97dcacd501e09eea076c93a1aa0be17d7f23448785",
+      "cacheSha256": "bd8a5b398294b8e225db6d7d843d155e91f1cd09679015958010b5cb8327835d",
+      "sourceRetrievedAt": "2026-12-27T18:21:05.317Z",
+      "gameDataCutoffAt": "2026-12-27T17:23:42.297Z"
     },
     "source": "nflverse (play-by-play, nflfastR EPA + traditional Success Rate + drives) + public/data/nfl results.json",
     "currentOvrModelVersion": "nfl-current-ovr-v1.2.0",
@@ -758,18 +762,18 @@
           "pointsPerDriveAllowed": 2.5947712418300655,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.05424525679889949,
-              "successRate": 0.4668724642178224,
-              "explosiveRate": 0.0939036717973939
+              "epaPerPlay": -0.05345349034887712,
+              "successRate": 0.4672933173792216,
+              "explosiveRate": 0.09394735016100478
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.07724481931433111,
-              "successRate": 0.4615890888903551,
-              "explosiveRate": 0.12383402417915164
+              "epaPerPlay": 0.07700605650617236,
+              "successRate": 0.46162714490718415,
+              "explosiveRate": 0.12375076227353513
             },
             "pointDifferentialPerGame": {
               "raw": -11.571428571428571,
-              "adjusted": -12.849869178440606
+              "adjusted": -12.900631214024072
             }
           },
           "metricRanks": {
@@ -793,7 +797,7 @@
               "passEpaPerDropback": 32,
               "passSuccessRate": 27,
               "rushEpaPerPlay": 8,
-              "rushSuccessRate": 22,
+              "rushSuccessRate": 21,
               "explosiveRate": 18,
               "sackRate": 20
             }
@@ -801,11 +805,11 @@
         }
       },
       "performance": {
-        "offenseRating": 36.66791957494512,
+        "offenseRating": 36.292341688238984,
         "offenseRank": 26,
-        "defenseRating": 41.38896286521542,
+        "defenseRating": 41.483053294311574,
         "defenseRank": 23,
-        "performanceRating": 27.34876575998624,
+        "performanceRating": 27.28010010570355,
         "performanceRank": 31
       }
     },
@@ -1081,18 +1085,18 @@
           "pointsPerDriveAllowed": 2.0903225806451613,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.055828148263759245,
-              "successRate": 0.4246264811660517,
-              "explosiveRate": 0.1287165463056199
+              "epaPerPlay": -0.055554514586587375,
+              "successRate": 0.4238287509641741,
+              "explosiveRate": 0.12833474732393882
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.02576582808151753,
-              "successRate": 0.4579665059219853,
-              "explosiveRate": 0.12517794508971397
+              "epaPerPlay": 0.02513766498057512,
+              "successRate": 0.45714235365549694,
+              "explosiveRate": 0.12539418368324928
             },
             "pointDifferentialPerGame": {
               "raw": -6.571428571428571,
-              "adjusted": -8.471140763997907
+              "adjusted": -8.542310962846678
             }
           },
           "metricRanks": {
@@ -1100,11 +1104,11 @@
               "epaPerPlay": 31,
               "successRate": 28,
               "earlyDownEpaPerPlay": 28,
-              "earlyDownSuccessRate": 20,
+              "earlyDownSuccessRate": 21,
               "passEpaPerDropback": 31,
               "passSuccessRate": 27,
               "rushEpaPerPlay": 10,
-              "rushSuccessRate": 12,
+              "rushSuccessRate": 15,
               "explosiveRate": 11,
               "sackRate": 9
             },
@@ -1116,19 +1120,19 @@
               "passEpaPerDropback": 22,
               "passSuccessRate": 21,
               "rushEpaPerPlay": 13,
-              "rushSuccessRate": 25,
-              "explosiveRate": 22,
+              "rushSuccessRate": 24,
+              "explosiveRate": 23,
               "sackRate": 27
             }
           }
         }
       },
       "performance": {
-        "offenseRating": 43.42079593226024,
-        "offenseRank": 18,
-        "defenseRating": 46.55306631097166,
-        "defenseRank": 19,
-        "performanceRating": 37.93438990392479,
+        "offenseRating": 43.0068724365453,
+        "offenseRank": 19,
+        "defenseRating": 46.87829420683588,
+        "defenseRank": 20,
+        "performanceRating": 37.86307988392167,
         "performanceRank": 24
       }
     },
@@ -1404,42 +1408,42 @@
           "pointsPerDriveAllowed": 2.1835443037974684,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.003844908503818599,
-              "successRate": 0.45727780760233006,
-              "explosiveRate": 0.1270962845031068
+              "epaPerPlay": 0.003981228480312939,
+              "successRate": 0.45734784845779125,
+              "explosiveRate": 0.12721319004239018
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.029944172770299836,
-              "successRate": 0.45167838219137707,
-              "explosiveRate": 0.1125494131017415
+              "epaPerPlay": 0.03002282321019427,
+              "successRate": 0.4519283759231359,
+              "explosiveRate": 0.11249757240995892
             },
             "pointDifferentialPerGame": {
               "raw": -4,
-              "adjusted": -3.2902145473574045
+              "adjusted": -3.2981979330193614
             }
           },
           "metricRanks": {
             "offense": {
               "epaPerPlay": 17,
               "successRate": 13,
-              "earlyDownEpaPerPlay": 10,
+              "earlyDownEpaPerPlay": 11,
               "earlyDownSuccessRate": 9,
               "passEpaPerDropback": 22,
               "passSuccessRate": 16,
-              "rushEpaPerPlay": 13,
-              "rushSuccessRate": 11,
-              "explosiveRate": 7,
+              "rushEpaPerPlay": 14,
+              "rushSuccessRate": 12,
+              "explosiveRate": 6,
               "sackRate": 16
             },
             "defenseAllowed": {
-              "epaPerPlay": 15,
-              "successRate": 15,
+              "epaPerPlay": 16,
+              "successRate": 14,
               "earlyDownEpaPerPlay": 13,
-              "earlyDownSuccessRate": 19,
-              "passEpaPerDropback": 18,
+              "earlyDownSuccessRate": 18,
+              "passEpaPerDropback": 19,
               "passSuccessRate": 17,
               "rushEpaPerPlay": 12,
-              "rushSuccessRate": 13,
+              "rushSuccessRate": 12,
               "explosiveRate": 11,
               "sackRate": 12
             }
@@ -1447,12 +1451,12 @@
         }
       },
       "performance": {
-        "offenseRating": 51.934418725768474,
-        "offenseRank": 15,
-        "defenseRating": 52.5791697787773,
+        "offenseRating": 51.88036361923028,
+        "offenseRank": 14,
+        "defenseRating": 52.80168466599802,
         "defenseRank": 13,
-        "performanceRating": 46.431962374164236,
-        "performanceRank": 20
+        "performanceRating": 46.486660788671855,
+        "performanceRank": 21
       }
     },
     {
@@ -1727,18 +1731,18 @@
           "pointsPerDriveAllowed": 2.0434782608695654,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.13976217115646256,
-              "successRate": 0.48988317005909,
-              "explosiveRate": 0.1435888965461521
+              "epaPerPlay": 0.1389753935663415,
+              "successRate": 0.48984552991498836,
+              "explosiveRate": 0.14347231936331714
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.03600563021956922,
-              "successRate": 0.45374009828143247,
-              "explosiveRate": 0.12826776249986693
+              "epaPerPlay": 0.03641429763796228,
+              "successRate": 0.4539096505502528,
+              "explosiveRate": 0.12847548080253396
             },
             "pointDifferentialPerGame": {
               "raw": 7.933333333333334,
-              "adjusted": 7.161904761904762
+              "adjusted": 7.216506410256411
             }
           },
           "metricRanks": {
@@ -1758,23 +1762,23 @@
               "epaPerPlay": 20,
               "successRate": 16,
               "earlyDownEpaPerPlay": 26,
-              "earlyDownSuccessRate": 20,
+              "earlyDownSuccessRate": 19,
               "passEpaPerDropback": 15,
               "passSuccessRate": 13,
-              "rushEpaPerPlay": 28,
-              "rushSuccessRate": 23,
-              "explosiveRate": 23,
+              "rushEpaPerPlay": 27,
+              "rushSuccessRate": 22,
+              "explosiveRate": 24,
               "sackRate": 22
             }
           }
         }
       },
       "performance": {
-        "offenseRating": 72.85201449734555,
+        "offenseRating": 72.93037626630542,
         "offenseRank": 4,
-        "defenseRating": 45.175689847279195,
+        "defenseRating": 45.17862445255006,
         "defenseRank": 21,
-        "performanceRating": 69.65489116086393,
+        "performanceRating": 69.64021059725137,
         "performanceRank": 4
       }
     },
@@ -2050,18 +2054,18 @@
           "pointsPerDriveAllowed": 2.19375,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.1041705376899766,
-              "successRate": 0.4618986847101136,
-              "explosiveRate": 0.14316243276400037
+              "epaPerPlay": 0.1039579656238342,
+              "successRate": 0.46163442127212273,
+              "explosiveRate": 0.14280485743656102
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.10526677845801241,
-              "successRate": 0.4676482321631549,
-              "explosiveRate": 0.11845101052809372
+              "epaPerPlay": 0.10518825805324436,
+              "successRate": 0.4675031882650908,
+              "explosiveRate": 0.11887645871696069
             },
             "pointDifferentialPerGame": {
               "raw": 2.2857142857142856,
-              "adjusted": 2.534353741496598
+              "adjusted": 2.5232306384092094
             }
           },
           "metricRanks": {
@@ -2069,23 +2073,23 @@
               "epaPerPlay": 7,
               "successRate": 14,
               "earlyDownEpaPerPlay": 5,
-              "earlyDownSuccessRate": 15,
+              "earlyDownSuccessRate": 16,
               "passEpaPerDropback": 7,
               "passSuccessRate": 14,
               "rushEpaPerPlay": 1,
-              "rushSuccessRate": 16,
+              "rushSuccessRate": 18,
               "explosiveRate": 3,
               "sackRate": 21
             },
             "defenseAllowed": {
               "epaPerPlay": 26,
-              "successRate": 22,
+              "successRate": 21,
               "earlyDownEpaPerPlay": 21,
-              "earlyDownSuccessRate": 15,
+              "earlyDownSuccessRate": 14,
               "passEpaPerDropback": 21,
               "passSuccessRate": 25,
               "rushEpaPerPlay": 30,
-              "rushSuccessRate": 18,
+              "rushSuccessRate": 17,
               "explosiveRate": 14,
               "sackRate": 29
             }
@@ -2093,11 +2097,11 @@
         }
       },
       "performance": {
-        "offenseRating": 66.04783928627876,
+        "offenseRating": 65.98829583599164,
         "offenseRank": 6,
-        "defenseRating": 39.631268502582785,
-        "defenseRank": 24,
-        "performanceRating": 58.14042354281593,
+        "defenseRating": 39.46376917753763,
+        "defenseRank": 25,
+        "performanceRating": 58.064655919104894,
         "performanceRank": 10
       }
     },
@@ -2373,18 +2377,18 @@
           "pointsPerDriveAllowed": 1.8862275449101797,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.07880936751574644,
-              "successRate": 0.4717307288790648,
-              "explosiveRate": 0.11979882941057118
+              "epaPerPlay": 0.07808484727488922,
+              "successRate": 0.4717492061569144,
+              "explosiveRate": 0.1196632296487677
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.018165760412344075,
-              "successRate": 0.4194930448706852,
-              "explosiveRate": 0.1287381604147654
+              "epaPerPlay": -0.017859764359113725,
+              "successRate": 0.4196298587529933,
+              "explosiveRate": 0.12893800969519073
             },
             "pointDifferentialPerGame": {
               "raw": 5.933333333333334,
-              "adjusted": 4.857875457875458
+              "adjusted": 4.904052197802198
             }
           },
           "metricRanks": {
@@ -2392,13 +2396,13 @@
               "epaPerPlay": 10,
               "successRate": 9,
               "earlyDownEpaPerPlay": 16,
-              "earlyDownSuccessRate": 11,
+              "earlyDownSuccessRate": 12,
               "passEpaPerDropback": 13,
               "passSuccessRate": 9,
               "rushEpaPerPlay": 11,
-              "rushSuccessRate": 13,
+              "rushSuccessRate": 16,
               "explosiveRate": 17,
-              "sackRate": 14
+              "sackRate": 15
             },
             "defenseAllowed": {
               "epaPerPlay": 8,
@@ -2406,8 +2410,8 @@
               "earlyDownEpaPerPlay": 23,
               "earlyDownSuccessRate": 10,
               "passEpaPerDropback": 7,
-              "passSuccessRate": 8,
-              "rushEpaPerPlay": 22,
+              "passSuccessRate": 7,
+              "rushEpaPerPlay": 21,
               "rushSuccessRate": 7,
               "explosiveRate": 25,
               "sackRate": 7
@@ -2416,334 +2420,334 @@
         }
       },
       "performance": {
-        "offenseRating": 56.902522346029315,
+        "offenseRating": 56.66625252500464,
         "offenseRank": 9,
-        "defenseRating": 57.2429666594769,
+        "defenseRating": 57.58506723917038,
         "defenseRank": 10,
-        "performanceRating": 62.356073433753856,
+        "performanceRating": 62.283303098270025,
         "performanceRank": 9
       }
     },
     {
       "team": "cin",
-      "gamesPlayed": 14,
+      "gamesPlayed": 15,
       "windows": {
         "last4": {
           "sampleSize": 4,
           "offense": {
             "all": {
-              "epaPerPlay": -0.005827935394115284,
-              "successRate": 0.4431818181818182,
-              "epaPositiveRate": 0.45112781954887216,
-              "earlyDownEpaPerPlay": 0.04285083910729204,
-              "earlyDownSuccessRate": 0.45893719806763283,
-              "passEpaPerDropback": 0.0257558941335913,
-              "passSuccessRate": 0.436046511627907,
-              "rushEpaPerPlay": -0.06556256950086471,
-              "rushSuccessRate": 0.45652173913043476,
-              "explosiveRate": 0.12781954887218044,
-              "explosivePassCount": 19,
-              "explosiveRushCount": 15,
-              "thirdDownEpaPerPlay": -0.13044110380376095,
-              "thirdDownSuccessRate": 0.38461538461538464,
-              "thirdDownRawConversionRate": 0.38461538461538464,
-              "sackRate": 0.05747126436781609,
-              "offPlays": 266,
+              "epaPerPlay": 0.024297279877499155,
+              "successRate": 0.4925373134328358,
+              "epaPositiveRate": 0.48698884758364314,
+              "earlyDownEpaPerPlay": 0.08858209686101083,
+              "earlyDownSuccessRate": 0.5186915887850467,
+              "passEpaPerDropback": 0.03791047692337522,
+              "passSuccessRate": 0.4682080924855491,
+              "rushEpaPerPlay": -0.0006363652381054688,
+              "rushSuccessRate": 0.5368421052631579,
+              "explosiveRate": 0.12267657992565056,
+              "explosivePassCount": 17,
+              "explosiveRushCount": 16,
+              "thirdDownEpaPerPlay": -0.2155626392036288,
+              "thirdDownSuccessRate": 0.38,
+              "thirdDownRawConversionRate": 0.38,
+              "sackRate": 0.05172413793103448,
+              "offPlays": 269,
               "dropbacks": 174
             },
             "filtered": {
-              "epaPerPlay": -0.0203653959636232,
-              "successRate": 0.4423963133640553,
-              "epaPositiveRate": 0.4520547945205479,
-              "earlyDownEpaPerPlay": 0.03858095292388939,
-              "earlyDownSuccessRate": 0.46511627906976744,
-              "passEpaPerDropback": -0.006221904514025817,
-              "passSuccessRate": 0.4217687074829932,
-              "rushEpaPerPlay": -0.05047082776348052,
-              "rushSuccessRate": 0.4857142857142857,
-              "explosiveRate": 0.136986301369863,
-              "explosivePassCount": 17,
-              "explosiveRushCount": 13,
-              "thirdDownEpaPerPlay": -0.07746344855061921,
-              "thirdDownSuccessRate": 0.38095238095238093,
-              "thirdDownRawConversionRate": 0.38095238095238093,
-              "sackRate": 0.06040268456375839,
-              "offPlays": 219,
-              "dropbacks": 149
+              "epaPerPlay": 0.011667159932289313,
+              "successRate": 0.4835680751173709,
+              "epaPositiveRate": 0.49065420560747663,
+              "earlyDownEpaPerPlay": 0.08796462412620083,
+              "earlyDownSuccessRate": 0.5202312138728323,
+              "passEpaPerDropback": -0.0020762895179143636,
+              "passSuccessRate": 0.44680851063829785,
+              "rushEpaPerPlay": 0.03877229634796879,
+              "rushSuccessRate": 0.5555555555555556,
+              "explosiveRate": 0.14018691588785046,
+              "explosivePassCount": 15,
+              "explosiveRushCount": 15,
+              "thirdDownEpaPerPlay": -0.1805238582015695,
+              "thirdDownSuccessRate": 0.34210526315789475,
+              "thirdDownRawConversionRate": 0.34210526315789475,
+              "sackRate": 0.056338028169014086,
+              "offPlays": 214,
+              "dropbacks": 142
             }
           },
           "defenseAllowed": {
             "all": {
-              "epaPerPlay": 0.09207312723094163,
-              "successRate": 0.4108527131782946,
-              "epaPositiveRate": 0.437984496124031,
-              "earlyDownEpaPerPlay": -0.003220281725072224,
-              "earlyDownSuccessRate": 0.3877551020408163,
-              "passEpaPerDropback": 0.20439573811104692,
-              "passSuccessRate": 0.432258064516129,
-              "rushEpaPerPlay": -0.07695604448183828,
-              "rushSuccessRate": 0.3786407766990291,
-              "explosiveRate": 0.15891472868217055,
-              "explosivePassCount": 29,
-              "explosiveRushCount": 12,
-              "thirdDownEpaPerPlay": 0.459129307974297,
+              "epaPerPlay": 0.08537128872581828,
+              "successRate": 0.4549019607843137,
+              "epaPositiveRate": 0.48627450980392156,
+              "earlyDownEpaPerPlay": -0.034430384339008836,
+              "earlyDownSuccessRate": 0.43564356435643564,
+              "passEpaPerDropback": 0.14522476177080565,
+              "passSuccessRate": 0.44966442953020136,
+              "rushEpaPerPlay": 0.0012376332191849837,
+              "rushSuccessRate": 0.46226415094339623,
+              "explosiveRate": 0.17647058823529413,
+              "explosivePassCount": 31,
+              "explosiveRushCount": 14,
+              "thirdDownEpaPerPlay": 0.4162859923597173,
               "thirdDownSuccessRate": 0.5,
               "thirdDownRawConversionRate": 0.5,
-              "sackRate": 0.04516129032258064,
-              "offPlays": 258,
-              "dropbacks": 155
+              "sackRate": 0.040268456375838924,
+              "offPlays": 255,
+              "dropbacks": 149
             },
             "filtered": {
-              "epaPerPlay": 0.11990883309552666,
-              "successRate": 0.4292929292929293,
-              "epaPositiveRate": 0.4444444444444444,
-              "earlyDownEpaPerPlay": 0.02268504372726933,
-              "earlyDownSuccessRate": 0.40397350993377484,
-              "passEpaPerDropback": 0.2455051533608368,
-              "passSuccessRate": 0.43902439024390244,
-              "rushEpaPerPlay": -0.08606913213958207,
-              "rushSuccessRate": 0.41333333333333333,
-              "explosiveRate": 0.16161616161616163,
+              "epaPerPlay": 0.13960932092084347,
+              "successRate": 0.46875,
+              "epaPositiveRate": 0.4895833333333333,
+              "earlyDownEpaPerPlay": -0.016690328286786706,
+              "earlyDownSuccessRate": 0.4342105263157895,
+              "passEpaPerDropback": 0.21476301098029876,
+              "passSuccessRate": 0.4583333333333333,
+              "rushEpaPerPlay": 0.014353170821751261,
+              "rushSuccessRate": 0.4861111111111111,
+              "explosiveRate": 0.16666666666666666,
               "explosivePassCount": 24,
               "explosiveRushCount": 8,
-              "thirdDownEpaPerPlay": 0.5904544988949115,
-              "thirdDownSuccessRate": 0.5476190476190477,
-              "thirdDownRawConversionRate": 0.5476190476190477,
-              "sackRate": 0.04065040650406504,
-              "offPlays": 198,
-              "dropbacks": 123
+              "thirdDownEpaPerPlay": 0.7000989781906307,
+              "thirdDownSuccessRate": 0.5789473684210527,
+              "thirdDownRawConversionRate": 0.5789473684210527,
+              "sackRate": 0.03333333333333333,
+              "offPlays": 192,
+              "dropbacks": 120
             }
           },
-          "pointsPerDriveOff": 1.8,
-          "pointsPerDriveAllowed": 2.317073170731707
+          "pointsPerDriveOff": 2.238095238095238,
+          "pointsPerDriveAllowed": 2.5348837209302326
         },
         "last8": {
           "sampleSize": 8,
           "offense": {
             "all": {
-              "epaPerPlay": 0.10999123681655508,
-              "successRate": 0.4980544747081712,
-              "epaPositiveRate": 0.49612403100775193,
-              "earlyDownEpaPerPlay": 0.13695848132903538,
-              "earlyDownSuccessRate": 0.5169902912621359,
-              "passEpaPerDropback": 0.19908948429503398,
-              "passSuccessRate": 0.5242165242165242,
-              "rushEpaPerPlay": -0.08296386355094838,
-              "rushSuccessRate": 0.44171779141104295,
-              "explosiveRate": 0.13565891472868216,
-              "explosivePassCount": 47,
-              "explosiveRushCount": 23,
-              "thirdDownEpaPerPlay": 0.059524886139668054,
-              "thirdDownSuccessRate": 0.41935483870967744,
-              "thirdDownRawConversionRate": 0.41935483870967744,
-              "sackRate": 0.053824362606232294,
-              "offPlays": 516,
-              "dropbacks": 353
+              "epaPerPlay": 0.11195787556299842,
+              "successRate": 0.49700598802395207,
+              "epaPositiveRate": 0.48906560636182905,
+              "earlyDownEpaPerPlay": 0.15818280888387332,
+              "earlyDownSuccessRate": 0.5187032418952618,
+              "passEpaPerDropback": 0.18588618302637439,
+              "passSuccessRate": 0.5138461538461538,
+              "rushEpaPerPlay": -0.02539755932634222,
+              "rushSuccessRate": 0.4659090909090909,
+              "explosiveRate": 0.12127236580516898,
+              "explosivePassCount": 35,
+              "explosiveRushCount": 26,
+              "thirdDownEpaPerPlay": -0.054068275862738095,
+              "thirdDownSuccessRate": 0.40217391304347827,
+              "thirdDownRawConversionRate": 0.40217391304347827,
+              "sackRate": 0.05198776758409786,
+              "offPlays": 503,
+              "dropbacks": 327
             },
             "filtered": {
-              "epaPerPlay": 0.1138206381095714,
-              "successRate": 0.5,
-              "epaPositiveRate": 0.5,
-              "earlyDownEpaPerPlay": 0.13757572352262365,
-              "earlyDownSuccessRate": 0.5201149425287356,
-              "passEpaPerDropback": 0.19183341695210723,
-              "passSuccessRate": 0.5176848874598071,
-              "rushEpaPerPlay": -0.0879810129459138,
-              "rushSuccessRate": 0.45454545454545453,
-              "explosiveRate": 0.14516129032258066,
-              "explosivePassCount": 43,
-              "explosiveRushCount": 20,
-              "thirdDownEpaPerPlay": 0.14156044558299968,
-              "thirdDownSuccessRate": 0.42857142857142855,
-              "thirdDownRawConversionRate": 0.42857142857142855,
-              "sackRate": 0.051118210862619806,
-              "offPlays": 434,
-              "dropbacks": 313
+              "epaPerPlay": 0.11332676283859922,
+              "successRate": 0.49379652605459057,
+              "epaPositiveRate": 0.49135802469135803,
+              "earlyDownEpaPerPlay": 0.16023560367329337,
+              "earlyDownSuccessRate": 0.52,
+              "passEpaPerDropback": 0.16698515271515452,
+              "passSuccessRate": 0.5,
+              "rushEpaPerPlay": -0.004130185080159599,
+              "rushSuccessRate": 0.48031496062992124,
+              "explosiveRate": 0.13333333333333333,
+              "explosivePassCount": 31,
+              "explosiveRushCount": 23,
+              "thirdDownEpaPerPlay": 0.002200434200971641,
+              "thirdDownSuccessRate": 0.3888888888888889,
+              "thirdDownRawConversionRate": 0.3888888888888889,
+              "sackRate": 0.050359712230215826,
+              "offPlays": 405,
+              "dropbacks": 278
             }
           },
           "defenseAllowed": {
             "all": {
-              "epaPerPlay": 0.0785170377090101,
-              "successRate": 0.43653846153846154,
-              "epaPositiveRate": 0.4519230769230769,
-              "earlyDownEpaPerPlay": 0.01925978864669508,
-              "earlyDownSuccessRate": 0.44029850746268656,
-              "passEpaPerDropback": 0.13423846411590445,
-              "passSuccessRate": 0.41846153846153844,
-              "rushEpaPerPlay": -0.014352006302480524,
-              "rushSuccessRate": 0.4666666666666667,
-              "explosiveRate": 0.15,
-              "explosivePassCount": 57,
-              "explosiveRushCount": 21,
-              "thirdDownEpaPerPlay": 0.2362650538165764,
-              "thirdDownSuccessRate": 0.41509433962264153,
-              "thirdDownRawConversionRate": 0.41509433962264153,
-              "sackRate": 0.046153846153846156,
-              "offPlays": 520,
-              "dropbacks": 325
+              "epaPerPlay": 0.059339203406328644,
+              "successRate": 0.4453125,
+              "epaPositiveRate": 0.455078125,
+              "earlyDownEpaPerPlay": 0.006067720203912722,
+              "earlyDownSuccessRate": 0.45363408521303256,
+              "passEpaPerDropback": 0.09673556418064198,
+              "passSuccessRate": 0.4069400630914827,
+              "rushEpaPerPlay": -0.0014538548780678902,
+              "rushSuccessRate": 0.5076923076923077,
+              "explosiveRate": 0.154296875,
+              "explosivePassCount": 56,
+              "explosiveRushCount": 23,
+              "thirdDownEpaPerPlay": 0.21907765635777482,
+              "thirdDownSuccessRate": 0.40594059405940597,
+              "thirdDownRawConversionRate": 0.40594059405940597,
+              "sackRate": 0.04416403785488959,
+              "offPlays": 512,
+              "dropbacks": 317
             },
             "filtered": {
-              "epaPerPlay": 0.09107784989928201,
-              "successRate": 0.4452380952380952,
-              "epaPositiveRate": 0.4523809523809524,
-              "earlyDownEpaPerPlay": 0.0603466991238394,
-              "earlyDownSuccessRate": 0.45592705167173253,
-              "passEpaPerDropback": 0.1620664683637112,
-              "passSuccessRate": 0.42424242424242425,
-              "rushEpaPerPlay": -0.0290567351943674,
-              "rushSuccessRate": 0.4807692307692308,
-              "explosiveRate": 0.1523809523809524,
-              "explosivePassCount": 49,
+              "epaPerPlay": 0.07148101414948023,
+              "successRate": 0.44871794871794873,
+              "epaPositiveRate": 0.4461538461538462,
+              "earlyDownEpaPerPlay": 0.03726317237263304,
+              "earlyDownSuccessRate": 0.46078431372549017,
+              "passEpaPerDropback": 0.12600973941842714,
+              "passSuccessRate": 0.4066390041493776,
+              "rushEpaPerPlay": -0.016716454238547947,
+              "rushSuccessRate": 0.5167785234899329,
+              "explosiveRate": 0.15128205128205127,
+              "explosivePassCount": 44,
               "explosiveRushCount": 15,
-              "thirdDownEpaPerPlay": 0.24766966733922097,
-              "thirdDownSuccessRate": 0.4166666666666667,
-              "thirdDownRawConversionRate": 0.4166666666666667,
-              "sackRate": 0.045454545454545456,
-              "offPlays": 420,
-              "dropbacks": 264
+              "thirdDownEpaPerPlay": 0.24877268347504064,
+              "thirdDownSuccessRate": 0.41025641025641024,
+              "thirdDownRawConversionRate": 0.41025641025641024,
+              "sackRate": 0.04564315352697095,
+              "offPlays": 390,
+              "dropbacks": 241
             }
           },
-          "pointsPerDriveOff": 2.397590361445783,
-          "pointsPerDriveAllowed": 2.238095238095238
+          "pointsPerDriveOff": 2.5949367088607596,
+          "pointsPerDriveAllowed": 2.1604938271604937
         },
         "fullSeason": {
-          "sampleSize": 14,
+          "sampleSize": 15,
           "offense": {
             "all": {
-              "epaPerPlay": 0.10755036051659986,
-              "successRate": 0.5079185520361991,
-              "epaPositiveRate": 0.4966139954853273,
-              "earlyDownEpaPerPlay": 0.1105528959961601,
-              "earlyDownSuccessRate": 0.5222381635581061,
-              "passEpaPerDropback": 0.18866512360206888,
-              "passSuccessRate": 0.52428810720268,
-              "rushEpaPerPlay": -0.06174491156770666,
-              "rushSuccessRate": 0.4738675958188153,
-              "explosiveRate": 0.13544018058690746,
-              "explosivePassCount": 86,
-              "explosiveRushCount": 34,
-              "thirdDownEpaPerPlay": 0.10312358201706551,
-              "thirdDownSuccessRate": 0.4482758620689655,
-              "thirdDownRawConversionRate": 0.4482758620689655,
-              "sackRate": 0.048414023372287146,
-              "offPlays": 886,
-              "dropbacks": 599
+              "epaPerPlay": 0.11301251123156264,
+              "successRate": 0.5127118644067796,
+              "epaPositiveRate": 0.5,
+              "earlyDownEpaPerPlay": 0.11913716715959854,
+              "earlyDownSuccessRate": 0.5281501340482574,
+              "passEpaPerDropback": 0.19270459529923706,
+              "passSuccessRate": 0.5263157894736842,
+              "rushEpaPerPlay": -0.04511468396896486,
+              "rushSuccessRate": 0.48580441640378547,
+              "explosiveRate": 0.1321353065539112,
+              "explosivePassCount": 87,
+              "explosiveRushCount": 38,
+              "thirdDownEpaPerPlay": 0.09589946557761772,
+              "thirdDownSuccessRate": 0.4486486486486487,
+              "thirdDownRawConversionRate": 0.4486486486486487,
+              "sackRate": 0.04769475357710652,
+              "offPlays": 946,
+              "dropbacks": 629
             },
             "filtered": {
-              "epaPerPlay": 0.12403762364605522,
-              "successRate": 0.520997375328084,
-              "epaPositiveRate": 0.5078534031413613,
-              "earlyDownEpaPerPlay": 0.12333383774964775,
-              "earlyDownSuccessRate": 0.5347682119205298,
-              "passEpaPerDropback": 0.19289035343010463,
-              "passSuccessRate": 0.5268022181146026,
-              "rushEpaPerPlay": -0.04513446808579471,
-              "rushSuccessRate": 0.5067873303167421,
-              "explosiveRate": 0.14136125654450263,
-              "explosivePassCount": 79,
-              "explosiveRushCount": 29,
-              "thirdDownEpaPerPlay": 0.16435454665057908,
-              "thirdDownSuccessRate": 0.46938775510204084,
-              "thirdDownRawConversionRate": 0.46938775510204084,
-              "sackRate": 0.04604051565377532,
-              "offPlays": 764,
-              "dropbacks": 543
+              "epaPerPlay": 0.12787723944575483,
+              "successRate": 0.5235732009925558,
+              "epaPositiveRate": 0.5111386138613861,
+              "earlyDownEpaPerPlay": 0.13028622617929872,
+              "earlyDownSuccessRate": 0.5397815912636506,
+              "passEpaPerDropback": 0.19292918860541425,
+              "passSuccessRate": 0.5266903914590747,
+              "rushEpaPerPlay": -0.02248874139870384,
+              "rushSuccessRate": 0.5163934426229508,
+              "explosiveRate": 0.13985148514851486,
+              "explosivePassCount": 80,
+              "explosiveRushCount": 33,
+              "thirdDownEpaPerPlay": 0.1539209841438486,
+              "thirdDownSuccessRate": 0.461038961038961,
+              "thirdDownRawConversionRate": 0.461038961038961,
+              "sackRate": 0.04609929078014184,
+              "offPlays": 808,
+              "dropbacks": 564
             }
           },
           "defenseAllowed": {
             "all": {
-              "epaPerPlay": 0.036988686724048515,
-              "successRate": 0.4523281596452328,
-              "epaPositiveRate": 0.45625692137320045,
-              "earlyDownEpaPerPlay": -0.0022138157479152,
-              "earlyDownSuccessRate": 0.4603174603174603,
-              "passEpaPerDropback": 0.07583551966100255,
-              "passSuccessRate": 0.44405594405594406,
-              "rushEpaPerPlay": -0.030463541375571696,
-              "rushSuccessRate": 0.4666666666666667,
-              "explosiveRate": 0.1450719822812846,
-              "explosivePassCount": 96,
-              "explosiveRushCount": 35,
-              "thirdDownEpaPerPlay": 0.21109253748490237,
-              "thirdDownSuccessRate": 0.43386243386243384,
-              "thirdDownRawConversionRate": 0.43386243386243384,
-              "sackRate": 0.06282722513089005,
-              "offPlays": 903,
-              "dropbacks": 573
+              "epaPerPlay": 0.03004151034037195,
+              "successRate": 0.4582043343653251,
+              "epaPositiveRate": 0.46288659793814435,
+              "earlyDownEpaPerPlay": -0.005292485444433023,
+              "earlyDownSuccessRate": 0.4693333333333333,
+              "passEpaPerDropback": 0.06167282305518486,
+              "passSuccessRate": 0.4437194127243067,
+              "rushEpaPerPlay": -0.024513618892479553,
+              "rushSuccessRate": 0.48314606741573035,
+              "explosiveRate": 0.14742268041237114,
+              "explosivePassCount": 103,
+              "explosiveRushCount": 40,
+              "thirdDownEpaPerPlay": 0.1940091449250427,
+              "thirdDownSuccessRate": 0.4263959390862944,
+              "thirdDownRawConversionRate": 0.4263959390862944,
+              "sackRate": 0.06026058631921824,
+              "offPlays": 970,
+              "dropbacks": 614
             },
             "filtered": {
-              "epaPerPlay": 0.050293566719636765,
-              "successRate": 0.45515394912985274,
-              "epaPositiveRate": 0.45588235294117646,
-              "earlyDownEpaPerPlay": 0.037010690880520086,
-              "earlyDownSuccessRate": 0.4690721649484536,
-              "passEpaPerDropback": 0.09592981036507928,
-              "passSuccessRate": 0.4449152542372881,
-              "rushEpaPerPlay": -0.028200772350524383,
-              "rushSuccessRate": 0.4727272727272727,
-              "explosiveRate": 0.14572192513368984,
-              "explosivePassCount": 81,
-              "explosiveRushCount": 28,
-              "thirdDownEpaPerPlay": 0.16181281834933842,
-              "thirdDownSuccessRate": 0.41830065359477125,
-              "thirdDownRawConversionRate": 0.41830065359477125,
-              "sackRate": 0.05708245243128964,
-              "offPlays": 748,
-              "dropbacks": 473
+              "epaPerPlay": 0.042157824526957266,
+              "successRate": 0.4583333333333333,
+              "epaPositiveRate": 0.45901639344262296,
+              "earlyDownEpaPerPlay": 0.025807615074856145,
+              "earlyDownSuccessRate": 0.47334410339256866,
+              "passEpaPerDropback": 0.08082823133674981,
+              "passSuccessRate": 0.44377510040160645,
+              "rushEpaPerPlay": -0.02347664145292877,
+              "rushSuccessRate": 0.48299319727891155,
+              "explosiveRate": 0.1450189155107188,
+              "explosivePassCount": 84,
+              "explosiveRushCount": 31,
+              "thirdDownEpaPerPlay": 0.15368119419755014,
+              "thirdDownSuccessRate": 0.4125,
+              "thirdDownRawConversionRate": 0.4125,
+              "sackRate": 0.056112224448897796,
+              "offPlays": 793,
+              "dropbacks": 499
             }
           },
-          "pointsPerDriveOff": 2.5,
-          "pointsPerDriveAllowed": 2.089655172413793,
+          "pointsPerDriveOff": 2.588235294117647,
+          "pointsPerDriveAllowed": 2.08974358974359,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.14295614768773884,
-              "successRate": 0.5255268782217377,
-              "explosiveRate": 0.14027175890031485
+              "epaPerPlay": 0.14481913874811098,
+              "successRate": 0.5289797996535701,
+              "explosiveRate": 0.1358781976405199
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.0773085637576981,
-              "successRate": 0.4741487104998391,
-              "explosiveRate": 0.1501428131641013
+              "epaPerPlay": 0.07293448044331616,
+              "successRate": 0.47679294360331864,
+              "explosiveRate": 0.1533608369294877
             },
             "pointDifferentialPerGame": {
-              "raw": 4.357142857142857,
-              "adjusted": 4.960177917320774
+              "raw": 5.266666666666667,
+              "adjusted": 6.109913003663004
             }
           },
           "metricRanks": {
             "offense": {
               "epaPerPlay": 3,
               "successRate": 2,
-              "earlyDownEpaPerPlay": 4,
+              "earlyDownEpaPerPlay": 3,
               "earlyDownSuccessRate": 4,
               "passEpaPerDropback": 5,
               "passSuccessRate": 2,
-              "rushEpaPerPlay": 19,
-              "rushSuccessRate": 20,
-              "explosiveRate": 6,
+              "rushEpaPerPlay": 15,
+              "rushSuccessRate": 14,
+              "explosiveRate": 7,
               "sackRate": 8
             },
             "defenseAllowed": {
-              "epaPerPlay": 23,
+              "epaPerPlay": 21,
               "successRate": 19,
               "earlyDownEpaPerPlay": 10,
-              "earlyDownSuccessRate": 13,
+              "earlyDownSuccessRate": 15,
               "passEpaPerDropback": 17,
               "passSuccessRate": 20,
-              "rushEpaPerPlay": 21,
-              "rushSuccessRate": 11,
+              "rushEpaPerPlay": 24,
+              "rushSuccessRate": 15,
               "explosiveRate": 32,
-              "sackRate": 14
+              "sackRate": 16
             }
           }
         }
       },
       "performance": {
-        "offenseRating": 76.9353166475584,
+        "offenseRating": 76.08584296599692,
         "offenseRank": 2,
-        "defenseRating": 28.099786818877185,
+        "defenseRating": 26.503085911490114,
         "defenseRank": 29,
-        "performanceRating": 63.309504044454435,
+        "performanceRating": 63.69600763685031,
         "performanceRank": 7
       }
     },
@@ -3019,18 +3023,18 @@
           "pointsPerDriveAllowed": 1.7419354838709677,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.006276684251332267,
-              "successRate": 0.4399979049118958,
-              "explosiveRate": 0.10618691581600913
+              "epaPerPlay": -0.0054540616007362226,
+              "successRate": 0.44064369311907187,
+              "explosiveRate": 0.10606996730320029
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.00334353451888841,
-              "successRate": 0.4310277194839063,
-              "explosiveRate": 0.1347730777621004
+              "epaPerPlay": -0.0032461013699957054,
+              "successRate": 0.431619685774918,
+              "explosiveRate": 0.13515825294830816
             },
             "pointDifferentialPerGame": {
               "raw": -0.8571428571428571,
-              "adjusted": -0.08809523809523834
+              "adjusted": -0.15259353741496628
             }
           },
           "metricRanks": {
@@ -3038,7 +3042,7 @@
               "epaPerPlay": 19,
               "successRate": 16,
               "earlyDownEpaPerPlay": 17,
-              "earlyDownSuccessRate": 17,
+              "earlyDownSuccessRate": 18,
               "passEpaPerDropback": 19,
               "passSuccessRate": 17,
               "rushEpaPerPlay": 26,
@@ -3052,9 +3056,9 @@
               "earlyDownEpaPerPlay": 14,
               "earlyDownSuccessRate": 8,
               "passEpaPerDropback": 11,
-              "passSuccessRate": 5,
+              "passSuccessRate": 4,
               "rushEpaPerPlay": 16,
-              "rushSuccessRate": 14,
+              "rushSuccessRate": 13,
               "explosiveRate": 27,
               "sackRate": 5
             }
@@ -3062,12 +3066,12 @@
         }
       },
       "performance": {
-        "offenseRating": 40.98044103315788,
-        "offenseRank": 20,
-        "defenseRating": 50.98902390530954,
+        "offenseRating": 40.71900844900126,
+        "offenseRank": 22,
+        "defenseRating": 51.05186116480517,
         "defenseRank": 15,
-        "performanceRating": 45.0280301563065,
-        "performanceRank": 22
+        "performanceRating": 44.93068005307742,
+        "performanceRank": 23
       }
     },
     {
@@ -3342,25 +3346,25 @@
           "pointsPerDriveAllowed": 2.8461538461538463,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.14534811910414114,
-              "successRate": 0.49816077798788544,
-              "explosiveRate": 0.11357200581796648
+              "epaPerPlay": 0.14530468232635263,
+              "successRate": 0.4980203488023661,
+              "explosiveRate": 0.11383964322989547
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.18144005197029553,
-              "successRate": 0.49419105079083153,
-              "explosiveRate": 0.1392910205140366
+              "epaPerPlay": 0.1813393764597756,
+              "successRate": 0.49395443937075156,
+              "explosiveRate": 0.1387983410335205
             },
             "pointDifferentialPerGame": {
               "raw": -0.6428571428571429,
-              "adjusted": 0.9005232862375717
+              "adjusted": 0.9266843275771842
             }
           },
           "metricRanks": {
             "offense": {
               "epaPerPlay": 2,
               "successRate": 7,
-              "earlyDownEpaPerPlay": 3,
+              "earlyDownEpaPerPlay": 4,
               "earlyDownSuccessRate": 7,
               "passEpaPerDropback": 4,
               "passSuccessRate": 6,
@@ -3379,17 +3383,17 @@
               "rushEpaPerPlay": 32,
               "rushSuccessRate": 31,
               "explosiveRate": 26,
-              "sackRate": 16
+              "sackRate": 15
             }
           }
         }
       },
       "performance": {
-        "offenseRating": 63.340253122446754,
-        "offenseRank": 7,
-        "defenseRating": 18.352420508536486,
+        "offenseRating": 63.2904526391949,
+        "offenseRank": 8,
+        "defenseRating": 18.161502744049013,
         "defenseRank": 31,
-        "performanceRating": 48.57722256778183,
+        "performanceRating": 48.52129403463716,
         "performanceRank": 16
       }
     },
@@ -3665,18 +3669,18 @@
           "pointsPerDriveAllowed": 1.81437125748503,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.023617449284131904,
-              "successRate": 0.41311435345545333,
-              "explosiveRate": 0.10572973108537734
+              "epaPerPlay": 0.023850798015639267,
+              "successRate": 0.4140065482557852,
+              "explosiveRate": 0.10581493768819089
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.021949609352868327,
-              "successRate": 0.41140916285026036,
-              "explosiveRate": 0.10697597810347866
+              "epaPerPlay": -0.021665844953584673,
+              "successRate": 0.412168454135786,
+              "explosiveRate": 0.10709773818003394
             },
             "pointDifferentialPerGame": {
               "raw": 2.2666666666666666,
-              "adjusted": 1.063369963369963
+              "adjusted": 1.0600961538461533
             }
           },
           "metricRanks": {
@@ -3687,9 +3691,9 @@
               "earlyDownSuccessRate": 24,
               "passEpaPerDropback": 18,
               "passSuccessRate": 26,
-              "rushEpaPerPlay": 17,
-              "rushSuccessRate": 19,
-              "explosiveRate": 29,
+              "rushEpaPerPlay": 18,
+              "rushSuccessRate": 20,
+              "explosiveRate": 30,
               "sackRate": 1
             },
             "defenseAllowed": {
@@ -3700,19 +3704,19 @@
               "passEpaPerDropback": 12,
               "passSuccessRate": 9,
               "rushEpaPerPlay": 14,
-              "rushSuccessRate": 2,
-              "explosiveRate": 13,
+              "rushSuccessRate": 1,
+              "explosiveRate": 12,
               "sackRate": 4
             }
           }
         }
       },
       "performance": {
-        "offenseRating": 39.22398659484594,
+        "offenseRating": 39.01939230987472,
         "offenseRank": 23,
-        "defenseRating": 68.1222336258132,
+        "defenseRating": 68.52097332188913,
         "defenseRank": 5,
-        "performanceRating": 51.884666745507445,
+        "performanceRating": 51.86427255596205,
         "performanceRank": 14
       }
     },
@@ -3988,18 +3992,18 @@
           "pointsPerDriveAllowed": 2.141891891891892,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.11285355392991103,
-              "successRate": 0.5060999135767968,
-              "explosiveRate": 0.1482776197070937
+              "epaPerPlay": 0.11094189457990197,
+              "successRate": 0.5050317065525256,
+              "explosiveRate": 0.14788672061121044
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.05205668754668483,
-              "successRate": 0.4616899747634656,
-              "explosiveRate": 0.110030555572185
+              "epaPerPlay": 0.052384936062991994,
+              "successRate": 0.4610074461107409,
+              "explosiveRate": 0.1103423669066278
             },
             "pointDifferentialPerGame": {
               "raw": 5.857142857142857,
-              "adjusted": 6.840868655154369
+              "adjusted": 6.95101713762428
             }
           },
           "metricRanks": {
@@ -4016,10 +4020,10 @@
               "sackRate": 10
             },
             "defenseAllowed": {
-              "epaPerPlay": 16,
+              "epaPerPlay": 17,
               "successRate": 17,
               "earlyDownEpaPerPlay": 20,
-              "earlyDownSuccessRate": 17,
+              "earlyDownSuccessRate": 16,
               "passEpaPerDropback": 20,
               "passSuccessRate": 28,
               "rushEpaPerPlay": 20,
@@ -4031,11 +4035,11 @@
         }
       },
       "performance": {
-        "offenseRating": 74.88008649929324,
+        "offenseRating": 74.6699896021442,
         "offenseRank": 3,
-        "defenseRating": 49.41479175227059,
-        "defenseRank": 17,
-        "performanceRating": 68.86678225206838,
+        "defenseRating": 49.56286586897645,
+        "defenseRank": 18,
+        "performanceRating": 68.76475470170136,
         "performanceRank": 6
       }
     },
@@ -4311,24 +4315,24 @@
           "pointsPerDriveAllowed": 1.9575757575757575,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.06440161107932227,
-              "successRate": 0.44682854736962974,
-              "explosiveRate": 0.12016623729174739
+              "epaPerPlay": 0.06282993264940086,
+              "successRate": 0.44597159954783644,
+              "explosiveRate": 0.11980670732169192
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.007233903140210425,
-              "successRate": 0.46461988585878244,
-              "explosiveRate": 0.10427293782547181
+              "epaPerPlay": -0.00701047710276023,
+              "successRate": 0.46408210027352487,
+              "explosiveRate": 0.10459062144416605
             },
             "pointDifferentialPerGame": {
               "raw": 1.4,
-              "adjusted": 0.323809523809524
+              "adjusted": 0.4102793040293038
             }
           },
           "metricRanks": {
             "offense": {
               "epaPerPlay": 11,
-              "successRate": 17,
+              "successRate": 19,
               "earlyDownEpaPerPlay": 15,
               "earlyDownSuccessRate": 23,
               "passEpaPerDropback": 6,
@@ -4342,7 +4346,7 @@
               "epaPerPlay": 11,
               "successRate": 23,
               "earlyDownEpaPerPlay": 7,
-              "earlyDownSuccessRate": 22,
+              "earlyDownSuccessRate": 21,
               "passEpaPerDropback": 13,
               "passSuccessRate": 15,
               "rushEpaPerPlay": 17,
@@ -4354,11 +4358,11 @@
         }
       },
       "performance": {
-        "offenseRating": 52.41657790801196,
-        "offenseRank": 14,
-        "defenseRating": 56.87661804246551,
+        "offenseRating": 51.874935015727566,
+        "offenseRank": 15,
+        "defenseRating": 57.148971381643385,
         "defenseRank": 11,
-        "performanceRating": 54.445015847821416,
+        "performanceRating": 54.24783720392705,
         "performanceRank": 12
       }
     },
@@ -4634,18 +4638,18 @@
           "pointsPerDriveAllowed": 1.8502994011976048,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.014430765112778871,
-              "successRate": 0.4316101046510942,
-              "explosiveRate": 0.10877997592991977
+              "epaPerPlay": 0.014573023615202883,
+              "successRate": 0.4308931617340245,
+              "explosiveRate": 0.10913993453064885
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.008307347448019439,
-              "successRate": 0.43496043518875527,
-              "explosiveRate": 0.13283094734189
+              "epaPerPlay": 0.008058638209092061,
+              "successRate": 0.43437109281913705,
+              "explosiveRate": 0.13218301581792696
             },
             "pointDifferentialPerGame": {
               "raw": 2.1333333333333333,
-              "adjusted": 2.402197802197802
+              "adjusted": 2.417239010989011
             }
           },
           "metricRanks": {
@@ -4669,7 +4673,7 @@
               "passEpaPerDropback": 9,
               "passSuccessRate": 1,
               "rushEpaPerPlay": 18,
-              "rushSuccessRate": 19,
+              "rushSuccessRate": 18,
               "explosiveRate": 21,
               "sackRate": 3
             }
@@ -4677,334 +4681,334 @@
         }
       },
       "performance": {
-        "offenseRating": 42.29672786856642,
-        "offenseRank": 19,
-        "defenseRating": 49.84756131889025,
+        "offenseRating": 42.00467786462359,
+        "offenseRank": 21,
+        "defenseRating": 50.57828310064748,
         "defenseRank": 16,
-        "performanceRating": 49.19000343642041,
+        "performanceRating": 49.20181134056495,
         "performanceRank": 15
       }
     },
     {
       "team": "ind",
-      "gamesPlayed": 14,
+      "gamesPlayed": 15,
       "windows": {
         "last4": {
           "sampleSize": 4,
           "offense": {
             "all": {
-              "epaPerPlay": -0.023353832278053682,
-              "successRate": 0.391304347826087,
-              "epaPositiveRate": 0.37549407114624506,
-              "earlyDownEpaPerPlay": -0.03910256920013333,
-              "earlyDownSuccessRate": 0.4095744680851064,
-              "passEpaPerDropback": -0.020434095690545807,
-              "passSuccessRate": 0.34057971014492755,
-              "rushEpaPerPlay": -0.026857516183063028,
-              "rushSuccessRate": 0.45217391304347826,
-              "explosiveRate": 0.09881422924901186,
-              "explosivePassCount": 17,
-              "explosiveRushCount": 8,
-              "thirdDownEpaPerPlay": -0.11118461303675983,
-              "thirdDownSuccessRate": 0.30357142857142855,
-              "thirdDownRawConversionRate": 0.30357142857142855,
-              "sackRate": 0.043478260869565216,
-              "offPlays": 253,
-              "dropbacks": 138
+              "epaPerPlay": 0.015069168206941447,
+              "successRate": 0.45185185185185184,
+              "epaPositiveRate": 0.4444444444444444,
+              "earlyDownEpaPerPlay": -0.02093392735617089,
+              "earlyDownSuccessRate": 0.47368421052631576,
+              "passEpaPerDropback": 0.012328630946808786,
+              "passSuccessRate": 0.4,
+              "rushEpaPerPlay": 0.018248191428695434,
+              "rushSuccessRate": 0.512,
+              "explosiveRate": 0.11851851851851852,
+              "explosivePassCount": 19,
+              "explosiveRushCount": 13,
+              "thirdDownEpaPerPlay": 0.030352908255567277,
+              "thirdDownSuccessRate": 0.34615384615384615,
+              "thirdDownRawConversionRate": 0.34615384615384615,
+              "sackRate": 0.034482758620689655,
+              "offPlays": 270,
+              "dropbacks": 145
             },
             "filtered": {
-              "epaPerPlay": -0.008500702380033974,
-              "successRate": 0.3886255924170616,
-              "epaPositiveRate": 0.38388625592417064,
-              "earlyDownEpaPerPlay": -0.04029770633589757,
-              "earlyDownSuccessRate": 0.4050632911392405,
-              "passEpaPerDropback": -0.010282522789051935,
-              "passSuccessRate": 0.3448275862068966,
-              "rushEpaPerPlay": -0.0063250058806014475,
-              "rushSuccessRate": 0.4421052631578947,
-              "explosiveRate": 0.10900473933649289,
-              "explosivePassCount": 15,
-              "explosiveRushCount": 8,
-              "thirdDownEpaPerPlay": 0.003703263556380167,
-              "thirdDownSuccessRate": 0.3191489361702128,
-              "thirdDownRawConversionRate": 0.3191489361702128,
-              "sackRate": 0.05172413793103448,
-              "offPlays": 211,
-              "dropbacks": 116
+              "epaPerPlay": 0.01060107213181898,
+              "successRate": 0.43243243243243246,
+              "epaPositiveRate": 0.42792792792792794,
+              "earlyDownEpaPerPlay": -0.04867492683104837,
+              "earlyDownSuccessRate": 0.44970414201183434,
+              "passEpaPerDropback": -0.0098398017741129,
+              "passSuccessRate": 0.38333333333333336,
+              "rushEpaPerPlay": 0.03464915907997417,
+              "rushSuccessRate": 0.49019607843137253,
+              "explosiveRate": 0.11261261261261261,
+              "explosivePassCount": 14,
+              "explosiveRushCount": 11,
+              "thirdDownEpaPerPlay": 0.10058233850582864,
+              "thirdDownSuccessRate": 0.34782608695652173,
+              "thirdDownRawConversionRate": 0.34782608695652173,
+              "sackRate": 0.041666666666666664,
+              "offPlays": 222,
+              "dropbacks": 120
             }
           },
           "defenseAllowed": {
             "all": {
-              "epaPerPlay": -0.029442473515829272,
-              "successRate": 0.4661016949152542,
-              "epaPositiveRate": 0.4533898305084746,
-              "earlyDownEpaPerPlay": 0.03920187699841753,
-              "earlyDownSuccessRate": 0.5081967213114754,
-              "passEpaPerDropback": -0.005855645576289063,
-              "passSuccessRate": 0.427536231884058,
-              "rushEpaPerPlay": -0.06265657816538583,
-              "rushSuccessRate": 0.5204081632653061,
-              "explosiveRate": 0.11864406779661017,
-              "explosivePassCount": 14,
-              "explosiveRushCount": 14,
-              "thirdDownEpaPerPlay": -0.18116843352315515,
-              "thirdDownSuccessRate": 0.3191489361702128,
-              "thirdDownRawConversionRate": 0.3191489361702128,
-              "sackRate": 0.09420289855072464,
-              "offPlays": 236,
-              "dropbacks": 138
+              "epaPerPlay": -0.0013577985739658162,
+              "successRate": 0.4935064935064935,
+              "epaPositiveRate": 0.47619047619047616,
+              "earlyDownEpaPerPlay": 0.08414976170681841,
+              "earlyDownSuccessRate": 0.5494505494505495,
+              "passEpaPerDropback": -0.0131696997049621,
+              "passSuccessRate": 0.4411764705882353,
+              "rushEpaPerPlay": 0.01555187041356573,
+              "rushSuccessRate": 0.5684210526315789,
+              "explosiveRate": 0.1038961038961039,
+              "explosivePassCount": 11,
+              "explosiveRushCount": 13,
+              "thirdDownEpaPerPlay": -0.30214849000420146,
+              "thirdDownSuccessRate": 0.2727272727272727,
+              "thirdDownRawConversionRate": 0.2727272727272727,
+              "sackRate": 0.09558823529411764,
+              "offPlays": 231,
+              "dropbacks": 136
             },
             "filtered": {
-              "epaPerPlay": -0.007253456413253831,
-              "successRate": 0.4782608695652174,
-              "epaPositiveRate": 0.46195652173913043,
-              "earlyDownEpaPerPlay": 0.06353185138148311,
-              "earlyDownSuccessRate": 0.5273972602739726,
-              "passEpaPerDropback": -0.035359050825347585,
-              "passSuccessRate": 0.38738738738738737,
-              "rushEpaPerPlay": 0.03548244741883402,
-              "rushSuccessRate": 0.6164383561643836,
-              "explosiveRate": 0.14130434782608695,
-              "explosivePassCount": 13,
+              "epaPerPlay": 0.013188170795033776,
+              "successRate": 0.49473684210526314,
+              "epaPositiveRate": 0.47368421052631576,
+              "earlyDownEpaPerPlay": 0.08300474524279076,
+              "earlyDownSuccessRate": 0.5496688741721855,
+              "passEpaPerDropback": -0.01933215413134082,
+              "passSuccessRate": 0.41284403669724773,
+              "rushEpaPerPlay": 0.05695008952311822,
+              "rushSuccessRate": 0.6049382716049383,
+              "explosiveRate": 0.12631578947368421,
+              "explosivePassCount": 11,
               "explosiveRushCount": 13,
-              "thirdDownEpaPerPlay": -0.37567618107937284,
-              "thirdDownSuccessRate": 0.2571428571428571,
-              "thirdDownRawConversionRate": 0.2571428571428571,
-              "sackRate": 0.09009009009009009,
-              "offPlays": 184,
-              "dropbacks": 111
+              "thirdDownEpaPerPlay": -0.34906511490688324,
+              "thirdDownSuccessRate": 0.25,
+              "thirdDownRawConversionRate": 0.25,
+              "sackRate": 0.09174311926605505,
+              "offPlays": 190,
+              "dropbacks": 109
             }
           },
-          "pointsPerDriveOff": 1.7209302325581395,
-          "pointsPerDriveAllowed": 1.6136363636363635
+          "pointsPerDriveOff": 2.1363636363636362,
+          "pointsPerDriveAllowed": 1.9555555555555555
         },
         "last8": {
           "sampleSize": 8,
           "offense": {
             "all": {
-              "epaPerPlay": -0.11100744685371118,
-              "successRate": 0.41700404858299595,
-              "epaPositiveRate": 0.39271255060728744,
-              "earlyDownEpaPerPlay": -0.09971548076443859,
-              "earlyDownSuccessRate": 0.44623655913978494,
-              "passEpaPerDropback": -0.17374813001901188,
-              "passSuccessRate": 0.3492647058823529,
-              "rushEpaPerPlay": -0.03413597919172104,
-              "rushSuccessRate": 0.5,
-              "explosiveRate": 0.09109311740890688,
-              "explosivePassCount": 24,
-              "explosiveRushCount": 21,
-              "thirdDownEpaPerPlay": -0.1860199502436019,
-              "thirdDownSuccessRate": 0.3148148148148148,
-              "thirdDownRawConversionRate": 0.3148148148148148,
-              "sackRate": 0.0625,
-              "offPlays": 494,
-              "dropbacks": 272
+              "epaPerPlay": -0.10794300297131317,
+              "successRate": 0.426,
+              "epaPositiveRate": 0.408,
+              "earlyDownEpaPerPlay": -0.08133551165572997,
+              "earlyDownSuccessRate": 0.4661458333333333,
+              "passEpaPerDropback": -0.1659506305640909,
+              "passSuccessRate": 0.3531468531468531,
+              "rushEpaPerPlay": -0.030418790394049308,
+              "rushSuccessRate": 0.5233644859813084,
+              "explosiveRate": 0.108,
+              "explosivePassCount": 31,
+              "explosiveRushCount": 23,
+              "thirdDownEpaPerPlay": -0.23272829611129894,
+              "thirdDownSuccessRate": 0.27722772277227725,
+              "thirdDownRawConversionRate": 0.27722772277227725,
+              "sackRate": 0.04895104895104895,
+              "offPlays": 500,
+              "dropbacks": 286
             },
             "filtered": {
-              "epaPerPlay": -0.1029999440518389,
-              "successRate": 0.41626794258373206,
-              "epaPositiveRate": 0.4019138755980861,
-              "earlyDownEpaPerPlay": -0.10320958164337264,
-              "earlyDownSuccessRate": 0.4416403785488959,
-              "passEpaPerDropback": -0.16974410239802154,
-              "passSuccessRate": 0.3537117903930131,
-              "rushEpaPerPlay": -0.022130037907522333,
-              "rushSuccessRate": 0.49206349206349204,
-              "explosiveRate": 0.08851674641148326,
-              "explosivePassCount": 19,
+              "epaPerPlay": -0.1047654560406669,
+              "successRate": 0.417910447761194,
+              "epaPositiveRate": 0.4079601990049751,
+              "earlyDownEpaPerPlay": -0.09704282719574589,
+              "earlyDownSuccessRate": 0.45307443365695793,
+              "passEpaPerDropback": -0.16898535912753987,
+              "passSuccessRate": 0.3508771929824561,
+              "rushEpaPerPlay": -0.020615238202695358,
+              "rushSuccessRate": 0.5057471264367817,
+              "explosiveRate": 0.09950248756218906,
+              "explosivePassCount": 22,
               "explosiveRushCount": 18,
-              "thirdDownEpaPerPlay": -0.15410003540966957,
-              "thirdDownSuccessRate": 0.3225806451612903,
-              "thirdDownRawConversionRate": 0.3225806451612903,
-              "sackRate": 0.06550218340611354,
-              "offPlays": 418,
-              "dropbacks": 229
+              "thirdDownEpaPerPlay": -0.19093455184765895,
+              "thirdDownSuccessRate": 0.2823529411764706,
+              "thirdDownRawConversionRate": 0.2823529411764706,
+              "sackRate": 0.05263157894736842,
+              "offPlays": 402,
+              "dropbacks": 228
             }
           },
           "defenseAllowed": {
             "all": {
-              "epaPerPlay": -0.004847635756559835,
-              "successRate": 0.43610547667342797,
-              "epaPositiveRate": 0.4340770791075051,
-              "earlyDownEpaPerPlay": 0.04509351628168069,
-              "earlyDownSuccessRate": 0.46965699208443273,
-              "passEpaPerDropback": 0.022188088291609502,
-              "passSuccessRate": 0.3935018050541516,
-              "rushEpaPerPlay": -0.039518448540554765,
-              "rushSuccessRate": 0.49074074074074076,
-              "explosiveRate": 0.13793103448275862,
-              "explosivePassCount": 40,
-              "explosiveRushCount": 28,
-              "thirdDownEpaPerPlay": -0.10810649724818096,
-              "thirdDownSuccessRate": 0.32038834951456313,
-              "thirdDownRawConversionRate": 0.32038834951456313,
-              "sackRate": 0.09025270758122744,
-              "offPlays": 493,
-              "dropbacks": 277
+              "epaPerPlay": 0.025197080252573528,
+              "successRate": 0.4596774193548387,
+              "epaPositiveRate": 0.4536290322580645,
+              "earlyDownEpaPerPlay": 0.07467975694900715,
+              "earlyDownSuccessRate": 0.4947916666666667,
+              "passEpaPerDropback": 0.04649799059480408,
+              "passSuccessRate": 0.41454545454545455,
+              "rushEpaPerPlay": -0.001308577413097964,
+              "rushSuccessRate": 0.5158371040723982,
+              "explosiveRate": 0.1310483870967742,
+              "explosivePassCount": 36,
+              "explosiveRushCount": 29,
+              "thirdDownEpaPerPlay": -0.09101167886238976,
+              "thirdDownSuccessRate": 0.33980582524271846,
+              "thirdDownRawConversionRate": 0.33980582524271846,
+              "sackRate": 0.08363636363636363,
+              "offPlays": 496,
+              "dropbacks": 275
             },
             "filtered": {
-              "epaPerPlay": 0.01645476267495318,
-              "successRate": 0.44019138755980863,
-              "epaPositiveRate": 0.43779904306220097,
-              "earlyDownEpaPerPlay": 0.06871397919394025,
-              "earlyDownSuccessRate": 0.47692307692307695,
-              "passEpaPerDropback": 0.02435672158986357,
-              "passSuccessRate": 0.3651452282157676,
-              "rushEpaPerPlay": 0.005695598276685383,
-              "rushSuccessRate": 0.5423728813559322,
-              "explosiveRate": 0.14832535885167464,
-              "explosivePassCount": 36,
-              "explosiveRushCount": 26,
-              "thirdDownEpaPerPlay": -0.17946382916026402,
-              "thirdDownSuccessRate": 0.29411764705882354,
-              "thirdDownRawConversionRate": 0.29411764705882354,
-              "sackRate": 0.08298755186721991,
-              "offPlays": 418,
-              "dropbacks": 241
+              "epaPerPlay": 0.04618660698919462,
+              "successRate": 0.4617283950617284,
+              "epaPositiveRate": 0.45925925925925926,
+              "earlyDownEpaPerPlay": 0.09784864824328578,
+              "earlyDownSuccessRate": 0.5031446540880503,
+              "passEpaPerDropback": 0.03644624310990605,
+              "passSuccessRate": 0.3782608695652174,
+              "rushEpaPerPlay": 0.05898822808768821,
+              "rushSuccessRate": 0.5714285714285714,
+              "explosiveRate": 0.145679012345679,
+              "explosivePassCount": 32,
+              "explosiveRushCount": 27,
+              "thirdDownEpaPerPlay": -0.16976609001636486,
+              "thirdDownSuccessRate": 0.2962962962962963,
+              "thirdDownRawConversionRate": 0.2962962962962963,
+              "sackRate": 0.0782608695652174,
+              "offPlays": 405,
+              "dropbacks": 230
             }
           },
-          "pointsPerDriveOff": 1.423913043478261,
-          "pointsPerDriveAllowed": 1.8131868131868132
+          "pointsPerDriveOff": 1.5319148936170213,
+          "pointsPerDriveAllowed": 2.043010752688172
         },
         "fullSeason": {
-          "sampleSize": 14,
+          "sampleSize": 15,
           "offense": {
             "all": {
-              "epaPerPlay": -0.07604217051153278,
-              "successRate": 0.4406215316315205,
-              "epaPositiveRate": 0.4117647058823529,
-              "earlyDownEpaPerPlay": -0.08313007526668614,
-              "earlyDownSuccessRate": 0.46686303387334316,
-              "passEpaPerDropback": -0.13556947175224682,
-              "passSuccessRate": 0.37065637065637064,
-              "rushEpaPerPlay": 0.0044673387383102735,
-              "rushSuccessRate": 0.5352480417754569,
-              "explosiveRate": 0.09988901220865705,
-              "explosivePassCount": 50,
-              "explosiveRushCount": 40,
-              "thirdDownEpaPerPlay": -0.11063190851946365,
-              "thirdDownSuccessRate": 0.33505154639175255,
-              "thirdDownRawConversionRate": 0.33505154639175255,
-              "sackRate": 0.06177606177606178,
-              "offPlays": 901,
-              "dropbacks": 518
+              "epaPerPlay": -0.07518028379395253,
+              "successRate": 0.44731404958677684,
+              "epaPositiveRate": 0.4214876033057851,
+              "earlyDownEpaPerPlay": -0.0800006941251351,
+              "earlyDownSuccessRate": 0.47554347826086957,
+              "passEpaPerDropback": -0.13562008189183328,
+              "passSuccessRate": 0.3756708407871199,
+              "rushEpaPerPlay": 0.007425699425400425,
+              "rushSuccessRate": 0.5452322738386308,
+              "explosiveRate": 0.10537190082644628,
+              "explosivePassCount": 57,
+              "explosiveRushCount": 45,
+              "thirdDownEpaPerPlay": -0.11463545386014329,
+              "thirdDownSuccessRate": 0.3316831683168317,
+              "thirdDownRawConversionRate": 0.3316831683168317,
+              "sackRate": 0.059033989266547404,
+              "offPlays": 968,
+              "dropbacks": 559
             },
             "filtered": {
-              "epaPerPlay": -0.06556130668783931,
-              "successRate": 0.4434673366834171,
-              "epaPositiveRate": 0.41708542713567837,
-              "earlyDownEpaPerPlay": -0.09147876806205693,
-              "earlyDownSuccessRate": 0.46434494195688225,
-              "passEpaPerDropback": -0.12489765746658806,
-              "passSuccessRate": 0.37472283813747226,
-              "rushEpaPerPlay": 0.012005922880901848,
-              "rushSuccessRate": 0.5333333333333333,
-              "explosiveRate": 0.0992462311557789,
-              "explosivePassCount": 44,
-              "explosiveRushCount": 35,
-              "thirdDownEpaPerPlay": -0.07793029500274103,
-              "thirdDownSuccessRate": 0.3448275862068966,
-              "thirdDownRawConversionRate": 0.3448275862068966,
-              "sackRate": 0.06430155210643015,
-              "offPlays": 796,
-              "dropbacks": 451
+              "epaPerPlay": -0.06703357096305741,
+              "successRate": 0.4470868014268728,
+              "epaPositiveRate": 0.4221165279429251,
+              "earlyDownEpaPerPlay": -0.0948859460977298,
+              "earlyDownSuccessRate": 0.46875,
+              "passEpaPerDropback": -0.12865902805676216,
+              "passSuccessRate": 0.37735849056603776,
+              "rushEpaPerPlay": 0.013722865942704079,
+              "rushSuccessRate": 0.5384615384615384,
+              "explosiveRate": 0.10107015457788347,
+              "explosivePassCount": 47,
+              "explosiveRushCount": 38,
+              "thirdDownEpaPerPlay": -0.075891564035743,
+              "thirdDownSuccessRate": 0.3425414364640884,
+              "thirdDownRawConversionRate": 0.3425414364640884,
+              "sackRate": 0.06289308176100629,
+              "offPlays": 841,
+              "dropbacks": 477
             }
           },
           "defenseAllowed": {
             "all": {
-              "epaPerPlay": 0.020290324501165673,
-              "successRate": 0.4393939393939394,
-              "epaPositiveRate": 0.4347319347319347,
-              "earlyDownEpaPerPlay": 0.06312674281231079,
-              "earlyDownSuccessRate": 0.47575757575757577,
-              "passEpaPerDropback": 0.04483477632470479,
-              "passSuccessRate": 0.39478957915831664,
-              "rushEpaPerPlay": -0.013825779844087855,
-              "rushSuccessRate": 0.5013927576601671,
-              "explosiveRate": 0.1317016317016317,
-              "explosivePassCount": 73,
-              "explosiveRushCount": 40,
-              "thirdDownEpaPerPlay": -0.08165115809479154,
-              "thirdDownSuccessRate": 0.3068181818181818,
-              "thirdDownRawConversionRate": 0.3068181818181818,
-              "sackRate": 0.07014028056112225,
-              "offPlays": 858,
-              "dropbacks": 499
+              "epaPerPlay": 0.031622347090796234,
+              "successRate": 0.44880174291938996,
+              "epaPositiveRate": 0.4422657952069717,
+              "earlyDownEpaPerPlay": 0.0754487908589922,
+              "earlyDownSuccessRate": 0.48519040902679833,
+              "passEpaPerDropback": 0.05779458372704827,
+              "passSuccessRate": 0.4045368620037807,
+              "rushEpaPerPlay": -0.003969203501947535,
+              "rushSuccessRate": 0.5089974293059126,
+              "explosiveRate": 0.12854030501089325,
+              "explosivePassCount": 74,
+              "explosiveRushCount": 44,
+              "thirdDownEpaPerPlay": -0.07796754053600469,
+              "thirdDownSuccessRate": 0.3155080213903743,
+              "thirdDownRawConversionRate": 0.3155080213903743,
+              "sackRate": 0.06805293005671077,
+              "offPlays": 918,
+              "dropbacks": 529
             },
             "filtered": {
-              "epaPerPlay": 0.04309883698680296,
-              "successRate": 0.44308943089430897,
-              "epaPositiveRate": 0.4363143631436314,
-              "earlyDownEpaPerPlay": 0.08855955275260363,
-              "earlyDownSuccessRate": 0.4781849912739965,
-              "passEpaPerDropback": 0.05756786427803852,
-              "passSuccessRate": 0.38095238095238093,
-              "rushEpaPerPlay": 0.021614523736180488,
-              "rushSuccessRate": 0.5353535353535354,
-              "explosiveRate": 0.14227642276422764,
-              "explosivePassCount": 68,
-              "explosiveRushCount": 37,
-              "thirdDownEpaPerPlay": -0.115819494818552,
-              "thirdDownSuccessRate": 0.3,
-              "thirdDownRawConversionRate": 0.3,
-              "sackRate": 0.06349206349206349,
-              "offPlays": 738,
-              "dropbacks": 441
+              "epaPerPlay": 0.05162021317499272,
+              "successRate": 0.45012787723785164,
+              "epaPositiveRate": 0.4437340153452685,
+              "earlyDownEpaPerPlay": 0.09798591655051603,
+              "earlyDownSuccessRate": 0.48688524590163934,
+              "passEpaPerDropback": 0.06376629568727665,
+              "passSuccessRate": 0.3874458874458874,
+              "rushEpaPerPlay": 0.0340843065478828,
+              "rushSuccessRate": 0.540625,
+              "explosiveRate": 0.14066496163682865,
+              "explosivePassCount": 69,
+              "explosiveRushCount": 41,
+              "thirdDownEpaPerPlay": -0.11362830945714632,
+              "thirdDownSuccessRate": 0.29936305732484075,
+              "thirdDownRawConversionRate": 0.29936305732484075,
+              "sackRate": 0.06277056277056277,
+              "offPlays": 782,
+              "dropbacks": 462
             }
           },
-          "pointsPerDriveOff": 1.740506329113924,
-          "pointsPerDriveAllowed": 2.050955414012739,
+          "pointsPerDriveOff": 1.7633136094674555,
+          "pointsPerDriveAllowed": 2.1607142857142856,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.07619430012254623,
-              "successRate": 0.44169917229306294,
-              "explosiveRate": 0.10020377532115629
+              "epaPerPlay": -0.0790843427266773,
+              "successRate": 0.44488972006501776,
+              "explosiveRate": 0.1038253505828939
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.055109212166362664,
-              "successRate": 0.4612908639851184,
-              "explosiveRate": 0.13751579327473773
+              "epaPerPlay": 0.05585991738123841,
+              "successRate": 0.4621364640561858,
+              "explosiveRate": 0.13291035005415455
             },
             "pointDifferentialPerGame": {
-              "raw": -4.928571428571429,
-              "adjusted": -3.5072475143903716
+              "raw": -5.8,
+              "adjusted": -4.755654761904762
             }
           },
           "metricRanks": {
             "offense": {
               "epaPerPlay": 29,
-              "successRate": 19,
+              "successRate": 17,
               "earlyDownEpaPerPlay": 31,
-              "earlyDownSuccessRate": 19,
+              "earlyDownSuccessRate": 15,
               "passEpaPerDropback": 32,
-              "passSuccessRate": 29,
+              "passSuccessRate": 28,
               "rushEpaPerPlay": 8,
-              "rushSuccessRate": 4,
-              "explosiveRate": 30,
-              "sackRate": 17
+              "rushSuccessRate": 2,
+              "explosiveRate": 27,
+              "sackRate": 14
             },
             "defenseAllowed": {
-              "epaPerPlay": 21,
-              "successRate": 13,
-              "earlyDownEpaPerPlay": 28,
-              "earlyDownSuccessRate": 21,
+              "epaPerPlay": 23,
+              "successRate": 15,
+              "earlyDownEpaPerPlay": 29,
+              "earlyDownSuccessRate": 22,
               "passEpaPerDropback": 14,
-              "passSuccessRate": 4,
-              "rushEpaPerPlay": 27,
-              "rushSuccessRate": 24,
-              "explosiveRate": 24,
+              "passSuccessRate": 8,
+              "rushEpaPerPlay": 28,
+              "rushSuccessRate": 25,
+              "explosiveRate": 22,
               "sackRate": 11
             }
           }
         }
       },
       "performance": {
-        "offenseRating": 33.7742325200944,
+        "offenseRating": 34.90914940004311,
         "offenseRank": 28,
-        "defenseRating": 38.019331543910305,
-        "defenseRank": 26,
-        "performanceRating": 33.729101273845885,
+        "defenseRating": 39.69662041672059,
+        "defenseRank": 24,
+        "performanceRating": 33.55139855174248,
         "performanceRank": 27
       }
     },
@@ -5280,18 +5284,18 @@
           "pointsPerDriveAllowed": 1.4640522875816993,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.06772205027613834,
-              "successRate": 0.4698989130668464,
-              "explosiveRate": 0.12088827271746455
+              "epaPerPlay": 0.06786091618781873,
+              "successRate": 0.469999859739483,
+              "explosiveRate": 0.12101952932648427
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.07700165076569826,
-              "successRate": 0.41476696092870385,
-              "explosiveRate": 0.11394996890815366
+              "epaPerPlay": -0.07678748570556168,
+              "successRate": 0.41510049892763656,
+              "explosiveRate": 0.11389406088968723
             },
             "pointDifferentialPerGame": {
               "raw": 10.214285714285714,
-              "adjusted": 10.45389848246991
+              "adjusted": 10.463183542647828
             }
           },
           "metricRanks": {
@@ -5299,23 +5303,23 @@
               "epaPerPlay": 9,
               "successRate": 11,
               "earlyDownEpaPerPlay": 14,
-              "earlyDownSuccessRate": 16,
+              "earlyDownSuccessRate": 17,
               "passEpaPerDropback": 10,
               "passSuccessRate": 12,
               "rushEpaPerPlay": 12,
-              "rushSuccessRate": 17,
+              "rushSuccessRate": 19,
               "explosiveRate": 9,
               "sackRate": 6
             },
             "defenseAllowed": {
               "epaPerPlay": 2,
-              "successRate": 2,
-              "earlyDownEpaPerPlay": 5,
-              "earlyDownSuccessRate": 4,
+              "successRate": 1,
+              "earlyDownEpaPerPlay": 4,
+              "earlyDownSuccessRate": 3,
               "passEpaPerDropback": 2,
               "passSuccessRate": 3,
               "rushEpaPerPlay": 1,
-              "rushSuccessRate": 3,
+              "rushSuccessRate": 2,
               "explosiveRate": 7,
               "sackRate": 31
             }
@@ -5323,11 +5327,11 @@
         }
       },
       "performance": {
-        "offenseRating": 56.214998010089346,
+        "offenseRating": 56.15986682205861,
         "offenseRank": 10,
-        "defenseRating": 69.90714559558697,
+        "defenseRating": 70.55252896683103,
         "defenseRank": 3,
-        "performanceRating": 70.21239811772779,
+        "performanceRating": 70.25885117056367,
         "performanceRank": 3
       }
     },
@@ -5603,18 +5607,18 @@
           "pointsPerDriveAllowed": 1.527027027027027,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.09154726501426101,
-              "successRate": 0.49469537462950414,
-              "explosiveRate": 0.1420886073618881
+              "epaPerPlay": 0.09165635488170748,
+              "successRate": 0.49472138299972307,
+              "explosiveRate": 0.14223811103264827
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.03525935478634515,
-              "successRate": 0.4288577585125802,
-              "explosiveRate": 0.09887170074936213
+              "epaPerPlay": -0.03521450600960477,
+              "successRate": 0.42913970814024943,
+              "explosiveRate": 0.09882443309525302
             },
             "pointDifferentialPerGame": {
               "raw": 7.071428571428571,
-              "adjusted": 8.15915750915751
+              "adjusted": 8.149996729461014
             }
           },
           "metricRanks": {
@@ -5626,7 +5630,7 @@
               "passEpaPerDropback": 9,
               "passSuccessRate": 5,
               "rushEpaPerPlay": 3,
-              "rushSuccessRate": 3,
+              "rushSuccessRate": 4,
               "explosiveRate": 4,
               "sackRate": 2
             },
@@ -5634,11 +5638,11 @@
               "epaPerPlay": 4,
               "successRate": 7,
               "earlyDownEpaPerPlay": 3,
-              "earlyDownSuccessRate": 5,
+              "earlyDownSuccessRate": 4,
               "passEpaPerDropback": 3,
               "passSuccessRate": 2,
               "rushEpaPerPlay": 5,
-              "rushSuccessRate": 15,
+              "rushSuccessRate": 14,
               "explosiveRate": 4,
               "sackRate": 18
             }
@@ -5646,11 +5650,11 @@
         }
       },
       "performance": {
-        "offenseRating": 69.3720591390325,
+        "offenseRating": 69.5836274526389,
         "offenseRank": 5,
-        "defenseRating": 69.12119710370308,
+        "defenseRating": 69.68190021849075,
         "defenseRank": 4,
-        "performanceRating": 72.1203496363149,
+        "performanceRating": 72.293501336328,
         "performanceRank": 2
       }
     },
@@ -5926,18 +5930,18 @@
           "pointsPerDriveAllowed": 2.305732484076433,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.12461761067297675,
-              "successRate": 0.3971358783695813,
-              "explosiveRate": 0.1177834073746186
+              "epaPerPlay": -0.1243842619414694,
+              "successRate": 0.3980280731699132,
+              "explosiveRate": 0.11786861397743216
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.0701156373027445,
-              "successRate": 0.4630894096919661,
-              "explosiveRate": 0.13657689780811916
+              "epaPerPlay": 0.07039940170202816,
+              "successRate": 0.46384870097749176,
+              "explosiveRate": 0.13669865788467445
             },
             "pointDifferentialPerGame": {
               "raw": -8.428571428571429,
-              "adjusted": -8.860465724751439
+              "adjusted": -8.863739534275249
             }
           },
           "metricRanks": {
@@ -5950,14 +5954,14 @@
               "passSuccessRate": 30,
               "rushEpaPerPlay": 31,
               "rushSuccessRate": 27,
-              "explosiveRate": 18,
+              "explosiveRate": 19,
               "sackRate": 32
             },
             "defenseAllowed": {
               "epaPerPlay": 27,
               "successRate": 25,
               "earlyDownEpaPerPlay": 25,
-              "earlyDownSuccessRate": 18,
+              "earlyDownSuccessRate": 17,
               "passEpaPerDropback": 26,
               "passSuccessRate": 29,
               "rushEpaPerPlay": 25,
@@ -5969,11 +5973,11 @@
         }
       },
       "performance": {
-        "offenseRating": 30.313621650146263,
+        "offenseRating": 30.122411325087516,
         "offenseRank": 30,
-        "defenseRating": 36.5841145816101,
+        "defenseRating": 36.340153534040645,
         "defenseRank": 27,
-        "performanceRating": 27.373935188683102,
+        "performanceRating": 27.295523214870812,
         "performanceRank": 30
       }
     },
@@ -6249,18 +6253,18 @@
           "pointsPerDriveAllowed": 1.8026315789473684,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.06675222957428166,
-              "successRate": 0.5130299046981741,
-              "explosiveRate": 0.12349573026757274
+              "epaPerPlay": 0.06741884119198978,
+              "successRate": 0.5134611073979756,
+              "explosiveRate": 0.12353671204581895
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.03893185768511907,
-              "successRate": 0.44944204810408134,
-              "explosiveRate": 0.10569602067686913
+              "epaPerPlay": -0.03909719086576711,
+              "successRate": 0.44957359611838543,
+              "explosiveRate": 0.10561144807572763
             },
             "pointDifferentialPerGame": {
               "raw": 3.466666666666667,
-              "adjusted": 3.1322344322344327
+              "adjusted": 3.090865384615385
             }
           },
           "metricRanks": {
@@ -6278,13 +6282,13 @@
             },
             "defenseAllowed": {
               "epaPerPlay": 10,
-              "successRate": 21,
+              "successRate": 20,
               "earlyDownEpaPerPlay": 16,
               "earlyDownSuccessRate": 24,
               "passEpaPerDropback": 8,
               "passSuccessRate": 14,
-              "rushEpaPerPlay": 7,
-              "rushSuccessRate": 20,
+              "rushEpaPerPlay": 6,
+              "rushSuccessRate": 19,
               "explosiveRate": 6,
               "sackRate": 28
             }
@@ -6292,11 +6296,11 @@
         }
       },
       "performance": {
-        "offenseRating": 63.24434015309052,
-        "offenseRank": 8,
-        "defenseRating": 62.472471368226095,
+        "offenseRating": 63.312571078353756,
+        "offenseRank": 7,
+        "defenseRating": 62.96111488461544,
         "defenseRank": 8,
-        "performanceRating": 63.27619403809865,
+        "performanceRating": 63.392751402967086,
         "performanceRank": 8
       }
     },
@@ -6572,18 +6576,18 @@
           "pointsPerDriveAllowed": 2.4313725490196076,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.01720960599408228,
-              "successRate": 0.430400716855371,
-              "explosiveRate": 0.12932756976036303
+              "epaPerPlay": 0.017442954725589644,
+              "successRate": 0.4312929116557029,
+              "explosiveRate": 0.12941277636317658
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.1578369735187703,
-              "successRate": 0.535161972004657,
-              "explosiveRate": 0.14541992780437535
+              "epaPerPlay": 0.15812073791805395,
+              "successRate": 0.5359212632901826,
+              "explosiveRate": 0.14554168788093064
             },
             "pointDifferentialPerGame": {
               "raw": -5.214285714285714,
-              "adjusted": -5.297671376242805
+              "adjusted": -5.300945185766614
             }
           },
           "metricRanks": {
@@ -6597,7 +6601,7 @@
               "rushEpaPerPlay": 30,
               "rushSuccessRate": 31,
               "explosiveRate": 10,
-              "sackRate": 22
+              "sackRate": 23
             },
             "defenseAllowed": {
               "epaPerPlay": 31,
@@ -6615,11 +6619,11 @@
         }
       },
       "performance": {
-        "offenseRating": 49.936314434746784,
+        "offenseRating": 50.00230661672486,
         "offenseRank": 16,
-        "defenseRating": 9.723800823651636,
+        "defenseRating": 8.825073441813586,
         "defenseRank": 32,
-        "performanceRating": 34.71924859522645,
+        "performanceRating": 34.595866150892014,
         "performanceRank": 26
       }
     },
@@ -6895,18 +6899,18 @@
           "pointsPerDriveAllowed": 2.563380281690141,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.06648887783064485,
-              "successRate": 0.34455918143451725,
-              "explosiveRate": 0.10598268613266063
+              "epaPerPlay": -0.06715194418410667,
+              "successRate": 0.3438385209327758,
+              "explosiveRate": 0.10589579861343269
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.0673607352208796,
-              "successRate": 0.5002375681881959,
-              "explosiveRate": 0.11371389797381642
+              "epaPerPlay": 0.0674702165610819,
+              "successRate": 0.49976188375935726,
+              "explosiveRate": 0.11378713687913578
             },
             "pointDifferentialPerGame": {
               "raw": -11.571428571428571,
-              "adjusted": -13.489586603872318
+              "adjusted": -13.44615711669283
             }
           },
           "metricRanks": {
@@ -6929,7 +6933,7 @@
               "earlyDownSuccessRate": 29,
               "passEpaPerDropback": 28,
               "passSuccessRate": 31,
-              "rushEpaPerPlay": 24,
+              "rushEpaPerPlay": 23,
               "rushSuccessRate": 27,
               "explosiveRate": 16,
               "sackRate": 30
@@ -6938,334 +6942,334 @@
         }
       },
       "performance": {
-        "offenseRating": 22.817362367756623,
+        "offenseRating": 22.12090816871917,
         "offenseRank": 32,
-        "defenseRating": 38.52470320603048,
-        "defenseRank": 25,
-        "performanceRating": 20.338650009045562,
+        "defenseRating": 38.47674028429534,
+        "defenseRank": 26,
+        "performanceRating": 20.0912470075499,
         "performanceRank": 32
       }
     },
     {
       "team": "min",
-      "gamesPlayed": 14,
+      "gamesPlayed": 15,
       "windows": {
         "last4": {
           "sampleSize": 4,
           "offense": {
             "all": {
-              "epaPerPlay": 0.010969567065365782,
-              "successRate": 0.48698884758364314,
-              "epaPositiveRate": 0.4758364312267658,
-              "earlyDownEpaPerPlay": 0.06197715734154083,
-              "earlyDownSuccessRate": 0.514018691588785,
-              "passEpaPerDropback": 0.029113336718317808,
-              "passSuccessRate": 0.47701149425287354,
-              "rushEpaPerPlay": -0.02226217945688323,
-              "rushSuccessRate": 0.5052631578947369,
-              "explosiveRate": 0.1449814126394052,
-              "explosivePassCount": 26,
-              "explosiveRushCount": 13,
-              "thirdDownEpaPerPlay": -0.1883332293248631,
-              "thirdDownSuccessRate": 0.36,
-              "thirdDownRawConversionRate": 0.36,
-              "sackRate": 0.06896551724137931,
-              "offPlays": 269,
-              "dropbacks": 174
+              "epaPerPlay": -0.010142395540795997,
+              "successRate": 0.5018181818181818,
+              "epaPositiveRate": 0.48,
+              "earlyDownEpaPerPlay": 0.031337015570988835,
+              "earlyDownSuccessRate": 0.5345622119815668,
+              "passEpaPerDropback": -0.0005449987535273672,
+              "passSuccessRate": 0.4887640449438202,
+              "rushEpaPerPlay": -0.02775411335660861,
+              "rushSuccessRate": 0.5257731958762887,
+              "explosiveRate": 0.12727272727272726,
+              "explosivePassCount": 25,
+              "explosiveRushCount": 10,
+              "thirdDownEpaPerPlay": -0.2198632164111138,
+              "thirdDownSuccessRate": 0.35185185185185186,
+              "thirdDownRawConversionRate": 0.35185185185185186,
+              "sackRate": 0.07303370786516854,
+              "offPlays": 275,
+              "dropbacks": 178
             },
             "filtered": {
-              "epaPerPlay": -0.0014956662477921187,
-              "successRate": 0.49145299145299143,
-              "epaPositiveRate": 0.48717948717948717,
-              "earlyDownEpaPerPlay": 0.08174629621457923,
-              "earlyDownSuccessRate": 0.532258064516129,
-              "passEpaPerDropback": 0.002226169298563994,
-              "passSuccessRate": 0.474025974025974,
-              "rushEpaPerPlay": -0.008660199674527587,
-              "rushSuccessRate": 0.525,
-              "explosiveRate": 0.13675213675213677,
-              "explosivePassCount": 23,
-              "explosiveRushCount": 9,
-              "thirdDownEpaPerPlay": -0.3409107054332999,
-              "thirdDownSuccessRate": 0.3023255813953488,
-              "thirdDownRawConversionRate": 0.3023255813953488,
-              "sackRate": 0.07142857142857142,
-              "offPlays": 234,
-              "dropbacks": 154
+              "epaPerPlay": -0.02609636051870065,
+              "successRate": 0.5121951219512195,
+              "epaPositiveRate": 0.4878048780487805,
+              "earlyDownEpaPerPlay": 0.03799692955533297,
+              "earlyDownSuccessRate": 0.5567010309278351,
+              "passEpaPerDropback": -0.020715416623581055,
+              "passSuccessRate": 0.4906832298136646,
+              "rushEpaPerPlay": -0.03628850130828011,
+              "rushSuccessRate": 0.5529411764705883,
+              "explosiveRate": 0.11788617886178862,
+              "explosivePassCount": 22,
+              "explosiveRushCount": 7,
+              "thirdDownEpaPerPlay": -0.33488399072732533,
+              "thirdDownSuccessRate": 0.3125,
+              "thirdDownRawConversionRate": 0.3125,
+              "sackRate": 0.07453416149068323,
+              "offPlays": 246,
+              "dropbacks": 161
             }
           },
           "defenseAllowed": {
             "all": {
-              "epaPerPlay": -0.06142727376019244,
-              "successRate": 0.4085106382978723,
-              "epaPositiveRate": 0.4127659574468085,
-              "earlyDownEpaPerPlay": -0.034787458554794926,
-              "earlyDownSuccessRate": 0.42857142857142855,
-              "passEpaPerDropback": -0.12681150043005252,
-              "passSuccessRate": 0.4074074074074074,
-              "rushEpaPerPlay": 0.026841432244118692,
-              "rushSuccessRate": 0.41,
-              "explosiveRate": 0.11914893617021277,
-              "explosivePassCount": 19,
-              "explosiveRushCount": 9,
-              "thirdDownEpaPerPlay": -0.16808835075993386,
-              "thirdDownSuccessRate": 0.3333333333333333,
-              "thirdDownRawConversionRate": 0.3333333333333333,
-              "sackRate": 0.07407407407407407,
-              "offPlays": 235,
-              "dropbacks": 135
+              "epaPerPlay": -0.02221490303527931,
+              "successRate": 0.4366812227074236,
+              "epaPositiveRate": 0.43231441048034935,
+              "earlyDownEpaPerPlay": -0.007080089049678437,
+              "earlyDownSuccessRate": 0.4685714285714286,
+              "passEpaPerDropback": -0.02155632922208942,
+              "passSuccessRate": 0.4117647058823529,
+              "rushEpaPerPlay": -0.02317797871908386,
+              "rushSuccessRate": 0.4731182795698925,
+              "explosiveRate": 0.11353711790393013,
+              "explosivePassCount": 20,
+              "explosiveRushCount": 6,
+              "thirdDownEpaPerPlay": -0.08319435141931993,
+              "thirdDownSuccessRate": 0.3269230769230769,
+              "thirdDownRawConversionRate": 0.3269230769230769,
+              "sackRate": 0.08088235294117647,
+              "offPlays": 229,
+              "dropbacks": 136
             },
             "filtered": {
-              "epaPerPlay": -0.10535768045086022,
-              "successRate": 0.3891625615763547,
-              "epaPositiveRate": 0.39408866995073893,
-              "earlyDownEpaPerPlay": -0.08755646077232479,
-              "earlyDownSuccessRate": 0.4,
-              "passEpaPerDropback": -0.21279725776052524,
-              "passSuccessRate": 0.37037037037037035,
-              "rushEpaPerPlay": 0.016784154806443227,
-              "rushSuccessRate": 0.4105263157894737,
-              "explosiveRate": 0.10837438423645321,
-              "explosivePassCount": 13,
-              "explosiveRushCount": 9,
-              "thirdDownEpaPerPlay": -0.1725701975908219,
-              "thirdDownSuccessRate": 0.34,
-              "thirdDownRawConversionRate": 0.34,
-              "sackRate": 0.06481481481481481,
-              "offPlays": 203,
-              "dropbacks": 108
+              "epaPerPlay": -0.06610166882330662,
+              "successRate": 0.4117647058823529,
+              "epaPositiveRate": 0.4068627450980392,
+              "earlyDownEpaPerPlay": -0.05890645087961223,
+              "earlyDownSuccessRate": 0.43870967741935485,
+              "passEpaPerDropback": -0.07979694817693145,
+              "passSuccessRate": 0.3739130434782609,
+              "rushEpaPerPlay": -0.048405521343903676,
+              "rushSuccessRate": 0.4606741573033708,
+              "explosiveRate": 0.10294117647058823,
+              "explosivePassCount": 15,
+              "explosiveRushCount": 6,
+              "thirdDownEpaPerPlay": -0.08886205211458476,
+              "thirdDownSuccessRate": 0.32653061224489793,
+              "thirdDownRawConversionRate": 0.32653061224489793,
+              "sackRate": 0.0782608695652174,
+              "offPlays": 204,
+              "dropbacks": 115
             }
           },
-          "pointsPerDriveOff": 1.9545454545454546,
-          "pointsPerDriveAllowed": 1.4634146341463414
+          "pointsPerDriveOff": 1.6818181818181819,
+          "pointsPerDriveAllowed": 1.5
         },
         "last8": {
           "sampleSize": 8,
           "offense": {
             "all": {
-              "epaPerPlay": -0.05232884375273503,
-              "successRate": 0.46613545816733065,
-              "epaPositiveRate": 0.450199203187251,
-              "earlyDownEpaPerPlay": -0.021755378900773583,
-              "earlyDownSuccessRate": 0.4961439588688946,
-              "passEpaPerDropback": -0.062139552389891134,
-              "passSuccessRate": 0.45426829268292684,
-              "rushEpaPerPlay": -0.0338350941378661,
-              "rushSuccessRate": 0.4885057471264368,
-              "explosiveRate": 0.13346613545816732,
-              "explosivePassCount": 47,
-              "explosiveRushCount": 20,
-              "thirdDownEpaPerPlay": -0.08338529608004089,
+              "epaPerPlay": -0.052344920458301816,
+              "successRate": 0.4816247582205029,
+              "epaPositiveRate": 0.46034816247582205,
+              "earlyDownEpaPerPlay": -0.02860486526552188,
+              "earlyDownSuccessRate": 0.5149253731343284,
+              "passEpaPerDropback": -0.07525696930526689,
+              "passSuccessRate": 0.45345345345345345,
+              "rushEpaPerPlay": -0.010879092925479204,
+              "rushSuccessRate": 0.532608695652174,
+              "explosiveRate": 0.1276595744680851,
+              "explosivePassCount": 45,
+              "explosiveRushCount": 21,
+              "thirdDownEpaPerPlay": -0.10431084479229624,
+              "thirdDownSuccessRate": 0.34951456310679613,
+              "thirdDownRawConversionRate": 0.34951456310679613,
+              "sackRate": 0.06006006006006006,
+              "offPlays": 517,
+              "dropbacks": 333
+            },
+            "filtered": {
+              "epaPerPlay": -0.05284989864459276,
+              "successRate": 0.47897196261682246,
+              "epaPositiveRate": 0.4672897196261682,
+              "earlyDownEpaPerPlay": -0.03590108687538542,
+              "earlyDownSuccessRate": 0.5133531157270029,
+              "passEpaPerDropback": -0.08619462566621758,
+              "passSuccessRate": 0.44363636363636366,
+              "rushEpaPerPlay": 0.0070834342374127045,
+              "rushSuccessRate": 0.5424836601307189,
+              "explosiveRate": 0.12383177570093458,
+              "explosivePassCount": 37,
+              "explosiveRushCount": 16,
+              "thirdDownEpaPerPlay": -0.16121390957875986,
+              "thirdDownSuccessRate": 0.32142857142857145,
+              "thirdDownRawConversionRate": 0.32142857142857145,
+              "sackRate": 0.06545454545454546,
+              "offPlays": 428,
+              "dropbacks": 275
+            }
+          },
+          "defenseAllowed": {
+            "all": {
+              "epaPerPlay": -0.01027421142302538,
+              "successRate": 0.44820295983086683,
+              "epaPositiveRate": 0.4376321353065539,
+              "earlyDownEpaPerPlay": -0.0027205303859450824,
+              "earlyDownSuccessRate": 0.4697802197802198,
+              "passEpaPerDropback": 0.0014350779446277288,
+              "passSuccessRate": 0.44150943396226416,
+              "rushEpaPerPlay": -0.025192296434698874,
+              "rushSuccessRate": 0.4567307692307692,
+              "explosiveRate": 0.12473572938689217,
+              "explosivePassCount": 41,
+              "explosiveRushCount": 18,
+              "thirdDownEpaPerPlay": -0.08563964515125877,
               "thirdDownSuccessRate": 0.3564356435643564,
               "thirdDownRawConversionRate": 0.3564356435643564,
-              "sackRate": 0.06402439024390244,
-              "offPlays": 502,
-              "dropbacks": 328
+              "sackRate": 0.1018867924528302,
+              "offPlays": 473,
+              "dropbacks": 265
             },
             "filtered": {
-              "epaPerPlay": -0.05284869807945918,
-              "successRate": 0.4600484261501211,
-              "epaPositiveRate": 0.4552058111380145,
-              "earlyDownEpaPerPlay": -0.027970224792179046,
-              "earlyDownSuccessRate": 0.49074074074074076,
-              "passEpaPerDropback": -0.07046194245718611,
-              "passSuccessRate": 0.4444444444444444,
-              "rushEpaPerPlay": -0.01959292198165303,
-              "rushSuccessRate": 0.48951048951048953,
-              "explosiveRate": 0.13075060532687652,
-              "explosivePassCount": 39,
-              "explosiveRushCount": 15,
-              "thirdDownEpaPerPlay": -0.13682763774504197,
-              "thirdDownSuccessRate": 0.32926829268292684,
-              "thirdDownRawConversionRate": 0.32926829268292684,
-              "sackRate": 0.07037037037037037,
-              "offPlays": 413,
-              "dropbacks": 270
+              "epaPerPlay": -0.04444979031903621,
+              "successRate": 0.4398034398034398,
+              "epaPositiveRate": 0.4275184275184275,
+              "earlyDownEpaPerPlay": -0.026469898880283116,
+              "earlyDownSuccessRate": 0.4588607594936709,
+              "passEpaPerDropback": -0.06203191302886951,
+              "passSuccessRate": 0.4200913242009132,
+              "rushEpaPerPlay": -0.02396848780066657,
+              "rushSuccessRate": 0.4627659574468085,
+              "explosiveRate": 0.12285012285012285,
+              "explosivePassCount": 33,
+              "explosiveRushCount": 17,
+              "thirdDownEpaPerPlay": -0.13113403248093916,
+              "thirdDownSuccessRate": 0.3563218390804598,
+              "thirdDownRawConversionRate": 0.3563218390804598,
+              "sackRate": 0.1095890410958904,
+              "offPlays": 407,
+              "dropbacks": 219
             }
           },
-          "defenseAllowed": {
-            "all": {
-              "epaPerPlay": -0.021911940387013325,
-              "successRate": 0.4403292181069959,
-              "epaPositiveRate": 0.43209876543209874,
-              "earlyDownEpaPerPlay": -0.0026303624076900248,
-              "earlyDownSuccessRate": 0.46112600536193027,
-              "passEpaPerDropback": -0.026933986852923933,
-              "passSuccessRate": 0.4423791821561338,
-              "rushEpaPerPlay": -0.015686454214985945,
-              "rushSuccessRate": 0.4377880184331797,
-              "explosiveRate": 0.12757201646090535,
-              "explosivePassCount": 38,
-              "explosiveRushCount": 24,
-              "thirdDownEpaPerPlay": -0.13760241016847843,
-              "thirdDownSuccessRate": 0.3523809523809524,
-              "thirdDownRawConversionRate": 0.3523809523809524,
-              "sackRate": 0.10037174721189591,
-              "offPlays": 486,
-              "dropbacks": 269
-            },
-            "filtered": {
-              "epaPerPlay": -0.05590351467781944,
-              "successRate": 0.4323040380047506,
-              "epaPositiveRate": 0.42280285035629456,
-              "earlyDownEpaPerPlay": -0.024571025025369977,
-              "earlyDownSuccessRate": 0.450920245398773,
-              "passEpaPerDropback": -0.09511447117527043,
-              "passSuccessRate": 0.42152466367713004,
-              "rushEpaPerPlay": -0.011741679834730682,
-              "rushSuccessRate": 0.4444444444444444,
-              "explosiveRate": 0.12589073634204276,
-              "explosivePassCount": 30,
-              "explosiveRushCount": 23,
-              "thirdDownEpaPerPlay": -0.18909131575005286,
-              "thirdDownSuccessRate": 0.3516483516483517,
-              "thirdDownRawConversionRate": 0.3516483516483517,
-              "sackRate": 0.10762331838565023,
-              "offPlays": 421,
-              "dropbacks": 223
-            }
-          },
-          "pointsPerDriveOff": 1.6551724137931034,
-          "pointsPerDriveAllowed": 1.6470588235294117
+          "pointsPerDriveOff": 1.6162790697674418,
+          "pointsPerDriveAllowed": 1.6235294117647059
         },
         "fullSeason": {
-          "sampleSize": 14,
+          "sampleSize": 15,
           "offense": {
             "all": {
-              "epaPerPlay": -0.057751018088284735,
-              "successRate": 0.4352806414662085,
-              "epaPositiveRate": 0.42955326460481097,
-              "earlyDownEpaPerPlay": -0.03838525276154371,
-              "earlyDownSuccessRate": 0.45606060606060606,
-              "passEpaPerDropback": -0.045945196860365974,
-              "passSuccessRate": 0.4106813996316759,
-              "rushEpaPerPlay": -0.07717696029058742,
-              "rushSuccessRate": 0.47575757575757577,
-              "explosiveRate": 0.12256586483390607,
-              "explosivePassCount": 75,
-              "explosiveRushCount": 32,
-              "thirdDownEpaPerPlay": -0.09356258952095342,
-              "thirdDownSuccessRate": 0.35714285714285715,
-              "thirdDownRawConversionRate": 0.35714285714285715,
-              "sackRate": 0.0718232044198895,
-              "offPlays": 873,
-              "dropbacks": 543
+              "epaPerPlay": -0.05804662924679301,
+              "successRate": 0.443024494142705,
+              "epaPositiveRate": 0.4355697550585729,
+              "earlyDownEpaPerPlay": -0.038551159426713125,
+              "earlyDownSuccessRate": 0.4670406732117812,
+              "passEpaPerDropback": -0.050927761433222134,
+              "passSuccessRate": 0.41408934707903783,
+              "rushEpaPerPlay": -0.0696521784554716,
+              "rushSuccessRate": 0.49019607843137253,
+              "explosiveRate": 0.12140575079872204,
+              "explosivePassCount": 79,
+              "explosiveRushCount": 35,
+              "thirdDownEpaPerPlay": -0.1072343827242629,
+              "thirdDownSuccessRate": 0.35096153846153844,
+              "thirdDownRawConversionRate": 0.35096153846153844,
+              "sackRate": 0.070446735395189,
+              "offPlays": 939,
+              "dropbacks": 582
             },
             "filtered": {
-              "epaPerPlay": -0.05900919299084295,
-              "successRate": 0.43246753246753245,
-              "epaPositiveRate": 0.43246753246753245,
-              "earlyDownEpaPerPlay": -0.04023469306865791,
-              "earlyDownSuccessRate": 0.4537671232876712,
-              "passEpaPerDropback": -0.053981390458120095,
-              "passSuccessRate": 0.3983402489626556,
-              "rushEpaPerPlay": -0.06742377917408043,
-              "rushSuccessRate": 0.4895833333333333,
-              "explosiveRate": 0.12077922077922078,
-              "explosivePassCount": 67,
-              "explosiveRushCount": 26,
-              "thirdDownEpaPerPlay": -0.13239047423469388,
-              "thirdDownSuccessRate": 0.3448275862068966,
-              "thirdDownRawConversionRate": 0.3448275862068966,
-              "sackRate": 0.07676348547717843,
-              "offPlays": 770,
-              "dropbacks": 482
+              "epaPerPlay": -0.05924189554379801,
+              "successRate": 0.44138755980861244,
+              "epaPositiveRate": 0.43899521531100477,
+              "earlyDownEpaPerPlay": -0.0402665158567093,
+              "earlyDownSuccessRate": 0.4662480376766091,
+              "passEpaPerDropback": -0.05894576863679547,
+              "passSuccessRate": 0.40307101727447214,
+              "rushEpaPerPlay": -0.059731680047125965,
+              "rushSuccessRate": 0.5047619047619047,
+              "explosiveRate": 0.11961722488038277,
+              "explosivePassCount": 71,
+              "explosiveRushCount": 29,
+              "thirdDownEpaPerPlay": -0.14517433643750832,
+              "thirdDownSuccessRate": 0.3387096774193548,
+              "thirdDownRawConversionRate": 0.3387096774193548,
+              "sackRate": 0.07485604606525911,
+              "offPlays": 836,
+              "dropbacks": 521
             }
           },
           "defenseAllowed": {
             "all": {
-              "epaPerPlay": -0.07922649061443739,
-              "successRate": 0.40595238095238095,
-              "epaPositiveRate": 0.39595719381688466,
-              "earlyDownEpaPerPlay": -0.04992999957006392,
-              "earlyDownSuccessRate": 0.4283464566929134,
-              "passEpaPerDropback": -0.093608859300429,
-              "passSuccessRate": 0.3983402489626556,
-              "rushEpaPerPlay": -0.05982234515261074,
-              "rushSuccessRate": 0.41620111731843573,
-              "explosiveRate": 0.11296076099881094,
-              "explosivePassCount": 59,
-              "explosiveRushCount": 36,
-              "thirdDownEpaPerPlay": -0.18578435398655377,
-              "thirdDownSuccessRate": 0.3172043010752688,
-              "thirdDownRawConversionRate": 0.3172043010752688,
-              "sackRate": 0.09937888198757763,
-              "offPlays": 841,
-              "dropbacks": 483
+              "epaPerPlay": -0.06810185744651223,
+              "successRate": 0.4174107142857143,
+              "epaPositiveRate": 0.40468227424749165,
+              "earlyDownEpaPerPlay": -0.040635513464132,
+              "earlyDownSuccessRate": 0.4426470588235294,
+              "passEpaPerDropback": -0.0782246766136742,
+              "passSuccessRate": 0.40078585461689586,
+              "rushEpaPerPlay": -0.05476170815645387,
+              "rushSuccessRate": 0.4392764857881137,
+              "explosiveRate": 0.11594202898550725,
+              "explosivePassCount": 64,
+              "explosiveRushCount": 40,
+              "thirdDownEpaPerPlay": -0.1680023980800274,
+              "thirdDownSuccessRate": 0.3197969543147208,
+              "thirdDownRawConversionRate": 0.3197969543147208,
+              "sackRate": 0.10196078431372549,
+              "offPlays": 897,
+              "dropbacks": 510
             },
             "filtered": {
-              "epaPerPlay": -0.10048937609037656,
-              "successRate": 0.3997361477572559,
-              "epaPositiveRate": 0.38866930171277997,
-              "earlyDownEpaPerPlay": -0.06937105257977996,
-              "earlyDownSuccessRate": 0.4194107452339688,
-              "passEpaPerDropback": -0.1331765353460391,
-              "passSuccessRate": 0.38424821002386633,
-              "rushEpaPerPlay": -0.05999201064088309,
-              "rushSuccessRate": 0.41887905604719766,
-              "explosiveRate": 0.11067193675889328,
-              "explosivePassCount": 49,
-              "explosiveRushCount": 35,
-              "thirdDownEpaPerPlay": -0.21266355979031454,
-              "thirdDownSuccessRate": 0.31547619047619047,
-              "thirdDownRawConversionRate": 0.31547619047619047,
-              "sackRate": 0.10476190476190476,
-              "offPlays": 759,
-              "dropbacks": 420
+              "epaPerPlay": -0.0873151228266077,
+              "successRate": 0.41205412054120544,
+              "epaPositiveRate": 0.39803439803439805,
+              "earlyDownEpaPerPlay": -0.058454918551622645,
+              "earlyDownSuccessRate": 0.43478260869565216,
+              "passEpaPerDropback": -0.113234118291282,
+              "passSuccessRate": 0.38789237668161436,
+              "rushEpaPerPlay": -0.055746210094429406,
+              "rushSuccessRate": 0.44141689373297005,
+              "explosiveRate": 0.11425061425061425,
+              "explosivePassCount": 54,
+              "explosiveRushCount": 39,
+              "thirdDownEpaPerPlay": -0.19144167946949295,
+              "thirdDownSuccessRate": 0.31843575418994413,
+              "thirdDownRawConversionRate": 0.31843575418994413,
+              "sackRate": 0.10738255033557047,
+              "offPlays": 814,
+              "dropbacks": 447
             }
           },
-          "pointsPerDriveOff": 1.6490066225165563,
-          "pointsPerDriveAllowed": 1.395973154362416,
+          "pointsPerDriveOff": 1.608695652173913,
+          "pointsPerDriveAllowed": 1.40625,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.06367326962453497,
-              "successRate": 0.42683334553776286,
-              "explosiveRate": 0.12233150121389279
+              "epaPerPlay": -0.06411131756929034,
+              "successRate": 0.4361514185024275,
+              "explosiveRate": 0.12295989547073327
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.12773486688045532,
-              "successRate": 0.38992870966737975,
-              "explosiveRate": 0.10566859108810313
+              "epaPerPlay": -0.10991988113399379,
+              "successRate": 0.4044360405504196,
+              "explosiveRate": 0.10929292403134022
             },
             "pointDifferentialPerGame": {
-              "raw": 3.5714285714285716,
-              "adjusted": 2.2427524856096284
+              "raw": 2.8666666666666667,
+              "adjusted": 1.7776785714285714
             }
           },
           "metricRanks": {
             "offense": {
               "epaPerPlay": 26,
-              "successRate": 23,
+              "successRate": 21,
               "earlyDownEpaPerPlay": 24,
-              "earlyDownSuccessRate": 21,
+              "earlyDownSuccessRate": 20,
               "passEpaPerDropback": 26,
               "passSuccessRate": 24,
               "rushEpaPerPlay": 21,
-              "rushSuccessRate": 18,
+              "rushSuccessRate": 13,
               "explosiveRate": 14,
-              "sackRate": 23
+              "sackRate": 22
             },
             "defenseAllowed": {
               "epaPerPlay": 1,
-              "successRate": 1,
-              "earlyDownEpaPerPlay": 4,
-              "earlyDownSuccessRate": 2,
+              "successRate": 2,
+              "earlyDownEpaPerPlay": 5,
+              "earlyDownSuccessRate": 5,
               "passEpaPerDropback": 1,
               "passSuccessRate": 6,
-              "rushEpaPerPlay": 10,
-              "rushSuccessRate": 1,
-              "explosiveRate": 12,
+              "rushEpaPerPlay": 11,
+              "rushSuccessRate": 5,
+              "explosiveRate": 13,
               "sackRate": 1
             }
           }
         }
       },
       "performance": {
-        "offenseRating": 40.78471527168882,
-        "offenseRank": 21,
-        "defenseRating": 83.27163628869371,
+        "offenseRating": 42.07825432867759,
+        "offenseRank": 20,
+        "defenseRating": 77.96969622135705,
         "defenseRank": 2,
-        "performanceRating": 57.53217446384833,
+        "performanceRating": 56.07317943438048,
         "performanceRank": 11
       }
     },
@@ -7541,18 +7545,18 @@
           "pointsPerDriveAllowed": 1.8653846153846154,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.0417206749344314,
-              "successRate": 0.45061150476357253,
-              "explosiveRate": 0.12706492306756412
+              "epaPerPlay": 0.0409970251795979,
+              "successRate": 0.4506078170801377,
+              "explosiveRate": 0.12693937551225506
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.0017363369572928828,
-              "successRate": 0.4538127289737957,
-              "explosiveRate": 0.12048460058519721
+              "epaPerPlay": -0.0013941618811862512,
+              "successRate": 0.45388786866147457,
+              "explosiveRate": 0.12069030675413302
             },
             "pointDifferentialPerGame": {
               "raw": 0.5714285714285714,
-              "adjusted": -1.9676085818942968
+              "adjusted": -1.915937336473051
             }
           },
           "metricRanks": {
@@ -7576,19 +7580,19 @@
               "passEpaPerDropback": 16,
               "passSuccessRate": 18,
               "rushEpaPerPlay": 9,
-              "rushSuccessRate": 21,
+              "rushSuccessRate": 20,
               "explosiveRate": 19,
-              "sackRate": 15
+              "sackRate": 14
             }
           }
         }
       },
       "performance": {
-        "offenseRating": 53.80975390922692,
+        "offenseRating": 53.60703601485132,
         "offenseRank": 11,
-        "defenseRating": 51.96913919348875,
+        "defenseRating": 52.12181505987937,
         "defenseRank": 14,
-        "performanceRating": 52.975952962543566,
+        "performanceRating": 52.915135871666365,
         "performanceRank": 13
       }
     },
@@ -7864,37 +7868,37 @@
           "pointsPerDriveAllowed": 2.3164556962025316,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.024089605788178807,
-              "successRate": 0.44269758142787885,
-              "explosiveRate": 0.09882904236782081
+              "epaPerPlay": -0.02412694744517327,
+              "successRate": 0.44248043487386024,
+              "explosiveRate": 0.09854692733544965
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.05256073330696821,
-              "successRate": 0.4880121005792711,
-              "explosiveRate": 0.12861487891258597
+              "epaPerPlay": 0.05261107920085433,
+              "successRate": 0.48788364334543605,
+              "explosiveRate": 0.12908849340219614
             },
             "pointDifferentialPerGame": {
               "raw": -5,
-              "adjusted": -5.363605442176871
+              "adjusted": -5.387287414965987
             }
           },
           "metricRanks": {
             "offense": {
               "epaPerPlay": 23,
-              "successRate": 20,
+              "successRate": 22,
               "earlyDownEpaPerPlay": 25,
               "earlyDownSuccessRate": 27,
               "passEpaPerDropback": 20,
               "passSuccessRate": 20,
               "rushEpaPerPlay": 27,
               "rushSuccessRate": 28,
-              "explosiveRate": 28,
+              "explosiveRate": 29,
               "sackRate": 20
             },
             "defenseAllowed": {
               "epaPerPlay": 24,
               "successRate": 28,
-              "earlyDownEpaPerPlay": 29,
+              "earlyDownEpaPerPlay": 28,
               "earlyDownSuccessRate": 27,
               "passEpaPerDropback": 23,
               "passSuccessRate": 23,
@@ -7907,11 +7911,11 @@
         }
       },
       "performance": {
-        "offenseRating": 37.308270848396425,
+        "offenseRating": 36.70524441159329,
         "offenseRank": 25,
-        "defenseRating": 36.40018219440885,
+        "defenseRating": 36.15650530545202,
         "defenseRank": 28,
-        "performanceRating": 34.919908718511635,
+        "performanceRating": 34.627625685762126,
         "performanceRank": 25
       }
     },
@@ -8187,18 +8191,18 @@
           "pointsPerDriveAllowed": 2.0454545454545454,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.04470389764990221,
-              "successRate": 0.42680053280183405,
-              "explosiveRate": 0.11791654628819487
+              "epaPerPlay": 0.04518092708251013,
+              "successRate": 0.42623693715272565,
+              "explosiveRate": 0.11813185168513529
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.023692085202124225,
-              "successRate": 0.43945395645223373,
-              "explosiveRate": 0.13586808863902317
+              "epaPerPlay": 0.022925131423669358,
+              "successRate": 0.438471449980074,
+              "explosiveRate": 0.1351033434062539
             },
             "pointDifferentialPerGame": {
               "raw": -1,
-              "adjusted": -0.4821297749869179
+              "adjusted": -0.5073816064887494
             }
           },
           "metricRanks": {
@@ -8209,20 +8213,20 @@
               "earlyDownSuccessRate": 28,
               "passEpaPerDropback": 14,
               "passSuccessRate": 25,
-              "rushEpaPerPlay": 18,
+              "rushEpaPerPlay": 19,
               "rushSuccessRate": 24,
-              "explosiveRate": 19,
+              "explosiveRate": 20,
               "sackRate": 27
             },
             "defenseAllowed": {
-              "epaPerPlay": 17,
-              "successRate": 14,
+              "epaPerPlay": 18,
+              "successRate": 13,
               "earlyDownEpaPerPlay": 19,
               "earlyDownSuccessRate": 12,
               "passEpaPerDropback": 24,
               "passSuccessRate": 12,
-              "rushEpaPerPlay": 11,
-              "rushSuccessRate": 12,
+              "rushEpaPerPlay": 10,
+              "rushSuccessRate": 11,
               "explosiveRate": 20,
               "sackRate": 26
             }
@@ -8230,12 +8234,12 @@
         }
       },
       "performance": {
-        "offenseRating": 47.25969496779525,
+        "offenseRating": 47.07581885104664,
         "offenseRank": 17,
-        "defenseRating": 46.20477098731155,
-        "defenseRank": 20,
-        "performanceRating": 46.712017680404884,
-        "performanceRank": 19
+        "defenseRating": 47.04263106290716,
+        "defenseRank": 19,
+        "performanceRating": 46.81868819061097,
+        "performanceRank": 20
       }
     },
     {
@@ -8510,18 +8514,18 @@
           "pointsPerDriveAllowed": 2.0789473684210527,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.025340646574663558,
-              "successRate": 0.48086948859593226,
-              "explosiveRate": 0.12630016775439287
+              "epaPerPlay": -0.025107297843156195,
+              "successRate": 0.48176168339626413,
+              "explosiveRate": 0.12638537435720643
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.03847602674296594,
-              "successRate": 0.49578348865092126,
-              "explosiveRate": 0.1085852289464277
+              "epaPerPlay": 0.038759791142249596,
+              "successRate": 0.4965427799364469,
+              "explosiveRate": 0.108706989022983
             },
             "pointDifferentialPerGame": {
               "raw": -1.9285714285714286,
-              "adjusted": 0.13050758765044468
+              "adjusted": 0.12723377812663528
             }
           },
           "metricRanks": {
@@ -8553,11 +8557,11 @@
         }
       },
       "performance": {
-        "offenseRating": 52.811738793838245,
+        "offenseRating": 52.865228778490454,
         "offenseRank": 12,
-        "defenseRating": 44.312954214491896,
+        "defenseRating": 44.08285460254296,
         "defenseRank": 22,
-        "performanceRating": 47.685901450134395,
+        "performanceRating": 47.678141445442094,
         "performanceRank": 17
       }
     },
@@ -8833,18 +8837,18 @@
           "pointsPerDriveAllowed": 2.2395209580838324,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.08305174497091054,
-              "successRate": 0.3831461036843154,
-              "explosiveRate": 0.11075909320722863
+              "epaPerPlay": -0.08242346852480581,
+              "successRate": 0.3827627123931906,
+              "explosiveRate": 0.11100953042349783
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.05472248790281548,
-              "successRate": 0.4352331425329213,
-              "explosiveRate": 0.12405598203158212
+              "epaPerPlay": 0.0540268552805502,
+              "successRate": 0.43441597317106484,
+              "explosiveRate": 0.12338150880089031
             },
             "pointDifferentialPerGame": {
               "raw": -7.266666666666667,
-              "adjusted": -7.052747252747253
+              "adjusted": -7.0922847985347985
             }
           },
           "metricRanks": {
@@ -8876,11 +8880,11 @@
         }
       },
       "performance": {
-        "offenseRating": 28.835417382179408,
+        "offenseRating": 28.492346750573468,
         "offenseRank": 31,
-        "defenseRating": 48.88332972653631,
-        "defenseRank": 18,
-        "performanceRating": 30.822390928254507,
+        "defenseRating": 49.64786702343298,
+        "defenseRank": 17,
+        "performanceRating": 30.88341512031474,
         "performanceRank": 28
       }
     },
@@ -9156,18 +9160,18 @@
           "pointsPerDriveAllowed": 1.603896103896104,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.031131367769280167,
-              "successRate": 0.4188471257046891,
-              "explosiveRate": 0.09513139480455621
+              "epaPerPlay": -0.030370820092072728,
+              "successRate": 0.4187303567601359,
+              "explosiveRate": 0.09511724634651367
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.034867565368218514,
-              "successRate": 0.4442563480026415,
-              "explosiveRate": 0.09397430981303515
+              "epaPerPlay": -0.03519988798559558,
+              "successRate": 0.44428259587311736,
+              "explosiveRate": 0.09418073990456903
             },
             "pointDifferentialPerGame": {
               "raw": 1.4285714285714286,
-              "adjusted": 1.7415750915750918
+              "adjusted": 1.6653028519099946
             }
           },
           "metricRanks": {
@@ -9177,21 +9181,21 @@
               "earlyDownEpaPerPlay": 29,
               "earlyDownSuccessRate": 29,
               "passEpaPerDropback": 25,
-              "passSuccessRate": 28,
-              "rushEpaPerPlay": 15,
-              "rushSuccessRate": 15,
-              "explosiveRate": 27,
+              "passSuccessRate": 29,
+              "rushEpaPerPlay": 16,
+              "rushSuccessRate": 17,
+              "explosiveRate": 28,
               "sackRate": 18
             },
             "defenseAllowed": {
               "epaPerPlay": 5,
               "successRate": 12,
               "earlyDownEpaPerPlay": 6,
-              "earlyDownSuccessRate": 14,
+              "earlyDownSuccessRate": 13,
               "passEpaPerDropback": 6,
               "passSuccessRate": 19,
               "rushEpaPerPlay": 2,
-              "rushSuccessRate": 4,
+              "rushSuccessRate": 3,
               "explosiveRate": 2,
               "sackRate": 13
             }
@@ -9199,12 +9203,12 @@
         }
       },
       "performance": {
-        "offenseRating": 32.019139259638024,
+        "offenseRating": 31.523955897432586,
         "offenseRank": 29,
-        "defenseRating": 67.91426704131632,
+        "defenseRating": 68.39528236072579,
         "defenseRank": 6,
-        "performanceRating": 47.449540991984556,
-        "performanceRank": 18
+        "performanceRating": 47.318629309752204,
+        "performanceRank": 19
       }
     },
     {
@@ -9479,18 +9483,18 @@
           "pointsPerDriveAllowed": 1.4394904458598725,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.022418421790065386,
-              "successRate": 0.4647574246846072,
-              "explosiveRate": 0.12201296312543553
+              "epaPerPlay": 0.023095664285743975,
+              "successRate": 0.46520427307307816,
+              "explosiveRate": 0.12202933726259259
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.10733109638984517,
-              "successRate": 0.3964383632971524,
-              "explosiveRate": 0.08374778259558949
+              "epaPerPlay": -0.1075579558658466,
+              "successRate": 0.3965732330378237,
+              "explosiveRate": 0.08368234203748658
             },
             "pointDifferentialPerGame": {
               "raw": 7.6,
-              "adjusted": 7.441758241758241
+              "adjusted": 7.39709249084249
             }
           },
           "metricRanks": {
@@ -9498,7 +9502,7 @@
               "epaPerPlay": 13,
               "successRate": 10,
               "earlyDownEpaPerPlay": 20,
-              "earlyDownSuccessRate": 12,
+              "earlyDownSuccessRate": 13,
               "passEpaPerDropback": 8,
               "passSuccessRate": 8,
               "rushEpaPerPlay": 23,
@@ -9510,9 +9514,9 @@
               "epaPerPlay": 3,
               "successRate": 3,
               "earlyDownEpaPerPlay": 2,
-              "earlyDownSuccessRate": 3,
+              "earlyDownSuccessRate": 2,
               "passEpaPerDropback": 4,
-              "passSuccessRate": 7,
+              "passSuccessRate": 5,
               "rushEpaPerPlay": 3,
               "rushSuccessRate": 9,
               "explosiveRate": 1,
@@ -9522,11 +9526,11 @@
         }
       },
       "performance": {
-        "offenseRating": 52.508063641298065,
+        "offenseRating": 52.475268852829686,
         "offenseRank": 13,
-        "defenseRating": 88.8852100995515,
+        "defenseRating": 89.93200681901968,
         "defenseRank": 1,
-        "performanceRating": 69.27401437308424,
+        "performanceRating": 69.43559910989066,
         "performanceRank": 5
       }
     },
@@ -9802,18 +9806,18 @@
           "pointsPerDriveAllowed": 1.86986301369863,
           "adjusted": {
             "offense": {
-              "epaPerPlay": 0.23719267446644515,
-              "successRate": 0.5647472558474035,
-              "explosiveRate": 0.1580989596718228
+              "epaPerPlay": 0.23674209728754098,
+              "successRate": 0.5641693609442162,
+              "explosiveRate": 0.15790260987993746
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.02003358198630776,
-              "successRate": 0.43698055862594953,
-              "explosiveRate": 0.09740199722638601
+              "epaPerPlay": -0.020208761838468935,
+              "successRate": 0.43642175964220253,
+              "explosiveRate": 0.09739495167330142
             },
             "pointDifferentialPerGame": {
               "raw": 10.571428571428571,
-              "adjusted": 11.155232862375719
+              "adjusted": 11.175899398220826
             }
           },
           "metricRanks": {
@@ -9825,7 +9829,7 @@
               "passEpaPerDropback": 1,
               "passSuccessRate": 1,
               "rushEpaPerPlay": 6,
-              "rushSuccessRate": 2,
+              "rushSuccessRate": 3,
               "explosiveRate": 1,
               "sackRate": 5
             },
@@ -9845,11 +9849,11 @@
         }
       },
       "performance": {
-        "offenseRating": 96.16768873544719,
+        "offenseRating": 96.46378531127583,
         "offenseRank": 1,
-        "defenseRating": 66.58225495002895,
+        "defenseRating": 67.25059611705649,
         "defenseRank": 7,
-        "performanceRating": 88.38715375011887,
+        "performanceRating": 88.59816588078947,
         "performanceRank": 1
       }
     },
@@ -10125,26 +10129,26 @@
           "pointsPerDriveAllowed": 1.8987341772151898,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.05849180874841525,
-              "successRate": 0.4441714951424022,
-              "explosiveRate": 0.10258244708287176
+              "epaPerPlay": -0.058545632852203766,
+              "successRate": 0.44388367398506173,
+              "explosiveRate": 0.10230807911372966
             },
             "defenseAllowed": {
-              "epaPerPlay": -0.04703622950891714,
-              "successRate": 0.4347466450062625,
-              "explosiveRate": 0.12081130271786591
+              "epaPerPlay": -0.0469153143942474,
+              "successRate": 0.4347214124135294,
+              "explosiveRate": 0.12128110480141817
             },
             "pointDifferentialPerGame": {
               "raw": -0.5,
-              "adjusted": -0.6379382522239665
+              "adjusted": -0.6588729722658295
             }
           },
           "metricRanks": {
             "offense": {
               "epaPerPlay": 25,
-              "successRate": 18,
+              "successRate": 20,
               "earlyDownEpaPerPlay": 23,
-              "earlyDownSuccessRate": 13,
+              "earlyDownSuccessRate": 14,
               "passEpaPerDropback": 29,
               "passSuccessRate": 23,
               "rushEpaPerPlay": 9,
@@ -10160,7 +10164,7 @@
               "passEpaPerDropback": 5,
               "passSuccessRate": 16,
               "rushEpaPerPlay": 19,
-              "rushSuccessRate": 5,
+              "rushSuccessRate": 4,
               "explosiveRate": 17,
               "sackRate": 24
             }
@@ -10168,12 +10172,12 @@
         }
       },
       "performance": {
-        "offenseRating": 36.331499370827274,
+        "offenseRating": 35.73874157316384,
         "offenseRank": 27,
-        "defenseRating": 60.12185183959056,
+        "defenseRating": 60.42125690610501,
         "defenseRank": 9,
-        "performanceRating": 45.30711549313568,
-        "performanceRank": 21
+        "performanceRating": 45.10541680425748,
+        "performanceRank": 22
       }
     },
     {
@@ -10448,29 +10452,29 @@
           "pointsPerDriveAllowed": 2.6301369863013697,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.0035209391986424847,
-              "successRate": 0.44977222421878676,
-              "explosiveRate": 0.09617675809079683
+              "epaPerPlay": -0.0035205927710584106,
+              "successRate": 0.44886695707916574,
+              "explosiveRate": 0.09655453202216788
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.12249283925691747,
-              "successRate": 0.5131028501007481,
-              "explosiveRate": 0.13955949188104816
+              "epaPerPlay": 0.12215557968247875,
+              "successRate": 0.5123867456519107,
+              "explosiveRate": 0.13881984733050828
             },
             "pointDifferentialPerGame": {
               "raw": -7.428571428571429,
-              "adjusted": -7.36792255363684
+              "adjusted": -7.348433411826269
             }
           },
           "metricRanks": {
             "offense": {
               "epaPerPlay": 21,
-              "successRate": 21,
+              "successRate": 23,
               "earlyDownEpaPerPlay": 21,
-              "earlyDownSuccessRate": 18,
+              "earlyDownSuccessRate": 19,
               "passEpaPerDropback": 23,
               "passSuccessRate": 15,
-              "rushEpaPerPlay": 16,
+              "rushEpaPerPlay": 17,
               "rushSuccessRate": 21,
               "explosiveRate": 31,
               "sackRate": 13
@@ -10482,7 +10486,7 @@
               "earlyDownSuccessRate": 32,
               "passEpaPerDropback": 30,
               "passSuccessRate": 32,
-              "rushEpaPerPlay": 23,
+              "rushEpaPerPlay": 22,
               "rushSuccessRate": 26,
               "explosiveRate": 29,
               "sackRate": 25
@@ -10491,322 +10495,322 @@
         }
       },
       "performance": {
-        "offenseRating": 38.873260269335404,
+        "offenseRating": 38.418140045118164,
         "offenseRank": 24,
-        "defenseRating": 20.047802288160213,
+        "defenseRating": 20.11059459351376,
         "defenseRank": 30,
-        "performanceRating": 29.027023610436032,
+        "performanceRating": 28.886042784573842,
         "performanceRank": 29
       }
     },
     {
       "team": "wsh",
-      "gamesPlayed": 14,
+      "gamesPlayed": 15,
       "windows": {
         "last4": {
           "sampleSize": 4,
           "offense": {
             "all": {
-              "epaPerPlay": -0.0038897013835203077,
-              "successRate": 0.481651376146789,
-              "epaPositiveRate": 0.42201834862385323,
-              "earlyDownEpaPerPlay": -0.05493331252251173,
-              "earlyDownSuccessRate": 0.4939759036144578,
-              "passEpaPerDropback": -0.02346821033780921,
-              "passSuccessRate": 0.44696969696969696,
-              "rushEpaPerPlay": 0.026161033290504457,
-              "rushSuccessRate": 0.5348837209302325,
-              "explosiveRate": 0.11926605504587157,
-              "explosivePassCount": 21,
-              "explosiveRushCount": 5,
-              "thirdDownEpaPerPlay": 0.0907772689691091,
-              "thirdDownSuccessRate": 0.42,
-              "thirdDownRawConversionRate": 0.42,
-              "sackRate": 0.06818181818181818,
-              "offPlays": 218,
-              "dropbacks": 132
+              "epaPerPlay": 0.03614352462454737,
+              "successRate": 0.511520737327189,
+              "epaPositiveRate": 0.45622119815668205,
+              "earlyDownEpaPerPlay": -0.004258874569075275,
+              "earlyDownSuccessRate": 0.5384615384615384,
+              "passEpaPerDropback": 0.02640433745577883,
+              "passSuccessRate": 0.43548387096774194,
+              "rushEpaPerPlay": 0.04912910751623871,
+              "rushSuccessRate": 0.6129032258064516,
+              "explosiveRate": 0.14285714285714285,
+              "explosivePassCount": 22,
+              "explosiveRushCount": 9,
+              "thirdDownEpaPerPlay": 0.10501702428318342,
+              "thirdDownSuccessRate": 0.391304347826087,
+              "thirdDownRawConversionRate": 0.391304347826087,
+              "sackRate": 0.0967741935483871,
+              "offPlays": 217,
+              "dropbacks": 124
             },
             "filtered": {
-              "epaPerPlay": -0.006268195029902359,
-              "successRate": 0.4858490566037736,
-              "epaPositiveRate": 0.42924528301886794,
-              "earlyDownEpaPerPlay": -0.0604437972872729,
-              "earlyDownSuccessRate": 0.4968944099378882,
-              "passEpaPerDropback": -0.03995173495773925,
-              "passSuccessRate": 0.43846153846153846,
-              "rushEpaPerPlay": 0.047132539002034124,
-              "rushSuccessRate": 0.5609756097560976,
-              "explosiveRate": 0.1179245283018868,
-              "explosivePassCount": 20,
-              "explosiveRushCount": 5,
-              "thirdDownEpaPerPlay": 0.09531596914770557,
-              "thirdDownSuccessRate": 0.42857142857142855,
-              "thirdDownRawConversionRate": 0.42857142857142855,
-              "sackRate": 0.06923076923076923,
-              "offPlays": 212,
-              "dropbacks": 130
+              "epaPerPlay": 0.026761906575021588,
+              "successRate": 0.5070422535211268,
+              "epaPositiveRate": 0.45539906103286387,
+              "earlyDownEpaPerPlay": -0.017349142698308496,
+              "earlyDownSuccessRate": 0.5333333333333333,
+              "passEpaPerDropback": 0.009657508726240056,
+              "passSuccessRate": 0.4262295081967213,
+              "rushEpaPerPlay": 0.04969307731734402,
+              "rushSuccessRate": 0.6153846153846154,
+              "explosiveRate": 0.14084507042253522,
+              "explosivePassCount": 21,
+              "explosiveRushCount": 9,
+              "thirdDownEpaPerPlay": 0.10501702428318342,
+              "thirdDownSuccessRate": 0.391304347826087,
+              "thirdDownRawConversionRate": 0.391304347826087,
+              "sackRate": 0.09836065573770492,
+              "offPlays": 213,
+              "dropbacks": 122
             }
           },
           "defenseAllowed": {
             "all": {
-              "epaPerPlay": -0.020840323490503583,
-              "successRate": 0.4379310344827586,
-              "epaPositiveRate": 0.41724137931034483,
-              "earlyDownEpaPerPlay": -0.11847208521158113,
-              "earlyDownSuccessRate": 0.40865384615384615,
-              "passEpaPerDropback": 0.05611026929747576,
-              "passSuccessRate": 0.4129032258064516,
-              "rushEpaPerPlay": -0.10919100409892436,
-              "rushSuccessRate": 0.4666666666666667,
-              "explosiveRate": 0.07586206896551724,
-              "explosivePassCount": 17,
+              "epaPerPlay": 0.011561814568139681,
+              "successRate": 0.4334470989761092,
+              "epaPositiveRate": 0.4197952218430034,
+              "earlyDownEpaPerPlay": -0.09834345189187028,
+              "earlyDownSuccessRate": 0.41232227488151657,
+              "passEpaPerDropback": 0.08816847546186793,
+              "passSuccessRate": 0.4121212121212121,
+              "rushEpaPerPlay": -0.08718895924018194,
+              "rushSuccessRate": 0.4609375,
+              "explosiveRate": 0.07849829351535836,
+              "explosivePassCount": 18,
               "explosiveRushCount": 5,
-              "thirdDownEpaPerPlay": 0.06559213749929665,
-              "thirdDownSuccessRate": 0.4861111111111111,
-              "thirdDownRawConversionRate": 0.4861111111111111,
-              "sackRate": 0.03225806451612903,
-              "offPlays": 290,
-              "dropbacks": 155
+              "thirdDownEpaPerPlay": 0.11594600237091157,
+              "thirdDownSuccessRate": 0.4507042253521127,
+              "thirdDownRawConversionRate": 0.4507042253521127,
+              "sackRate": 0.03636363636363636,
+              "offPlays": 293,
+              "dropbacks": 165
             },
             "filtered": {
-              "epaPerPlay": -0.02473121212647091,
-              "successRate": 0.4227941176470588,
-              "epaPositiveRate": 0.4007352941176471,
-              "earlyDownEpaPerPlay": -0.13811548501723417,
-              "earlyDownSuccessRate": 0.3854166666666667,
-              "passEpaPerDropback": 0.054555008644932936,
-              "passSuccessRate": 0.3829787234042553,
-              "rushEpaPerPlay": -0.11006981616286744,
-              "rushSuccessRate": 0.46564885496183206,
-              "explosiveRate": 0.07352941176470588,
-              "explosivePassCount": 15,
+              "epaPerPlay": 0.01275648665451339,
+              "successRate": 0.43448275862068964,
+              "epaPositiveRate": 0.4206896551724138,
+              "earlyDownEpaPerPlay": -0.09601871929281165,
+              "earlyDownSuccessRate": 0.41626794258373206,
+              "passEpaPerDropback": 0.08644519448515349,
+              "passSuccessRate": 0.40853658536585363,
+              "rushEpaPerPlay": -0.08315579972822458,
+              "rushSuccessRate": 0.46825396825396826,
+              "explosiveRate": 0.07931034482758621,
+              "explosivePassCount": 18,
               "explosiveRushCount": 5,
-              "thirdDownEpaPerPlay": 0.08450596304421994,
-              "thirdDownSuccessRate": 0.4857142857142857,
-              "thirdDownRawConversionRate": 0.4857142857142857,
-              "sackRate": 0.028368794326241134,
-              "offPlays": 272,
-              "dropbacks": 141
+              "thirdDownEpaPerPlay": 0.11230542303845267,
+              "thirdDownSuccessRate": 0.44285714285714284,
+              "thirdDownRawConversionRate": 0.44285714285714284,
+              "sackRate": 0.036585365853658534,
+              "offPlays": 290,
+              "dropbacks": 164
             }
           },
-          "pointsPerDriveOff": 1.8095238095238095,
-          "pointsPerDriveAllowed": 1.8888888888888888
+          "pointsPerDriveOff": 1.7804878048780488,
+          "pointsPerDriveAllowed": 1.813953488372093
         },
         "last8": {
           "sampleSize": 8,
           "offense": {
             "all": {
-              "epaPerPlay": 0.0021676439876301655,
-              "successRate": 0.47649572649572647,
-              "epaPositiveRate": 0.44136460554371004,
-              "earlyDownEpaPerPlay": 0.02813560854166441,
-              "earlyDownSuccessRate": 0.5055555555555555,
-              "passEpaPerDropback": 0.005535797403709039,
-              "passSuccessRate": 0.4520547945205479,
-              "rushEpaPerPlay": -0.003439565960728429,
-              "rushSuccessRate": 0.5170454545454546,
-              "explosiveRate": 0.12153518123667377,
+              "epaPerPlay": 0.012673708167696262,
+              "successRate": 0.4924731182795699,
+              "epaPositiveRate": 0.4570815450643777,
+              "earlyDownEpaPerPlay": 0.0277313204013466,
+              "earlyDownSuccessRate": 0.525,
+              "passEpaPerDropback": 0.025381752063646065,
+              "passSuccessRate": 0.45422535211267606,
+              "rushEpaPerPlay": -0.007336195204379416,
+              "rushSuccessRate": 0.5524861878453039,
+              "explosiveRate": 0.12660944206008584,
               "explosivePassCount": 47,
-              "explosiveRushCount": 10,
-              "thirdDownEpaPerPlay": -0.06141561619044576,
-              "thirdDownSuccessRate": 0.3786407766990291,
-              "thirdDownRawConversionRate": 0.3786407766990291,
-              "sackRate": 0.06484641638225255,
-              "offPlays": 469,
-              "dropbacks": 293
+              "explosiveRushCount": 12,
+              "thirdDownEpaPerPlay": -0.013389677003406328,
+              "thirdDownSuccessRate": 0.38,
+              "thirdDownRawConversionRate": 0.38,
+              "sackRate": 0.07368421052631578,
+              "offPlays": 466,
+              "dropbacks": 285
             },
             "filtered": {
-              "epaPerPlay": -0.009207206471659108,
-              "successRate": 0.4737991266375546,
-              "epaPositiveRate": 0.4400871459694989,
-              "earlyDownEpaPerPlay": 0.013545490696658091,
-              "earlyDownSuccessRate": 0.5014245014245015,
-              "passEpaPerDropback": -0.005656591762478406,
-              "passSuccessRate": 0.4463667820069204,
-              "rushEpaPerPlay": -0.015299977274395244,
-              "rushSuccessRate": 0.5207100591715976,
-              "explosiveRate": 0.11764705882352941,
+              "epaPerPlay": 0.008544500186552758,
+              "successRate": 0.4923413566739606,
+              "epaPositiveRate": 0.4585152838427948,
+              "earlyDownEpaPerPlay": 0.022263709303108677,
+              "earlyDownSuccessRate": 0.5240793201133145,
+              "passEpaPerDropback": 0.014082975488417174,
+              "passSuccessRate": 0.4483985765124555,
+              "rushEpaPerPlay": -0.0003296477402982077,
+              "rushSuccessRate": 0.5625,
+              "explosiveRate": 0.12445414847161572,
               "explosivePassCount": 45,
-              "explosiveRushCount": 9,
-              "thirdDownEpaPerPlay": -0.060734029553633426,
-              "thirdDownSuccessRate": 0.38235294117647056,
-              "thirdDownRawConversionRate": 0.38235294117647056,
-              "sackRate": 0.06551724137931035,
-              "offPlays": 459,
-              "dropbacks": 290
+              "explosiveRushCount": 12,
+              "thirdDownEpaPerPlay": -0.012207383375619213,
+              "thirdDownSuccessRate": 0.3838383838383838,
+              "thirdDownRawConversionRate": 0.3838383838383838,
+              "sackRate": 0.07446808510638298,
+              "offPlays": 458,
+              "dropbacks": 282
             }
           },
           "defenseAllowed": {
             "all": {
-              "epaPerPlay": -0.01048722960517564,
-              "successRate": 0.45306859205776173,
-              "epaPositiveRate": 0.427797833935018,
-              "earlyDownEpaPerPlay": -0.04573625292171651,
-              "earlyDownSuccessRate": 0.4572127139364303,
-              "passEpaPerDropback": 0.0449122541747778,
-              "passSuccessRate": 0.43636363636363634,
-              "rushEpaPerPlay": -0.09210254053099995,
-              "rushSuccessRate": 0.47767857142857145,
-              "explosiveRate": 0.08844765342960288,
-              "explosivePassCount": 38,
-              "explosiveRushCount": 11,
-              "thirdDownEpaPerPlay": -0.0437949294586058,
-              "thirdDownSuccessRate": 0.4015748031496063,
-              "thirdDownRawConversionRate": 0.4015748031496063,
-              "sackRate": 0.045454545454545456,
-              "offPlays": 554,
-              "dropbacks": 330
+              "epaPerPlay": -0.001153771120585003,
+              "successRate": 0.4664246823956443,
+              "epaPositiveRate": 0.44283121597096187,
+              "earlyDownEpaPerPlay": -0.045317019643079805,
+              "earlyDownSuccessRate": 0.4744525547445255,
+              "passEpaPerDropback": 0.051859563874615926,
+              "passSuccessRate": 0.4430769230769231,
+              "rushEpaPerPlay": -0.07738976171102889,
+              "rushSuccessRate": 0.5,
+              "explosiveRate": 0.0925589836660617,
+              "explosivePassCount": 37,
+              "explosiveRushCount": 14,
+              "thirdDownEpaPerPlay": -0.04034214318700752,
+              "thirdDownSuccessRate": 0.3983739837398374,
+              "thirdDownRawConversionRate": 0.3983739837398374,
+              "sackRate": 0.036923076923076927,
+              "offPlays": 551,
+              "dropbacks": 325
             },
             "filtered": {
-              "epaPerPlay": -0.003154601711793506,
-              "successRate": 0.4474187380497132,
-              "epaPositiveRate": 0.42065009560229444,
-              "earlyDownEpaPerPlay": -0.04924771711937172,
-              "earlyDownSuccessRate": 0.44675324675324674,
-              "passEpaPerDropback": 0.05549933106163003,
-              "passSuccessRate": 0.4215686274509804,
-              "rushEpaPerPlay": -0.08586475576095301,
-              "rushSuccessRate": 0.4838709677419355,
-              "explosiveRate": 0.08795411089866156,
+              "epaPerPlay": 0.0006750069230219717,
+              "successRate": 0.46226415094339623,
+              "epaPositiveRate": 0.4377358490566038,
+              "earlyDownEpaPerPlay": -0.04860323646534779,
+              "earlyDownSuccessRate": 0.4681933842239186,
+              "passEpaPerDropback": 0.05096309561761086,
+              "passSuccessRate": 0.43086816720257237,
+              "rushEpaPerPlay": -0.07073867154280979,
+              "rushSuccessRate": 0.5068493150684932,
+              "explosiveRate": 0.09245283018867924,
               "explosivePassCount": 35,
-              "explosiveRushCount": 11,
-              "thirdDownEpaPerPlay": -0.029599086595687912,
-              "thirdDownSuccessRate": 0.4098360655737705,
-              "thirdDownRawConversionRate": 0.4098360655737705,
-              "sackRate": 0.0392156862745098,
-              "offPlays": 523,
-              "dropbacks": 306
+              "explosiveRushCount": 14,
+              "thirdDownEpaPerPlay": -0.029106876648183858,
+              "thirdDownSuccessRate": 0.4,
+              "thirdDownRawConversionRate": 0.4,
+              "sackRate": 0.03536977491961415,
+              "offPlays": 530,
+              "dropbacks": 311
             }
           },
-          "pointsPerDriveOff": 1.8620689655172413,
-          "pointsPerDriveAllowed": 1.7333333333333334
+          "pointsPerDriveOff": 1.7471264367816093,
+          "pointsPerDriveAllowed": 1.7727272727272727
         },
         "fullSeason": {
-          "sampleSize": 14,
+          "sampleSize": 15,
           "offense": {
             "all": {
-              "epaPerPlay": 0.000892733695144187,
-              "successRate": 0.44380069524913096,
-              "epaPositiveRate": 0.4305555555555556,
-              "earlyDownEpaPerPlay": 0.029297579039500518,
-              "earlyDownSuccessRate": 0.47416413373860183,
-              "passEpaPerDropback": 0.025860081070265026,
-              "passSuccessRate": 0.42413162705667273,
-              "rushEpaPerPlay": -0.04240507124652106,
-              "rushSuccessRate": 0.4778481012658228,
-              "explosiveRate": 0.11342592592592593,
-              "explosivePassCount": 80,
-              "explosiveRushCount": 18,
-              "thirdDownEpaPerPlay": -0.0952275228723464,
-              "thirdDownSuccessRate": 0.3404255319148936,
-              "thirdDownRawConversionRate": 0.3404255319148936,
-              "sackRate": 0.060218978102189784,
-              "offPlays": 864,
-              "dropbacks": 548
+              "epaPerPlay": 0.006862428684592334,
+              "successRate": 0.45266594124047876,
+              "epaPositiveRate": 0.4369565217391304,
+              "earlyDownEpaPerPlay": 0.033229732667820915,
+              "earlyDownSuccessRate": 0.4850640113798009,
+              "passEpaPerDropback": 0.033895336340241056,
+              "passSuccessRate": 0.4250871080139373,
+              "rushEpaPerPlay": -0.03819241740815553,
+              "rushSuccessRate": 0.4985507246376812,
+              "explosiveRate": 0.11630434782608695,
+              "explosivePassCount": 85,
+              "explosiveRushCount": 22,
+              "thirdDownEpaPerPlay": -0.0826929220156993,
+              "thirdDownSuccessRate": 0.3417085427135678,
+              "thirdDownRawConversionRate": 0.3417085427135678,
+              "sackRate": 0.06434782608695652,
+              "offPlays": 920,
+              "dropbacks": 575
             },
             "filtered": {
-              "epaPerPlay": -0.014749104364799119,
-              "successRate": 0.43757725587144625,
-              "epaPositiveRate": 0.4222222222222222,
-              "earlyDownEpaPerPlay": 0.013138264986890103,
-              "earlyDownSuccessRate": 0.46526655896607433,
-              "passEpaPerDropback": 0.004968457214207313,
-              "passSuccessRate": 0.41325536062378165,
-              "rushEpaPerPlay": -0.04898838359320893,
-              "rushSuccessRate": 0.4797297297297297,
-              "explosiveRate": 0.11358024691358025,
-              "explosivePassCount": 75,
-              "explosiveRushCount": 17,
-              "thirdDownEpaPerPlay": -0.09565469861699555,
-              "thirdDownSuccessRate": 0.34269662921348315,
-              "thirdDownRawConversionRate": 0.34269662921348315,
-              "sackRate": 0.06420233463035019,
-              "offPlays": 810,
-              "dropbacks": 514
+              "epaPerPlay": -0.007803292559248716,
+              "successRate": 0.44675925925925924,
+              "epaPositiveRate": 0.42890173410404625,
+              "earlyDownEpaPerPlay": 0.017903612487011333,
+              "earlyDownSuccessRate": 0.4766214177978884,
+              "passEpaPerDropback": 0.014551351159400979,
+              "passSuccessRate": 0.4148148148148148,
+              "rushEpaPerPlay": -0.04513002790427798,
+              "rushSuccessRate": 0.5,
+              "explosiveRate": 0.11676300578034682,
+              "explosivePassCount": 80,
+              "explosiveRushCount": 21,
+              "thirdDownEpaPerPlay": -0.0824356506984663,
+              "thirdDownSuccessRate": 0.3439153439153439,
+              "thirdDownRawConversionRate": 0.3439153439153439,
+              "sackRate": 0.06839186691312385,
+              "offPlays": 865,
+              "dropbacks": 541
             }
           },
           "defenseAllowed": {
             "all": {
-              "epaPerPlay": 0.02222247598844316,
-              "successRate": 0.46447507953340406,
-              "epaPositiveRate": 0.45493107104984093,
-              "earlyDownEpaPerPlay": -0.03065138716405793,
-              "earlyDownSuccessRate": 0.4703389830508475,
-              "passEpaPerDropback": 0.08377375139227301,
-              "passSuccessRate": 0.4497444633730835,
-              "rushEpaPerPlay": -0.07926796969146736,
-              "rushSuccessRate": 0.4887640449438202,
-              "explosiveRate": 0.0975609756097561,
-              "explosivePassCount": 74,
-              "explosiveRushCount": 18,
-              "thirdDownEpaPerPlay": 0.06173564428696404,
-              "thirdDownSuccessRate": 0.41232227488151657,
-              "thirdDownRawConversionRate": 0.41232227488151657,
-              "sackRate": 0.044293015332197615,
-              "offPlays": 943,
-              "dropbacks": 587
+              "epaPerPlay": 0.016716202958806572,
+              "successRate": 0.4697720515361744,
+              "epaPositiveRate": 0.4588701684836472,
+              "earlyDownEpaPerPlay": -0.0313454559274384,
+              "earlyDownSuccessRate": 0.47963206307490147,
+              "passEpaPerDropback": 0.07105986710592284,
+              "passSuccessRate": 0.4504792332268371,
+              "rushEpaPerPlay": -0.07210660058191096,
+              "rushSuccessRate": 0.5013054830287206,
+              "explosiveRate": 0.0981169474727453,
+              "explosivePassCount": 78,
+              "explosiveRushCount": 21,
+              "thirdDownEpaPerPlay": 0.04062662279824932,
+              "thirdDownSuccessRate": 0.40358744394618834,
+              "thirdDownRawConversionRate": 0.40358744394618834,
+              "sackRate": 0.04472843450479233,
+              "offPlays": 1009,
+              "dropbacks": 626
             },
             "filtered": {
-              "epaPerPlay": 0.02509539836163582,
-              "successRate": 0.45952109464082097,
-              "epaPositiveRate": 0.4492588369441277,
-              "earlyDownEpaPerPlay": -0.03722488164022192,
-              "earlyDownSuccessRate": 0.4628224582701062,
-              "passEpaPerDropback": 0.08339399483936628,
-              "passSuccessRate": 0.4375,
-              "rushEpaPerPlay": -0.07014314963802003,
-              "rushSuccessRate": 0.4954954954954955,
-              "explosiveRate": 0.09578107183580388,
-              "explosivePassCount": 67,
-              "explosiveRushCount": 17,
-              "thirdDownEpaPerPlay": 0.0945181017609589,
-              "thirdDownSuccessRate": 0.41624365482233505,
-              "thirdDownRawConversionRate": 0.41624365482233505,
-              "sackRate": 0.04044117647058824,
-              "offPlays": 877,
-              "dropbacks": 544
+              "epaPerPlay": 0.019002670510592307,
+              "successRate": 0.46553552492046657,
+              "epaPositiveRate": 0.45387062566277836,
+              "earlyDownEpaPerPlay": -0.03747739726058126,
+              "earlyDownSuccessRate": 0.47331460674157305,
+              "passEpaPerDropback": 0.0697677837627079,
+              "passSuccessRate": 0.4391080617495712,
+              "rushEpaPerPlay": -0.0632086101171394,
+              "rushSuccessRate": 0.5083333333333333,
+              "explosiveRate": 0.09650053022269353,
+              "explosivePassCount": 71,
+              "explosiveRushCount": 20,
+              "thirdDownEpaPerPlay": 0.07011283247066549,
+              "thirdDownSuccessRate": 0.40669856459330145,
+              "thirdDownRawConversionRate": 0.40669856459330145,
+              "sackRate": 0.0411663807890223,
+              "offPlays": 943,
+              "dropbacks": 583
             }
           },
-          "pointsPerDriveOff": 1.8580645161290323,
-          "pointsPerDriveAllowed": 2.089171974522293,
+          "pointsPerDriveOff": 1.8373493975903614,
+          "pointsPerDriveAllowed": 2.0239520958083834,
           "adjusted": {
             "offense": {
-              "epaPerPlay": -0.03712006735151676,
-              "successRate": 0.4363664368191567,
-              "explosiveRate": 0.11041397399889313
+              "epaPerPlay": -0.02021164102900428,
+              "successRate": 0.44942309511852535,
+              "explosiveRate": 0.1140877846918754
             },
             "defenseAllowed": {
-              "epaPerPlay": 0.019780456804623522,
-              "successRate": 0.45853140307367585,
-              "explosiveRate": 0.10117588042005263
+              "epaPerPlay": 0.01954167332489235,
+              "successRate": 0.4663302491570325,
+              "explosiveRate": 0.10127103037380634
             },
             "pointDifferentialPerGame": {
-              "raw": -1.4285714285714286,
-              "adjusted": 0.13717948717948714
+              "raw": -0.8666666666666667,
+              "adjusted": 0.34141483516483473
             }
           },
           "metricRanks": {
             "offense": {
               "epaPerPlay": 22,
-              "successRate": 22,
-              "earlyDownEpaPerPlay": 11,
-              "earlyDownSuccessRate": 14,
+              "successRate": 18,
+              "earlyDownEpaPerPlay": 10,
+              "earlyDownSuccessRate": 11,
               "passEpaPerDropback": 21,
               "passSuccessRate": 22,
-              "rushEpaPerPlay": 14,
-              "rushSuccessRate": 14,
-              "explosiveRate": 20,
-              "sackRate": 15
+              "rushEpaPerPlay": 13,
+              "rushSuccessRate": 11,
+              "explosiveRate": 18,
+              "sackRate": 17
             },
             "defenseAllowed": {
-              "epaPerPlay": 18,
-              "successRate": 20,
+              "epaPerPlay": 15,
+              "successRate": 22,
               "earlyDownEpaPerPlay": 8,
-              "earlyDownSuccessRate": 16,
-              "passEpaPerDropback": 19,
+              "earlyDownSuccessRate": 20,
+              "passEpaPerDropback": 18,
               "passSuccessRate": 22,
-              "rushEpaPerPlay": 6,
-              "rushSuccessRate": 17,
+              "rushEpaPerPlay": 7,
+              "rushSuccessRate": 23,
               "explosiveRate": 5,
               "sackRate": 32
             }
@@ -10814,12 +10818,12 @@
         }
       },
       "performance": {
-        "offenseRating": 39.7189292388645,
-        "offenseRank": 22,
-        "defenseRating": 56.78027701723673,
+        "offenseRating": 43.916537103441826,
+        "offenseRank": 18,
+        "defenseRating": 55.41672565129606,
         "defenseRank": 12,
-        "performanceRating": 44.96919749273156,
-        "performanceRank": 23
+        "performanceRating": 47.33615360800192,
+        "performanceRank": 18
       }
     }
   ]
