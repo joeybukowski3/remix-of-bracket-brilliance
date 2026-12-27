@@ -3,9 +3,9 @@
   "season": 2026,
   "generatedAt": null,
   "asOf": {
-    "schedule": "2026-12-26T16:52:11.335Z",
-    "results": "2026-12-26T16:52:11.335Z",
-    "market": "2026-12-25T20:00:12.969Z"
+    "schedule": "2026-12-27T17:23:42.297Z",
+    "results": "2026-12-27T17:23:42.297Z",
+    "market": "2026-12-26T18:59:52.888Z"
   },
   "sources": {
     "schedule": "public/data/nfl/2026/games.json",
@@ -30286,7 +30286,7 @@
       "homeName": "Indianapolis Colts",
       "gameSlug": "cincinnati-bengals-at-indianapolis-colts",
       "kickoff": "2026-12-26T21:30:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "qualifiers": [
         {
           "gameId": "2026_16_CIN_IND",
@@ -30343,7 +30343,7 @@
           "team": "ind",
           "trendId": "home-underdogs",
           "status": "CONFIRMED",
-          "reason": "Home team listed at +8.5.",
+          "reason": "Home team listed at +9.5.",
           "variantIds": [
             "dog-7-plus"
           ],
@@ -30356,7 +30356,7 @@
           "team": "cin",
           "trendId": "road-favorites",
           "status": "CONFIRMED",
-          "reason": "Road team listed at -8.5.",
+          "reason": "Road team listed at -9.5.",
           "variantIds": [
             "favorite-7-plus"
           ],
@@ -30428,7 +30428,7 @@
       "homeName": "Minnesota Vikings",
       "gameSlug": "washington-commanders-at-minnesota-vikings",
       "kickoff": "2026-12-27T01:00:00.000Z",
-      "status": "scheduled",
+      "status": "final",
       "qualifiers": [
         {
           "gameId": "2026_16_WAS_MIN",
@@ -31200,7 +31200,7 @@
           "team": "kc",
           "trendId": "home-underdogs",
           "status": "CONFIRMED",
-          "reason": "Home team listed at +3.",
+          "reason": "Home team listed at +2.5.",
           "variantIds": [
             "dog-0.5-to-3"
           ],
@@ -31213,7 +31213,7 @@
           "team": "sf",
           "trendId": "road-favorites",
           "status": "CONFIRMED",
-          "reason": "Road team listed at -3.",
+          "reason": "Road team listed at -2.5.",
           "variantIds": [
             "favorite-0.5-to-3"
           ],
@@ -31523,28 +31523,20 @@
         {
           "gameId": "2026_17_BAL_CIN",
           "team": "cin",
-          "trendId": "letdown",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_BAL_CIN",
-          "team": "bal",
           "trendId": "after-blowout-win",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
+          "status": "MATCHUP_PENDING",
+          "reason": "CIN individually qualifies, but BAL's status for this trend is still AWAITING_PRIOR_RESULT — a directional matchup trend is not yet confirmed.",
+          "variantIds": [
+            "after-win-14-plus",
+            "after-win-17-plus"
+          ],
           "tier": "CLASSIC_ANGLE",
           "classification": "LITTLE/NO EVIDENCE",
           "confidence": "High"
         },
         {
           "gameId": "2026_17_BAL_CIN",
-          "team": "cin",
+          "team": "bal",
           "trendId": "after-blowout-win",
           "status": "AWAITING_PRIOR_RESULT",
           "reason": "Awaiting the previous game's final result.",
@@ -31566,17 +31558,6 @@
         },
         {
           "gameId": "2026_17_BAL_CIN",
-          "team": "cin",
-          "trendId": "after-blowout-loss",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_BAL_CIN",
           "team": "bal",
           "trendId": "after-outright-upset-win",
           "status": "AWAITING_PRIOR_RESULT",
@@ -31588,29 +31569,7 @@
         },
         {
           "gameId": "2026_17_BAL_CIN",
-          "team": "cin",
-          "trendId": "after-outright-upset-win",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_BAL_CIN",
           "team": "bal",
-          "trendId": "after-outright-upset-loss",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_BAL_CIN",
-          "team": "cin",
           "trendId": "after-outright-upset-loss",
           "status": "AWAITING_PRIOR_RESULT",
           "reason": "Awaiting the previous game's final result.",
@@ -31634,9 +31593,25 @@
           "gameId": "2026_17_BAL_CIN",
           "team": "cin",
           "trendId": "coming-off-overtime",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
+          "status": "UNAVAILABLE",
+          "reason": "The current public result artifact does not provide an overtime indicator.",
           "variantIds": [],
+          "tier": "CONTEXTUAL",
+          "classification": "CONTEXT-DEPENDENT",
+          "confidence": "Moderate"
+        },
+        {
+          "gameId": "2026_17_BAL_CIN",
+          "team": "cin",
+          "trendId": "after-scoring-40-plus",
+          "status": "MATCHUP_PENDING",
+          "reason": "CIN individually qualifies, but BAL's status for this trend is still AWAITING_PRIOR_RESULT — a directional matchup trend is not yet confirmed.",
+          "variantIds": [
+            "won-previous",
+            "current-home",
+            "current-favorite",
+            "scored-40-to-49"
+          ],
           "tier": "CONTEXTUAL",
           "classification": "CONTEXT-DEPENDENT",
           "confidence": "Moderate"
@@ -31654,29 +31629,7 @@
         },
         {
           "gameId": "2026_17_BAL_CIN",
-          "team": "cin",
-          "trendId": "after-scoring-40-plus",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_BAL_CIN",
           "team": "bal",
-          "trendId": "after-allowing-40-plus",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_BAL_CIN",
-          "team": "cin",
           "trendId": "after-allowing-40-plus",
           "status": "AWAITING_PRIOR_RESULT",
           "reason": "Awaiting the previous game's final result.",
@@ -31752,6 +31705,17 @@
       "pending": [
         {
           "gameId": "2026_17_WAS_JAX",
+          "team": "wsh",
+          "trendId": "letdown",
+          "status": "MATCHUP_PENDING",
+          "reason": "WSH individually qualifies, but JAX's status for this trend is still AWAITING_PRIOR_RESULT — a directional matchup trend is not yet confirmed.",
+          "variantIds": [],
+          "tier": "CONTEXTUAL",
+          "classification": "CONTEXT-DEPENDENT",
+          "confidence": "Moderate"
+        },
+        {
+          "gameId": "2026_17_WAS_JAX",
           "team": "jax",
           "trendId": "letdown",
           "status": "AWAITING_PRIOR_RESULT",
@@ -31763,29 +31727,7 @@
         },
         {
           "gameId": "2026_17_WAS_JAX",
-          "team": "wsh",
-          "trendId": "letdown",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_WAS_JAX",
           "team": "jax",
-          "trendId": "after-blowout-win",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_WAS_JAX",
-          "team": "wsh",
           "trendId": "after-blowout-win",
           "status": "AWAITING_PRIOR_RESULT",
           "reason": "Awaiting the previous game's final result.",
@@ -31808,10 +31750,12 @@
         {
           "gameId": "2026_17_WAS_JAX",
           "team": "wsh",
-          "trendId": "after-blowout-loss",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
+          "trendId": "after-outright-upset-win",
+          "status": "MATCHUP_PENDING",
+          "reason": "WSH individually qualifies, but JAX's status for this trend is still AWAITING_PRIOR_RESULT — a directional matchup trend is not yet confirmed.",
+          "variantIds": [
+            "prior-dog-7-plus"
+          ],
           "tier": "CLASSIC_ANGLE",
           "classification": "LITTLE/NO EVIDENCE",
           "confidence": "High"
@@ -31829,29 +31773,7 @@
         },
         {
           "gameId": "2026_17_WAS_JAX",
-          "team": "wsh",
-          "trendId": "after-outright-upset-win",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_WAS_JAX",
           "team": "jax",
-          "trendId": "after-outright-upset-loss",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_WAS_JAX",
-          "team": "wsh",
           "trendId": "after-outright-upset-loss",
           "status": "AWAITING_PRIOR_RESULT",
           "reason": "Awaiting the previous game's final result.",
@@ -31875,8 +31797,8 @@
           "gameId": "2026_17_WAS_JAX",
           "team": "wsh",
           "trendId": "coming-off-overtime",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
+          "status": "UNAVAILABLE",
+          "reason": "The current public result artifact does not provide an overtime indicator.",
           "variantIds": [],
           "tier": "CONTEXTUAL",
           "classification": "CONTEXT-DEPENDENT",
@@ -31895,29 +31817,7 @@
         },
         {
           "gameId": "2026_17_WAS_JAX",
-          "team": "wsh",
-          "trendId": "after-scoring-40-plus",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_WAS_JAX",
           "team": "jax",
-          "trendId": "after-allowing-40-plus",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_WAS_JAX",
-          "team": "wsh",
           "trendId": "after-allowing-40-plus",
           "status": "AWAITING_PRIOR_RESULT",
           "reason": "Awaiting the previous game's final result.",
@@ -32411,17 +32311,6 @@
         },
         {
           "gameId": "2026_17_IND_CLE",
-          "team": "ind",
-          "trendId": "letdown",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_IND_CLE",
           "team": "cle",
           "trendId": "after-blowout-win",
           "status": "AWAITING_PRIOR_RESULT",
@@ -32434,28 +32323,20 @@
         {
           "gameId": "2026_17_IND_CLE",
           "team": "ind",
-          "trendId": "after-blowout-win",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_IND_CLE",
-          "team": "cle",
           "trendId": "after-blowout-loss",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
+          "status": "MATCHUP_PENDING",
+          "reason": "IND individually qualifies, but CLE's status for this trend is still AWAITING_PRIOR_RESULT — a directional matchup trend is not yet confirmed.",
+          "variantIds": [
+            "after-loss-14-plus",
+            "after-loss-17-plus"
+          ],
           "tier": "CLASSIC_ANGLE",
           "classification": "LITTLE/NO EVIDENCE",
           "confidence": "High"
         },
         {
           "gameId": "2026_17_IND_CLE",
-          "team": "ind",
+          "team": "cle",
           "trendId": "after-blowout-loss",
           "status": "AWAITING_PRIOR_RESULT",
           "reason": "Awaiting the previous game's final result.",
@@ -32477,29 +32358,7 @@
         },
         {
           "gameId": "2026_17_IND_CLE",
-          "team": "ind",
-          "trendId": "after-outright-upset-win",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_IND_CLE",
           "team": "cle",
-          "trendId": "after-outright-upset-loss",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_IND_CLE",
-          "team": "ind",
           "trendId": "after-outright-upset-loss",
           "status": "AWAITING_PRIOR_RESULT",
           "reason": "Awaiting the previous game's final result.",
@@ -32523,8 +32382,8 @@
           "gameId": "2026_17_IND_CLE",
           "team": "ind",
           "trendId": "coming-off-overtime",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
+          "status": "UNAVAILABLE",
+          "reason": "The current public result artifact does not provide an overtime indicator.",
           "variantIds": [],
           "tier": "CONTEXTUAL",
           "classification": "CONTEXT-DEPENDENT",
@@ -32544,28 +32403,22 @@
         {
           "gameId": "2026_17_IND_CLE",
           "team": "ind",
-          "trendId": "after-scoring-40-plus",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_IND_CLE",
-          "team": "cle",
           "trendId": "after-allowing-40-plus",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
+          "status": "MATCHUP_PENDING",
+          "reason": "IND individually qualifies, but CLE's status for this trend is still AWAITING_PRIOR_RESULT — a directional matchup trend is not yet confirmed.",
+          "variantIds": [
+            "lost-previous",
+            "current-road",
+            "current-underdog",
+            "allowed-40-to-49"
+          ],
           "tier": "CONTEXTUAL",
           "classification": "CONTEXT-DEPENDENT",
           "confidence": "Moderate"
         },
         {
           "gameId": "2026_17_IND_CLE",
-          "team": "ind",
+          "team": "cle",
           "trendId": "after-allowing-40-plus",
           "status": "AWAITING_PRIOR_RESULT",
           "reason": "Awaiting the previous game's final result.",
@@ -32616,7 +32469,7 @@
           "team": "tb",
           "trendId": "home-underdogs",
           "status": "CONFIRMED",
-          "reason": "Home team listed at +4.5.",
+          "reason": "Home team listed at +3.5.",
           "variantIds": [
             "dog-3.5-to-6.5"
           ],
@@ -32629,7 +32482,7 @@
           "team": "lar",
           "trendId": "road-favorites",
           "status": "CONFIRMED",
-          "reason": "Road team listed at -4.5.",
+          "reason": "Road team listed at -3.5.",
           "variantIds": [
             "favorite-3.5-to-6.5"
           ],
@@ -32781,17 +32634,6 @@
       "pending": [
         {
           "gameId": "2026_17_MIN_NYJ",
-          "team": "min",
-          "trendId": "letdown",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_MIN_NYJ",
           "team": "nyj",
           "trendId": "letdown",
           "status": "AWAITING_PRIOR_RESULT",
@@ -32800,17 +32642,6 @@
           "tier": "CONTEXTUAL",
           "classification": "CONTEXT-DEPENDENT",
           "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_MIN_NYJ",
-          "team": "min",
-          "trendId": "after-blowout-win",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
         },
         {
           "gameId": "2026_17_MIN_NYJ",
@@ -32825,30 +32656,8 @@
         },
         {
           "gameId": "2026_17_MIN_NYJ",
-          "team": "min",
-          "trendId": "after-blowout-loss",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_MIN_NYJ",
           "team": "nyj",
           "trendId": "after-blowout-loss",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_MIN_NYJ",
-          "team": "min",
-          "trendId": "after-outright-upset-win",
           "status": "AWAITING_PRIOR_RESULT",
           "reason": "Awaiting the previous game's final result.",
           "variantIds": [],
@@ -32871,9 +32680,11 @@
           "gameId": "2026_17_MIN_NYJ",
           "team": "min",
           "trendId": "after-outright-upset-loss",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
+          "status": "MATCHUP_PENDING",
+          "reason": "MIN individually qualifies, but NYJ's status for this trend is still AWAITING_PRIOR_RESULT — a directional matchup trend is not yet confirmed.",
+          "variantIds": [
+            "prior-favorite-7-plus"
+          ],
           "tier": "CONTEXTUAL",
           "classification": "CONTEXT-DEPENDENT",
           "confidence": "Moderate"
@@ -32893,8 +32704,8 @@
           "gameId": "2026_17_MIN_NYJ",
           "team": "min",
           "trendId": "coming-off-overtime",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
+          "status": "UNAVAILABLE",
+          "reason": "The current public result artifact does not provide an overtime indicator.",
           "variantIds": [],
           "tier": "CONTEXTUAL",
           "classification": "CONTEXT-DEPENDENT",
@@ -32913,30 +32724,8 @@
         },
         {
           "gameId": "2026_17_MIN_NYJ",
-          "team": "min",
-          "trendId": "after-scoring-40-plus",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_MIN_NYJ",
           "team": "nyj",
           "trendId": "after-scoring-40-plus",
-          "status": "AWAITING_PRIOR_RESULT",
-          "reason": "Awaiting the previous game's final result.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_MIN_NYJ",
-          "team": "min",
-          "trendId": "after-allowing-40-plus",
           "status": "AWAITING_PRIOR_RESULT",
           "reason": "Awaiting the previous game's final result.",
           "variantIds": [],
@@ -34050,11 +33839,25 @@
         {
           "gameId": "2026_17_DET_CHI",
           "team": "det",
+          "trendId": "divisional-underdog",
+          "status": "CONFIRMED",
+          "reason": "Divisional matchup with the team listed as the current underdog.",
+          "variantIds": [
+            "divisional-dog-road"
+          ],
+          "tier": "CLASSIC_ANGLE",
+          "classification": "CONTEXT-DEPENDENT",
+          "confidence": "Moderate"
+        },
+        {
+          "gameId": "2026_17_DET_CHI",
+          "team": "det",
           "trendId": "coming-off-monday-night-football",
           "status": "CONFIRMED",
           "reason": "Immediately follows a Monday night kickoff.",
           "variantIds": [
             "current-road",
+            "current-underdog",
             "opponent-more-rest"
           ],
           "tier": "CONTEXTUAL",
@@ -34087,28 +33890,6 @@
         },
         {
           "gameId": "2026_17_DET_CHI",
-          "team": "chi",
-          "trendId": "divisional-underdog",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_DET_CHI",
-          "team": "det",
-          "trendId": "divisional-underdog",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_DET_CHI",
           "team": "det",
           "trendId": "after-blowout-win",
           "status": "AWAITING_PRIOR_RESULT",
@@ -34128,72 +33909,6 @@
           "tier": "CLASSIC_ANGLE",
           "classification": "LITTLE/NO EVIDENCE",
           "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_DET_CHI",
-          "team": "chi",
-          "trendId": "home-underdogs",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_DET_CHI",
-          "team": "det",
-          "trendId": "road-favorites",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_DET_CHI",
-          "team": "chi",
-          "trendId": "double-digit-favorites",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_DET_CHI",
-          "team": "det",
-          "trendId": "double-digit-favorites",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_DET_CHI",
-          "team": "chi",
-          "trendId": "double-digit-underdogs",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_DET_CHI",
-          "team": "det",
-          "trendId": "double-digit-underdogs",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
         },
         {
           "gameId": "2026_17_DET_CHI",
@@ -34432,9 +34147,9 @@
           "team": "ne",
           "trendId": "home-underdogs",
           "status": "CONFIRMED",
-          "reason": "Home team listed at +3.5.",
+          "reason": "Home team listed at +3.",
           "variantIds": [
-            "dog-3.5-to-6.5"
+            "dog-0.5-to-3"
           ],
           "tier": "CLASSIC_ANGLE",
           "classification": "LITTLE/NO EVIDENCE",
@@ -34445,9 +34160,9 @@
           "team": "den",
           "trendId": "road-favorites",
           "status": "CONFIRMED",
-          "reason": "Road team listed at -3.5.",
+          "reason": "Road team listed at -3.",
           "variantIds": [
-            "favorite-3.5-to-6.5"
+            "favorite-0.5-to-3"
           ],
           "tier": "CLASSIC_ANGLE",
           "classification": "LITTLE/NO EVIDENCE",
@@ -34593,72 +34308,6 @@
         }
       ],
       "pending": [
-        {
-          "gameId": "2026_17_HOU_GB",
-          "team": "gb",
-          "trendId": "home-underdogs",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_HOU_GB",
-          "team": "hou",
-          "trendId": "road-favorites",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CLASSIC_ANGLE",
-          "classification": "LITTLE/NO EVIDENCE",
-          "confidence": "High"
-        },
-        {
-          "gameId": "2026_17_HOU_GB",
-          "team": "gb",
-          "trendId": "double-digit-favorites",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_HOU_GB",
-          "team": "hou",
-          "trendId": "double-digit-favorites",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_HOU_GB",
-          "team": "gb",
-          "trendId": "double-digit-underdogs",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
-        {
-          "gameId": "2026_17_HOU_GB",
-          "team": "hou",
-          "trendId": "double-digit-underdogs",
-          "status": "AWAITING_MARKET",
-          "reason": "Awaiting a current market spread.",
-          "variantIds": [],
-          "tier": "CONTEXTUAL",
-          "classification": "CONTEXT-DEPENDENT",
-          "confidence": "Moderate"
-        },
         {
           "gameId": "2026_17_HOU_GB",
           "team": "gb",
