@@ -1,9 +1,9 @@
 {
   "schemaVersion": "nfl-dk-betting-splits-v1",
   "_meta": {
-    "generatedAt": "2026-12-27T18:35:56.466Z",
-    "sourceCapturedAt": "2026-12-27T18:35:55.351Z",
-    "captureEndAt": "2026-12-27T18:35:56.382Z",
+    "generatedAt": "2026-12-28T02:21:51.669Z",
+    "sourceCapturedAt": "2026-12-28T02:21:50.354Z",
+    "captureEndAt": "2026-12-28T02:21:51.599Z",
     "season": 2026,
     "week": 16,
     "source": "DraftKings Network / DraftKings Sportsbook",
@@ -14,233 +14,67 @@
     },
     "diagnostics": {
       "pagesFetched": 3,
-      "rowsSeen": 12,
-      "sidesSeen": 24,
-      "matchedGames": 4,
-      "adjacentWeekGames": 0,
-      "selectedWeekGamesSeen": 4,
+      "rowsSeen": 8,
+      "sidesSeen": 16,
+      "matchedGames": 1,
+      "adjacentWeekGames": 2,
+      "selectedWeekGamesSeen": 1,
       "unmatchedRows": 0,
       "duplicateRows": 0,
       "missingMarkets": 0,
-      "adjacentWeekRows": 0,
+      "adjacentWeekRows": 5,
       "malformedRows": 0,
-      "issues": [],
+      "issues": [
+        {
+          "code": "adjacent_week",
+          "market": "spread",
+          "page": 1,
+          "sourceText": "BAL Ravens @ CIN Bengals",
+          "gameId": "2026_17_BAL_CIN",
+          "week": 17
+        },
+        {
+          "code": "adjacent_week",
+          "market": "spread",
+          "page": 1,
+          "sourceText": "KC Chiefs @ LA Chargers",
+          "gameId": "2026_17_KC_LAC",
+          "week": 17
+        },
+        {
+          "code": "adjacent_week",
+          "market": "moneyline",
+          "page": 1,
+          "sourceText": "BAL Ravens @ CIN Bengals",
+          "gameId": "2026_17_BAL_CIN",
+          "week": 17
+        },
+        {
+          "code": "adjacent_week",
+          "market": "moneyline",
+          "page": 1,
+          "sourceText": "KC Chiefs @ LA Chargers",
+          "gameId": "2026_17_KC_LAC",
+          "week": 17
+        },
+        {
+          "code": "adjacent_week",
+          "market": "total",
+          "page": 1,
+          "sourceText": "BAL Ravens @ CIN Bengals",
+          "gameId": "2026_17_BAL_CIN",
+          "week": 17
+        }
+      ],
       "canonicalWeekGames": 16,
-      "alreadyStartedGames": 12,
-      "eligiblePregameGames": 4,
-      "matchedEligibleGames": 4,
+      "alreadyStartedGames": 15,
+      "eligiblePregameGames": 1,
+      "matchedEligibleGames": 1,
       "missingEligibleGameIds": [],
       "missingEligibleGames": 0
     }
   },
   "games": [
-    {
-      "gameId": "2026_16_TEN_LV",
-      "season": 2026,
-      "seasonType": "REG",
-      "week": 16,
-      "kickoffUtc": "2026-12-27T21:05:00.000Z",
-      "away": "ten",
-      "home": "lv",
-      "markets": {
-        "spread": [
-          {
-            "side": "home",
-            "team": "lv",
-            "line": -3,
-            "odds": -107,
-            "handlePct": 43,
-            "betsPct": 54,
-            "capturedAt": "2026-12-27T18:35:55.351Z"
-          },
-          {
-            "side": "away",
-            "team": "ten",
-            "line": 3,
-            "odds": -112,
-            "handlePct": 57,
-            "betsPct": 46,
-            "capturedAt": "2026-12-27T18:35:55.351Z"
-          }
-        ],
-        "moneyline": [
-          {
-            "side": "home",
-            "team": "lv",
-            "line": null,
-            "odds": -159,
-            "handlePct": 55,
-            "betsPct": 65,
-            "capturedAt": "2026-12-27T18:35:56.007Z"
-          },
-          {
-            "side": "away",
-            "team": "ten",
-            "line": null,
-            "odds": 134,
-            "handlePct": 45,
-            "betsPct": 35,
-            "capturedAt": "2026-12-27T18:35:56.007Z"
-          }
-        ],
-        "total": [
-          {
-            "side": "over",
-            "line": 52.5,
-            "odds": -104,
-            "handlePct": 56,
-            "betsPct": 61,
-            "capturedAt": "2026-12-27T18:35:56.382Z"
-          },
-          {
-            "side": "under",
-            "line": 52.5,
-            "odds": -115,
-            "handlePct": 44,
-            "betsPct": 39,
-            "capturedAt": "2026-12-27T18:35:56.382Z"
-          }
-        ]
-      }
-    },
-    {
-      "gameId": "2026_16_SF_KC",
-      "season": 2026,
-      "seasonType": "REG",
-      "week": 16,
-      "kickoffUtc": "2026-12-27T21:25:00.000Z",
-      "away": "sf",
-      "home": "kc",
-      "markets": {
-        "spread": [
-          {
-            "side": "away",
-            "team": "sf",
-            "line": -2.5,
-            "odds": -115,
-            "handlePct": 78,
-            "betsPct": 81,
-            "capturedAt": "2026-12-27T18:35:55.351Z"
-          },
-          {
-            "side": "home",
-            "team": "kc",
-            "line": 2.5,
-            "odds": -104,
-            "handlePct": 22,
-            "betsPct": 19,
-            "capturedAt": "2026-12-27T18:35:55.351Z"
-          }
-        ],
-        "moneyline": [
-          {
-            "side": "home",
-            "team": "kc",
-            "line": null,
-            "odds": 121,
-            "handlePct": 39,
-            "betsPct": 24,
-            "capturedAt": "2026-12-27T18:35:56.007Z"
-          },
-          {
-            "side": "away",
-            "team": "sf",
-            "line": null,
-            "odds": -143,
-            "handlePct": 61,
-            "betsPct": 76,
-            "capturedAt": "2026-12-27T18:35:56.007Z"
-          }
-        ],
-        "total": [
-          {
-            "side": "over",
-            "line": 47.5,
-            "odds": -110,
-            "handlePct": 61,
-            "betsPct": 71,
-            "capturedAt": "2026-12-27T18:35:56.382Z"
-          },
-          {
-            "side": "under",
-            "line": 47.5,
-            "odds": -109,
-            "handlePct": 39,
-            "betsPct": 29,
-            "capturedAt": "2026-12-27T18:35:56.382Z"
-          }
-        ]
-      }
-    },
-    {
-      "gameId": "2026_16_JAX_DAL",
-      "season": 2026,
-      "seasonType": "REG",
-      "week": 16,
-      "kickoffUtc": "2026-12-28T01:20:00.000Z",
-      "away": "jax",
-      "home": "dal",
-      "markets": {
-        "spread": [
-          {
-            "side": "away",
-            "team": "jax",
-            "line": -3,
-            "odds": -118,
-            "handlePct": 87,
-            "betsPct": 79,
-            "capturedAt": "2026-12-27T18:35:55.351Z"
-          },
-          {
-            "side": "home",
-            "team": "dal",
-            "line": 3,
-            "odds": -102,
-            "handlePct": 13,
-            "betsPct": 21,
-            "capturedAt": "2026-12-27T18:35:55.351Z"
-          }
-        ],
-        "moneyline": [
-          {
-            "side": "home",
-            "team": "dal",
-            "line": null,
-            "odds": 151,
-            "handlePct": 24,
-            "betsPct": 19,
-            "capturedAt": "2026-12-27T18:35:56.007Z"
-          },
-          {
-            "side": "away",
-            "team": "jax",
-            "line": null,
-            "odds": -180,
-            "handlePct": 76,
-            "betsPct": 81,
-            "capturedAt": "2026-12-27T18:35:56.007Z"
-          }
-        ],
-        "total": [
-          {
-            "side": "over",
-            "line": 56.5,
-            "odds": -114,
-            "handlePct": 83,
-            "betsPct": 72,
-            "capturedAt": "2026-12-27T18:35:56.382Z"
-          },
-          {
-            "side": "under",
-            "line": 56.5,
-            "odds": -105,
-            "handlePct": 17,
-            "betsPct": 28,
-            "capturedAt": "2026-12-27T18:35:56.382Z"
-          }
-        ]
-      }
-    },
     {
       "gameId": "2026_16_NYG_DET",
       "season": 2026,
@@ -256,18 +90,18 @@
             "team": "det",
             "line": -6,
             "odds": -111,
-            "handlePct": 80,
+            "handlePct": 83,
             "betsPct": 79,
-            "capturedAt": "2026-12-27T18:35:55.351Z"
+            "capturedAt": "2026-12-28T02:21:50.354Z"
           },
           {
             "side": "away",
             "team": "nyg",
             "line": 6,
             "odds": -108,
-            "handlePct": 20,
+            "handlePct": 17,
             "betsPct": 21,
-            "capturedAt": "2026-12-27T18:35:55.351Z"
+            "capturedAt": "2026-12-28T02:21:50.354Z"
           }
         ],
         "moneyline": [
@@ -275,37 +109,37 @@
             "side": "home",
             "team": "det",
             "line": null,
-            "odds": -289,
-            "handlePct": 67,
+            "odds": -291,
+            "handlePct": 77,
             "betsPct": 91,
-            "capturedAt": "2026-12-27T18:35:56.007Z"
+            "capturedAt": "2026-12-28T02:21:51.124Z"
           },
           {
             "side": "away",
             "team": "nyg",
             "line": null,
-            "odds": 236,
-            "handlePct": 33,
+            "odds": 238,
+            "handlePct": 23,
             "betsPct": 9,
-            "capturedAt": "2026-12-27T18:35:56.007Z"
+            "capturedAt": "2026-12-28T02:21:51.124Z"
           }
         ],
         "total": [
           {
             "side": "over",
             "line": 50.5,
-            "odds": -106,
-            "handlePct": 60,
-            "betsPct": 64,
-            "capturedAt": "2026-12-27T18:35:56.382Z"
+            "odds": -111,
+            "handlePct": 57,
+            "betsPct": 63,
+            "capturedAt": "2026-12-28T02:21:51.599Z"
           },
           {
             "side": "under",
             "line": 50.5,
-            "odds": -113,
-            "handlePct": 40,
-            "betsPct": 36,
-            "capturedAt": "2026-12-27T18:35:56.382Z"
+            "odds": -108,
+            "handlePct": 43,
+            "betsPct": 37,
+            "capturedAt": "2026-12-28T02:21:51.599Z"
           }
         ]
       }
