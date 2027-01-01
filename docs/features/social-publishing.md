@@ -242,6 +242,9 @@ checks: `scripts/lib/nfl-x-queue.mjs`. Each post has its own time and an expiry.
 quotes has changed on the site. Posts stay at least 75 minutes apart. An empty `posts` list means no posts that day. On a day with a queue file, the automatic
 posts below do not run. That branch needs its own `vercel.json` with `deploymentEnabled: false`, like the state branch.
 
+**X Articles** (long breakdowns with a header and pictures inside): list them under `articles` in the same queue file, with the text and PNG files in
+`nfl-x-queue/articles/`. Format and checks: `scripts/lib/x-articles.mjs`. Each id gets one try a day; queue a failed article again under a new id.
+
 `.github/workflows/nfl-x-auto-posts.yml` starts hourly, but GitHub often starts it 4 to 10 hours late, so a live run stays on from when it starts until the day is
 done, checks every 5 minutes, and starts its own replacement before the 6-hour job limit. To stop at once, turn the switch off and cancel the running job.
 
