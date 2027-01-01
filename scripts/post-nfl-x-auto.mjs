@@ -20,6 +20,7 @@ import { renderCard } from "./lib/nfl-x-card.mjs";
 import { publishNextNflPost } from "./lib/nfl-x-auto-publisher.mjs";
 import { etDate } from "./lib/nfl-x-daily-posts.mjs";
 import { QUEUE_BRANCH, queuePathFor } from "./lib/nfl-x-queue.mjs";
+import { publishNextArticle } from "./lib/x-articles.mjs";
 import { createGitStateStore } from "./lib/mlb-x-state-store.mjs";
 import { assertLivePostAllowed, createXClientFromEnv, normalizeAllowLivePostFlag, sanitizeLogValue, secretsFromEnv } from "./lib/mlb-x-post-client.mjs";
 
@@ -43,6 +44,13 @@ function readQueue(date) {
   if (git("fetch", "--quiet", "--depth=1", "origin", QUEUE_BRANCH).status !== 0) throw new Error("Could not read the post queue.");
   const file = git("show", `FETCH_HEAD:${queuePathFor(date)}`);
   return file.status === 0 ? JSON.parse(file.stdout) : null;
+}
+
+/** A file from the queue branch as readQueue just fetched it. */
+function readQueueFile(path) {
+  const file = spawnSync("git", ["show", `FETCH_HEAD:${path}`], { maxBuffer: 20_000_000 });
+  if (file.status !== 0) throw new Error(`Could not read ${path} from the queue branch.`);
+  return file.stdout;
 }
 
 /** Brings in lines and stats published since this run started. */
@@ -97,7 +105,27 @@ async function main() {
     if (result.outcome !== "NOTHING_DUE" || !live) report(result);
   };
 
-  if (!live) return postDue(now, readQueue(etDate(now)));
+  const articleDue = async (at, queue) => {
+    if (!queue?.articles?.length) return;
+    const result = await publishNextArticle({
+      articles: queue.articles,
+      now: at,
+      live,
+      store,
+      readFile: readQueueFile,
+      createClient: () => createXClientFromEnv(env, TwitterApi),
+      expectedUsername: env.X_EXPECTED_USERNAME,
+      log: console.log,
+    });
+    if (result.outcome === "NOTHING_DUE") return;
+    console.log([`Article: ${result.outcome}`, `Slot: ${result.slot}`, `Title: ${result.title}`, result.postId ? `Post ID: ${result.postId}` : `Pictures: ${result.pictures}`].join("\n"));
+  };
+
+  if (!live) {
+    const queue = readQueue(etDate(now));
+    await postDue(now, queue);
+    return articleDue(now, queue);
+  }
 
   const startedAt = Date.now();
   let errors = 0;
@@ -113,8 +141,14 @@ async function main() {
       logError(error);
       if (++errors >= MAX_ERRORS) return;
     }
+    // Kept apart from the posts, so a bad article never stops them.
+    try {
+      await articleDue(at, queue);
+    } catch (error) {
+      logError(error);
+    }
     const hour = etHour(at);
-    const over = queue && queue.posts.every((post) => Date.parse(post.until) <= at);
+    const over = queue && [...queue.posts, ...(queue.articles ?? [])].every((post) => Date.parse(post.until) <= at);
     if (over || hour < DAY_START_ET || hour >= DAY_END_ET) return;
     if (at - startedAt > MAX_RUN) {
       if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, "handoff=true\n");
